@@ -1,5 +1,5 @@
 # CampusDigital
-
+-
 Aplicación móvil **comunitaria** para la Universidad del Valle (sede Meléndez):
 perfil estudiantil, historial académico, horario, campus, asuntos estudiantiles
 e historia. Funciona **sin conexión** y no envía datos a servidores centrales.
