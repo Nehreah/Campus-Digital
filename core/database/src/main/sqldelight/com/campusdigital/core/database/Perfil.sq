@@ -1,0 +1,50 @@
+-- Esquema versión 1 (plan 2.2). Migraciones futuras van en archivos .sqm.
+
+CREATE TABLE perfil (
+    nombre TEXT NOT NULL,
+    apellido TEXT NOT NULL DEFAULT '',
+    carrera TEXT NOT NULL DEFAULT '',
+    codigo TEXT NOT NULL DEFAULT '',
+    correo TEXT NOT NULL DEFAULT '',
+    telefono TEXT NOT NULL DEFAULT '',
+    youtube TEXT NOT NULL DEFAULT '',
+    github TEXT NOT NULL DEFAULT '',
+    pagina_web TEXT NOT NULL DEFAULT '',
+    semestre INTEGER NOT NULL DEFAULT 1,
+    mostrar_apellido INTEGER NOT NULL DEFAULT 1,
+    mostrar_carrera INTEGER NOT NULL DEFAULT 1,
+    mostrar_codigo INTEGER NOT NULL DEFAULT 1,
+    mostrar_correo INTEGER NOT NULL DEFAULT 0,
+    mostrar_telefono INTEGER NOT NULL DEFAULT 0,
+    mostrar_youtube INTEGER NOT NULL DEFAULT 1,
+    mostrar_github INTEGER NOT NULL DEFAULT 1,
+    mostrar_pagina_web INTEGER NOT NULL DEFAULT 1
+);
+
+-- Un solo registro de perfil: INSERT OR REPLACE lo actualiza en sitio.
+INSERT OR REPLACE INTO perfil (
+    nombre,
+    apellido,
+    carrera,
+    codigo,
+    correo,
+    telefono,
+    youtube,
+    github,
+    pagina_web,
+    semestre,
+    mostrar_apellido,
+    mostrar_carrera,
+    mostrar_codigo,
+    mostrar_correo,
+    mostrar_telefono,
+    mostrar_youtube,
+    mostrar_github,
+    mostrar_pagina_web
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+SELECT *
+FROM perfil
+LIMIT 1;
+
+DELETE FROM perfil;

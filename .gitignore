@@ -1,0 +1,41 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.fleet/
+
+# Kotlin
+.kotlin/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Secretos y firma (nunca al repositorio)
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pem
+*.key
+claves/
+feed/privada/
+
+# Datos personales: PDFs y exports del SIRA sin anonimizar
+*.pdf
+!docs/**/*.pdf
+
+# Salidas de herramientas
+*.hprof
+*.log
