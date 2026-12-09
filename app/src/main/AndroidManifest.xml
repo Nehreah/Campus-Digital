@@ -4,6 +4,7 @@
     <!-- allowBackup=false: los datos personales no salen del dispositivo.
          El respaldo se hace con la exportación cifrada (fase 16.1). -->
     <application
+        android:name=".AplicacionCampusDigital"
         android:allowBackup="false"
         android:label="CampusDigital"
         android:supportsRtl="true">

@@ -1,6 +1,7 @@
 plugins {
     id("campodigital.android.aplicacion")
     id("campodigital.android.compose")
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -43,6 +44,8 @@ android {
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:common"))
+    implementation(project(":core:database"))
+    implementation(project(":core:security"))
     implementation(project(":core:designsystem"))
     implementation(project(":feature:perfil"))
     implementation(project(":feature:carrera"))
@@ -62,6 +65,11 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
+
+    // Inyección de dependencias verificada en compilación (ADR 0001).
+    implementation(libs.kotlin.inject.runtime)
+    ksp(libs.kotlin.inject.compiler.ksp)
+    implementation(libs.sqldelight.runtime)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

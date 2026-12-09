@@ -4,6 +4,7 @@ import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.RepositorioDePerfil
+import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -13,14 +14,17 @@ import kotlin.test.assertNull
  * Criterio de aceptación de la fase 2.2: CRUD de perfil probado.
  *
  * Cada prueba usa una base en memoria propia para que no haya estado
- * compartido entre casos.
+ * compartido entre casos. `runBlocking` es correcto aquí: el repositorio es
+ * `suspend`, pero la prueba JVM es síncrona y de un solo hilo.
  */
 class RepositorioDePerfilTest {
-    private fun crearRepositorio(): RepositorioDePerfil {
+    private fun crearBase(): CampusDigitalBase {
         val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
         CampusDigitalBase.Schema.create(driver)
-        return RepositorioDePerfilSql(CampusDigitalBase(driver))
+        return CampusDigitalBase(driver)
     }
+
+    private fun crearRepositorio(): RepositorioDePerfil = RepositorioDePerfilSql(crearBase())
 
     private val perfilDePrueba =
         Perfil(
@@ -40,15 +44,15 @@ class RepositorioDePerfilTest {
     fun `no hay perfil antes de guardar`() {
         val repositorio = crearRepositorio()
 
-        assertNull(repositorio.obtener())
+        runBlocking { assertNull(repositorio.obtener()) }
     }
 
     @Test
     fun `guarda y lee el perfil completo`() {
         val repositorio = crearRepositorio()
 
-        val guardado = repositorio.guardar(perfilDePrueba)
-        val leido = repositorio.obtener()
+        val guardado = runBlocking { repositorio.guardar(perfilDePrueba) }
+        val leido = runBlocking { repositorio.obtener() }
 
         assertIs<Resultado.Exito<Unit>>(guardado)
         assertEquals(perfilDePrueba, leido)
@@ -57,9 +61,9 @@ class RepositorioDePerfilTest {
     @Test
     fun `la tarjeta parte con el correo y el telefono ocultos`() {
         val repositorio = crearRepositorio()
-        repositorio.guardar(perfilDePrueba)
+        runBlocking { repositorio.guardar(perfilDePrueba) }
 
-        val leido = repositorio.obtener()
+        val leido = runBlocking { repositorio.obtener() }
 
         assertEquals(false, leido?.tarjeta?.mostrarCorreo)
         assertEquals(false, leido?.tarjeta?.mostrarTelefono)
@@ -70,32 +74,56 @@ class RepositorioDePerfilTest {
     fun `rechaza un perfil sin nombre y no escribe nada`() {
         val repositorio = crearRepositorio()
 
-        val resultado = repositorio.guardar(Perfil(nombre = "   "))
+        val resultado = runBlocking { repositorio.guardar(Perfil(nombre = "   ")) }
 
         val fallo = assertIs<Resultado.Fallo>(resultado)
         assertEquals("nombre_obligatorio", fallo.error.codigo)
-        assertNull(repositorio.obtener())
+        runBlocking { assertNull(repositorio.obtener()) }
     }
 
     @Test
     fun `volver a guardar reemplaza el perfil anterior`() {
         val repositorio = crearRepositorio()
-        repositorio.guardar(perfilDePrueba)
+        runBlocking { repositorio.guardar(perfilDePrueba) }
 
-        repositorio.guardar(perfilDePrueba.copy(nombre = "Bea", semestre = 5))
+        runBlocking { repositorio.guardar(perfilDePrueba.copy(nombre = "Bea", semestre = 5)) }
 
-        val leido = repositorio.obtener()
+        val leido = runBlocking { repositorio.obtener() }
         assertEquals("Bea", leido?.nombre)
         assertEquals(5, leido?.semestre)
     }
 
     @Test
+    fun `guardar varias veces deja un solo perfil`() {
+        val base = crearBase()
+        val repositorio = RepositorioDePerfilSql(base)
+
+        runBlocking {
+            repositorio.guardar(perfilDePrueba)
+            repositorio.guardar(perfilDePrueba.copy(nombre = "Bea"))
+            repositorio.guardar(perfilDePrueba.copy(nombre = "Carla"))
+        }
+
+        assertEquals(1L, base.perfilQueries.contar().executeAsOne())
+    }
+
+    @Test
+    fun `un guardado invalido conserva el perfil anterior`() {
+        val repositorio = crearRepositorio()
+        runBlocking { repositorio.guardar(perfilDePrueba) }
+
+        runBlocking { repositorio.guardar(Perfil(nombre = " ")) }
+
+        assertEquals(perfilDePrueba, runBlocking { repositorio.obtener() })
+    }
+
+    @Test
     fun `borrar deja la base vacia`() {
         val repositorio = crearRepositorio()
-        repositorio.guardar(perfilDePrueba)
+        runBlocking { repositorio.guardar(perfilDePrueba) }
 
-        repositorio.borrar()
+        runBlocking { repositorio.borrar() }
 
-        assertNull(repositorio.obtener())
+        runBlocking { assertNull(repositorio.obtener()) }
     }
 }

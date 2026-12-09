@@ -39,6 +39,11 @@ subprojects {
 
     tasks.withType<Detekt>().configureEach {
         jvmTarget = "17"
+        // El task `detekt` solo mira src/main por defecto; en los módulos KMP
+        // el código vive en src/commonMain y se quedaría sin analizar.
+        if (name == "detekt") {
+            setSource(fileTree("src") { include("**/*.kt") })
+        }
         reports {
             html.required.set(true)
             xml.required.set(true)

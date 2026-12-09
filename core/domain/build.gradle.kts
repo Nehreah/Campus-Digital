@@ -1,0 +1,24 @@
+plugins {
+    id("campodigital.kmp.biblioteca")
+}
+
+kotlin {
+    androidLibrary {
+        namespace = "com.campusdigital.core.domain"
+        compileSdk = 37
+        minSdk = 26
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            // Las firmas públicas exponen `Perfil`, `Resultado` y sus errores.
+            api(project(":core:model"))
+            api(project(":core:common"))
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotest.property)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+    }
+}

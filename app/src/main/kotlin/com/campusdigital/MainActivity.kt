@@ -10,9 +10,12 @@ import com.campusdigital.navegacion.NavegacionPrincipal
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val aplicacion = application as AplicacionCampusDigital
         setContent {
             TemaCampusDigital {
-                NavegacionPrincipal()
+                NavegacionPrincipal(
+                    repositorioDePerfil = aplicacion.componente.repositorioDePerfil,
+                )
             }
         }
     }

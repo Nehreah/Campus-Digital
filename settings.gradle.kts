@@ -27,6 +27,8 @@ dependencyResolutionManagement {
 include(":app")
 include(":core:model")
 include(":core:common")
+include(":core:domain")
+include(":core:security")
 include(":core:database")
 include(":core:designsystem")
 include(":feature:perfil")

@@ -12,23 +12,26 @@ e historia. Funciona **sin conexión** y no envía datos a servidores centrales.
 |------|---------|--------|
 | M0 | Fundaciones (repo, build, calidad, reproducibilidad, R8) | completado |
 | M1 | Diseño y navegación | completado |
-| M2 | Seguridad y persistencia | en curso (2.1 hecha) |
-| M3 | Perfil | pendiente |
+| M2 | Seguridad y persistencia | completado (2.1–2.4) |
+| M3 | Perfil | en curso (3.1–3.2 completadas; 3.4 retirada) |
 | M4 | Importador del SIRA | pendiente |
 | M5 | Carrera | pendiente |
 | M6 | Horario — **primera versión publicable** | pendiente |
 | M7–M16 | Compartir, feed, campus, mapa, asuntos, historia, publicación | pendiente |
 
-Avance actual: **10 de 90 microfases** (10,3 % del esfuerzo estimado por tokens).
+Avance actual: **15 de 89 microfases** (15,8 % del esfuerzo estimado por tokens).
 El detalle de cada entrega está en el [manual de cambios](CHANGELOG.md).
 
-El plan completo vive en `docs/PLAN.html` (copia del documento de proyecto v2.0).
+El plan completo vive en `docs/PLAN.html` (v2.1, 89 microfases; basado en el
+documento de proyecto v2.0).
 
 ## Decisiones fijadas
 
 - **Licencia:** GPL-3.0-or-later (ver `LICENSE`).
 - **Nombre:** CampusDigital · paquete `com.campusdigital`.
 - **Inyección de dependencias:** kotlin-inject.
+- **Sin bloqueo biométrico:** la fase 3.4 se retiró; no se implementará
+  biometría ni `FLAG_SECURE` (ver `docs/ADR/0003-sin-bloqueo-biometrico.md`).
 - **Idioma:** identificadores, comentarios y documentación en español.
 - **Android mínimo:** API 26 (Android 8.0).
 - **Compilación:** Gradle 9.5.0 (wrapper con SHA-256), AGP 9.3.1, Kotlin 2.4.21,

@@ -14,6 +14,144 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
 
+## 3.4 — Retirada: sin bloqueo biométrico ni FLAG_SECURE
+
+**Fecha:** 8 de diciembre de 2026
+
+- Se **elimina la fase 3.4** del plan: no se implementará bloqueo biométrico,
+  no se creará el módulo `:platform:*` previsto y no se añadirá
+  `androidx.biometric`.
+- Tampoco se activa `FLAG_SECURE`: Perfil y Carrera se pueden capturar y
+  aparecen en la vista de recientes como el resto de la app.
+- La decisión queda en `docs/ADR/0003-sin-bloqueo-biometrico.md`, y la sección
+  7.2 y el recuento del plan se actualizan de 90 a **89 microfases**.
+- La protección en reposo no cambia: SQLCipher con clave en Keystore,
+  `allowBackup=false` y DataStore cifrado con Tink.
+- **Riesgo aceptado:** con el teléfono desbloqueado se pueden ver y capturar
+  Perfil y Carrera. No hay código ni pruebas que ejecutar para esta fase.
+
+## 3.2 — Onboarding y primera ejecución
+
+**Fecha:** 8 de diciembre de 2026
+
+- `:feature:perfil` incorpora el onboarding: `EstadoOnboarding`,
+  `ViewModelOnboarding` y `PantallaOnboarding`. Solo el nombre es obligatorio;
+  el texto de apoyo recuerda que el resto es opcional y se puede añadir luego.
+- El ViewModel valida con `:core:domain`, recorta espacios, evita dobles
+  guardados y emite un evento de un solo disparo al terminar. No usa red.
+- `:app` decide el arranque con `CargadorDePerfil`: sin perfil muestra el
+  onboarding; con perfil abre la navegación habitual. La consulta es local y el
+  manifiesto todavía no declara `android.permission.INTERNET`, así que la
+  primera ejecución no puede depender de la red.
+- Se añade el grafo de kotlin-inject (`ComponenteApp`) y `AplicacionCampusDigital`
+  según el ADR 0001. La base y la clave del Keystore se crean de forma diferida
+  dentro de una corrutina de E/S, no en el hilo principal.
+- `PantallaPerfil` muestra ya el resumen guardado (nombre, apellido, carrera y
+  código); la edición completa y la tarjeta llegan en la fase 3.3.
+- **Verificado:** `:feature:perfil:testDebugUnitTest` en verde con **7 pruebas**
+  del ViewModel; `:app:testPlayDebugUnitTest` en verde con **4 pruebas nuevas**
+  del cargador y del repositorio diferido; `:feature:perfil:ktlintCheck`,
+  `:app:ktlintCheck`, detekt, Konsist y `:app:assembleDebug` en verde.
+  `:feature:perfil:compileDebugAndroidTestKotlin` compila las pruebas de
+  interfaz del onboarding. `:app:verificarPresupuesto` también pasa: el APK
+  `foss` release mide **8,75 MB** frente al límite de 25 MB.
+- **Límite:** las pruebas de interfaz y el recorrido real con SQLCipher +
+  Keystore se compilan, pero no se ejecutaron: este equipo no tiene emulador ni
+  dispositivo. El flujo de decisión y la persistencia del ViewModel sí se
+  probaron en JVM con un repositorio en memoria.
+
+## 3.1 — Dominio de perfil y validadores
+
+**Fecha:** 8 de diciembre de 2026
+
+- Nuevo módulo puro `:core:domain` (Kotlin Multiplatform, sin dependencias de
+  Android) para las reglas de negocio que no tocan la interfaz ni la base.
+- `ValidadorDeTexto`, `ValidadorDeCorreo`, `ValidadorDeTelefono` y
+  `ValidadorDeUrl`: reglas pequeñas y reutilizables. Un valor vacío se acepta en
+  los campos opcionales; solo el nombre es obligatorio.
+- `ValidadorDePerfil` combina las reglas y acumula todos los errores por campo,
+  para que el formulario pueda señalarlos de una vez.
+- Reglas aplicadas: nombre de hasta 80 caracteres; correo con una sola arroba y
+  dominio con punto; teléfono de 7 a 15 dígitos (E.164) con separadores
+  habituales; enlaces solo `https://`, con puerto válido y dominio esperado para
+  GitHub y YouTube; semestre entre 1 y 20.
+- **Verificado:** `./gradlew :core:domain:jvmTest`,
+  `:core:domain:ktlintCheck`, `:core:domain:detekt` y `:arquitectura:test` en
+  verde; **31 pruebas JVM** de propiedades con Kotest (6 de correo, 5 de
+  teléfono, 8 de URL, 8 de perfil y 4 de texto). Las pruebas de capas confirman
+  que `:core:domain` no importa Android.
+- **Corrección de calidad:** el task `detekt` solo miraba `src/main` y dejaba
+  fuera `src/commonMain` de los módulos KMP. Ahora analiza todos los `.kt` de
+  `src`, así que estos validadores sí pasan por detekt.
+- **Límite:** todavía no hay pantallas ni persistencia de estos errores; llegan
+  con las fases 3.2 y 3.3.
+
+## 2.4 — DataStore cifrado y verificación Ed25519
+
+**Fecha:** 8 de diciembre de 2026
+
+- `:core:security` incorpora las preferencias de privacidad
+  (`PreferenciasDeSeguridad`: bloqueo biométrico y bloqueo de capturas).
+- `AlmacenDePreferenciasDataStore` guarda cada valor cifrado con AEAD de Tink.
+  Los nombres de las claves no son secretos; los valores sí. La clave de cada
+  valor se usa también como dato autenticado adicional, de modo que no se puede
+  intercambiar un texto cifrado entre dos preferencias sin que falle.
+- `PreferenciasDeSeguridadFabrica` genera la clave AEAD con Tink y la envuelve
+  con una clave maestra del Android Keystore; el archivo de DataStore solo
+  contiene textos cifrados. Si el archivo se corrompe, se vuelve a los valores
+  por defecto en vez de impedir abrir la app.
+- `VerificadorDeFirma` y `VerificadorEd25519`: verificador reutilizable que
+  usarán el feed y los horarios. Una firma incorrecta se traduce a `false`, sin
+  propagar excepciones de formato.
+- **Verificado:** `./gradlew :core:security:testDebugUnitTest` en verde;
+  **13 pruebas JVM** (5 del verificador Ed25519, 4 del cifrador AEAD y 4 del
+  almacén DataStore).
+- **Límite:** la variante de producción que usa Android Keystore compila, pero
+  no se ejecutó en un dispositivo. La prueba de aceptación del plan (vector
+  Ed25519 válido e inválido) sí se ejecuta en JVM.
+
+## 2.3 — SQLCipher y Keystore
+
+**Fecha:** 8 de diciembre de 2026
+
+- Nuevo módulo `:core:security` con `ProveedorDeClave` y
+  `ProveedorDeClaveKeystore`: la clave de la base es aleatoria (32 bytes) y se
+  guarda envuelta con AES-256-GCM en las preferencias privadas. La clave que la
+  envuelve vive en el Android Keystore y no se puede exportar.
+- `FactoriaDeDriver` abre la base con SQLCipher mediante
+  `SupportOpenHelperFactory`; el nombre del archivo es configurable para las
+  pruebas. La biblioteca nativa se carga explícitamente.
+- `:app` mantiene `android:allowBackup="false"` para que la base cifrada no
+  salga del dispositivo en una copia de seguridad.
+- Pruebas instrumentadas nuevas: `BaseCifradaTest` (la misma clave reabre la
+  base y otra clave no puede leerla) y `ProveedorDeClaveKeystoreTest` (la clave
+  sobrevive entre instancias y `olvidarClave()` genera otra).
+- **Verificado:** `:core:database:testDebugUnitTest` en verde y
+  `:core:database:compileDebugAndroidTestKotlin` /
+  `:core:security:compileDebugAndroidTestKotlin` compilan.
+- **Límite:** las pruebas instrumentadas se compilan, pero no se ejecutaron:
+  este equipo no tiene emulador ni dispositivo. El esquema sigue en versión 1 y
+  no cambia entre 2.2 y 2.3, así que no hay migración de esquema que probar; la
+  migración 1→2 se hará en la fase 4.1.
+
+## 2.2 — SQLDelight inicial (perfil)
+
+**Fecha:** 8 de diciembre de 2026
+
+- Nuevo módulo `:core:database` con SQLDelight y el esquema `Perfil.sq`.
+- La tabla `perfil` es de una sola fila (`id = 1` con `CHECK`), así que
+  `INSERT OR REPLACE` reemplaza el perfil en vez de acumular filas.
+- Consultas nombradas (`insertar`, `obtener`, `contar`, `borrar`) para que los
+  nombres generados sean estables.
+- `RepositorioDePerfilSql` implementa el contrato `RepositorioDePerfil` de
+  `:core:model`: guarda, lee, borra y valida el nombre obligatorio sin propagar
+  excepciones.
+- `schemaOutputDirectory` configurado en `src/main/sqldelight/databases` para
+  las migraciones futuras.
+- **Verificado:** `./gradlew :core:database:testDebugUnitTest` en verde;
+  **8 pruebas JVM** de CRUD, fila única, guardado inválido y borrado.
+- `gradle.lockfile` del módulo generado.
+
 ## 2.1 — Errores, registro seguro y dominio base
 
 **Fecha:** 8 de diciembre de 2026

@@ -61,10 +61,11 @@ class RepositorioDePerfilSql(
             Resultado.Exito(Unit)
         }
 
-    override suspend fun borrar() =
+    override suspend fun borrar() {
         withContext(Dispatchers.IO) {
             consultas.borrar()
         }
+    }
 }
 
 private fun Boolean.aEntero(): Long = if (this) 1L else 0L

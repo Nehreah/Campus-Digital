@@ -16,6 +16,7 @@ class ReglasDeCapasTest {
         mapOf(
             "core/model/src" to "com.campusdigital.core.model",
             "core/common/src" to "com.campusdigital.core.common",
+            "core/domain/src" to "com.campusdigital.core.domain",
         )
 
     @Test
