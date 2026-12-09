@@ -14,6 +14,76 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
 
+## 4.3 — Periodo académico y filtro de página
+
+**Fecha:** 9 de diciembre de 2026
+
+- `:core:domain` incorpora `AnalizadorDePeriodo`, que lee el rango que imprime
+  el SIRA (`AGOSTO/2025 - DICIEMBRE/2025`) aunque venga dentro de una línea con
+  más texto. Devuelve un `PeriodoAcademico` con su clave corta (`II-2025`).
+- El rango se valida: meses conocidos, años entre 1900 y 2100 y fin posterior
+  al inicio. Los fallos usan códigos estables (`periodo_ilegible`,
+  `periodo_anio_invalido` y `periodo_invertido`).
+- `FiltroDePagina` retira las líneas que añade el navegador al imprimir: fecha
+  y hora, URL, numeración (`1 / 2`, `Página 1 de 2`) y marcas como
+  «Impreso el». También elimina el título repetido al inicio de varias páginas,
+  sin tocar el contenido del tabulado.
+- Ambos componentes son independientes del lector de PDF para poder reutilizar
+  el periodo en los horarios (fase 9.7).
+- **Verificado:** `:core:domain:jvmTest` en verde con **8 pruebas nuevas** (4 del
+  analizador y 4 del filtro), además de `ktlintCheck` y `detekt` del módulo.
+
+## 4.2 — Lector de PDF y orden por posición
+
+**Fecha:** 9 de diciembre de 2026
+
+- Nuevo módulo `:platform:pdf` con la interfaz `LectorPdf` y la implementación
+  `LectorPdfPdfBox` (PdfBox-Android 2.0.27.0). Devuelve `DocumentoPdf` con
+  páginas y bloques de texto, cada uno con su caja y coordenadas.
+- Límites de seguridad: 16 MB de archivo, 40 páginas y 20 s de extracción.
+  Los fallos se devuelven como `Resultado.Fallo` con códigos estables
+  (`pdf_demasiado_grande`, `pdf_demasiadas_paginas`, `pdf_tiempo_excedido` y
+  `pdf_ilegible`); nunca se propaga una excepción del parser.
+- La extracción usa `sortByPosition`, así que las líneas salen en orden de
+  lectura aunque el PDF las escriba desordenadas. El PDF se procesa en memoria
+  y no se guarda en disco.
+- `:app` expone el lector en el grafo de dependencias y dependencias, bloqueos y
+  metadatos de verificación quedan actualizados. R8 lo procesa desde ya.
+- **Verificado:** `:platform:pdf:testDebugUnitTest` en verde con **5 pruebas**
+  de los límites; `./gradlew check`, `:app:assembleDebug` y
+  `:platform:pdf:compileDebugAndroidTestKotlin` en verde; `ktlintCheck` y
+  `detekt` del módulo en verde. `:app:verificarPresupuesto` pasa con
+  **14,32 MB** para el APK `foss` release: PdfBox añade 5,56 MB frente a los
+  8,76 MB anteriores y sigue por debajo del límite de 25 MB.
+- **Límite:** la prueba instrumentada que lee un PDF real solo se compila. En
+  JVM no se puede ejecutar porque PdfBox-Android carga las métricas AFM desde
+  los assets de Android, no desde el classpath; hace falta emulador o
+  dispositivo.
+
+## 4.1 — Modelo académico y esquema SQL
+
+**Fecha:** 9 de diciembre de 2026
+
+- `:core:model` estrena el paquete `academico`: `PeriodoAcademico` (años y
+  meses de inicio y fin, mitad I/II y clave estable `II-2025`),
+  `ProgramaAcademico`, `AsignaturaCursada` (con estado, cancelación y puesto de
+  estímulo) y `MatriculaSemestre` (con sus sumas de control).
+- `:core:database` sube al **esquema 2** con las tablas `periodo`, `programa`,
+  `matricula` y `asignatura_cursada`, sus claves foráneas e índice por periodo.
+  Las asignaturas se identifican por periodo + programa + código + grupo, así
+  que dos grupos del mismo código no se pisan (anexo 15.2).
+- La migración `1.sqm` solo crea tablas e índice; no toca `perfil`. El esquema
+  de referencia `2.db` queda generado junto a `1.db`.
+- La nueva base acepta una matrícula completa: créditos, promedios, nota,
+  cancelación con fecha ISO y estímulo con puesto.
+- **Verificado:** `:core:database:testDebugUnitTest` en verde con **10
+  pruebas** (2 nuevas de migración y 8 de perfil); `verifyDebug…Migration` de
+  SQLDelight en verde; `ktlintCheck` y `detekt` de `:core:database` y
+  `:core:model` en verde.
+- **Límite:** la migración real sobre SQLCipher + Android solo se podrá
+  ejecutar en emulador o dispositivo; en JVM se probó con el driver SQLite de
+  escritorio sobre el esquema 1 real.
+
 ## 3.4 — Retirada: sin bloqueo biométrico ni FLAG_SECURE
 
 **Fecha:** 8 de diciembre de 2026
@@ -29,6 +99,33 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
   `allowBackup=false` y DataStore cifrado con Tink.
 - **Riesgo aceptado:** con el teléfono desbloqueado se pueden ver y capturar
   Perfil y Carrera. No hay código ni pruebas que ejecutar para esta fase.
+
+## 3.3 — Edición y tarjeta estudiantil
+
+**Fecha:** 9 de diciembre de 2026
+
+- `:feature:perfil` incorpora la edición completa: nombre obligatorio y campos
+  opcionales (apellido, carrera, código, correo, teléfono, YouTube, GitHub y
+  página web), con validación acumulada por campo desde `:core:domain`.
+- Interruptores por dato para la tarjeta estudiantil; teléfono y correo siguen
+  apagados por defecto. La vista previa de la tarjeta se actualiza al momento.
+- El semestre se muestra como texto calculado y no se edita a mano, como fija
+  el plan.
+- Guardar recorta espacios, evita dobles envíos, persiste el perfil completo
+  (incluidas las preferencias) en la base cifrada y actualiza la copia en
+  memoria de la navegación. Cancelar descarta el borrador.
+- `:app` pasa el repositorio a la pantalla de perfil y conserva el perfil
+  actualizado tras guardar. El módulo no gana dependencias nuevas ni cambia el
+  esquema: las columnas de preferencias ya existían desde 2.2.
+- **Verificado:** `:feature:perfil:testDebugUnitTest` en verde con **14
+  pruebas** (7 nuevas de edición y 7 del onboarding);
+  `:app:testPlayDebugUnitTest` en verde con 7; `./gradlew check`,
+  `:app:assembleDebug`, `:feature:perfil:compileDebugAndroidTestKotlin` y las
+  compilaciones de `androidTest` de `:app` en verde. `:app:verificarPresupuesto`
+  pasa con **8,76 MB** para el APK `foss` release.
+- **Límite:** las 6 pruebas Compose de la pantalla de perfil solo se compilan.
+  El recorrido real contra SQLCipher + Keystore sigue pendiente de emulador o
+  dispositivo.
 
 ## 3.2 — Onboarding y primera ejecución
 

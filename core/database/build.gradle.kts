@@ -11,8 +11,8 @@ sqldelight {
     databases {
         create("CampusDigitalBase") {
             packageName = "com.campusdigital.core.database"
-            // Esquema de referencia de cada versión; la fase 4.1 lo usará para
-            // comprobar la migración 1→2 antes de publicarla.
+            // Esquema de referencia de cada versión. `2.db` se generó en la
+            // fase 4.1 y permite verificar la migración 1→2.
             schemaOutputDirectory.set(file("src/main/sqldelight/databases"))
         }
     }

@@ -1,0 +1,114 @@
+-- Modelo académico del SIRA (plan 4.1). Esquema versión 2.
+--
+-- Las claves son texto estable: el periodo usa su etiqueta corta (`II-2025`)
+-- y el programa su código. Las asignaturas se identifican por
+-- periodo + programa + código + grupo, porque el SIRA puede traer el mismo
+-- código en dos grupos dentro del mismo periodo (anexo 15.2).
+
+CREATE TABLE periodo (
+    clave TEXT NOT NULL PRIMARY KEY,
+    anio_inicio INTEGER NOT NULL,
+    mes_inicio INTEGER NOT NULL,
+    anio_fin INTEGER NOT NULL,
+    mes_fin INTEGER NOT NULL
+);
+
+CREATE TABLE programa (
+    codigo TEXT NOT NULL PRIMARY KEY,
+    jornada TEXT NOT NULL DEFAULT '',
+    nombre TEXT NOT NULL
+);
+
+CREATE TABLE matricula (
+    periodo_clave TEXT NOT NULL REFERENCES periodo(clave),
+    programa_codigo TEXT NOT NULL REFERENCES programa(codigo),
+    creditos_matriculados INTEGER NOT NULL DEFAULT 0,
+    creditos_aprobados INTEGER NOT NULL DEFAULT 0,
+    creditos_acumulados INTEGER NOT NULL DEFAULT 0,
+    promedio_semestral REAL,
+    promedio_acumulado REAL,
+    PRIMARY KEY (periodo_clave, programa_codigo)
+);
+
+CREATE TABLE asignatura_cursada (
+    periodo_clave TEXT NOT NULL,
+    programa_codigo TEXT NOT NULL,
+    codigo TEXT NOT NULL,
+    grupo TEXT NOT NULL,
+    nombre TEXT NOT NULL,
+    creditos INTEGER NOT NULL,
+    nota REAL,
+    estado TEXT NOT NULL,
+    fecha_cancelacion TEXT,
+    estimulo_puesto INTEGER,
+    PRIMARY KEY (periodo_clave, programa_codigo, codigo, grupo),
+    FOREIGN KEY (periodo_clave, programa_codigo)
+        REFERENCES matricula(periodo_clave, programa_codigo)
+);
+
+CREATE INDEX asignatura_cursada_periodo
+ON asignatura_cursada(periodo_clave, programa_codigo);
+
+insertarPeriodo:
+INSERT OR REPLACE INTO periodo (
+    clave,
+    anio_inicio,
+    mes_inicio,
+    anio_fin,
+    mes_fin
+) VALUES (?, ?, ?, ?, ?);
+
+insertarPrograma:
+INSERT OR REPLACE INTO programa (
+    codigo,
+    jornada,
+    nombre
+) VALUES (?, ?, ?);
+
+insertarMatricula:
+INSERT OR REPLACE INTO matricula (
+    periodo_clave,
+    programa_codigo,
+    creditos_matriculados,
+    creditos_aprobados,
+    creditos_acumulados,
+    promedio_semestral,
+    promedio_acumulado
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+insertarAsignaturaCursada:
+INSERT OR REPLACE INTO asignatura_cursada (
+    periodo_clave,
+    programa_codigo,
+    codigo,
+    grupo,
+    nombre,
+    creditos,
+    nota,
+    estado,
+    fecha_cancelacion,
+    estimulo_puesto
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+obtenerPeriodos:
+SELECT *
+FROM periodo
+ORDER BY anio_inicio DESC, mes_inicio DESC;
+
+obtenerAsignaturas:
+SELECT *
+FROM asignatura_cursada
+WHERE periodo_clave = ?
+ORDER BY nombre;
+
+contarPeriodos:
+SELECT COUNT(*)
+FROM periodo;
+
+contarMatriculas:
+SELECT COUNT(*)
+FROM matricula;
+
+contarAsignaturas:
+SELECT COUNT(*)
+FROM asignatura_cursada;

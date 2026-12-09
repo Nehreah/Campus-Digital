@@ -13,13 +13,13 @@ e historia. Funciona **sin conexión** y no envía datos a servidores centrales.
 | M0 | Fundaciones (repo, build, calidad, reproducibilidad, R8) | completado |
 | M1 | Diseño y navegación | completado |
 | M2 | Seguridad y persistencia | completado (2.1–2.4) |
-| M3 | Perfil | en curso (3.1–3.2 completadas; 3.4 retirada) |
-| M4 | Importador del SIRA | pendiente |
+| M3 | Perfil | completado (3.1–3.3; 3.4 retirada) |
+| M4 | Importador del SIRA | en curso (4.1–4.3 completadas) |
 | M5 | Carrera | pendiente |
 | M6 | Horario — **primera versión publicable** | pendiente |
 | M7–M16 | Compartir, feed, campus, mapa, asuntos, historia, publicación | pendiente |
 
-Avance actual: **15 de 89 microfases** (15,8 % del esfuerzo estimado por tokens).
+Avance actual: **19 de 89 microfases** (21,3 % del esfuerzo estimado por tokens).
 El detalle de cada entrega está en el [manual de cambios](CHANGELOG.md).
 
 El plan completo vive en `docs/PLAN.html` (v2.1, 89 microfases; basado en el

@@ -7,6 +7,8 @@ import com.campusdigital.core.database.RepositorioDePerfilSql
 import com.campusdigital.core.model.RepositorioDePerfil
 import com.campusdigital.core.security.claves.ProveedorDeClaveKeystore
 import com.campusdigital.datos.RepositorioDePerfilDiferido
+import com.campusdigital.platform.pdf.LectorPdf
+import com.campusdigital.platform.pdf.LectorPdfPdfBox
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
@@ -22,6 +24,16 @@ abstract class ComponenteApp(
     @get:Provides protected val contexto: Context,
 ) {
     abstract val repositorioDePerfil: RepositorioDePerfil
+
+    /**
+     * Lector del tabulado del SIRA. Se crea aquí desde la fase 4.2 para que R8
+     * y el presupuesto de tamaño vean PdfBox-Android desde el principio.
+     */
+    abstract val lectorPdf: LectorPdf
+
+    @AppScope
+    @Provides
+    protected fun crearLectorPdf(): LectorPdf = LectorPdfPdfBox(contexto)
 
     @AppScope
     @Provides

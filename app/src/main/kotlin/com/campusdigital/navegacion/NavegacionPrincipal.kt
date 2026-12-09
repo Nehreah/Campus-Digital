@@ -80,7 +80,14 @@ fun NavegacionPrincipal(
             )
 
         is ArranqueDePerfil.Listo ->
-            NavegacionConPerfil(perfil = estado.perfil, modifier = modifier)
+            NavegacionConPerfil(
+                perfil = estado.perfil,
+                repositorioDePerfil = repositorioDePerfil,
+                alActualizarPerfil = { actualizado ->
+                    arranque = ArranqueDePerfil.Listo(actualizado)
+                },
+                modifier = modifier,
+            )
     }
 }
 
@@ -107,8 +114,11 @@ private fun PantallaDeCarga(modifier: Modifier = Modifier) {
 @Composable
 private fun NavegacionConPerfil(
     perfil: Perfil,
+    repositorioDePerfil: RepositorioDePerfil,
+    alActualizarPerfil: (Perfil) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var perfilActual by remember(perfil) { mutableStateOf(perfil) }
     val controlador = rememberNavController()
     val entradaActual by controlador.currentBackStackEntryAsState()
     val rutaActual = entradaActual?.destination?.route
@@ -145,7 +155,16 @@ private fun NavegacionConPerfil(
             startDestination = Destino.PERFIL.ruta,
             modifier = Modifier.padding(relleno),
         ) {
-            composable(Destino.PERFIL.ruta) { PantallaPerfil(perfil = perfil) }
+            composable(Destino.PERFIL.ruta) {
+                PantallaPerfil(
+                    repositorio = repositorioDePerfil,
+                    perfilInicial = perfilActual,
+                    alGuardar = { actualizado ->
+                        perfilActual = actualizado
+                        alActualizarPerfil(actualizado)
+                    },
+                )
+            }
             composable(Destino.CARRERA.ruta) { PantallaCarrera() }
             composable(Destino.CAMPUS.ruta) { PantallaCampus() }
             composable(Destino.ASUNTOS.ruta) { PantallaAsuntos() }

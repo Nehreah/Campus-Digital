@@ -52,6 +52,7 @@ dependencies {
     implementation(project(":feature:campus"))
     implementation(project(":feature:asuntos"))
     implementation(project(":feature:historia"))
+    implementation(project(":platform:pdf"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.core.ktx)
