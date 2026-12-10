@@ -20,6 +20,7 @@ sqldelight {
 
 dependencies {
     implementation(project(":core:model"))
+    implementation(project(":core:domain"))
     implementation(project(":core:security"))
     implementation(libs.sqldelight.runtime)
     implementation(libs.sqldelight.android.driver)

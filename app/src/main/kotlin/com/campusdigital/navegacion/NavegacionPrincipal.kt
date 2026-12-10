@@ -32,9 +32,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.campusdigital.arranque.ArranqueDePerfil
 import com.campusdigital.arranque.CargadorDePerfil
+import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.common.registro.RegistroSeguro
 import com.campusdigital.core.designsystem.componentes.FabImportarDatos
 import com.campusdigital.core.designsystem.componentes.rememberEstadoFab
+import com.campusdigital.core.domain.academico.ImportarTabulado
+import com.campusdigital.core.domain.academico.RepositorioAcademico
+import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.RepositorioDePerfil
 import com.campusdigital.estado.EstadoImportacion
@@ -42,6 +46,7 @@ import com.campusdigital.feature.asuntos.PantallaAsuntos
 import com.campusdigital.feature.campus.PantallaCampus
 import com.campusdigital.feature.carrera.PantallaCarrera
 import com.campusdigital.feature.historia.PantallaHistoria
+import com.campusdigital.feature.importer.PantallaVistaPrevia
 import com.campusdigital.feature.perfil.PantallaPerfil
 import com.campusdigital.feature.perfil.onboarding.PantallaOnboarding
 import com.campusdigital.registro.DestinoDeRegistroLogcat
@@ -60,6 +65,8 @@ private const val MENSAJE_IMPORTADOR_PENDIENTE =
 @Composable
 fun NavegacionPrincipal(
     repositorioDePerfil: RepositorioDePerfil,
+    importarTabulado: ImportarTabulado,
+    repositorioAcademico: RepositorioAcademico,
     modifier: Modifier = Modifier,
 ) {
     var arranque by remember(repositorioDePerfil) {
@@ -83,6 +90,8 @@ fun NavegacionPrincipal(
             NavegacionConPerfil(
                 perfil = estado.perfil,
                 repositorioDePerfil = repositorioDePerfil,
+                importarTabulado = importarTabulado,
+                repositorioAcademico = repositorioAcademico,
                 alActualizarPerfil = { actualizado ->
                     arranque = ArranqueDePerfil.Listo(actualizado)
                 },
@@ -115,6 +124,8 @@ private fun PantallaDeCarga(modifier: Modifier = Modifier) {
 private fun NavegacionConPerfil(
     perfil: Perfil,
     repositorioDePerfil: RepositorioDePerfil,
+    importarTabulado: ImportarTabulado,
+    repositorioAcademico: RepositorioAcademico,
     alActualizarPerfil: (Perfil) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -141,7 +152,7 @@ private fun NavegacionConPerfil(
                 contraido = estadoFab.contraido,
                 onClick = {
                     ambitoCorrutinas.launch {
-                        mensajes.showSnackbar(MENSAJE_IMPORTADOR_PENDIENTE)
+                        importarYMostrarVistaPrevia()
                     }
                 },
             )
@@ -169,6 +180,33 @@ private fun NavegacionConPerfil(
             composable(Destino.CAMPUS.ruta) { PantallaCampus() }
             composable(Destino.ASUNTOS.ruta) { PantallaAsuntos() }
             composable(Destino.HISTORIA.ruta) { PantallaHistoria() }
+            composable(RutasExtra.VISTA_PREVIA_IMPORTACION) {
+                val tablaJson = controlador.getBackStackEntry(RutasExtra.VISTA_PREVIA_IMPORTACION).getString("tabla_json") ?: ""
+                PantallaVistaPrevia(
+                    repositorio = repositorioAcademico,
+                    programa = perfilActual.programaAcademico(),
+                    tabla = TablaDeTabulado.fromJson(tablaJson),
+                    alImportar = { estadoImportacion.registrarImportacion() },
+                )
+            }
+        }
+    }
+
+    private fun importarYMostrarVistaPrevia() {
+        ambitoCorrutinas.launch {
+            when (val resultado = importarTabulado()) {
+                is Resultado.Exito -> {
+                    controlador.navigate(RutasExtra.VISTA_PREVIA_IMPORTACION) {
+                        putString("tabla_json", resultado.valor.toJson())
+                    }
+                }
+                is Resultado.Fallo -> {
+                    when (resultado.error.codigo) {
+                        "usuario_cancelo" -> mensajes.showSnackbar("Selección cancelada.")
+                        else -> mensajes.showSnackbar("Error al importar: ${resultado.error.mensaje}")
+                    }
+                }
+            }
         }
     }
 }

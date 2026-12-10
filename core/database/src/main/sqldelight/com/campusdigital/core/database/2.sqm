@@ -1,0 +1,12 @@
+-- Migración 2 → 3: fusión idempotente del importador (plan 4.7).
+--
+-- `editado_manual` marca las filas que el estudiante corrigió en la vista
+-- previa: una reimportación no las sobrescribe. `estimulo_puesto` se guarda en
+-- la matrícula porque el estímulo del SIRA es del periodo, no de una
+-- asignatura concreta.
+
+ALTER TABLE asignatura_cursada
+ADD COLUMN editado_manual INTEGER NOT NULL DEFAULT 0;
+
+ALTER TABLE matricula
+ADD COLUMN estimulo_puesto INTEGER;

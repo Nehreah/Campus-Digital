@@ -1,5 +1,8 @@
 package com.campusdigital.core.domain.academico
 
+import com.campusdigital.core.domain.academico.tabulado.LineaDeTabulado
+import kotlin.jvm.JvmName
+
 /**
  * Quita la cabecera y el pie que imprime el navegador al convertir el SIRA a
  * PDF (plan 4.3).
@@ -37,7 +40,13 @@ object FiltroDePagina {
         )
 
     /** Filtra una sola página y descarta además las líneas vacías. */
+    @JvmName("filtrarPaginaString")
     fun filtrarPagina(lineas: List<String>): List<String> = lineas.map { it.trim() }.filterNot(::esCabeceraOPie)
+
+    /** Filtra una sola página de [LineaDeTabulado] y devuelve solo los textos. */
+    @JvmName("filtrarPaginaTabulado")
+    fun filtrarPagina(lineas: List<LineaDeTabulado>): List<LineaDeTabulado> =
+        lineas.map { it.copy(fragmentos = it.fragmentos) }.filterNot { esCabeceraOPie(it.texto) }
 
     /**
      * Filtra varias páginas y retira el título repetido al inicio.
@@ -47,10 +56,24 @@ object FiltroDePagina {
      * repite como máximo [MAXIMO_LINEAS_REPETIDAS] veces para no comerse el
      * contenido cuando una página empieza distinto.
      */
+    @JvmName("filtrarPaginasString")
     fun filtrarPaginas(paginas: List<List<String>>): List<List<String>> {
-        var limpias = paginas.map(::filtrarPagina)
+        var limpias = paginas.map { filtrarPagina(it) }
         repeat(MAXIMO_LINEAS_REPETIDAS) {
             val primeras = limpias.map { it.firstOrNull() }
+            if (primeras.all { it != null } && primeras.distinct().size == 1) {
+                limpias = limpias.map { it.drop(1) }
+            }
+        }
+        return limpias
+    }
+
+    /** Filtra varias páginas de [LineaDeTabulado] y devuelve líneas filtradas. */
+    @JvmName("filtrarPaginasTabulado")
+    fun filtrarPaginas(paginas: List<List<LineaDeTabulado>>): List<List<LineaDeTabulado>> {
+        var limpias = paginas.map { filtrarPagina(it) }
+        repeat(MAXIMO_LINEAS_REPETIDAS) {
+            val primeras = limpias.map { it.firstOrNull()?.texto }
             if (primeras.all { it != null } && primeras.distinct().size == 1) {
                 limpias = limpias.map { it.drop(1) }
             }

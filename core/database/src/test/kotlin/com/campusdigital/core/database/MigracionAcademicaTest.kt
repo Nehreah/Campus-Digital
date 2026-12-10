@@ -64,6 +64,7 @@ class MigracionAcademicaTest {
             creditos_acumulados = 14,
             promedio_semestral = 4.1,
             promedio_acumulado = 3.9,
+            estimulo_puesto = null,
         )
         base.academicoQueries.insertarAsignaturaCursada(
             periodo_clave = "II-2025",
@@ -76,6 +77,7 @@ class MigracionAcademicaTest {
             estado = "CURSADA",
             fecha_cancelacion = null,
             estimulo_puesto = 1,
+            editado_manual = 0,
         )
         base.academicoQueries.insertarAsignaturaCursada(
             periodo_clave = "II-2025",
@@ -88,6 +90,7 @@ class MigracionAcademicaTest {
             estado = "CANCELADA",
             fecha_cancelacion = "2025-09-12",
             estimulo_puesto = null,
+            editado_manual = 0,
         )
 
         assertEquals(1, base.academicoQueries.contarPeriodos().executeAsOne())
@@ -101,11 +104,53 @@ class MigracionAcademicaTest {
         assertEquals(1, asignaturas.first { it.estimulo_puesto != null }.estimulo_puesto)
     }
 
+    @Test
+    fun `la migracion 2 a 3 agrega la bandera de edicion y el estimulo`() {
+        val archivo = carpeta.resolve("campusdigital_v3.db")
+        Files.copy(Path.of("src/main/sqldelight/databases/2.db"), archivo)
+        val driver = JdbcSqliteDriver("jdbc:sqlite:${archivo.toAbsolutePath()}")
+        try {
+            driver.execute(
+                null,
+                "INSERT INTO periodo VALUES ('II-2025', 2025, 8, 2025, 12)",
+                0,
+            )
+            driver.execute(
+                null,
+                "INSERT INTO programa VALUES ('2724', 'NOC', 'TECNOLOGÍA EN DESARROLLO DE SOFTWARE')",
+                0,
+            )
+            driver.execute(
+                null,
+                "INSERT INTO matricula (periodo_clave, programa_codigo) VALUES ('II-2025', '2724')",
+                0,
+            )
+            driver.execute(
+                null,
+                "INSERT INTO asignatura_cursada " +
+                    "(periodo_clave, programa_codigo, codigo, grupo, nombre, creditos, nota, estado) " +
+                    "VALUES ('II-2025', '2724', '750001', '01', 'PROGRAMACIÓN I', 4, 4.3, 'CURSADA')",
+                0,
+            )
+
+            CampusDigitalBase.Schema.migrate(driver, 2, 3)
+
+            val base = CampusDigitalBase(driver)
+            val asignatura = base.academicoQueries.obtenerAsignaturas("II-2025").executeAsOne()
+            assertEquals("PROGRAMACIÓN I", asignatura.nombre)
+            assertEquals(0L, asignatura.editado_manual)
+            val matricula = base.academicoQueries.obtenerMatricula("II-2025", "2724").executeAsOne()
+            assertEquals(null, matricula.estimulo_puesto)
+        } finally {
+            driver.close()
+        }
+    }
+
     private fun crearBaseMigrada(): CampusDigitalBase {
         val archivo = carpeta.resolve("campusdigital_${System.nanoTime()}.db")
         Files.copy(Path.of("src/main/sqldelight/databases/1.db"), archivo)
         val driver = JdbcSqliteDriver("jdbc:sqlite:${archivo.toAbsolutePath()}")
-        CampusDigitalBase.Schema.migrate(driver, 1, 2)
+        CampusDigitalBase.Schema.migrate(driver, 1, 3)
         return CampusDigitalBase(driver)
     }
 }

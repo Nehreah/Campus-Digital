@@ -1,5 +1,7 @@
 package com.campusdigital.core.model.academico
 
+import kotlinx.serialization.Serializable
+
 /**
  * Programa académico del estudiante (plan 4.1).
  *
@@ -7,6 +9,7 @@ package com.campusdigital.core.model.academico
  * por separado para no repetir el análisis en cada pantalla. [codigo] es la
  * clave estable.
  */
+@Serializable
 data class ProgramaAcademico(
     val codigo: String,
     val nombre: String,

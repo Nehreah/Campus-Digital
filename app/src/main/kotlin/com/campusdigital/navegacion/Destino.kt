@@ -20,3 +20,8 @@ enum class Destino(
     ASUNTOS("asuntos", "Asuntos", Icons.Filled.Groups),
     HISTORIA("historia", "Historia", Icons.Filled.History),
 }
+
+/** Rutas adicionales que no están en la barra inferior. */
+object RutasExtra {
+    const val VISTA_PREVIA_IMPORTACION = "vista-previa-importacion"
+}

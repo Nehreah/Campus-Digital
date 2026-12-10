@@ -4,6 +4,9 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
+import com.campusdigital.core.domain.academico.importar.PaginaPdf
+import com.campusdigital.core.domain.academico.importar.BloqueDeTexto
+import com.campusdigital.core.domain.academico.importar.FragmentoDeTexto
 
 /**
  * Extrae las páginas de [documento] como bloques con posición (plan 4.2).
@@ -75,7 +78,67 @@ private class ExtractorDeBloques(
                 y = arriba,
                 ancho = derecha - izquierda,
                 alto = abajo - arriba,
+                fragmentos = fragmentosDe(texto, posiciones),
             )
+    }
+
+    /** Divide la línea en palabras usando los espacios del texto extraído. */
+    private fun fragmentosDe(
+        texto: String,
+        posiciones: List<TextPosition>,
+    ): List<FragmentoDeTexto> {
+        if (posiciones.size != texto.length) {
+            // PdfBox puede recortar o añadir espacios; sin correspondencia uno a
+            // uno no se inventan columnas: se devuelve la línea completa.
+            val limpio = texto.trim()
+            if (limpio.isEmpty()) return emptyList()
+            return listOf(
+                FragmentoDeTexto(
+                    texto = limpio,
+                    x = posiciones.minOf { it.xDirAdj },
+                    y = posiciones.minOf { it.yDirAdj },
+                    ancho = posiciones.maxOf { it.xDirAdj + it.widthDirAdj } - posiciones.minOf { it.xDirAdj },
+                    alto = posiciones.maxOf { it.yDirAdj + it.heightDir } - posiciones.minOf { it.yDirAdj },
+                ),
+            )
+        }
+
+        val fragmentos = mutableListOf<FragmentoDeTexto>()
+        var inicio = -1
+        texto.forEachIndexed { indice, caracter ->
+            if (caracter.isWhitespace()) {
+                if (inicio >= 0) {
+                    fragmentos += crearFragmento(texto, posiciones, inicio, indice)
+                    inicio = -1
+                }
+            } else if (inicio < 0) {
+                inicio = indice
+            }
+        }
+        if (inicio >= 0) {
+            fragmentos += crearFragmento(texto, posiciones, inicio, texto.length)
+        }
+        return fragmentos
+    }
+
+    private fun crearFragmento(
+        texto: String,
+        posiciones: List<TextPosition>,
+        inicio: Int,
+        fin: Int,
+    ): FragmentoDeTexto {
+        val rango = posiciones.subList(inicio, fin)
+        val izquierda = rango.minOf { it.xDirAdj }
+        val derecha = rango.maxOf { it.xDirAdj + it.widthDirAdj }
+        val arriba = rango.minOf { it.yDirAdj }
+        val abajo = rango.maxOf { it.yDirAdj + it.heightDir }
+        return FragmentoDeTexto(
+            texto = texto.substring(inicio, fin),
+            x = izquierda,
+            y = arriba,
+            ancho = derecha - izquierda,
+            alto = abajo - arriba,
+        )
     }
 
     private fun comprobarTiempo() {

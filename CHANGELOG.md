@@ -14,6 +14,141 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
 
+## Corrección — Proveedor de clave de la base (2.3)
+
+**Fecha:** 9 de diciembre de 2026
+
+- La fase 2.3 estaba documentada, pero faltaban en el repositorio
+  `ProveedorDeClave` y `ProveedorDeClaveKeystore`; por eso `./gradlew check` y
+  `:app:assembleDebug` fallaban al compilar `:core:database` y el grafo de
+  dependencias.
+- Se recuperan en `:core:security/claves`. La clave de SQLCipher son 32 bytes
+  aleatorios, se envuelven con AES-256-GCM usando una clave no exportable del
+  Android Keystore y en las preferencias solo queda IV + texto cifrado.
+  `olvidarClave()` borra el valor y la entrada del Keystore.
+- Si el Keystore invalida la clave o el archivo se corrompe, se genera un par
+  nuevo en lugar de dejar la app sin base.
+- Se añade `ProveedorDeClaveKeystoreTest` (instrumentada): la clave sobrevive
+  entre instancias y `olvidarClave()` produce otra distinta.
+- **Verificado:** `./gradlew check` y `./gradlew clean :app:assembleDebug` en
+  verde. La prueba del Keystore solo se compila: falta emulador o dispositivo.
+
+## 4.8 — Vista previa editable
+
+**Fecha:** 9 de diciembre de 2026
+
+- Nuevo módulo `:feature:importer`. `PantallaVistaPrevia` muestra las
+  asignaturas analizadas por periodo, el resumen del SIRA y las advertencias;
+  cada fila permite corregir nombre, créditos y nota.
+- `ViewModelVistaPrevia` valida con `ValidadorDeImportacion` y convierte las
+  advertencias en avisos que no bloquean: solo un fallo estructural de la tabla
+  o del repositorio deja la pantalla sin guardar.
+- Cada campo tocado marca la fila con `editadoManual`, de modo que la
+  reimportación de la fase 4.7 la respete. Guardar delega en
+  `RepositorioAcademico.importar`, que ya usa la fusión idempotente.
+- `FilaEditable` conserva el texto tal como se escribe y lo convierte al modelo
+  de dominio al confirmar; una nota vacía deja la asignatura sin calificar.
+- **Verificado:** cuatro pruebas JVM del ViewModel —una advertencia no impide
+  guardar, editar marca la fila y conserva los valores, un fallo del
+  repositorio no pierde las filas y borrar la nota la deja sin calificar— y dos
+  pruebas de interfaz que se ejecutarán en dispositivo. `./gradlew check`,
+  `:app:assembleDebug` y `:app:verificarPresupuesto` en verde.
+
+## 4.7 — Validador y fusión idempotente
+
+**Fecha:** 9 de diciembre de 2026
+
+- `ClaveDeAsignatura` fija la identidad periodo + código + grupo. La
+  `FusionDeTabulado` inserta lo nuevo, actualiza lo que cambió y cuenta lo que
+  quedó igual; reimportar dos veces el mismo PDF produce la misma lista.
+- `AsignaturaCursada` incorpora `editadoManual`. Las filas corregidas en la
+  vista previa nunca se sobrescriben con la reimportación; las filas que ya no
+  aparecen en el PDF también se conservan.
+- `ValidadorDeImportacion` acumula advertencias sin abortar: descarta claves
+  repetidas y avisa de notas, créditos, fechas o promedios fuera de rango. Solo
+  falla si la tabla no tiene ningún periodo.
+- `RepositorioAcademico` (interfaz en `:core:domain`) y
+  `RepositorioAcademicoSql` guardan periodos, programa, matrícula y asignaturas
+  en una transacción. La implementación se suma a `:core:database`, donde ya
+  vive `RepositorioDePerfilSql`; `:core:data` todavía no existe como módulo.
+- El esquema pasa a la versión 3: `editado_manual` en `asignatura_cursada` y
+  `estimulo_puesto` en `matricula` (el estímulo del SIRA es del periodo). La
+  migración 2→3 se prueba contra el `2.db` guardado y conserva los datos.
+- **Verificado:** dos importaciones seguidas dejan 27 filas y 0 nuevas en la
+  segunda; una fila editada a mano conserva su nombre tras reimportar; las
+  sumas de control y el estímulo se leen de vuelta. `:core:domain:jvmTest`,
+  `:core:database:test` y `:core:database:verifyDebugCampusDigitalBaseMigration`
+  en verde, con **12 pruebas nuevas**. `./gradlew check`, `:app:assembleDebug`
+  y `:app:verificarPresupuesto` en verde.
+
+## 4.6 — Cancelaciones, estímulo y sumas de control
+
+**Fecha:** 9 de diciembre de 2026
+
+- `AnalizadorDeTabla` asocia cada fecha de cancelación a la fila cuya altura
+  está más cerca. La etiqueta `CANCELACIÓN:` se usa como contexto: una fecha
+  bajo `REACTIVACIÓN:` no marca la asignatura como cancelada. La fecha se
+  guarda en ISO (`AAAA-MM-DD`) y el estado pasa a `CANCELADA`.
+- Los rótulos del encabezado se acumulan por página antes de fijar las
+  columnas: el SIRA parte `CANCELACIÓN/` y `REACTIVACIÓN` en líneas distintas
+  del encabezado principal.
+- `AnalizadorDeResumen` lee el bloque «Resumen de Finalización por periodo»:
+  créditos matriculados, aprobados y acumulados, promedio semestral y estímulo
+  con su puesto. Tolera que el promedio aparezca antes o después de su
+  etiqueta y que el acento de `ESTíMULOS` venga roto.
+- `TablaDePeriodo` incorpora el resumen del periodo y `TablaDeTabulado` guarda
+  el promedio acumulado del estudiante. La vista previa podrá comparar estos
+  valores con los recalculados.
+- **Verificado:** golden del tabulado real anonimizado: 10 canceladas (4, 0 y
+  6 por periodo), créditos matriculados 20/15/14, aprobados 20/15/0,
+  acumulados 20/35/35, promedios semestrales 4.82/3.86/vacío, acumulado 4.41 y
+  estímulo con puesto 1 en el primer periodo. `:core:domain:jvmTest` en verde
+  con **7 pruebas nuevas** (57 en total); `./gradlew check`,
+  `:app:assembleDebug` y `:app:verificarPresupuesto` (14,32 MB) en verde.
+
+## 4.5 — Tabla de asignaturas por geometría
+
+**Fecha:** 9 de diciembre de 2026
+
+- `platform/pdf` añade a cada bloque de texto la lista de palabras con su caja
+  (`FragmentoDeTexto`). `:core:domain` la convierte en `LineaDeTabulado` para
+  que el analizador no dependa de los espacios del texto plano.
+- `AnalizadorDeTabla` ancla las columnas por la `x` de los encabezados, toma
+  como fila cada línea con código y grupo, y une los nombres de varias líneas
+  buscando la fila más cercana por altura. Si una página no repite el
+  encabezado, reutiliza las columnas de la última página.
+- El fixture golden se copió de las coordenadas reales del PDF y se anonimizó:
+  los códigos de asignatura se renumeraron, pero se conservaron las columnas,
+  los saltos de línea y los valores académicos.
+- **Verificado:** 3 periodos y **27 filas** (12, 5 y 10), con nombres de dos
+  líneas completos, sin advertencias y sin confundir el encabezado ni los
+  resúmenes con filas de asignaturas.
+
+## 4.4 — Estudiante, programa y correo
+
+**Fecha:** 9 de diciembre de 2026
+
+- `:core:domain` incorpora `AnalizadorDeEncabezado`, que lee el bloque del
+  estudiante del tabulado: código, nombre, programa y correo institucional.
+- El programa se interpreta con las **cuatro partes** reales del SIRA
+  (`2724-00-NOC-TECNOLOGÍA EN DESARROLLO DE SOFTWARE`): se guardan código,
+  jornada y nombre, y la segunda parte (`00`) no se conserva porque no
+  identifica al programa. El nombre se une con la línea siguiente cuando salta
+  de renglón.
+- El nombre del estudiante llega en mayúsculas y con apellidos primero; se
+  normaliza a formato de título (`Pérez Gómez Ana María`) y se respetan las
+  partículas (`de`, `la`, `y`…). El orden del SIRA no se altera: la decisión de
+  reordenar sigue abierta (anexo 15.6) y la vista previa lo confirmará.
+- **Minimización de datos:** el documento de identidad que aparece junto al
+  nombre se ignora por completo; no hay campo para guardarlo ni se copia al
+  resultado.
+- Tolerancia: si falta el programa o el correo, el análisis no aborta; devuelve
+  el encabezado con una `AdvertenciaDeImportacion` (`programa_ilegible`,
+  `correo_ilegible`). Solo la ausencia del estudiante produce un fallo
+  (`estudiante_ilegible`).
+- **Verificado:** `:core:domain:jvmTest` en verde con **6 pruebas nuevas** (45
+  en total); `:core:domain:ktlintCheck` y `:core:domain:detekt` en verde.
+
 ## 4.3 — Periodo académico y filtro de página
 
 **Fecha:** 9 de diciembre de 2026
@@ -405,20 +540,21 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 |------|-----------:|------------------:|
 | M0 · Fundaciones | 5/5 | 100 % |
 | M1 · Diseño y navegación | 4/4 | 100 % |
-| M2 · Seguridad y persistencia | 1/4 | 24 % |
-| M3–M16 | 0/77 | 0 % |
-| **Total** | **10/90** | **10,3 %** |
+| M2 · Seguridad y persistencia | 4/4 | 100 % |
+| M3 · Perfil | 3/3 | 100 % |
+| M4 · Importador del SIRA | 8/9 | 88 % |
+| M5–M16 | 0/71 | 0 % |
+| **Total** | **24/96** | **24,1 %** |
 
-Falta aproximadamente el **89,7 % del esfuerzo estimado**. La primera versión
-publicable (cierre de M6) concentra el 40 % del plan; para llegar a ella falta
-alrededor del **31 % del esfuerzo total**.
+Falta aproximadamente el **75,9 % del esfuerzo estimado**. La primera versión
+publicable (cierre de M6) necesita aún las fases 5.x y 6.x: alrededor del
+**18,8 % del esfuerzo total**.
 
 ## Pendiente inmediato
 
-- 2.2: SQLDelight inicial del perfil (esquema versión 1, driver Android y
-  repositorio de perfil).
+- 4.9: guardado transaccional y pruebas golden/fuzz de aceptación.
 - Ejecutar por primera vez las pruebas instrumentadas en un emulador o
   dispositivo real.
-- Decidir los puntos abiertos del plan (espejos del feed, fuente de verdad de
-  estados del campus, D11, Bluetooth, noticias, licencia de fotos, reglas
-  académicas y cuenta de Play).
+- Decidir los puntos abiertos del plan (orden del nombre importado, espejos del
+  feed, fuente de verdad de estados del campus, D11, Bluetooth, noticias,
+  licencia de fotos, reglas académicas y cuenta de Play).

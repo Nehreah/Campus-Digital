@@ -1,5 +1,6 @@
 plugins {
     id("campodigital.kmp.biblioteca")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -14,6 +15,7 @@ kotlin {
             // Las firmas públicas exponen `Perfil`, `Resultado` y sus errores.
             api(project(":core:model"))
             api(project(":core:common"))
+            implementation(libs.kotlinx.serialization.json)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

@@ -1,6 +1,9 @@
 package com.campusdigital.core.model.academico
 
+import kotlinx.serialization.Serializable
+
 /** Meses del calendario académico, con el nombre que usa el SIRA. */
+@Serializable
 enum class MesAcademico(
     val numero: Int,
     val nombre: String,
@@ -34,6 +37,7 @@ enum class MesAcademico(
 }
 
 /** Mitad del año académico, tal como la escribe el SIRA (`I-2025`, `II-2025`). */
+@Serializable
 enum class MitadDeAnio(
     val numero: Int,
     val romano: String,
@@ -49,6 +53,7 @@ enum class MitadDeAnio(
  * ordenar y comparar sin depender del texto. [clave] es la etiqueta corta que
  * usa la interfaz (`II-2025`) y la que se guarda en la base.
  */
+@Serializable
 data class PeriodoAcademico(
     val anioInicio: Int,
     val mesInicio: MesAcademico,

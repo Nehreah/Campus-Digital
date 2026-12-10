@@ -1,4 +1,4 @@
--- Modelo académico del SIRA (plan 4.1). Esquema versión 2.
+-- Modelo académico del SIRA (plan 4.1). Esquema versión 3 desde la fase 4.7.
 --
 -- Las claves son texto estable: el periodo usa su etiqueta corta (`II-2025`)
 -- y el programa su código. Las asignaturas se identifican por
@@ -27,6 +27,7 @@ CREATE TABLE matricula (
     creditos_acumulados INTEGER NOT NULL DEFAULT 0,
     promedio_semestral REAL,
     promedio_acumulado REAL,
+    estimulo_puesto INTEGER,
     PRIMARY KEY (periodo_clave, programa_codigo)
 );
 
@@ -41,6 +42,7 @@ CREATE TABLE asignatura_cursada (
     estado TEXT NOT NULL,
     fecha_cancelacion TEXT,
     estimulo_puesto INTEGER,
+    editado_manual INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (periodo_clave, programa_codigo, codigo, grupo),
     FOREIGN KEY (periodo_clave, programa_codigo)
         REFERENCES matricula(periodo_clave, programa_codigo)
@@ -73,8 +75,9 @@ INSERT OR REPLACE INTO matricula (
     creditos_aprobados,
     creditos_acumulados,
     promedio_semestral,
-    promedio_acumulado
-) VALUES (?, ?, ?, ?, ?, ?, ?);
+    promedio_acumulado,
+    estimulo_puesto
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
 
 insertarAsignaturaCursada:
 INSERT OR REPLACE INTO asignatura_cursada (
@@ -87,8 +90,9 @@ INSERT OR REPLACE INTO asignatura_cursada (
     nota,
     estado,
     fecha_cancelacion,
-    estimulo_puesto
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+    estimulo_puesto,
+    editado_manual
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 obtenerPeriodos:
 SELECT *
@@ -100,6 +104,31 @@ SELECT *
 FROM asignatura_cursada
 WHERE periodo_clave = ?
 ORDER BY nombre;
+
+obtenerAsignaturasDePrograma:
+SELECT *
+FROM asignatura_cursada
+WHERE periodo_clave = ? AND programa_codigo = ?
+ORDER BY nombre;
+
+obtenerMatricula:
+SELECT *
+FROM matricula
+WHERE periodo_clave = ? AND programa_codigo = ?;
+
+actualizarAsignatura:
+UPDATE asignatura_cursada
+SET nombre = ?,
+    creditos = ?,
+    nota = ?,
+    estado = ?,
+    fecha_cancelacion = ?,
+    estimulo_puesto = ?,
+    editado_manual = 1
+WHERE periodo_clave = ?
+  AND programa_codigo = ?
+  AND codigo = ?
+  AND grupo = ?;
 
 contarPeriodos:
 SELECT COUNT(*)
