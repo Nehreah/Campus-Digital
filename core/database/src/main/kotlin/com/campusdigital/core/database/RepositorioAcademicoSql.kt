@@ -8,10 +8,14 @@ import com.campusdigital.core.domain.academico.ResultadoDeFusion
 import com.campusdigital.core.domain.academico.tabulado.TablaDePeriodo
 import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
 import com.campusdigital.core.domain.academico.tabulado.ValidadorDeImportacion
+import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.academico.AsignaturaCursada
 import com.campusdigital.core.model.academico.EstadoAsignatura
+import com.campusdigital.core.model.academico.MatriculaSemestre
+import com.campusdigital.core.model.academico.MesAcademico
 import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.ProgramaAcademico
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.campusdigital.core.database.Asignatura_cursada as FilaAsignatura
@@ -24,14 +28,24 @@ import com.campusdigital.core.database.Asignatura_cursada as FilaAsignatura
  * mano se conservan; reimportar el mismo PDF no crea filas nuevas.
  */
 class RepositorioAcademicoSql(
-    private val base: CampusDigitalBase,
+    abrirBase: () -> CampusDigitalBase,
 ) : RepositorioAcademico {
-    private val consultas = base.academicoQueries
+    constructor(base: CampusDigitalBase) : this({ base })
 
-    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    private val base by lazy(abrirBase)
+    private val consultas get() = base.academicoQueries
+
     override suspend fun importar(
         tabla: TablaDeTabulado,
         programa: ProgramaAcademico,
+    ): Resultado<ResultadoDeFusion> = importar(tabla, programa, null)
+
+    /** Confirma el perfil revisado y el historial en la misma transacción. */
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    suspend fun importar(
+        tabla: TablaDeTabulado,
+        programa: ProgramaAcademico,
+        perfilRevisado: Perfil?,
     ): Resultado<ResultadoDeFusion> =
         withContext(Dispatchers.IO) {
             val validada =
@@ -48,9 +62,18 @@ class RepositorioAcademicoSql(
                 )
             }
 
+            if (perfilRevisado != null && (perfilRevisado.nombre.isBlank() || validada.totalAsignaturas == 0)) {
+                return@withContext Resultado.Fallo(
+                    ErrorDeOperacion(
+                        "importacion_incompleta",
+                        "Confirma el nombre y revisa que el tabulado tenga asignaturas.",
+                    ),
+                )
+            }
             try {
                 val fusion =
                     base.transactionWithResult {
+                        perfilRevisado?.let { guardarPerfilImportado(it, programa) }
                         validada.periodos
                             .map { periodo -> guardarPeriodo(validada, periodo, programa) }
                             .fold(ResultadoDeFusion(emptyList())) { acumulado, periodo ->
@@ -58,6 +81,8 @@ class RepositorioAcademicoSql(
                             }
                     }
                 Resultado.Exito(fusion)
+            } catch (error: CancellationException) {
+                throw error
             } catch (error: Exception) {
                 // El detalle de SQLite no se filtra a la interfaz.
                 Resultado.Fallo(
@@ -68,6 +93,71 @@ class RepositorioAcademicoSql(
                 )
             }
         }
+
+    /** Conserva los campos ajenos al tabulado y el correo anterior si el PDF no lo trae. */
+    private fun guardarPerfilImportado(
+        revisado: Perfil,
+        programa: ProgramaAcademico,
+    ) {
+        val repositorio = RepositorioDePerfilSql(base)
+        val actual = repositorio.obtenerEnBase() ?: revisado
+        repositorio.guardarEnBase(
+            actual.copy(
+                nombre = revisado.nombre,
+                apellido = revisado.apellido,
+                codigo = revisado.codigo,
+                carrera = programa.nombre,
+                correo = revisado.correo.ifBlank { actual.correo },
+            ),
+        )
+    }
+
+    /** Indica si existe una importación confirmada en la base local. */
+    suspend fun hayImportacion(): Boolean =
+        withContext(Dispatchers.IO) { consultas.contarAsignaturas().executeAsOne() > 0 }
+
+    /** Lee un historial coherente, del periodo más antiguo al más reciente. */
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    suspend fun historial(): Resultado<List<MatriculaSemestre>> =
+        withContext(Dispatchers.IO) {
+            try {
+                Resultado.Exito(
+                    base.transactionWithResult {
+                        consultas.obtenerHistorial().executeAsList().map(::aMatricula)
+                    },
+                )
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                Resultado.Fallo(ErrorDeOperacion("historial_no_disponible", "No se pudo cargar el historial."))
+            }
+        }
+
+    private fun aMatricula(fila: ObtenerHistorial): MatriculaSemestre {
+        val periodo =
+            PeriodoAcademico(
+                anioInicio = fila.anio_inicio.toInt(),
+                mesInicio = requireNotNull(MesAcademico.desdeNumero(fila.mes_inicio.toInt())),
+                anioFin = fila.anio_fin.toInt(),
+                mesFin = requireNotNull(MesAcademico.desdeNumero(fila.mes_fin.toInt())),
+            )
+        val asignaturas =
+            consultas
+                .obtenerAsignaturasDePrograma(fila.periodo_clave, fila.programa_codigo)
+                .executeAsList()
+                .map { it.aDominio(periodo) }
+        return MatriculaSemestre(
+            periodo = periodo,
+            programa = ProgramaAcademico(fila.programa_codigo, fila.nombre, fila.jornada),
+            asignaturas = asignaturas,
+            creditosMatriculados = fila.creditos_matriculados.toInt(),
+            creditosAprobados = fila.creditos_aprobados.toInt(),
+            creditosAcumulados = fila.creditos_acumulados.toInt(),
+            promedioSemestral = fila.promedio_semestral,
+            promedioAcumulado = fila.promedio_acumulado,
+            estimuloPuesto = fila.estimulo_puesto?.toInt(),
+        )
+    }
 
     override suspend fun asignaturas(
         periodo: PeriodoAcademico,
@@ -149,6 +239,8 @@ class RepositorioAcademicoSql(
                 .executeAsList()
                 .map { fila -> fila.aDominio(datos) }
         val fusion = FusionDeTabulado.fusionar(existentes, periodo.asignaturas)
+        val presentes = periodo.asignaturas.map { it.codigo to it.grupo }.toSet()
+        var tareasArchivadas = 0
         fusion.asignaturas.forEach { asignatura ->
             consultas.insertarAsignaturaCursada(
                 periodo_clave = datos.clave,
@@ -163,8 +255,30 @@ class RepositorioAcademicoSql(
                 estimulo_puesto = asignatura.estimuloPuesto?.toLong(),
                 editado_manual = if (asignatura.editadoManual) 1L else 0L,
             )
+            if ((asignatura.codigo to asignatura.grupo) !in presentes) {
+                tareasArchivadas += registrarAusencia(datos.clave, programa.codigo, asignatura)
+            }
         }
-        return fusion
+        return fusion.copy(tareasArchivadas = tareasArchivadas)
+    }
+
+    private fun registrarAusencia(
+        periodo: String,
+        programa: String,
+        asignatura: AsignaturaCursada,
+    ): Int {
+        consultas.actualizarPresenciaParaTareas(0, periodo, programa, asignatura.codigo, asignatura.grupo)
+        val tareas = base.tareasQueries
+        val ids =
+            tareas
+                .tareasDeAsignaturaAusente(
+                    periodo,
+                    programa,
+                    asignatura.codigo,
+                    asignatura.grupo,
+                ).executeAsList()
+        ids.forEach(tareas::archivarTarea)
+        return ids.size
     }
 }
 
@@ -180,4 +294,5 @@ private fun FilaAsignatura.aDominio(periodo: PeriodoAcademico): AsignaturaCursad
         fechaCancelacion = fecha_cancelacion,
         estimuloPuesto = estimulo_puesto?.toInt(),
         editadoManual = editado_manual != 0L,
+        presenteParaTareas = presente_para_tareas != 0L,
     )

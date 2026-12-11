@@ -1,7 +1,5 @@
 package com.campusdigital.core.model.academico
 
-import kotlinx.serialization.Serializable
-
 /**
  * Matrícula de un semestre (plan 4.1 y 8.5).
  *
@@ -9,7 +7,6 @@ import kotlinx.serialization.Serializable
  * guardan tal como las imprime el SIRA para que la vista previa pueda
  * compararlas con lo recalculado (fase 4.6 y 4.9).
  */
-@Serializable
 data class MatriculaSemestre(
     val periodo: PeriodoAcademico,
     val programa: ProgramaAcademico,

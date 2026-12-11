@@ -23,7 +23,7 @@ class RepositorioDePerfilSql(
 
     override suspend fun obtener(): Perfil? =
         withContext(Dispatchers.IO) {
-            consultas.obtener().executeAsOneOrNull()?.aDominio()
+            obtenerEnBase()
         }
 
     override suspend fun guardar(perfil: Perfil): Resultado<Unit> =
@@ -37,29 +37,35 @@ class RepositorioDePerfilSql(
                 )
             }
 
-            val tarjeta = perfil.tarjeta
-            consultas.insertar(
-                nombre = perfil.nombre,
-                apellido = perfil.apellido,
-                carrera = perfil.carrera,
-                codigo = perfil.codigo,
-                correo = perfil.correo,
-                telefono = perfil.telefono,
-                youtube = perfil.youtube,
-                github = perfil.github,
-                pagina_web = perfil.paginaWeb,
-                semestre = perfil.semestre.toLong(),
-                mostrar_apellido = tarjeta.mostrarApellido.aEntero(),
-                mostrar_carrera = tarjeta.mostrarCarrera.aEntero(),
-                mostrar_codigo = tarjeta.mostrarCodigo.aEntero(),
-                mostrar_correo = tarjeta.mostrarCorreo.aEntero(),
-                mostrar_telefono = tarjeta.mostrarTelefono.aEntero(),
-                mostrar_youtube = tarjeta.mostrarYoutube.aEntero(),
-                mostrar_github = tarjeta.mostrarGithub.aEntero(),
-                mostrar_pagina_web = tarjeta.mostrarPaginaWeb.aEntero(),
-            )
+            guardarEnBase(perfil)
             Resultado.Exito(Unit)
         }
+
+    internal fun obtenerEnBase(): Perfil? = consultas.obtener().executeAsOneOrNull()?.aDominio()
+
+    internal fun guardarEnBase(perfil: Perfil) {
+        val tarjeta = perfil.tarjeta
+        consultas.insertar(
+            nombre = perfil.nombre,
+            apellido = perfil.apellido,
+            carrera = perfil.carrera,
+            codigo = perfil.codigo,
+            correo = perfil.correo,
+            telefono = perfil.telefono,
+            youtube = perfil.youtube,
+            github = perfil.github,
+            pagina_web = perfil.paginaWeb,
+            semestre = perfil.semestre.toLong(),
+            mostrar_apellido = tarjeta.mostrarApellido.aEntero(),
+            mostrar_carrera = tarjeta.mostrarCarrera.aEntero(),
+            mostrar_codigo = tarjeta.mostrarCodigo.aEntero(),
+            mostrar_correo = tarjeta.mostrarCorreo.aEntero(),
+            mostrar_telefono = tarjeta.mostrarTelefono.aEntero(),
+            mostrar_youtube = tarjeta.mostrarYoutube.aEntero(),
+            mostrar_github = tarjeta.mostrarGithub.aEntero(),
+            mostrar_pagina_web = tarjeta.mostrarPaginaWeb.aEntero(),
+        )
+    }
 
     override suspend fun borrar() {
         withContext(Dispatchers.IO) {

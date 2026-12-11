@@ -1,3 +1,6 @@
+import campodigital.TareaGenerarHorario
+import org.gradle.api.attributes.Usage
+
 plugins {
     id("campodigital.android.aplicacion")
     id("campodigital.android.compose")
@@ -41,24 +44,48 @@ android {
     }
 }
 
+val generadorHorario by configurations.creating {
+    isCanBeConsumed = false
+    attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
+}
+
+val generarHorario by tasks.registering(TareaGenerarHorario::class) {
+    group = "build"
+    description = "Valida el JSON del SIRA y genera el paquete de horario del APK."
+    jsonSira.set(rootProject.layout.projectDirectory.file("tools/schedule-build/datos/Horarios_SIRA.json"))
+    generador.from(generadorHorario)
+    assets.set(layout.buildDirectory.dir("generated/assets/horario"))
+}
+
+androidComponents {
+    onVariants { variante ->
+        variante.sources.assets?.addGeneratedSourceDirectory(generarHorario, TareaGenerarHorario::assets)
+    }
+}
+
 dependencies {
+    generadorHorario(project(":tools:schedule-build"))
     implementation(project(":core:model"))
     implementation(project(":core:common"))
+    implementation(project(":core:domain"))
     implementation(project(":core:database"))
     implementation(project(":core:security"))
     implementation(project(":core:designsystem"))
     implementation(project(":feature:perfil"))
     implementation(project(":feature:carrera"))
+    implementation(project(":feature:tasks"))
     implementation(project(":feature:importer"))
     implementation(project(":feature:campus"))
     implementation(project(":feature:asuntos"))
     implementation(project(":feature:historia"))
     implementation(project(":platform:pdf"))
     implementation(project(":platform:files"))
+    implementation(project(":platform:notifications"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.compose.material.icons.extended)
 

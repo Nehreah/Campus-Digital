@@ -1,7 +1,5 @@
 package com.campusdigital.core.domain.academico.tabulado
 
-import kotlinx.serialization.Serializable
-
 /**
  * Palabra del tabulado con su caja en la página (plan 4.5).
  *
@@ -9,7 +7,6 @@ import kotlinx.serialization.Serializable
  * analizador usa `x` para anclar cada palabra a una columna y `y` para saber a
  * qué fila pertenece.
  */
-@Serializable
 data class FragmentoDeTabulado(
     val texto: String,
     val x: Float,
@@ -19,7 +16,6 @@ data class FragmentoDeTabulado(
 )
 
 /** Línea del tabulado con sus palabras y la página de origen. */
-@Serializable
 data class LineaDeTabulado(
     val pagina: Int,
     val y: Float,

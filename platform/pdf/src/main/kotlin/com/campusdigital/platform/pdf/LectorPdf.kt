@@ -1,11 +1,6 @@
 package com.campusdigital.platform.pdf
 
 import com.campusdigital.core.common.resultado.Resultado
-import com.campusdigital.core.domain.academico.importar.DocumentoPdf
-import com.campusdigital.core.domain.academico.importar.LectorPdf
-import com.campusdigital.core.domain.academico.importar.PaginaPdf
-import com.campusdigital.core.domain.academico.importar.BloqueDeTexto
-import com.campusdigital.core.domain.academico.importar.FragmentoDeTexto
 import java.io.InputStream
 
 /**
@@ -14,15 +9,15 @@ import java.io.InputStream
  * La implementación real usa PdfBox-Android; quien llama solo ve bloques con
  * posición y un `Resultado`, nunca excepciones del parser.
  *
- * Esta interfaz se reexporta desde `:core:domain` para que el dominio no
- * dependa de Android.
+ * Quien abre [InputStream] también se encarga de cerrarlo.
  */
-typealias LectorPdf = com.campusdigital.core.domain.academico.importar.LectorPdf
+interface LectorPdf {
+    suspend fun leer(entrada: InputStream): Resultado<DocumentoPdf>
+}
 
 /**
  * Reexporta los tipos de datos del dominio para que el módulo `:platform:pdf`
- * pueda usarlos sin duplicarlos. Las anotaciones @Serializable están en el
- * dominio.
+ * pueda usarlos sin duplicarlos.
  */
 typealias DocumentoPdf = com.campusdigital.core.domain.academico.importar.DocumentoPdf
 typealias PaginaPdf = com.campusdigital.core.domain.academico.importar.PaginaPdf

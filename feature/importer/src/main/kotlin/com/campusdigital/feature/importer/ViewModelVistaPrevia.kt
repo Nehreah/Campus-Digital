@@ -4,11 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.domain.academico.ClaveDeAsignatura
-import com.campusdigital.core.domain.academico.RepositorioAcademico
+import com.campusdigital.core.domain.academico.ResultadoDeFusion
 import com.campusdigital.core.domain.academico.tabulado.TablaDePeriodo
 import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
 import com.campusdigital.core.domain.academico.tabulado.ValidadorDeImportacion
-import com.campusdigital.core.model.academico.ProgramaAcademico
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,9 +24,8 @@ import kotlinx.coroutines.launch
  * con la fusión idempotente de la fase 4.7. Una advertencia se muestra pero no
  * aborta la importación; solo un fallo estructural deja la pantalla sin filas.
  */
-class ViewModelVistaPrevia(
-    private val repositorio: RepositorioAcademico,
-) : ViewModel() {
+class ViewModelVistaPrevia : ViewModel() {
+    private var tablaInicial: TablaDeTabulado? = null
     private val _estado = MutableStateFlow(EstadoVistaPrevia())
     val estado: StateFlow<EstadoVistaPrevia> = _estado.asStateFlow()
 
@@ -36,6 +34,8 @@ class ViewModelVistaPrevia(
 
     /** Valida y prepara la tabla para editarla. */
     fun cargar(tabla: TablaDeTabulado) {
+        if (tablaInicial === tabla) return
+        tablaInicial = tabla
         when (val resultado = ValidadorDeImportacion.validar(tabla)) {
             is Resultado.Exito -> _estado.value = resultado.valor.aEstado()
             is Resultado.Fallo -> _estado.value = EstadoVistaPrevia(errorGeneral = resultado.error)
@@ -56,15 +56,7 @@ class ViewModelVistaPrevia(
         texto: String,
     ) {
         actualizarFila(clave) { fila ->
-            val creditos = texto.trim().toIntOrNull()
-            fila.copy(
-                creditosTexto = texto,
-                asignatura =
-                    fila.asignatura.copy(
-                        creditos = creditos ?: fila.asignatura.creditos,
-                        editadoManual = true,
-                    ),
-            )
+            fila.copy(creditosTexto = texto).editar { it }
         }
     }
 
@@ -73,26 +65,18 @@ class ViewModelVistaPrevia(
         texto: String,
     ) {
         actualizarFila(clave) { fila ->
-            val nota = texto.trim().replace(',', '.').toDoubleOrNull()
-            fila.copy(
-                notaTexto = texto,
-                asignatura =
-                    fila.asignatura.copy(
-                        nota = if (texto.isBlank()) null else nota ?: fila.asignatura.nota,
-                        editadoManual = true,
-                    ),
-            )
+            fila.copy(notaTexto = texto).editar { it }
         }
     }
 
     /** Guarda la tabla editada; las filas tocadas quedan marcadas como manuales. */
-    fun guardar(programa: ProgramaAcademico) {
+    fun guardar(importar: suspend (TablaDeTabulado) -> Resultado<ResultadoDeFusion>) {
         val actual = _estado.value
         if (!actual.puedeGuardar) return
 
         _estado.update { it.copy(guardando = true, errorGeneral = null) }
         viewModelScope.launch {
-            when (val resultado = repositorio.importar(actual.aTabla(), programa)) {
+            when (val resultado = importar(actual.aTabla())) {
                 is Resultado.Exito -> {
                     _estado.update { it.copy(guardando = false, guardado = true) }
                     _eventos.send(EventoVistaPrevia.Guardado(resultado.valor))
@@ -111,6 +95,7 @@ class ViewModelVistaPrevia(
         transformar: (FilaEditable) -> FilaEditable,
     ) {
         _estado.update { estado ->
+            if (estado.guardando || estado.guardado) return@update estado
             estado.copy(
                 periodos =
                     estado.periodos.map { periodo ->

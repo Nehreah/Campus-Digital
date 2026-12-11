@@ -2,12 +2,14 @@ package com.campusdigital.core.database
 
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import com.campusdigital.core.common.resultado.Resultado
-import com.campusdigital.core.domain.academico.RepositorioAcademico
 import com.campusdigital.core.domain.academico.ResultadoDeFusion
 import com.campusdigital.core.domain.academico.tabulado.ResumenDePeriodo
 import com.campusdigital.core.domain.academico.tabulado.TablaDePeriodo
 import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
+import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.academico.AsignaturaCursada
+import com.campusdigital.core.model.academico.EstadoAsignatura
+import com.campusdigital.core.model.academico.MatriculaSemestre
 import com.campusdigital.core.model.academico.MesAcademico
 import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.ProgramaAcademico
@@ -88,10 +90,93 @@ class RepositorioAcademicoTest {
             }
         }
 
-    private suspend fun conBase(bloque: suspend (CampusDigitalBase, RepositorioAcademico) -> Unit) {
+    @Test
+    fun `el historial ordena periodos y separa asignaturas de distintos programas`() =
+        runBlocking {
+            conBase { _, repositorio ->
+                val anterior = periodo()
+                val reciente = anterior.copy(anioInicio = 2026, anioFin = 2026)
+                val programa = programa()
+                val otroPrograma = programa.copy(codigo = "9999")
+                val otroPeriodo = tabla(anterior).periodos.single()
+                val cancelada = otroPeriodo.asignaturas.first().copy(estado = EstadoAsignatura.CANCELADA)
+
+                repositorio.importar(tabla(reciente), programa)
+                repositorio.importar(tabla(anterior), programa)
+                repositorio.importar(
+                    TablaDeTabulado(listOf(otroPeriodo.copy(asignaturas = listOf(cancelada)))),
+                    otroPrograma,
+                )
+
+                val historial = assertIs<Resultado.Exito<List<MatriculaSemestre>>>(repositorio.historial()).valor
+                assertEquals(listOf(anterior, anterior, reciente), historial.map { it.periodo })
+                assertEquals(listOf(programa, otroPrograma, programa), historial.map { it.programa })
+                assertEquals(listOf(2, 1, 2), historial.map { it.asignaturas.size })
+                assertEquals(listOf(cancelada), historial[1].asignaturas)
+                assertEquals(1, historial.last().estimuloPuesto)
+            }
+        }
+
+    @Test
+    fun `la importacion guarda el perfil y conserva las correcciones de la vista previa`() =
+        runBlocking {
+            conBase { base, repositorio ->
+                val perfiles = RepositorioDePerfilSql(base)
+                perfiles.guardar(Perfil(nombre = "Inicial", telefono = "3001234567"))
+                val revisado = Perfil(nombre = "Ana", apellido = "Pérez", codigo = "202500001")
+                val periodo = periodo()
+                val programa = programa()
+                val original = tabla(periodo)
+                val grupo = original.periodos.single()
+                val corregida = grupo.asignaturas.first().copy(nombre = "CORREGIDA", editadoManual = true)
+                val editada = original.copy(periodos = listOf(grupo.copy(asignaturas = listOf(corregida))))
+
+                assertIs<Resultado.Exito<ResultadoDeFusion>>(repositorio.importar(editada, programa, revisado))
+                val reimportacion =
+                    assertIs<Resultado.Exito<ResultadoDeFusion>>(repositorio.importar(original, programa, revisado))
+                assertEquals(1, reimportacion.valor.editadasConservadas)
+                assertEquals(2, reimportacion.valor.total)
+                assertTrue(repositorio.hayImportacion())
+                assertEquals(revisado.copy(carrera = programa.nombre, telefono = "3001234567"), perfiles.obtener())
+            }
+        }
+
+    @Test
+    fun `un fallo al insertar asignaturas revierte el perfil y los periodos`() =
+        runBlocking {
+            conBase(configurar = { driver ->
+                driver.execute(
+                    null,
+                    """
+                    CREATE TRIGGER interrumpir_importacion BEFORE INSERT ON asignatura_cursada
+                    WHEN NEW.codigo = '750002'
+                    BEGIN SELECT RAISE(ABORT, 'prueba de transaccion'); END
+                    """.trimIndent(),
+                    0,
+                )
+            }) { base, repositorio ->
+                val perfiles = RepositorioDePerfilSql(base)
+                val original = Perfil(nombre = "Inicial")
+                perfiles.guardar(original)
+
+                val resultado = repositorio.importar(tabla(periodo()), programa(), Perfil(nombre = "Ana"))
+
+                assertIs<Resultado.Fallo>(resultado)
+                assertEquals(original, perfiles.obtener())
+                assertEquals(0L, base.academicoQueries.contarPeriodos().executeAsOne())
+                assertEquals(0L, base.academicoQueries.contarMatriculas().executeAsOne())
+                assertTrue(!repositorio.hayImportacion())
+            }
+        }
+
+    private suspend fun conBase(
+        configurar: (JdbcSqliteDriver) -> Unit = {},
+        bloque: suspend (CampusDigitalBase, RepositorioAcademicoSql) -> Unit,
+    ) {
         val driver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
         try {
             CampusDigitalBase.Schema.create(driver)
+            configurar(driver)
             val base = CampusDigitalBase(driver)
             bloque(base, RepositorioAcademicoSql(base))
         } finally {

@@ -1,7 +1,6 @@
 package com.campusdigital.core.domain.academico
 
 import com.campusdigital.core.model.academico.ProgramaAcademico
-import kotlinx.serialization.Serializable
 
 /**
  * Identificación mínima del estudiante que trae el tabulado (plan 4.4).
@@ -10,7 +9,6 @@ import kotlinx.serialization.Serializable
  * el PDF junto al nombre, pero se descarta a propósito por minimización de
  * datos (anexo 15.2).
  */
-@Serializable
 data class EstudianteSira(
     val codigo: String,
     val nombre: String,
@@ -24,7 +22,6 @@ data class EstudianteSira(
  * una [advertencia][advertencias] para la vista previa, en vez de abortar la
  * importación completa.
  */
-@Serializable
 data class EncabezadoSira(
     val estudiante: EstudianteSira,
     val programa: ProgramaAcademico? = null,

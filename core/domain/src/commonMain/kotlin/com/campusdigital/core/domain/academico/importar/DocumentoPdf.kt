@@ -1,8 +1,5 @@
 package com.campusdigital.core.domain.academico.importar
 
-import com.campusdigital.core.common.resultado.Resultado
-import java.io.InputStream
-
 /** Palabra extraída con su caja; base para anclar columnas por geometría. */
 data class FragmentoDeTexto(
     val texto: String,
@@ -46,20 +43,4 @@ data class DocumentoPdf(
 ) {
     val totalPaginas: Int
         get() = paginas.size
-}
-
-/**
- * Lector de PDF detrás de una interfaz para poder cambiarlo en pruebas.
- *
- * La implementación real usa PdfBox-Android; quien llama solo ve bloques con
- * posición y un `Resultado`, nunca excepciones del parser.
- */
-interface LectorPdf {
-    /**
-     * Extrae el texto de [entrada] sin cerrarla (la cierra quien la abre).
-     *
-     * Devuelve un fallo seguro si el archivo supera los límites, tarda
-     * demasiado o no es un PDF legible.
-     */
-    suspend fun leer(entrada: InputStream): Resultado<DocumentoPdf>
 }

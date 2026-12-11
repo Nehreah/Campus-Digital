@@ -4,7 +4,7 @@ package com.campusdigital.core.domain.academico
  * Normaliza nombres propios que vienen en mayúsculas desde el SIRA (plan 4.4).
  *
  * El tabulado imprime el nombre como apellidos primero y todo en mayúsculas
- * (`CONTRERAS DIAZ JAVIER FELIPE`). Se pasa a formato de título y se dejan en
+ * (`PÉREZ GÓMEZ ANA MARÍA`). Se pasa a formato de título y se dejan en
  * minúscula las partículas habituales (`de`, `del`, `la`, `y`…). El orden de
  * las palabras no se altera: la decisión entre «Nombres Apellidos» y el orden
  * del SIRA sigue abierta (anexo 15.6) y la vista previa permite confirmarlo.

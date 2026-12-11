@@ -43,6 +43,7 @@ CREATE TABLE asignatura_cursada (
     fecha_cancelacion TEXT,
     estimulo_puesto INTEGER,
     editado_manual INTEGER NOT NULL DEFAULT 0,
+    presente_para_tareas INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (periodo_clave, programa_codigo, codigo, grupo),
     FOREIGN KEY (periodo_clave, programa_codigo)
         REFERENCES matricula(periodo_clave, programa_codigo)
@@ -94,6 +95,10 @@ INSERT OR REPLACE INTO asignatura_cursada (
     editado_manual
 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
+actualizarPresenciaParaTareas:
+UPDATE asignatura_cursada SET presente_para_tareas = ?
+WHERE periodo_clave = ? AND programa_codigo = ? AND codigo = ? AND grupo = ?;
+
 obtenerPeriodos:
 SELECT *
 FROM periodo
@@ -115,6 +120,14 @@ obtenerMatricula:
 SELECT *
 FROM matricula
 WHERE periodo_clave = ? AND programa_codigo = ?;
+
+obtenerHistorial:
+SELECT matricula.*, periodo.anio_inicio, periodo.mes_inicio, periodo.anio_fin, periodo.mes_fin,
+       programa.nombre, programa.jornada
+FROM matricula
+JOIN periodo ON periodo.clave = matricula.periodo_clave
+JOIN programa ON programa.codigo = matricula.programa_codigo
+ORDER BY periodo.anio_inicio, periodo.mes_inicio, matricula.programa_codigo;
 
 actualizarAsignatura:
 UPDATE asignatura_cursada

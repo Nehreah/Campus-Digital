@@ -1,8 +1,5 @@
 package com.campusdigital.core.domain.academico
 
-import com.campusdigital.core.domain.academico.tabulado.LineaDeTabulado
-import kotlin.jvm.JvmName
-
 /**
  * Quita la cabecera y el pie que imprime el navegador al convertir el SIRA a
  * PDF (plan 4.3).
@@ -39,14 +36,10 @@ object FiltroDePagina {
             "hora de impresión",
         )
 
-    /** Filtra una sola página y descarta además las líneas vacías. */
-    @JvmName("filtrarPaginaString")
-    fun filtrarPagina(lineas: List<String>): List<String> = lineas.map { it.trim() }.filterNot(::esCabeceraOPie)
+    private val CABECERA_DE_TABLA = Regex("""^(?:C[ÓO]DIGO\b|CANCELACI[ÓO]N/)""", RegexOption.IGNORE_CASE)
 
-    /** Filtra una sola página de [LineaDeTabulado] y devuelve solo los textos. */
-    @JvmName("filtrarPaginaTabulado")
-    fun filtrarPagina(lineas: List<LineaDeTabulado>): List<LineaDeTabulado> =
-        lineas.map { it.copy(fragmentos = it.fragmentos) }.filterNot { esCabeceraOPie(it.texto) }
+    /** Filtra una sola página y descarta además las líneas vacías. */
+    fun filtrarPagina(lineas: List<String>): List<String> = lineas.map { it.trim() }.filterNot(::esCabeceraOPie)
 
     /**
      * Filtra varias páginas y retira el título repetido al inicio.
@@ -56,30 +49,27 @@ object FiltroDePagina {
      * repite como máximo [MAXIMO_LINEAS_REPETIDAS] veces para no comerse el
      * contenido cuando una página empieza distinto.
      */
-    @JvmName("filtrarPaginasString")
-    fun filtrarPaginas(paginas: List<List<String>>): List<List<String>> {
-        var limpias = paginas.map { filtrarPagina(it) }
+    fun filtrarPaginas(paginas: List<List<String>>): List<List<String>> =
+        filtrarPaginas(paginas.map { pagina -> pagina.map(String::trim) }) { it }
+
+    /** Aplica el filtro sin perder las posiciones de las líneas. */
+    internal fun <T> filtrarPaginas(
+        paginas: List<List<T>>,
+        texto: (T) -> String,
+    ): List<List<T>> {
+        var limpias = paginas.map { pagina -> pagina.filterNot { esCabeceraOPie(texto(it)) } }
+        if (limpias.size < 2) return limpias
         repeat(MAXIMO_LINEAS_REPETIDAS) {
-            val primeras = limpias.map { it.firstOrNull() }
-            if (primeras.all { it != null } && primeras.distinct().size == 1) {
+            val primeras = limpias.map { it.firstOrNull()?.let(texto) }
+            if (primeras.all { it != null && puedeSerTitulo(it) } && primeras.distinct().size == 1) {
                 limpias = limpias.map { it.drop(1) }
             }
         }
         return limpias
     }
 
-    /** Filtra varias páginas de [LineaDeTabulado] y devuelve líneas filtradas. */
-    @JvmName("filtrarPaginasTabulado")
-    fun filtrarPaginas(paginas: List<List<LineaDeTabulado>>): List<List<LineaDeTabulado>> {
-        var limpias = paginas.map { filtrarPagina(it) }
-        repeat(MAXIMO_LINEAS_REPETIDAS) {
-            val primeras = limpias.map { it.firstOrNull()?.texto }
-            if (primeras.all { it != null } && primeras.distinct().size == 1) {
-                limpias = limpias.map { it.drop(1) }
-            }
-        }
-        return limpias
-    }
+    private fun puedeSerTitulo(texto: String): Boolean =
+        ':' !in texto && texto.none(Char::isDigit) && !CABECERA_DE_TABLA.containsMatchIn(texto)
 
     /** Indica si [linea] es una cabecera o un pie reconocible del navegador. */
     fun esCabeceraOPie(linea: String): Boolean {

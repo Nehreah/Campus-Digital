@@ -1,6 +1,5 @@
 plugins {
     id("campodigital.kmp.biblioteca")
-    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {

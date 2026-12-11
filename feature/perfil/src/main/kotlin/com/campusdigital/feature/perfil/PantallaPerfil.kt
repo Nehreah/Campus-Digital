@@ -55,6 +55,7 @@ fun PantallaPerfil(
         viewModel(key = "perfil") { ViewModelPerfil(repositorio, perfilInicial) }
     val estado by modelo.estado.collectAsStateWithLifecycle()
 
+    LaunchedEffect(modelo, perfilInicial) { modelo.recibirPerfil(perfilInicial) }
     LaunchedEffect(modelo) {
         modelo.eventos.collect { evento ->
             when (evento) {

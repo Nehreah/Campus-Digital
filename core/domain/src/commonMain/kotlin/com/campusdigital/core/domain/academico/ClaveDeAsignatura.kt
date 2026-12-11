@@ -1,7 +1,6 @@
 package com.campusdigital.core.domain.academico
 
 import com.campusdigital.core.model.academico.AsignaturaCursada
-import kotlinx.serialization.Serializable
 
 /**
  * Clave estable de una asignatura importada (plan 4.7).
@@ -10,7 +9,6 @@ import kotlinx.serialization.Serializable
  * grupo forma parte de la clave. El programa no entra: el tabulado pertenece a
  * un único programa y el repositorio lo añade al guardar.
  */
-@Serializable
 data class ClaveDeAsignatura(
     val periodo: String,
     val codigo: String,

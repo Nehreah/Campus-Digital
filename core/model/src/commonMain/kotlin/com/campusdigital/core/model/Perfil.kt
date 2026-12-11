@@ -1,7 +1,5 @@
 package com.campusdigital.core.model
 
-import com.campusdigital.core.model.academico.ProgramaAcademico
-
 /**
  * Perfil estudiantil (plan 6.4 y 8.2).
  *
@@ -21,10 +19,7 @@ data class Perfil(
     val paginaWeb: String = "",
     val semestre: Int = 1,
     val tarjeta: PreferenciasTarjeta = PreferenciasTarjeta(),
-    val programa: ProgramaAcademico? = null,
-) {
-    fun programaAcademico(): ProgramaAcademico = programa ?: ProgramaAcademico("", "", "")
-}
+)
 
 /**
  * Qué datos se muestran en la tarjeta estudiantil (plan 8.2).

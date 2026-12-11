@@ -1,0 +1,1 @@
+ALTER TABLE asignatura_cursada ADD COLUMN presente_para_tareas INTEGER NOT NULL DEFAULT 1;

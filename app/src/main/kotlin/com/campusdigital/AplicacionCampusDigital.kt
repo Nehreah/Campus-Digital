@@ -6,5 +6,5 @@ import com.campusdigital.di.crearComponenteApp
 
 /** Application que conserva el grafo de dependencias entre actividades. */
 class AplicacionCampusDigital : Application() {
-    val componente: ComponenteApp by lazy { crearComponenteApp(this, this) }
+    val componente: ComponenteApp by lazy { crearComponenteApp(this) }
 }

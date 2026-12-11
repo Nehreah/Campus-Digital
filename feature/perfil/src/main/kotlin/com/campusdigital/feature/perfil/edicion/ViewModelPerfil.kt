@@ -37,6 +37,11 @@ class ViewModelPerfil(
     private val _eventos = Channel<EventoPerfil>(Channel.BUFFERED)
     val eventos: Flow<EventoPerfil> = _eventos.receiveAsFlow()
 
+    /** Refleja una actualización confirmada desde otra pantalla. */
+    fun recibirPerfil(perfil: Perfil) {
+        _estado.update { if (it.original == perfil) it else EstadoPerfil(perfil = perfil, original = perfil) }
+    }
+
     /** Abre el formulario con una copia del último perfil guardado. */
     fun iniciarEdicion() {
         _estado.update {

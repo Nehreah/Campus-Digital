@@ -62,7 +62,7 @@ class AnalizadorDeEncabezadoTest {
     fun `no conserva el documento de identidad en el resultado`() {
         val encabezado = exito(lineasDelTabulado())
 
-        assertFalse(encabezado.toString().contains("1144192002"))
+        assertFalse(encabezado.toString().contains("0000000000"))
     }
 
     @Test
@@ -77,7 +77,7 @@ class AnalizadorDeEncabezadoTest {
                 "09/12/2026, 14:35",
                 "https://sira.universidad.edu/tabulado",
                 "Estudiante : 202500001 -- PÉREZ GÓMEZ ANA MARÍA",
-                "Documento: C.C. 1144192002",
+                "Documento: C.C. 0000000000",
                 "Programa Académico : 2724-00-NOC-TECNOLOGÍA EN DESARROLLO DE",
                 "SOFTWARE",
                 "Email Institucional: ana.perez@correounivalle.edu.co",

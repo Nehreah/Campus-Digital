@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TemaCampusDigital {
                 NavegacionPrincipal(
-                    repositorioDePerfil = aplicacion.componente.repositorioDePerfil,
+                    componente = aplicacion.componente,
                 )
             }
         }

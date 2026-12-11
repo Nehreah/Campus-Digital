@@ -27,6 +27,19 @@ data class FilaEditable(
     val cancelada: Boolean
         get() = asignatura.fechaCancelacion != null
 
+    val creditosValidos: Boolean
+        get() = creditosTexto.trim().toIntOrNull() != null
+
+    val notaValida: Boolean
+        get() = notaTexto.isBlank() || notaDecimal() != null
+
+    private fun notaDecimal(): Double? =
+        notaTexto
+            .trim()
+            .replace(',', '.')
+            .toDoubleOrNull()
+            ?.takeIf(Double::isFinite)
+
     /** Convierte la fila editada de vuelta al modelo de dominio. */
     fun aDominio(): AsignaturaCursada =
         asignatura.copy(
@@ -35,7 +48,7 @@ data class FilaEditable(
                 if (notaTexto.isBlank()) {
                     null
                 } else {
-                    notaTexto.trim().replace(',', '.').toDoubleOrNull() ?: asignatura.nota
+                    notaDecimal() ?: asignatura.nota
                 },
         )
 
@@ -54,8 +67,8 @@ data class PeriodoEditable(
 /**
  * Estado completo de la vista previa (plan 4.8).
  *
- * Las advertencias se muestran pero no bloquean: [puedeGuardar] solo exige que
- * haya filas y que no se esté guardando.
+ * Las advertencias del PDF se muestran sin bloquear. Un texto editado que no
+ * se puede convertir a número debe corregirse antes de guardar.
  */
 data class EstadoVistaPrevia(
     val periodos: List<PeriodoEditable> = emptyList(),
@@ -69,7 +82,10 @@ data class EstadoVistaPrevia(
         get() = periodos.sumOf { periodo -> periodo.filas.size }
 
     val puedeGuardar: Boolean
-        get() = periodos.any { periodo -> periodo.filas.isNotEmpty() } && !guardando && !guardado
+        get() {
+            if (guardando || guardado || totalAsignaturas == 0) return false
+            return periodos.all { periodo -> periodo.filas.all { it.creditosValidos && it.notaValida } }
+        }
 }
 
 /** Eventos de un solo disparo que la pantalla traduce en navegación. */

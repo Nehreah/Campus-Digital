@@ -1,9 +1,18 @@
 package com.campusdigital.core.domain.academico.tabulado
 
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.domain.academico.carrera.calcularMetricas
+import com.campusdigital.core.domain.academico.importar.BloqueDeTexto
+import com.campusdigital.core.domain.academico.importar.DocumentoPdf
+import com.campusdigital.core.domain.academico.importar.FragmentoDeTexto
+import com.campusdigital.core.domain.academico.importar.PaginaPdf
+import com.campusdigital.core.domain.academico.importar.TabuladoAnalizado
+import com.campusdigital.core.domain.academico.importar.analizarTabulado
 import com.campusdigital.core.model.academico.EstadoAsignatura
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -19,37 +28,16 @@ import kotlin.test.assertTrue
 class TabuladoDeEjemploTest {
     @Test
     fun `lee las 27 filas del tabulado de ejemplo`() {
-        val lineas =
-            LINEAS
-                .lines()
-                .filter { it.isNotBlank() }
-                .map { fila ->
-                    val (pagina, y, resto) = fila.split("|", limit = 3)
-                    LineaDeTabulado(
-                        pagina = pagina.toInt(),
-                        y = y.toFloat(),
-                        fragmentos =
-                            resto
-                                .split(";")
-                                .map { trozo ->
-                                    val partes = trozo.split("~")
-                                    FragmentoDeTabulado(
-                                        texto = partes[0],
-                                        x = partes[1].toFloat(),
-                                        y = y.toFloat(),
-                                        ancho = partes[2].toFloat(),
-                                        alto = partes[3].toFloat(),
-                                    )
-                                },
-                    )
-                }
-
-        val tabla = (AnalizadorDeTabla.analizar(lineas) as Resultado.Exito).valor
+        val analizado = assertIs<Resultado.Exito<TabuladoAnalizado>>(analizarTabulado(documento(lineas()))).valor
+        val tabla = analizado.tabla
+        assertEquals("202500001", analizado.encabezado.estudiante.codigo)
+        assertEquals("Pérez Gómez Ana María", analizado.encabezado.estudiante.nombre)
+        assertEquals("2724", analizado.encabezado.programa?.codigo)
 
         assertEquals(listOf("II-2025", "I-2026", "II-2026"), tabla.periodos.map { it.periodo.clave })
         assertEquals(listOf(12, 5, 10), tabla.periodos.map { it.asignaturas.size })
         assertEquals(27, tabla.totalAsignaturas)
-        assertTrue(tabla.advertencias.isEmpty())
+        assertTrue(tabla.advertencias.isEmpty(), tabla.advertencias.toString())
 
         val primerPeriodo = tabla.periodos.first()
         val primera = primerPeriodo.asignaturas.first()
@@ -66,6 +54,8 @@ class TabuladoDeEjemploTest {
                 periodo.asignaturas.count { it.estado == EstadoAsignatura.CANCELADA }
             }
         assertEquals(listOf(4, 0, 6), canceladas)
+        val matriculadas = tabla.periodos.zip(canceladas) { periodo, cantidad -> periodo.asignaturas.size - cantidad }
+        assertEquals(listOf(8, 5, 4), matriculadas)
         val cancelada = primerPeriodo.asignaturas.first { it.fechaCancelacion != null }
         assertEquals("900001C", cancelada.codigo)
         assertEquals("24", cancelada.grupo)
@@ -79,6 +69,109 @@ class TabuladoDeEjemploTest {
         assertNull(resumenes[2].promedioSemestral)
         assertEquals(listOf(1, null, null), resumenes.map { it.estimuloPuesto })
         assertEquals(4.41, tabla.promedioAcumulado)
+    }
+
+    @Test
+    fun `recalcula las metricas del historial a partir de las asignaturas`() {
+        val tabla = assertIs<Resultado.Exito<TabuladoAnalizado>>(analizarTabulado(documento(lineas()))).valor.tabla
+        val semestres = tabla.periodos.map { calcularMetricas(it.asignaturas) }
+        val historial = calcularMetricas(tabla.periodos.flatMap { it.asignaturas })
+
+        assertEquals(listOf(4.82, 3.86, null), semestres.map { it.promedioPonderado })
+        assertEquals(listOf(20L, 15L, 14L), semestres.map { it.creditosMatriculados })
+        assertEquals(listOf(20L, 15L, 0L), semestres.map { it.creditosAprobados })
+        assertEquals(4.41, historial.promedioPonderado)
+        assertEquals(35L, historial.creditosAprobados)
+    }
+
+    private fun lineas(): List<LineaDeTabulado> =
+        LINEAS
+            .lines()
+            .filter { it.isNotBlank() }
+            .map { fila ->
+                val (pagina, y, resto) = fila.split("|", limit = 3)
+                LineaDeTabulado(
+                    pagina = pagina.toInt(),
+                    y = y.toFloat(),
+                    fragmentos =
+                        resto
+                            .split(";")
+                            .map { trozo ->
+                                val partes = trozo.split("~")
+                                FragmentoDeTabulado(
+                                    texto = partes[0],
+                                    x = partes[1].toFloat(),
+                                    y = y.toFloat(),
+                                    ancho = partes[2].toFloat(),
+                                    alto = partes[3].toFloat(),
+                                )
+                            },
+                )
+            }
+
+    @Test
+    fun `tolera texto y geometria corruptos sin lanzar excepciones`() {
+        val azar = Random(49)
+        val caracteres = "Aá9/?—: \u0000"
+        val originales = lineas()
+        repeat(200) { iteracion ->
+            val corruptas =
+                originales.map { fila ->
+                    val fragmentos =
+                        fila.fragmentos.map { fragmento ->
+                            if (azar.nextInt(10) > 0) {
+                                fragmento
+                            } else {
+                                val texto = (1..azar.nextInt(50)).map { caracteres.random(azar) }.joinToString("")
+                                fragmento.copy(texto = texto, x = azar.nextFloat() * 500)
+                            }
+                        }
+                    fila.copy(fragmentos = fragmentos)
+                }
+            val entrada = if (iteracion % 2 == 0) corruptas else corruptas.drop(azar.nextInt(corruptas.size))
+            when (val resultado = analizarTabulado(documento(entrada))) {
+                is Resultado.Exito -> assertTrue(resultado.valor.tabla.totalAsignaturas <= 27)
+                is Resultado.Fallo -> assertTrue(resultado.error.mensaje.isNotBlank())
+            }
+        }
+    }
+
+    private fun documento(lineas: List<LineaDeTabulado>): DocumentoPdf {
+        val encabezado =
+            listOf(
+                "Estudiante : 202500001 -- PÉREZ GÓMEZ ANA MARÍA",
+                "Programa Académico : 2724-00-NOC-TECNOLOGÍA EN DESARROLLO DE",
+                "SOFTWARE",
+                "Email Institucional: ana.perez@example.org",
+            ).mapIndexed { indice, texto ->
+                LineaDeTabulado(
+                    1,
+                    indice * 15f,
+                    listOf(
+                        FragmentoDeTabulado(
+                            texto,
+                            30f,
+                            indice * 15f,
+                        ),
+                    ),
+                )
+            }
+        val paginas =
+            (encabezado + lineas).groupBy { it.pagina }.map { (numero, filas) ->
+                val bloques =
+                    filas.map { fila ->
+                        BloqueDeTexto(
+                            fila.texto,
+                            fila.fragmentos.first().x,
+                            fila.y,
+                            0f,
+                            0f,
+                            fila.fragmentos.map { FragmentoDeTexto(it.texto, it.x, it.y, it.ancho, it.alto) },
+                        )
+                    }
+                PaginaPdf(numero, 600f, 800f, bloques)
+            }
+        return DocumentoPdf(paginas)
     }
 
     private companion object {

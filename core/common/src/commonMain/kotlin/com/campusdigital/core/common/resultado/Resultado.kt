@@ -1,12 +1,9 @@
 package com.campusdigital.core.common.resultado
 
-import kotlinx.serialization.Serializable
-
 /**
  * Error seguro para la interfaz: código estable y mensaje que se puede mostrar
  * al usuario, sin excepciones crudas ni datos personales incrustados.
  */
-@Serializable
 data class ErrorDeOperacion(
     val codigo: String,
     val mensaje: String,
@@ -20,12 +17,10 @@ data class ErrorDeOperacion(
  * `Resultado<Nothing>` cuando solo interesa el error.
  */
 sealed interface Resultado<out T> {
-    @Serializable
     data class Exito<out T>(
         val valor: T,
     ) : Resultado<T>
 
-    @Serializable
     data class Fallo(
         val error: ErrorDeOperacion,
     ) : Resultado<Nothing>

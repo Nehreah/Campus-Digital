@@ -1,0 +1,58 @@
+package com.campusdigital.feature.horario
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+
+private const val DOMINIO_SIRA = "sira1.univalle.edu.co"
+
+/**
+ * Estado sin paquete de horario para un periodo (plan 6.4 y 8.6).
+ *
+ * Mantiene el enlace al SIRA, pero avisa del dominio antes de salir. Si el
+ * periodo no tiene paquete incluido, la app no inventa bloques.
+ */
+@Composable
+fun HorarioNoDisponible(modifier: Modifier = Modifier) {
+    var confirmaSalida by rememberSaveable { mutableStateOf(false) }
+    var sinNavegador by rememberSaveable { mutableStateOf(false) }
+    val navegador = LocalUriHandler.current
+
+    Column(modifier = modifier) {
+        Text("Aún no hay un horario disponible para este periodo.")
+        TextButton(onClick = { confirmaSalida = true }) {
+            Text("Importar datos desde el tabulado de notas del SIRA en PDF")
+        }
+        if (sinNavegador) Text("No se pudo abrir el navegador.")
+    }
+    if (confirmaSalida) {
+        AlertDialog(
+            onDismissRequest = { confirmaSalida = false },
+            title = { Text("Abrir el SIRA") },
+            text = { Text("Se abrirá $DOMINIO_SIRA en tu navegador.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmaSalida = false
+                        sinNavegador =
+                            try {
+                                navegador.openUri("https://$DOMINIO_SIRA/sra/")
+                                false
+                            } catch (_: IllegalArgumentException) {
+                                true
+                            }
+                    },
+                ) { Text("Abrir") }
+            },
+            dismissButton = { TextButton(onClick = { confirmaSalida = false }) { Text("Cancelar") } },
+        )
+    }
+}

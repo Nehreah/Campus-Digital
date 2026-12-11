@@ -1,0 +1,884 @@
+[
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "204357M",
+    "Asignatura": "Inglés Fines Generales y Académicos II",
+    "Grupo": "02",
+    "Día": "MAR",
+    "Hora": "7–9",
+    "Espacio": "E26-2003"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "204357M",
+    "Asignatura": "Inglés Fines Generales y Académicos II",
+    "Grupo": "02",
+    "Día": "JUE",
+    "Hora": "7–9",
+    "Espacio": "E26-2009"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "204357M",
+    "Asignatura": "Inglés Fines Generales y Académicos II",
+    "Grupo": "03",
+    "Día": "MAR",
+    "Hora": "14–16",
+    "Espacio": "E26-2007"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "204357M",
+    "Asignatura": "Inglés Fines Generales y Académicos II",
+    "Grupo": "03",
+    "Día": "JUE",
+    "Hora": "14–16",
+    "Espacio": "E23-2003"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402161M",
+    "Asignatura": "Psicología Política",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "14–17",
+    "Espacio": "E26-2011"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402163M",
+    "Asignatura": "Tópicos en Psicología Organizacional I",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "15–18",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402175M",
+    "Asignatura": "Sem. Permanente en Psicología Clínica",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "10–13",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402181M",
+    "Asignatura": "Fund. Filos. e Histor. de la Psicol. II",
+    "Grupo": "01",
+    "Día": "LUN",
+    "Hora": "10–13",
+    "Espacio": "E23-2006"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402181M",
+    "Asignatura": "Fund. Filos. e Histor. de la Psicol. II",
+    "Grupo": "02",
+    "Día": "LUN",
+    "Hora": "15–18",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402182M",
+    "Asignatura": "Fund. de Psicol. Clínica",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "7–8",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402182M",
+    "Asignatura": "Fund. de Psicol. Clínica",
+    "Grupo": "01",
+    "Día": "VIE",
+    "Hora": "7–10",
+    "Espacio": "E26-2009"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402182M",
+    "Asignatura": "Fund. de Psicol. Clínica",
+    "Grupo": "02",
+    "Día": "JUE",
+    "Hora": "8–9",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402182M",
+    "Asignatura": "Fund. de Psicol. Clínica",
+    "Grupo": "02",
+    "Día": "VIE",
+    "Hora": "10–13",
+    "Espacio": "E23-1005"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402183M",
+    "Asignatura": "Proc. Psicol. I: Percep. Aten. y Mem.",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "9–13",
+    "Espacio": "E26-1019"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402183M",
+    "Asignatura": "Proc. Psicol. I: Percep. Aten. y Mem.",
+    "Grupo": "02",
+    "Día": "MIE",
+    "Hora": "14–18",
+    "Espacio": "E26-2003"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402184M",
+    "Asignatura": "Fund. de Psicol. Social",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "9–13",
+    "Espacio": "E26-1011"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402184M",
+    "Asignatura": "Fund. de Psicol. Social",
+    "Grupo": "02",
+    "Día": "MAR",
+    "Hora": "14–18",
+    "Espacio": "E26-1015"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402193M",
+    "Asignatura": "Psi. del Des II: Adol. a la Senectud",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "9–13",
+    "Espacio": "E23-1061"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402194M",
+    "Asignatura": "Metod. de la Invest. II: Cuantitativas",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "10–13",
+    "Espacio": "E23-SALA 2"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402194M",
+    "Asignatura": "Metod. de la Invest. II: Cuantitativas",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "14–15",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402194M",
+    "Asignatura": "Metod. de la Invest. II: Cuantitativas",
+    "Grupo": "02",
+    "Día": "MIE",
+    "Hora": "10–13",
+    "Espacio": "E23-SALA 2"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402194M",
+    "Asignatura": "Metod. de la Invest. II: Cuantitativas",
+    "Grupo": "02",
+    "Día": "MIE",
+    "Hora": "14–15",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402195M",
+    "Asignatura": "Psi. del Aprendizaje",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "9–13",
+    "Espacio": "E26-1015"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402195M",
+    "Asignatura": "Psi. del Aprendizaje",
+    "Grupo": "02",
+    "Día": "MAR",
+    "Hora": "14–18",
+    "Espacio": "E26-1017"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402200M",
+    "Asignatura": "Psicología Educativa I",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "7–10",
+    "Espacio": "B23-1003"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402201M",
+    "Asignatura": "Psicología Social I",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "7–10",
+    "Espacio": "E20-SC4"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402202M",
+    "Asignatura": "Psicología Organizacional I",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "10–13",
+    "Espacio": "E37-AUD1"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402203M",
+    "Asignatura": "Ética del Ejercicio Profesional",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "10–13",
+    "Espacio": "E23-1042"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402204M",
+    "Asignatura": "Evaluación y Diagnóstico Psicológico",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "14–18",
+    "Espacio": "E20-SC4"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402205M",
+    "Asignatura": "Estadística - Psicología",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "7–10",
+    "Espacio": "E26-2021"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402205M",
+    "Asignatura": "Estadística - Psicología",
+    "Grupo": "02",
+    "Día": "LUN",
+    "Hora": "15–18",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402206M",
+    "Asignatura": "Psicología Clínica - I",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "7–10",
+    "Espacio": "E26-2023"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402211M",
+    "Asignatura": "Seminario de Trabajo de Grado I",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "18–21",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402212M",
+    "Asignatura": "Pract. Fundament. Profesional I",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402213M",
+    "Asignatura": "Psicología Organizacional III",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "7–10",
+    "Espacio": "E23-1026"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402214M",
+    "Asignatura": "Psicología Social III",
+    "Grupo": "01",
+    "Día": "VIE",
+    "Hora": "7–10",
+    "Espacio": "B23-1001"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402215M",
+    "Asignatura": "Psicología Clínica III",
+    "Grupo": "01",
+    "Día": "LUN",
+    "Hora": "14–17",
+    "Espacio": "E23-1061"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402216M",
+    "Asignatura": "Psicología Educativa III",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "10–13",
+    "Espacio": "E23-2005"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402217M",
+    "Asignatura": "Seminario de Trabajo de Grado II",
+    "Grupo": "01",
+    "Día": "LUN",
+    "Hora": "18–21",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402218M",
+    "Asignatura": "Neuropsicología I",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "10–13",
+    "Espacio": "B23-1001"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402219M",
+    "Asignatura": "Neuropsicología III",
+    "Grupo": "01",
+    "Día": "LUN",
+    "Hora": "10–13",
+    "Espacio": "E23-2008"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "02",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "02",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "03",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "03",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "04",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "04",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "05",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "05",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "06",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "06",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "07",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "07",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "08",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "08",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "09",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402221M",
+    "Asignatura": "Práctica de Fundam. Profesional II",
+    "Grupo": "09",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402222M",
+    "Asignatura": "Práctica Profesional Supervisada I",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402222M",
+    "Asignatura": "Práctica Profesional Supervisada I",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402223M",
+    "Asignatura": "Trabajo de Grado I",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "18–21",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "01",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "02",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "02",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "03",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "03",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "04",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "04",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "05",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "05",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "06",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "06",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "07",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "07",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "08",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "08",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "09",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "09",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "10",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "10",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "11",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "11",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "12",
+    "Día": "MAR",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402224M",
+    "Asignatura": "Práctica Profesional Supervisada II",
+    "Grupo": "12",
+    "Día": "JUE",
+    "Hora": "8–17",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402225M",
+    "Asignatura": "Trabajo de Grado II",
+    "Grupo": "01",
+    "Día": "VIE",
+    "Hora": "18–21",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402256M",
+    "Asignatura": "Neuroanatomía - Psicología",
+    "Grupo": "01",
+    "Día": "VIE",
+    "Hora": "15–18",
+    "Espacio": "E26-1023"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402256M",
+    "Asignatura": "Neuroanatomía - Psicología",
+    "Grupo": "02",
+    "Día": "JUE",
+    "Hora": "15–18",
+    "Espacio": "Sin espacio"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402268M",
+    "Asignatura": "Orientación Profesional y de Carrera",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "10–13",
+    "Espacio": "E23-2003"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "402269M",
+    "Asignatura": "Sem. Permanen. en Psicología Clínica III",
+    "Grupo": "01",
+    "Día": "VIE",
+    "Hora": "10–13",
+    "Espacio": "E26-1005"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "405126M",
+    "Asignatura": "Herramientas para Hablar en Público",
+    "Grupo": "01",
+    "Día": "MIE",
+    "Hora": "7–10",
+    "Espacio": "E26-1011"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "405126M",
+    "Asignatura": "Herramientas para Hablar en Público",
+    "Grupo": "03",
+    "Día": "LUN",
+    "Hora": "7–10",
+    "Espacio": "E26-1025"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "501023C",
+    "Asignatura": "Dibujo a Mano Alzada",
+    "Grupo": "01",
+    "Día": "VIE",
+    "Hora": "10–13",
+    "Espacio": "D1-1010"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "509086M",
+    "Asignatura": "Desbordes de la Escritura - S. T. T.",
+    "Grupo": "01",
+    "Día": "MAR",
+    "Hora": "14–18",
+    "Espacio": "E6-AUDIIT NO. 2"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "990001C",
+    "Asignatura": "Continuación Trabajo de Grado",
+    "Grupo": "19",
+    "Día": "—",
+    "Hora": "—",
+    "Espacio": "—"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "999031M",
+    "Asignatura": "Pasantía en Investigación I - Psicología",
+    "Grupo": "01",
+    "Día": "—",
+    "Hora": "—",
+    "Espacio": "—"
+  },
+  {
+    "Periodo": "AGOSTO/2026 - DICIEMBRE/2026",
+    "Código": "999043M",
+    "Asignatura": "Pasantía en Investigación II - Psicología",
+    "Grupo": "01",
+    "Día": "—",
+    "Hora": "—",
+    "Espacio": "—"
+  }
+]

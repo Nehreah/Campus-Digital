@@ -1,5 +1,6 @@
 package com.campusdigital.feature.importer
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -29,11 +31,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.tema.TemaCampusDigital
 import com.campusdigital.core.domain.academico.AdvertenciaDeImportacion
 import com.campusdigital.core.domain.academico.ClaveDeAsignatura
-import com.campusdigital.core.domain.academico.RepositorioAcademico
+import com.campusdigital.core.domain.academico.ResultadoDeFusion
 import com.campusdigital.core.domain.academico.tabulado.ResumenDePeriodo
 import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
 import com.campusdigital.core.model.academico.AsignaturaCursada
@@ -48,21 +52,30 @@ import com.campusdigital.core.model.academico.ProgramaAcademico
  * lector. Al guardar, el ViewModel usa el repositorio académico con la fusión
  * idempotente de la fase 4.7.
  */
+@Suppress("LongParameterList")
 @Composable
 fun PantallaVistaPrevia(
-    repositorio: RepositorioAcademico,
     programa: ProgramaAcademico,
     tabla: TablaDeTabulado,
-    alImportar: () -> Unit,
+    guardar: suspend (TablaDeTabulado, ProgramaAcademico) -> Resultado<ResultadoDeFusion>,
+    alImportar: (ResultadoDeFusion) -> Unit,
+    alCancelar: () -> Unit,
+    puedeConfirmar: Boolean,
     modifier: Modifier = Modifier,
+    datos: @Composable (Boolean) -> Unit,
 ) {
-    val modelo: ViewModelVistaPrevia =
-        viewModel(key = "vista-previa") { ViewModelVistaPrevia(repositorio) }
+    val alImportarActual by rememberUpdatedState(alImportar)
+    val modelo: ViewModelVistaPrevia = viewModel()
     val estado by modelo.estado.collectAsStateWithLifecycle()
 
+    BackHandler { if (!estado.guardando && !estado.guardado) alCancelar() }
     LaunchedEffect(tabla) { modelo.cargar(tabla) }
     LaunchedEffect(modelo) {
-        modelo.eventos.collect { alImportar() }
+        modelo.eventos.collect { evento ->
+            when (evento) {
+                is EventoVistaPrevia.Guardado -> alImportarActual(evento.fusion)
+            }
+        }
     }
 
     ContenidoVistaPrevia(
@@ -70,12 +83,16 @@ fun PantallaVistaPrevia(
         alCambiarNombre = modelo::cambiarNombre,
         alCambiarCreditos = modelo::cambiarCreditos,
         alCambiarNota = modelo::cambiarNota,
-        alGuardar = { modelo.guardar(programa) },
+        alGuardar = { modelo.guardar { editada -> guardar(editada, programa) } },
         modifier = modifier,
+        puedeConfirmar = puedeConfirmar,
+        alCancelar = alCancelar,
+        datos = { datos(!estado.guardando && !estado.guardado) },
     )
 }
 
 /** Contenido sin estado, reutilizable en vistas previas y pruebas de interfaz. */
+@Suppress("LongParameterList")
 @Composable
 fun ContenidoVistaPrevia(
     estado: EstadoVistaPrevia,
@@ -84,6 +101,9 @@ fun ContenidoVistaPrevia(
     alCambiarNota: (ClaveDeAsignatura, String) -> Unit,
     alGuardar: () -> Unit,
     modifier: Modifier = Modifier,
+    puedeConfirmar: Boolean = true,
+    alCancelar: (() -> Unit)? = null,
+    datos: (@Composable () -> Unit)? = null,
 ) {
     LazyColumn(
         modifier =
@@ -111,6 +131,7 @@ fun ContenidoVistaPrevia(
         if (estado.advertencias.isNotEmpty()) {
             item { TarjetaDeAdvertencias(estado.advertencias) }
         }
+        if (datos != null) item { datos() }
 
         estado.periodos.forEach { periodo ->
             item(key = "periodo-${periodo.periodo.clave}") {
@@ -125,6 +146,7 @@ fun ContenidoVistaPrevia(
                     alCambiarNombre = { texto -> alCambiarNombre(fila.clave, texto) },
                     alCambiarCreditos = { texto -> alCambiarCreditos(fila.clave, texto) },
                     alCambiarNota = { texto -> alCambiarNota(fila.clave, texto) },
+                    habilitada = !estado.guardando && !estado.guardado,
                 )
             }
         }
@@ -144,9 +166,19 @@ fun ContenidoVistaPrevia(
                 texto = if (estado.guardado) "Importado" else "Guardar importación",
                 onClick = alGuardar,
                 modifier = Modifier.fillMaxWidth(),
-                habilitado = estado.puedeGuardar,
+                habilitado = estado.puedeGuardar && puedeConfirmar,
                 cargando = estado.guardando,
             )
+        }
+        if (alCancelar != null) {
+            item {
+                BotonCampus(
+                    texto = "Cancelar importación",
+                    onClick = alCancelar,
+                    tipo = TipoBoton.SECUNDARIO,
+                    habilitado = !estado.guardando && !estado.guardado,
+                )
+            }
         }
     }
 }
@@ -207,6 +239,7 @@ private fun TarjetaDeAsignatura(
     alCambiarNombre: (String) -> Unit,
     alCambiarCreditos: (String) -> Unit,
     alCambiarNota: (String) -> Unit,
+    habilitada: Boolean,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -234,6 +267,7 @@ private fun TarjetaDeAsignatura(
                 onValueChange = alCambiarNombre,
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(text = "Asignatura") },
+                enabled = habilitada,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -242,6 +276,9 @@ private fun TarjetaDeAsignatura(
                     onValueChange = alCambiarCreditos,
                     modifier = Modifier.weight(1f),
                     label = { Text(text = "Créditos") },
+                    enabled = habilitada,
+                    isError = !fila.creditosValidos,
+                    supportingText = if (fila.creditosValidos) null else ({ Text("Escribe un número entero.") }),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
@@ -250,6 +287,9 @@ private fun TarjetaDeAsignatura(
                     onValueChange = alCambiarNota,
                     modifier = Modifier.weight(1f),
                     label = { Text(text = "Nota") },
+                    enabled = habilitada,
+                    isError = !fila.notaValida,
+                    supportingText = if (fila.notaValida) null else ({ Text("Escribe un número válido.") }),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 )

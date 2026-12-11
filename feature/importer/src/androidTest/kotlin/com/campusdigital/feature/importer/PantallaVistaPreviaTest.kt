@@ -2,11 +2,13 @@ package com.campusdigital.feature.importer
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.campusdigital.core.designsystem.tema.TemaCampusDigital
@@ -52,7 +54,7 @@ class PantallaVistaPreviaTest {
         )
 
     @Test
-    fun una_advertencia_se_muestra_y_permite_guardar() {
+    fun unaAdvertenciaSeMuestraYPermiteGuardar() {
         var guardado = false
         regla.setContent {
             TemaCampusDigital {
@@ -68,15 +70,15 @@ class PantallaVistaPreviaTest {
 
         regla.onNodeWithText("Revisa estos avisos").assertIsDisplayed()
         regla.onNodeWithText("• Nota de ejemplo fuera de rango.").assertIsDisplayed()
-        regla.onNodeWithText("PROGRAMACIÓN I").assertIsDisplayed()
 
+        regla.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Guardar importación"))
         regla.onNodeWithText("Guardar importación").assertIsEnabled().performClick()
 
         assertTrue(guardado)
     }
 
     @Test
-    fun editar_el_nombre_avisa_con_la_clave_de_la_fila() {
+    fun editarElNombreAvisaConLaClaveDeLaFila() {
         var claveRecibida: String? = null
         var nombreRecibido: String? = null
         regla.setContent {
@@ -94,9 +96,9 @@ class PantallaVistaPreviaTest {
             }
         }
 
-        regla
-            .onNode(hasSetTextAction() and hasText("PROGRAMACIÓN I"))
-            .performTextReplacement("PROGRAMACIÓN II")
+        val campo = hasSetTextAction() and hasText("PROGRAMACIÓN I")
+        regla.onNode(hasScrollToIndexAction()).performScrollToNode(campo)
+        regla.onNode(campo).performTextReplacement("PROGRAMACIÓN II")
 
         assertEquals("PROGRAMACIÓN II", nombreRecibido)
         assertEquals("${periodo.clave}-750001-01", claveRecibida)

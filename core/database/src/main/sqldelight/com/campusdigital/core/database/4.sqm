@@ -1,0 +1,22 @@
+-- Migración 4 → 5: las copias de archivos viven en la misma base cifrada.
+CREATE TABLE archivo_anexo (
+    id TEXT NOT NULL PRIMARY KEY,
+    tarea_id TEXT NOT NULL REFERENCES tarea(id) ON DELETE CASCADE,
+    nombre TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    tamano INTEGER NOT NULL
+);
+
+CREATE INDEX archivo_anexo_tarea ON archivo_anexo(tarea_id);
+
+CREATE TABLE fragmento_de_anexo (
+    archivo_id TEXT NOT NULL REFERENCES archivo_anexo(id) ON DELETE CASCADE,
+    posicion INTEGER NOT NULL,
+    datos BLOB NOT NULL,
+    PRIMARY KEY (archivo_id, posicion)
+);
+
+ALTER TABLE anexo_de_tarea
+ADD COLUMN archivo_id TEXT REFERENCES archivo_anexo(id) ON DELETE CASCADE;
+
+CREATE UNIQUE INDEX anexo_de_tarea_archivo ON anexo_de_tarea(archivo_id);

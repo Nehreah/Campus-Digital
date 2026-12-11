@@ -12,8 +12,8 @@ import com.campusdigital.core.model.academico.ProgramaAcademico
  * impresión ([FiltroDePagina]). El formato real del anexo 15.2 es:
  *
  * ```
- * Estudiante : 202535936 -- CONTRERAS DIAZ JAVIER FELIPE
- * Documento: C.C. 1144192002                         ← se ignora
+ * Estudiante : 202500001 -- PÉREZ GÓMEZ ANA MARÍA
+ * Documento: C.C. 0000000000                         ← se ignora
  * Programa Académico : 2724-00-NOC-TECNOLOGÍA EN DESARROLLO DE
  * SOFTWARE
  * Email Institucional: nombre@correounivalle.edu.co

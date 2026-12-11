@@ -1,5 +1,8 @@
 package com.campusdigital.navegacion
 
+import android.content.ActivityNotFoundException
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -14,17 +17,22 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -33,28 +41,29 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigital.arranque.ArranqueDePerfil
 import com.campusdigital.arranque.CargadorDePerfil
 import com.campusdigital.core.common.resultado.Resultado
-import com.campusdigital.core.common.registro.RegistroSeguro
+import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.FabImportarDatos
 import com.campusdigital.core.designsystem.componentes.rememberEstadoFab
-import com.campusdigital.core.domain.academico.ImportarTabulado
-import com.campusdigital.core.domain.academico.RepositorioAcademico
-import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
 import com.campusdigital.core.model.Perfil
-import com.campusdigital.core.model.RepositorioDePerfil
+import com.campusdigital.core.model.academico.AsignaturaCursada
+import com.campusdigital.core.model.academico.MatriculaSemestre
+import com.campusdigital.core.model.academico.tareas.Tarea
+import com.campusdigital.di.ComponenteApp
 import com.campusdigital.estado.EstadoImportacion
 import com.campusdigital.feature.asuntos.PantallaAsuntos
 import com.campusdigital.feature.campus.PantallaCampus
 import com.campusdigital.feature.carrera.PantallaCarrera
 import com.campusdigital.feature.historia.PantallaHistoria
-import com.campusdigital.feature.importer.PantallaVistaPrevia
 import com.campusdigital.feature.perfil.PantallaPerfil
 import com.campusdigital.feature.perfil.onboarding.PantallaOnboarding
-import com.campusdigital.registro.DestinoDeRegistroLogcat
+import com.campusdigital.feature.tasks.PantallaAsignatura
+import com.campusdigital.feature.tasks.PantallaTarea
+import com.campusdigital.feature.tasks.PantallaTareas
+import com.campusdigital.notificaciones.reprogramarRecordatorio
+import com.campusdigital.notificaciones.solicitarPermisoDeRecordatorios
+import com.campusdigital.platform.pdf.LectorPdf
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-
-/** Mensaje mientras el importador del SIRA no exista (fase 4). */
-private const val MENSAJE_IMPORTADOR_PENDIENTE =
-    "Próximamente podrás importar el tabulado del SIRA."
 
 /**
  * Arranque de la app (fases 3.2 y 1.3).
@@ -64,11 +73,10 @@ private const val MENSAJE_IMPORTADOR_PENDIENTE =
  */
 @Composable
 fun NavegacionPrincipal(
-    repositorioDePerfil: RepositorioDePerfil,
-    importarTabulado: ImportarTabulado,
-    repositorioAcademico: RepositorioAcademico,
+    componente: ComponenteApp,
     modifier: Modifier = Modifier,
 ) {
+    val repositorioDePerfil = componente.repositorioDePerfil
     var arranque by remember(repositorioDePerfil) {
         mutableStateOf<ArranqueDePerfil>(ArranqueDePerfil.Cargando)
     }
@@ -89,9 +97,7 @@ fun NavegacionPrincipal(
         is ArranqueDePerfil.Listo ->
             NavegacionConPerfil(
                 perfil = estado.perfil,
-                repositorioDePerfil = repositorioDePerfil,
-                importarTabulado = importarTabulado,
-                repositorioAcademico = repositorioAcademico,
+                componente = componente,
                 alActualizarPerfil = { actualizado ->
                     arranque = ArranqueDePerfil.Listo(actualizado)
                 },
@@ -102,7 +108,10 @@ fun NavegacionPrincipal(
 
 /** Espera breve mientras se consulta el perfil local. */
 @Composable
-private fun PantallaDeCarga(modifier: Modifier = Modifier) {
+private fun PantallaDeCarga(
+    modifier: Modifier = Modifier,
+    descripcion: String = "Cargando tu perfil",
+) {
     Box(
         modifier =
             modifier
@@ -111,7 +120,7 @@ private fun PantallaDeCarga(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         CircularProgressIndicator(
-            modifier = Modifier.semantics { contentDescription = "Cargando tu perfil" },
+            modifier = Modifier.semantics { contentDescription = descripcion },
         )
     }
 }
@@ -123,42 +132,34 @@ private fun PantallaDeCarga(modifier: Modifier = Modifier) {
 @Composable
 private fun NavegacionConPerfil(
     perfil: Perfil,
-    repositorioDePerfil: RepositorioDePerfil,
-    importarTabulado: ImportarTabulado,
-    repositorioAcademico: RepositorioAcademico,
+    componente: ComponenteApp,
     alActualizarPerfil: (Perfil) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var perfilActual by remember(perfil) { mutableStateOf(perfil) }
     val controlador = rememberNavController()
     val entradaActual by controlador.currentBackStackEntryAsState()
     val rutaActual = entradaActual?.destination?.route
-
-    val estadoImportacion =
-        remember {
-            EstadoImportacion(RegistroSeguro(DestinoDeRegistroLogcat()))
-        }
-    val estadoFab = rememberEstadoFab()
-    val hayImportacion by estadoImportacion.hayImportacion.collectAsState()
+    val importacion: ImportacionPendiente = viewModel()
+    val enVistaPrevia = rutaActual == RutasExtra.VISTA_PREVIA_IMPORTACION
     val mensajes = remember { SnackbarHostState() }
     val ambitoCorrutinas = rememberCoroutineScope()
+    var edificioSeleccionado by rememberSaveable { mutableStateOf<String?>(null) }
+    var recargaTareas by remember { mutableIntStateOf(0) }
+    val abrirEdificio: (String) -> Unit = { edificio ->
+        edificioSeleccionado = edificio
+        controlador.navigate(Destino.CAMPUS.ruta) { launchSingleTop = true }
+    }
+
+    EfectosDeImportacion(importacion, componente, controlador, mensajes)
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(hostState = mensajes) },
         floatingActionButton = {
-            FabImportarDatos(
-                visible = EstadoImportacion.debeMostrarFab(hayImportacion),
-                contraido = estadoFab.contraido,
-                onClick = {
-                    ambitoCorrutinas.launch {
-                        importarYMostrarVistaPrevia()
-                    }
-                },
-            )
+            FabDelTabulado(importacion, componente.lectorPdf, enVistaPrevia)
         },
         bottomBar = {
-            BarraInferior(controlador = controlador, rutaActual = rutaActual)
+            if (!enVistaPrevia) BarraInferior(controlador = controlador, rutaActual = rutaActual)
         },
     ) { relleno ->
         NavHost(
@@ -167,48 +168,437 @@ private fun NavegacionConPerfil(
             modifier = Modifier.padding(relleno),
         ) {
             composable(Destino.PERFIL.ruta) {
-                PantallaPerfil(
-                    repositorio = repositorioDePerfil,
-                    perfilInicial = perfilActual,
-                    alGuardar = { actualizado ->
-                        perfilActual = actualizado
-                        alActualizarPerfil(actualizado)
-                    },
+                RutaDePerfil(componente, perfil, alActualizarPerfil)
+            }
+            composable(Destino.CARRERA.ruta) {
+                RutaDeCarrera(componente, importacion, controlador, abrirEdificio)
+            }
+            composable(Destino.CAMPUS.ruta) { PantallaCampus(edificioSeleccionado) }
+            composable(RutasExtra.TAREAS) {
+                RutaDeTareas(componente, controlador)
+            }
+            composable(RutasExtra.ARCHIVO_TAREAS) {
+                RutaDeArchivo(componente) { controlador.popBackStack() }
+            }
+            composable("${RutasExtra.ASIGNATURA_TAREAS}/{periodo}/{programa}/{codigo}/{grupo}") { entrada ->
+                RutaDeAsignatura(
+                    componente = componente,
+                    controlador = controlador,
+                    claves = clavesDe(entrada),
+                    recarga = recargaTareas,
+                    alIrAlEdificio = abrirEdificio,
                 )
             }
-            composable(Destino.CARRERA.ruta) { PantallaCarrera() }
-            composable(Destino.CAMPUS.ruta) { PantallaCampus() }
+            rutasDeTarea(componente, controlador) {
+                controlador.popBackStack()
+                recargaTareas++
+            }
             composable(Destino.ASUNTOS.ruta) { PantallaAsuntos() }
             composable(Destino.HISTORIA.ruta) { PantallaHistoria() }
             composable(RutasExtra.VISTA_PREVIA_IMPORTACION) {
-                val tablaJson = controlador.getBackStackEntry(RutasExtra.VISTA_PREVIA_IMPORTACION).getString("tabla_json") ?: ""
-                PantallaVistaPrevia(
-                    repositorio = repositorioAcademico,
-                    programa = perfilActual.programaAcademico(),
-                    tabla = TablaDeTabulado.fromJson(tablaJson),
-                    alImportar = { estadoImportacion.registrarImportacion() },
+                RutaDeVistaPrevia(
+                    importacion = importacion,
+                    componente = componente,
+                    controlador = controlador,
+                    ambito = ambitoCorrutinas,
+                    mensajes = mensajes,
+                    alActualizarPerfil = alActualizarPerfil,
+                )
+            }
+        }
+        if (importacion.leyendo) {
+            PantallaDeCarga(Modifier.padding(relleno), "Leyendo el tabulado")
+        }
+    }
+}
+
+@Composable
+private fun RutaDePerfil(
+    componente: ComponenteApp,
+    perfil: Perfil,
+    alActualizarPerfil: (Perfil) -> Unit,
+) {
+    PantallaPerfil(
+        repositorio = componente.repositorioDePerfil,
+        perfilInicial = perfil,
+        alGuardar = alActualizarPerfil,
+    )
+}
+
+@Composable
+private fun RutaDeVistaPrevia(
+    importacion: ImportacionPendiente,
+    componente: ComponenteApp,
+    controlador: NavHostController,
+    ambito: CoroutineScope,
+    mensajes: SnackbarHostState,
+    alActualizarPerfil: (Perfil) -> Unit,
+) {
+    val tabulado = importacion.tabulado
+    if (tabulado == null) {
+        LaunchedEffect(Unit) { controlador.popBackStack() }
+        return
+    }
+    RevisarImportacion(
+        tabulado = tabulado,
+        repositorio = componente.repositorioAcademico,
+        alCancelar = {
+            controlador.popBackStack()
+            importacion.tabulado = null
+        },
+        alImportar = { fusion ->
+            ambito.launch {
+                componente.repositorioDePerfil.obtener()?.let(alActualizarPerfil)
+                importacion.hayImportacion = true
+                controlador.popBackStack()
+                importacion.tabulado = null
+                mensajes.showSnackbar(
+                    if (fusion.tareasArchivadas > 0) {
+                        "Tabulado importado. ${fusion.tareasArchivadas} tarea(s) de asignaturas ausentes pasaron a Archivo."
+                    } else {
+                        "Tabulado importado."
+                    },
+                )
+            }
+        },
+    )
+}
+
+@Composable
+private fun RutaDeCarrera(
+    componente: ComponenteApp,
+    importacion: ImportacionPendiente,
+    controlador: NavHostController,
+    alIrAlEdificio: (String) -> Unit,
+) {
+    PantallaCarrera(
+        cargarHistorial = componente.repositorioAcademico::historial,
+        hayImportacion = importacion.hayImportacion,
+        cargarHorario = componente.lectorDeHorario::leer,
+        repositorioHorarioManual = componente.repositorioDeHorarioManual,
+        alIrAlEdificio = alIrAlEdificio,
+        alAbrirTareas = { controlador.navigate(RutasExtra.TAREAS) { launchSingleTop = true } },
+    )
+}
+
+@Composable
+private fun RutaDeTareas(
+    componente: ComponenteApp,
+    controlador: NavHostController,
+) {
+    PantallaTareas(
+        cargarHistorial = componente.repositorioAcademico::historial,
+        cargarTareas = componente.repositorioDeTareas::porSemestre,
+        cargarHorario = componente.lectorDeHorario::leer,
+        reloj = componente.reloj,
+        alAbrirAsignatura = { matricula, asignatura ->
+            controlador.navigate(
+                RutasExtra.asignaturaTareas(
+                    periodo = matricula.periodo.clave,
+                    programa = matricula.programa.codigo,
+                    codigo = asignatura.codigo,
+                    grupo = asignatura.grupo,
+                ),
+            ) { launchSingleTop = true }
+        },
+        alVolver = { controlador.popBackStack() },
+        alAbrirArchivo = { controlador.navigate(RutasExtra.ARCHIVO_TAREAS) { launchSingleTop = true } },
+    )
+}
+
+/** Claves que identifican una asignatura dentro de la matrícula. */
+private data class ClavesDeAsignatura(
+    val periodo: String,
+    val programa: String,
+    val codigo: String,
+    val grupo: String,
+)
+
+private fun clavesDe(entrada: NavBackStackEntry): ClavesDeAsignatura =
+    ClavesDeAsignatura(
+        periodo = entrada.arguments?.getString("periodo").orEmpty(),
+        programa = entrada.arguments?.getString("programa").orEmpty(),
+        codigo = entrada.arguments?.getString("codigo").orEmpty(),
+        grupo = entrada.arguments?.getString("grupo").orEmpty(),
+    )
+
+private fun ClavesDeAsignatura.rutaDeNuevaTarea(): String = RutasExtra.nuevaTarea(periodo, programa, codigo, grupo)
+
+private fun ClavesDeAsignatura.rutaDeEdicion(id: String): String =
+    RutasExtra.editarTarea(periodo, programa, codigo, grupo, id)
+
+@Composable
+private fun RutaDeAsignatura(
+    componente: ComponenteApp,
+    controlador: NavHostController,
+    claves: ClavesDeAsignatura,
+    recarga: Int,
+    alIrAlEdificio: (String) -> Unit,
+) {
+    var historial by remember(componente) {
+        mutableStateOf<Resultado<List<MatriculaSemestre>>?>(null)
+    }
+    LaunchedEffect(componente, recarga) {
+        historial = componente.repositorioAcademico.historial()
+    }
+
+    when (val estado = historial) {
+        null -> PantallaDeCarga(Modifier, "Abriendo la asignatura")
+        is Resultado.Fallo ->
+            EstadoVacio(
+                titulo = "No se pudo abrir la asignatura",
+                mensaje = estado.error.mensaje,
+                textoAccion = "Volver",
+                onAccion = { controlador.popBackStack() },
+            )
+        is Resultado.Exito -> {
+            val matricula =
+                estado.valor.firstOrNull {
+                    it.periodo.clave == claves.periodo && it.programa.codigo == claves.programa
+                }
+            val asignatura =
+                matricula?.asignaturas?.firstOrNull {
+                    it.codigo == claves.codigo && it.grupo == claves.grupo
+                }
+            if (matricula == null || asignatura == null) {
+                EstadoVacio(
+                    titulo = "Asignatura no encontrada",
+                    mensaje = "La asignatura ya no está en la matrícula de ${claves.periodo}.",
+                    textoAccion = "Volver",
+                    onAccion = { controlador.popBackStack() },
+                )
+            } else {
+                PantallaAsignatura(
+                    matricula = matricula,
+                    asignatura = asignatura,
+                    cargarTareas = componente.repositorioDeTareas::porAsignatura,
+                    cargarHorario = componente.lectorDeHorario::leer,
+                    reloj = componente.reloj,
+                    alIrAlEdificio = alIrAlEdificio,
+                    alCrearTarea = {
+                        controlador.navigate(claves.rutaDeNuevaTarea()) { launchSingleTop = true }
+                    },
+                    alAbrirTarea = { tarea ->
+                        controlador.navigate(claves.rutaDeEdicion(tarea.id)) {
+                            launchSingleTop = true
+                        }
+                    },
+                    alVolver = { controlador.popBackStack() },
                 )
             }
         }
     }
+}
 
-    private fun importarYMostrarVistaPrevia() {
-        ambitoCorrutinas.launch {
-            when (val resultado = importarTabulado()) {
-                is Resultado.Exito -> {
-                    controlador.navigate(RutasExtra.VISTA_PREVIA_IMPORTACION) {
-                        putString("tabla_json", resultado.valor.toJson())
-                    }
+/**
+ * Rutas de alta y edición de tareas (fase 6.11).
+ *
+ * Ambas comparten el mismo cuerpo: cargan la matrícula y la asignatura de la
+ * ruta y, al guardar, avisan al llamador para que la asignatura refresque su
+ * lista antes de volver.
+ */
+private fun NavGraphBuilder.rutasDeTarea(
+    componente: ComponenteApp,
+    controlador: NavHostController,
+    alGuardar: () -> Unit,
+) {
+    composable("${RutasExtra.NUEVA_TAREA}/{periodo}/{programa}/{codigo}/{grupo}") { entrada ->
+        RutaDeTarea(
+            componente = componente,
+            controlador = controlador,
+            claves = clavesDe(entrada),
+            idTarea = null,
+            alGuardar = alGuardar,
+        )
+    }
+    composable("${RutasExtra.EDITAR_TAREA}/{periodo}/{programa}/{codigo}/{grupo}/{id}") { entrada ->
+        RutaDeTarea(
+            componente = componente,
+            controlador = controlador,
+            claves = clavesDe(entrada),
+            idTarea = entrada.arguments?.getString("id").orEmpty(),
+            alGuardar = alGuardar,
+        )
+    }
+}
+
+@Composable
+private fun RutaDeTarea(
+    componente: ComponenteApp,
+    controlador: NavHostController,
+    claves: ClavesDeAsignatura,
+    idTarea: String?,
+    alGuardar: () -> Unit,
+) {
+    var historial by remember(componente) {
+        mutableStateOf<Resultado<List<MatriculaSemestre>>?>(null)
+    }
+    LaunchedEffect(componente) {
+        historial = componente.repositorioAcademico.historial()
+    }
+
+    when (val estado = historial) {
+        null -> PantallaDeCarga(Modifier, "Abriendo la tarea")
+        is Resultado.Fallo ->
+            EstadoVacio(
+                titulo = "No se pudo abrir la tarea",
+                mensaje = estado.error.mensaje,
+                textoAccion = "Volver",
+                onAccion = { controlador.popBackStack() },
+            )
+        is Resultado.Exito -> {
+            val matricula =
+                estado.valor.firstOrNull {
+                    it.periodo.clave == claves.periodo && it.programa.codigo == claves.programa
                 }
-                is Resultado.Fallo -> {
-                    when (resultado.error.codigo) {
-                        "usuario_cancelo" -> mensajes.showSnackbar("Selección cancelada.")
-                        else -> mensajes.showSnackbar("Error al importar: ${resultado.error.mensaje}")
-                    }
+            val asignatura =
+                matricula?.asignaturas?.firstOrNull {
+                    it.codigo == claves.codigo && it.grupo == claves.grupo
                 }
+            if (matricula == null || asignatura == null) {
+                EstadoVacio(
+                    titulo = "Asignatura no encontrada",
+                    mensaje = "La asignatura ya no está en la matrícula de ${claves.periodo}.",
+                    textoAccion = "Volver",
+                    onAccion = { controlador.popBackStack() },
+                )
+            } else {
+                ContenidoDeLaRutaDeTarea(
+                    componente = componente,
+                    controlador = controlador,
+                    matricula = matricula,
+                    asignatura = asignatura,
+                    idTarea = idTarea,
+                    alGuardar = alGuardar,
+                )
             }
         }
     }
+}
+
+@Composable
+private fun ContenidoDeLaRutaDeTarea(
+    componente: ComponenteApp,
+    controlador: NavHostController,
+    matricula: MatriculaSemestre,
+    asignatura: AsignaturaCursada,
+    idTarea: String?,
+    alGuardar: () -> Unit,
+) {
+    val pedirPermiso = solicitarPermisoDeRecordatorios()
+    var tarea by remember(idTarea) { mutableStateOf<Tarea?>(null) }
+    var cargando by remember(idTarea) { mutableStateOf(idTarea != null) }
+    var error by remember(idTarea) { mutableStateOf<String?>(null) }
+    val archivos = recordarAccesoAAnexos(componente)
+    LaunchedEffect(idTarea) {
+        if (idTarea != null) {
+            when (
+                val resultado =
+                    componente.repositorioDeTareas.porAsignatura(
+                        matricula.periodo,
+                        matricula.programa.codigo,
+                        asignatura.codigo,
+                        asignatura.grupo,
+                    )
+            ) {
+                is Resultado.Exito -> {
+                    tarea = resultado.valor.firstOrNull { it.id == idTarea }
+                    if (tarea == null) error = "La tarea ya no está en la asignatura."
+                }
+                is Resultado.Fallo -> error = resultado.error.mensaje
+            }
+            cargando = false
+        }
+    }
+
+    when {
+        cargando -> PantallaDeCarga(Modifier, "Abriendo la tarea")
+        error != null ->
+            EstadoVacio(
+                titulo = "No se pudo abrir la tarea",
+                mensaje = requireNotNull(error),
+                textoAccion = "Volver",
+                onAccion = { controlador.popBackStack() },
+            )
+        else ->
+            PantallaTarea(
+                matricula = matricula,
+                asignatura = asignatura,
+                tareaInicial = tarea,
+                ahora = componente.reloj.ahora(),
+                guardar = { nueva ->
+                    val resultado = componente.repositorioDeTareas.guardar(nueva, matricula.programa.codigo)
+                    if (resultado is Resultado.Exito && componente.reprogramarRecordatorio(nueva.id)) {
+                        pedirPermiso()
+                    }
+                    resultado
+                },
+                archivos = archivos,
+                alVolver = alGuardar,
+            )
+    }
+}
+
+@Composable
+private fun EfectosDeImportacion(
+    importacion: ImportacionPendiente,
+    componente: ComponenteApp,
+    controlador: NavHostController,
+    mensajes: SnackbarHostState,
+) {
+    LaunchedEffect(componente) {
+        importacion.hayImportacion = componente.repositorioAcademico.hayImportacion()
+    }
+    LaunchedEffect(importacion.tabulado) {
+        val ruta = controlador.currentDestination?.route
+        if (importacion.tabulado != null && ruta != RutasExtra.VISTA_PREVIA_IMPORTACION) {
+            controlador.navigate(RutasExtra.VISTA_PREVIA_IMPORTACION)
+        }
+    }
+    MostrarErrorDeImportacion(importacion, mensajes)
+}
+
+@Composable
+private fun MostrarErrorDeImportacion(
+    importacion: ImportacionPendiente,
+    mensajes: SnackbarHostState,
+) {
+    LaunchedEffect(importacion.error) {
+        importacion.error?.let {
+            mensajes.showSnackbar(it)
+            importacion.error = null
+        }
+    }
+}
+
+@Composable
+private fun FabDelTabulado(
+    importacion: ImportacionPendiente,
+    lector: LectorPdf,
+    enVistaPrevia: Boolean,
+) {
+    val estadoFab = rememberEstadoFab()
+    val contenido = LocalContext.current.applicationContext.contentResolver
+    val selector =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            importacion.seleccionando = false
+            if (uri != null) importacion.leer(contenido, uri, lector)
+        }
+    val faltaImportar = importacion.hayImportacion?.let(EstadoImportacion::debeMostrarFab) == true
+    FabImportarDatos(
+        visible = !enVistaPrevia && !importacion.leyendo && faltaImportar,
+        contraido = estadoFab.contraido,
+        onClick = alPulsar@{
+            if (importacion.seleccionando || importacion.leyendo) return@alPulsar
+            importacion.seleccionando = true
+            try {
+                selector.launch(arrayOf("application/pdf"))
+            } catch (_: ActivityNotFoundException) {
+                importacion.seleccionando = false
+                importacion.error = "No hay un selector de documentos disponible."
+            }
+        },
+    )
 }
 
 /** Barra inferior de cinco destinos; conserva el estado de cada pestaña. */

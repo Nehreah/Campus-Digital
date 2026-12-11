@@ -41,6 +41,7 @@ object AnalizadorDeTabla {
     private val GRUPO = Regex("""^\d{1,2}$""")
     private val NOTA = Regex("""^[0-5](?:[.,]\d{1,2})?$""")
     private val FECHA = Regex("""^\d{4}-\d{2}-\d{2}$""")
+    private val ROTULO_PERIODO = Regex("""\bPERIODO\s*:""", RegexOption.IGNORE_CASE)
 
     private val MARCAS_ESTRUCTURALES =
         listOf(
@@ -89,7 +90,7 @@ object AnalizadorDeTabla {
                 return@forEachIndexed
             }
 
-            if (linea.texto.contains("PERIODO:", ignoreCase = false)) {
+            if (ROTULO_PERIODO.containsMatchIn(linea.texto)) {
                 when (val resultado = AnalizadorDePeriodo.analizar(linea.texto)) {
                     is Resultado.Exito -> marcadores += MarcadorDePeriodo(linea.pagina, linea.y, resultado.valor)
                     is Resultado.Fallo ->
@@ -408,8 +409,7 @@ object AnalizadorDeTabla {
 
     private fun esEstructural(texto: String): Boolean {
         val minusculas = texto.lowercase()
-        return MARCAS_ESTRUCTURALES.any { minusculas.contains(it) } ||
-            texto.contains("PERIODO:", ignoreCase = false)
+        return MARCAS_ESTRUCTURALES.any { minusculas.contains(it) } || ROTULO_PERIODO.containsMatchIn(texto)
     }
 
     private fun fallo(

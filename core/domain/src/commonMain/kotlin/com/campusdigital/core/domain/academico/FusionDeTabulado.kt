@@ -1,7 +1,6 @@
 package com.campusdigital.core.domain.academico
 
 import com.campusdigital.core.model.academico.AsignaturaCursada
-import kotlinx.serialization.Serializable
 
 /**
  * Resultado de fusionar lo que ya había con lo que acaba de traer el PDF
@@ -13,13 +12,13 @@ import kotlinx.serialization.Serializable
  * que ya no aparecen en el PDF se mantienen: nunca se pierde una corrección del
  * estudiante.
  */
-@Serializable
 data class ResultadoDeFusion(
     val asignaturas: List<AsignaturaCursada>,
     val nuevas: Int = 0,
     val actualizadas: Int = 0,
     val editadasConservadas: Int = 0,
     val sinCambios: Int = 0,
+    val tareasArchivadas: Int = 0,
 ) {
     val total: Int
         get() = asignaturas.size
@@ -31,6 +30,7 @@ data class ResultadoDeFusion(
             actualizadas = actualizadas + otro.actualizadas,
             editadasConservadas = editadasConservadas + otro.editadasConservadas,
             sinCambios = sinCambios + otro.sinCambios,
+            tareasArchivadas = tareasArchivadas + otro.tareasArchivadas,
         )
 }
 
@@ -40,7 +40,8 @@ data class ResultadoDeFusion(
  * Reglas:
  *
  * - Una clave que no existía se inserta tal cual (sin duplicar).
- * - Una fila editada a mano se conserva aunque el PDF traiga otro valor.
+ * - Una fila editada a mano se conserva frente al PDF; una nueva corrección
+ *   confirmada en la vista previa sí puede reemplazarla.
  * - Una fila sin editar se reemplaza por la del PDF; si el contenido es igual
  *   se cuenta como «sin cambios» y no se reescribe.
  * - Las filas existentes que no aparecen en la nueva importación se mantienen.
@@ -63,16 +64,15 @@ object FusionDeTabulado {
         importadas.forEach { importada ->
             val clave = ClaveDeAsignatura.de(importada)
             val existente = porClave[clave]
-            val limpia = importada.copy(editadoManual = false)
             when {
                 existente == null -> {
-                    porClave[clave] = limpia
+                    porClave[clave] = importada
                     nuevas++
                 }
-                existente.editadoManual -> editadasConservadas++
-                existente == limpia -> sinCambios++
+                existente.editadoManual && !importada.editadoManual -> editadasConservadas++
+                existente == importada -> sinCambios++
                 else -> {
-                    porClave[clave] = limpia
+                    porClave[clave] = importada
                     actualizadas++
                 }
             }

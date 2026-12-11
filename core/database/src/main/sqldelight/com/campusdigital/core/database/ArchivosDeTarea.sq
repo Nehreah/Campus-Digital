@@ -1,0 +1,34 @@
+CREATE TABLE archivo_anexo (
+    id TEXT NOT NULL PRIMARY KEY,
+    tarea_id TEXT NOT NULL REFERENCES tarea(id) ON DELETE CASCADE,
+    nombre TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    tamano INTEGER NOT NULL
+);
+
+CREATE INDEX archivo_anexo_tarea ON archivo_anexo(tarea_id);
+
+CREATE TABLE fragmento_de_anexo (
+    archivo_id TEXT NOT NULL REFERENCES archivo_anexo(id) ON DELETE CASCADE,
+    posicion INTEGER NOT NULL,
+    datos BLOB NOT NULL,
+    PRIMARY KEY (archivo_id, posicion)
+);
+
+buscar:
+SELECT * FROM archivo_anexo WHERE id = ?;
+
+totalBytes:
+SELECT COALESCE(SUM(tamano), 0) FROM archivo_anexo;
+
+insertar:
+INSERT INTO archivo_anexo (id, tarea_id, nombre, mime, tamano) VALUES (?, ?, ?, ?, ?);
+
+insertarFragmento:
+INSERT INTO fragmento_de_anexo (archivo_id, posicion, datos) VALUES (?, ?, ?);
+
+leerFragmento:
+SELECT datos FROM fragmento_de_anexo WHERE archivo_id = ? AND posicion = ?;
+
+borrar:
+DELETE FROM archivo_anexo WHERE id = ? AND tarea_id = ?;

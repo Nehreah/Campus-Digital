@@ -9,10 +9,405 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - Cada entrada corresponde a una microfase del plan (sección 9).
 - «Verificado» significa que el comando indicado se ejecutó en este equipo y
   terminó sin errores. No se marca como verificado nada que solo se haya escrito.
-- Las pruebas instrumentadas (`androidTest`) se compilan, pero todavía no se
-  ejecutan: este equipo no tiene emulador ni dispositivo conectado.
+- Cada entrada distingue entre compilar las pruebas instrumentadas
+  (`androidTest`) y ejecutarlas en un emulador o dispositivo.
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
+
+## 6.14 — Archivo de tareas y cambio de semestre
+
+- «Tareas» usa el semestre del calendario académico. En enero y julio sigue
+  mostrando el semestre anterior; si falta la matrícula vigente, ofrece
+  consultar el Archivo en vez de contar tareas de otro periodo.
+- «Archivo de tareas» reúne en solo lectura las tareas de semestres anteriores,
+  las archivadas y las de asignaturas canceladas o ausentes. Al confirmar el
+  archivo de una tarea de un semestre anterior, se eliminan solo los PDF
+  revisados. Antes de confirmar se pueden abrir o guardar copias mediante el
+  selector del sistema. Se conservan texto, compañeros, enlaces e imágenes.
+- La migración 6→7 guarda la presencia de cada asignatura para Tareas sin
+  eliminar las filas del historial académico. Reimportar un periodo archiva
+  las tareas de las asignaturas ausentes del nuevo tabulado, avisa cuántas
+  pasaron a Archivo y conserva sus archivos. Las canceladas se pueden
+  archivar a mano.
+- Los recordatorios se limitan al semestre vigente. Los datos conservados
+  siguen en la base cifrada; la exportación del respaldo corresponde a 16.1.
+- **Verificación en curso.**
+
+## 6.13 — Recordatorios de tareas
+
+- El editor permite elegir ninguno, 3 horas antes, 1 día antes (por defecto)
+  o una fecha y hora propias. Las fechas se interpretan en `America/Bogota`.
+  En un aviso personalizado, el guardado exige una fecha válida anterior a la
+  entrega. La migración 5→6 añade `fecha_recordatorio` a la base cifrada.
+- `:platform:notifications` programa una alarma inexacta de Android por
+  tarea. Guardar una nueva fecha sustituye la alarma; entregar la tarea o
+  elegir «Ninguno» la cancela. Tras reiniciar o actualizar la aplicación se
+  reconstruyen los avisos futuros; al dispararse, se consulta de nuevo la
+  tarea para descartar avisos obsoletos.
+- En Android 13 o posterior, el primer guardado que programa un aviso solicita
+  permiso de notificaciones. El aviso usa texto genérico y no incluye título
+  ni descripción de la tarea.
+- **Verificado:** migración 5→6 con SQLDelight; 130 pruebas de dominio,
+  24 de base de datos, 3 de notificaciones y 3 de arquitectura; ktlint y
+  detekt en los módulos modificados. Se generaron los APK de depuración y
+  de pruebas; el APK `foss` de publicación pesa 14,98 MB (límite: 25 MB).
+- Queda pendiente comprobar el aviso con la app cerrada y tras reiniciar
+  un dispositivo Android. Las alarmas son inexactas: Android puede demorar
+  el aviso, especialmente en reposo.
+
+```mermaid
+flowchart LR
+    Editor[Editor de tarea] -->|Guardar| Base[(Base cifrada)]
+    Base -->|Guardar o reiniciar| Alarma[AlarmManager]
+    Alarma --> Receptor[Receptor de recordatorios]
+    Receptor -->|Consultar estado y fecha vigentes| Base
+    Receptor -->|Si aún corresponde| Aviso[Notificación]
+```
+
+## 6.12 — Anexos en pantalla
+
+- `:feature:tasks` gana `SeccionDeAnexos`. El editor de una tarea lista los
+  enlaces y las copias con nombre y tamaño; «Agregar enlace» pide una URL
+  `https` y un título opcional, y «Adjuntar archivo» abre el selector SAF
+  (`OpenDocument`) sin permisos de almacenamiento.
+- Los archivos elegidos quedan pendientes en la pantalla y se copian cifrados al
+  guardar la tarea. Así también funciona al crear una tarea nueva: el
+  identificador se genera una vez y sobrevive a giros y recreaciones. Si una
+  copia falla, el editor avisa que la tarea se guardó y permite reintentar sin
+  duplicar las copias ya guardadas. Los límites de 10 MB por archivo y 100 MB
+  en total siguen en `AlmacenDeAnexosSql`.
+- «Abrir» entrega la copia al visor externo mediante `ProveedorDeAnexos` y un
+  permiso de lectura temporal. Un enlace muestra su dominio en un diálogo de
+  confirmación antes de salir al navegador.
+- «Quitar» pide confirmación; en un archivo elimina la copia cifrada y sus
+  fragmentos en la misma transacción. Los anexos de una tarea se conservan al
+  guardar los demás campos, y la fila de la asignatura marca «Con N compañeros»
+  y un clip cuando la tarea tiene anexos.
+- **Verificado:** ktlint y detekt de tareas, base de datos y app; 130 pruebas
+  de dominio, 23 de base de datos (incluido el reintento de una copia) y 3 de
+  arquitectura; APK de depuración y APK de pruebas instrumentadas compilados.
+  El APK `foss` de publicación quedó en 14,98 MB (límite: 25 MB).
+  Gradle resolvió el grafo offline sin regenerar los lockfiles. Las pruebas de
+  interfaz quedan pendientes: el AVD de CampusDigital no completó el arranque,
+  ni siquiera con datos temporales.
+
+```mermaid
+flowchart LR
+    Tarea[PantallaTarea] -->|SAF| Pendiente[Archivo pendiente]
+    Pendiente -->|Guardar| Copia[(Copia cifrada)]
+    Tarea -->|Enlace| Dominio[Diálogo con dominio]
+    Tarea -->|Abrir PDF| Visor[Visor externo]
+```
+
+## 6.11 — Detalle y edición de tareas
+
+- `:feature:tasks` gana `PantallaTarea`, que crea una tarea nueva o edita una
+  existente con título (120 caracteres), descripción (4 000), fecha y hora de
+  entrega, tipo, prioridad, modalidad, estado, compañeros, peso y nota. El peso
+  y la nota quedan como informativos: no alteran el promedio del SIRA.
+- La fecha llega con el día actual y las 23:59 (America/Bogota); el recordatorio
+  por defecto es un día antes. «Iniciar», «Marcar entregada» y «Reabrir»
+  reutilizan `TransicionesDeTarea`, y el guardado usa `ValidadorDeTarea` y la
+  transacción de `RepositorioDeTareasSql`.
+- Nuevo módulo `:platform:contacts`. `rememberSelectorDeContacto` abre el
+  selector del sistema (`PickContact`) sin pedir `READ_CONTACTS` y lee nombre,
+  teléfono y correo con el permiso temporal del URI elegido. Un fallo de lectura
+  solo muestra un aviso; cancelar no cambia nada.
+- Las rutas `nuevaTarea` y `editarTarea` llevan periodo, programa, código, grupo
+  e identificador, así que el editor sobrevive a giros y recreaciones. Al volver
+  se recarga la asignatura para reflejar el alta o el cambio.
+- Al editar se conservan los anexos y el recordatorio existentes; una tarea
+  archivada sigue siendo de solo lectura.
+- **Verificado:** 130 pruebas de dominio, 23 de base de datos, 3 de arquitectura;
+  ktlint y detekt de modelo, dominio, tareas, contactos y app; APK de depuración
+  (14,96 MB de un máximo de 25 MB) y `androidTest` compilados. Tres pruebas
+  instrumentadas nuevas (valores por defecto, edición y entregar/reabrir) no se
+  ejecutaron por falta de dispositivo.
+
+```mermaid
+flowchart LR
+    Asignatura[PantallaAsignatura] -->|Nueva tarea| Editor[PantallaTarea]
+    Asignatura -->|Tarea existente| Editor
+    Editor -->|Guardar| Repo[RepositorioDeTareasSql]
+    Editor -->|Compañero| Contactos[Selector del sistema]
+```
+
+## 6.10 — Pantalla de asignatura
+
+- `:feature:tasks` gana `PantallaAsignatura`. Cada tarjeta de la lista del
+  semestre abre la asignatura con periodo, programa, créditos, estado y nota.
+- El horario se cruza con la matrícula mediante `EmparejadorDeHorario` y muestra
+  la próxima clase, cada bloque con día, horas y espacio, y el atajo «Ir al
+  edificio» cuando la fuente trae edificio. Una asignatura ausente del JSON y
+  otra sin horario fijo tienen mensajes propios.
+- Las prácticas de ocho horas o más se etiquetan como «Práctica de día
+  completo»; los bloques sin edificio ni aula, como «Sin espacio (por
+  asignar)».
+- Las tareas se consultan por asignatura (`porAsignatura`) y se agrupan en
+  activas y entregadas. Las vencidas se marcan en rojo; una asignatura cancelada
+  queda en solo lectura.
+- La ruta lleva periodo, programa, código y grupo, así que la pantalla se
+  recupera al girar o recrear la actividad. `Reloj` vuelve a fijar «ahora».
+- **Verificado:** 130 pruebas de dominio, 23 de base de datos, 3 de arquitectura;
+  ktlint y detekt de modelo, dominio, tareas, carrera y app; APK de depuración y
+  `androidTest` compilados. Tres pruebas instrumentadas nuevas (horario y tareas
+  agrupadas, asignatura sin horario y práctica de día completo) no se ejecutaron
+  por falta de dispositivo.
+
+```mermaid
+flowchart LR
+    Semestre[PantallaTareas] --> Asignatura[PantallaAsignatura]
+    Asignatura --> Info[Información]
+    Asignatura --> Horario[Bloques · Ir al edificio]
+    Asignatura --> Tareas[Activas / entregadas]
+```
+
+## 6.9 — Pantalla de tareas del semestre
+
+- Nuevo módulo `:feature:tasks` con `PantallaTareas`. Carga el historial, abre
+  el último periodo y muestra periodo, semestre, programa y dos indicadores:
+  materias matriculadas (solo `CURSADA`, nunca canceladas) y tareas activas.
+  Las vencidas sin entregar se avisan aparte.
+- La lista es perezosa y tiene una tarjeta por asignatura con su próxima clase
+  (día, hora y espacio) y su próximo vencimiento. `ProximaClase` calcula el
+  bloque en el dominio: una clase de hoy ya pasada salta a la semana siguiente.
+- `Reloj` y `MomentoLocal` separan el reloj del sistema de las reglas. La app
+  usa America/Bogota; las pruebas, un instante fijo.
+- El botón «Tareas» del encabezado de Carrera abre la ruta nueva y la flecha
+  vuelve al historial. Sin matrícula, sin materias activas o con error de carga
+  hay un estado vacío con reintento.
+- **Verificado:** 130 pruebas de dominio (5 nuevas de `ProximaClase`), 23 de
+  base de datos, 3 de arquitectura; ktlint y detekt de modelo, dominio, tareas,
+  carrera y app; APK de depuración y `androidTest` compilados. Las pruebas
+  instrumentadas de la pantalla (15 asignaturas y estado vacío) no se
+  ejecutaron en Android por falta de dispositivo.
+
+```mermaid
+flowchart LR
+    Carrera[Carrera · botón Tareas] --> Pantalla[PantallaTareas]
+    Pantalla --> Historial[historial]
+    Pantalla --> Tareas[porSemestre]
+    Pantalla --> Horario[EmparejadorDeHorario]
+    Horario --> Proxima[ProximaClase]
+```
+
+## 6.8 — Anexos cifrados y enlaces
+
+- La migración 4 → 5 incorpora `archivo_anexo` y `fragmento_de_anexo`. La copia
+  vive en la misma base SQLCipher que la tarea, en bloques de 256 KB; los
+  metadatos del anexo la referencian con `archivo_id`. La clave sigue viniendo
+  de `:core:security` y nunca se escribe en claro. Borrar la tarea elimina sus
+  fragmentos, sus metadatos y la referencia en cascada.
+- El selector usa SAF (`ACTION_OPEN_DOCUMENT`) sin pedir permisos de
+  almacenamiento. La lectura corta en 10 MB aunque el proveedor declare otro
+  tamaño y detecta PDF o imagen por la firma de los bytes, no por el MIME.
+- La cuota de 100 MB se comprueba dentro de la transacción; borrar una copia
+  libera espacio. Los enlaces pasan por `ValidadorDeUrl`: solo `https` con
+  dominio con punto, y la interfaz recibe el dominio antes de abrirlos.
+- `ProveedorDeAnexos` sirve la copia como `content://…/<id>` con
+  `FLAG_GRANT_READ_URI_PERMISSION`. El descriptor lee por tramos desde
+  SQLCipher, sin crear un archivo temporal en claro.
+- **Verificado:** 23 pruebas de base de datos (2 nuevas), 125 de dominio, 3 de
+  arquitectura; ktlint y detekt de modelo, dominio, base de datos, archivos y
+  app; verificación de la migración; APK de depuración y `androidTest`
+  compilados. Las pruebas instrumentadas de SQLCipher se compilan, pero no se
+  ejecutaron en Android por falta de dispositivo.
+
+```mermaid
+flowchart LR
+    SAF[Selector SAF] --> Lector[leerAnexoSaf]
+    Lector --> Copia[AlmacenDeAnexosSql]
+    Copia --> Base[(SQLCipher)]
+    Base --> Proveedor[ProveedorDeAnexos]
+    Proveedor --> Visor[Visor externo]
+```
+
+## 6.7 — Persistencia cifrada de tareas
+
+- La migración 3 → 4 añade las tablas de tareas, compañeros y metadatos de
+  anexos a la base SQLCipher existente. La clave de cada tarea apunta a la
+  asignatura exacta de la matrícula, incluido el programa.
+- `RepositorioDeTareasSql` consulta por semestre o por asignatura y guarda
+  cada tarea con sus listas en una transacción. Borrar una tarea elimina sus
+  registros dependientes en cascada; archivarla conserva sus datos en solo lectura.
+- Reimportar el tabulado conserva las tareas. Si se cancela una asignatura,
+  sus tareas se pueden consultar y archivar. La copia y el borrado de los
+  archivos adjuntos en almacenamiento privado corresponden a 6.8 y 6.14.
+- **Verificado:** 21 pruebas de base de datos (4 nuevas), 3 de arquitectura,
+  ktlint y detekt de modelo y base de datos, y verificación del esquema con
+  `:core:database:verifyDebugCampusDigitalBaseMigration`. Compilan los APK
+  foss y play de depuración y las pruebas instrumentadas de la base, que no
+  se ejecutaron en Android.
+
+```mermaid
+classDiagram
+    RepositorioDeTareasSql ..|> RepositorioDeTareas
+    RepositorioDeTareasSql --> CampusDigitalBase
+    CampusDigitalBase --> TareasQueries
+    AsignaturaCursada "1" <-- "*" Tarea
+    Tarea "1" *-- "*" Companero
+    Tarea "1" *-- "*" Anexo
+```
+
+## 6.6 — Dominio de tareas
+
+- Nuevo paquete `:core:model/academico/tareas` con `Tarea`, `Compañero` y
+  `Anexo`, más los enums de estado (pendiente, en curso, entregada), prioridad,
+  tipo, modalidad, recordatorio y clase de anexo.
+- La tarea cuelga de la matrícula por **periodo + código + grupo**, no del
+  nombre. Las fechas son ISO-8601 locales (`AAAA-MM-DDTHH:MM`); la hora por
+  defecto es 23:59 y `FechaHoraIso` rechaza fechas imposibles como el 30 de
+  febrero.
+- `TareasDelSemestre` separa activas, vencidas, entregadas, archivadas, de
+  asignatura cancelada y sin asignatura. Las activas se ordenan por fecha y el
+  «próximo vencimiento» ignora entregadas, canceladas y archivadas. Una vencida
+  sin entregar sigue contando como activa.
+- `TransicionesDeTarea` permite iniciar, marcar entregada (guardando la fecha
+  real) y reabrir (borrando esa fecha). Una tarea archivada queda en solo
+  lectura.
+- `ValidadorDeTarea` aplica los límites del plan: título de 120 caracteres,
+  descripción de 4 000, hasta 10 compañeros, peso 0–100, nota 0,0–5,0, anexos
+  de 10 MB (100 MB en total) y enlaces solo `https`. Reutiliza los validadores
+  de teléfono, correo y URL del perfil.
+- **Verificado:** 125 pruebas de dominio en verde (24 nuevas) y ktlint/detekt
+  de `:core:model` y `:core:domain`. Las pantallas de Tareas todavía no existen;
+  llegan en las fases 6.9 a 6.12.
+
+## 6.5 — Casos especiales y «Ir al edificio»
+
+- El dominio reconoce las prácticas de día completo (tipo `PRACTICA` y ocho
+  horas o más) y los bloques sin edificio ni aula. La pantalla los distingue
+  con «Práctica de día completo · …» y «Sin espacio (por asignar)» en lugar de
+  mezclarlos con una clase normal.
+- «Sin horario fijo» y «Sin horario en la fuente» pasan a tarjetas propias, cada
+  una con la acción «Agregar bloque manual».
+- El horario manual de respaldo se guarda cifrado en el DataStore de
+  preferencias mediante `RepositorioDeHorarioManual` y
+  `AlmacenDeHorarioManualDataStore` (AEAD, una entrada por bloque). Se suma al
+  paquete del periodo sin reemplazarlo, se marca «Manual» y se puede quitar.
+- «Ir al edificio» navega a **Campus** con el código elegido. La ficha y el mapa
+  llegarán en las fases 11 a 13; hasta entonces la pantalla confirma el edificio.
+- **Verificado:** 101 pruebas de dominio (2 nuevas) y 17 de seguridad (4 nuevas)
+  en verde, junto con ktlint y detekt de los módulos tocados. Compilan los APK de
+  depuración —con el paquete `II-2026`— y la prueba de interfaz del horario. La
+  prueba de interfaz no se ejecutó por falta de emulador.
+
+## 6.4 — Pantalla de horario
+
+- Nuevo módulo `:feature:horario`. Reemplaza el marcador «Ver horario» del
+  pensum por un módulo desplegable con el horario real del periodo.
+- `LectorDePaqueteHorario` (dominio) lee la tabla normalizada y el manifiesto
+  del build; `LectorDeHorarioAssets` los abre desde `assets/horarios/<periodo>/`
+  sin red. Si el periodo no tiene paquete, la pantalla mantiene el aviso y el
+  enlace al SIRA.
+- Columnas por día con desplazamiento horizontal, una cápsula por bloque en
+  orden de hora de inicio, color estable por asignatura y resalto de choques
+  con el color de error del tema. Debajo se listan «Sin horario fijo» y «Sin
+  horario en la fuente».
+- **Verificado:** pruebas del lector de paquetes (99 pruebas de dominio en
+  total), ktlint y detekt de dominio, carrera y horario; compilan los APK de
+  depuración y la prueba de interfaz del horario. Los APK incluyen el paquete
+  `II-2026`. La prueba de interfaz no se ejecutó por falta de emulador.
+
+## 6.3 — Emparejamiento del horario y choques
+
+- El dominio cruza las asignaturas no canceladas de la matrícula con los
+  bloques del mismo periodo por la unión código + grupo. La coincidencia
+  exacta gana; si el JSON trae sufijo M o C y la matrícula no, se compara la
+  base numérica, pero una base con dos sufijos distintos no se une.
+- Las asignaturas se separan en tres grupos: con horario, solo con filas
+  «sin horario fijo» y ausentes de la fuente (el JSON puede estar incompleto).
+- Los choques se detectan por cruce real de horas en el mismo día; dos
+  bloques que solo comparten el borde (7–9 y 9–11) no chocan. Las sesiones de
+  una misma asignatura y grupo no cuentan como choque.
+- Un horario vacío devuelve `horario_vacio` y uno de otro periodo devuelve
+  `horario_otro_periodo` sin intentar emparejar.
+- **Verificado:** 10 pruebas nuevas de dominio (96 en total) en verde, junto
+  con ktlint y detekt del módulo.
+
+## 6.2 — Generación del paquete de horarios
+
+- `:app:generarHorario` reutiliza el parser del SIRA, valida los códigos y
+  grupos, y rechaza claves de bloque repetidas (código, grupo, día e inicio).
+- El paquete contiene una tabla ordenada y un manifiesto con el periodo
+  completo, la versión del esquema, los recuentos y el SHA-256 de la tabla.
+  Los APK foss y play toman el paquete generado como respaldo local.
+- La exportación original de horarios queda en `tools/schedule-build/datos`
+  como entrada reproducible del build.
+- **Verificado:** los APK de depuración contienen los mismos bytes de la
+  tabla y el manifiesto generados. El hash coincide y el informe registra
+  98 filas, 41 asignaturas, 70 grupos y 7 edificios. Las pruebas de la
+  herramienta verifican el resultado reproducible y el rechazo de claves
+  inválidas y repetidas.
+
+## 6.1 — Parser del JSON de horarios del SIRA
+
+- El dominio lee el JSON plano del SIRA sin perder el cero inicial de los
+  grupos. Normaliza los textos a NFC, admite claves sin tilde y reutiliza el
+  analizador del periodo del tabulado.
+- Cada fila se convierte en un bloque de aula, de práctica (8 horas o más)
+  o sin horario fijo. El parser separa edificio y aula por el primer guion
+  e indica el número de fila si encuentra un campo inválido u otro periodo.
+- **Verificado con `Horarios_SIRA.json`:** 98 bloques, 45 de práctica y 3
+  sin horario fijo, con 41 asignaturas, 70 pares código–grupo y 7 edificios.
+  Pasaron también las pruebas JVM del dominio, detekt y ktlint de dominio
+  y modelo y la compilación de ambos APK de depuración.
+
+## 5.4 — Pantalla y gráfica de métricas
+
+- Carrera incorpora la pestaña **Métricas** con promedio acumulado ponderado,
+  créditos matriculados, aprobados y cancelados, estímulos, mejor y peor
+  semestre.
+- La gráfica muestra una barra por periodo en una escala común de 0 a 5,
+  con el promedio en texto. Un semestre sin notas figura «Sin calificar» y
+  queda fuera de las comparaciones; una nota real de cero sí cuenta.
+- **Verificado:** compilación del APK foss de depuración, detekt y ktlint de
+  dominio y Carrera, y `:core:domain:jvmTest`, incluyendo la diferencia
+  entre un periodo sin notas y uno con cero.
+
+## 5.3 — Carrusel del historial en Pensum
+
+- Carrera abre el historial en el último periodo importado. Se puede cambiar
+  de periodo deslizando o con los botones anterior y siguiente.
+- Cada periodo muestra el programa, las asignaturas matriculadas, los
+  créditos y el promedio recalculados, y el puesto del estímulo si existe.
+  Las tarjetas distinguen cancelaciones y notas pendientes.
+- La lectura de SQLDelight reúne los periodos y sus asignaturas en una
+  transacción, sin mezclar programas ni cambiar el esquema. Horario muestra
+  el enlace al SIRA con una confirmación que indica el dominio de destino.
+- **Verificado:** compilación del APK foss de depuración, detekt y ktlint de
+  los módulos modificados y pruebas de base de datos. La prueba nueva comprueba
+  el orden de los periodos y la separación de programas.
+
+## 5.2 — Promedios y créditos del historial
+
+- El dominio calcula créditos matriculados, aprobados y cancelados, y el
+  promedio ponderado por créditos para un semestre o todo el historial.
+- Las cancelaciones, las notas pendientes y las asignaturas sin créditos no
+  pesan en el promedio. Si no hay notas válidas con peso, no hay promedio.
+  El resultado se trunca a dos decimales y el umbral de aprobación es
+  configurable (3,0 por defecto).
+- El importador usa el mismo cálculo para contrastar los resúmenes del SIRA.
+- **Verificado:** `:core:domain:ktlintCheck`, `:core:domain:detekt` y
+  `:core:domain:jvmTest`. El tabulado anonimizado reproduce 4,82 y 3,86
+  por semestre, 4,41 acumulado y 35 créditos aprobados.
+
+## 5.1 — Cálculo del semestre actual
+
+**Fecha:** 10 de diciembre de 2026
+
+- `SemestreActual` (en `:core:domain`) separa los dos conceptos de la sección
+  8.4: `conInformacion` cuenta los periodos distintos del historial y
+  `calcular` ubica una fecha del calendario desde el primer periodo, aunque
+  falten semestres en los datos.
+- La primera mitad va de febrero a junio y la segunda de agosto a diciembre.
+  Durante los recesos se conserva el semestre anterior: enero sigue siendo la
+  segunda mitad del año pasado y julio la primera mitad del año en curso. La
+  fecha se expresa con `MesAcademico`, sin leer el reloj desde el dominio.
+- **Verificado:** `:core:domain:jvmTest` en verde con los ejemplos del plan
+  (I-2025 → diciembre de 2026 da 4; II-2025 → diciembre de 2026 da 3) y una
+  prueba de propiedad sobre meses aleatorios que exige que el semestre no
+  retroceda ni salte más de uno.
 
 ## Corrección — Proveedor de clave de la base (2.3)
 
@@ -32,6 +427,28 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
   entre instancias y `olvidarClave()` produce otra distinta.
 - **Verificado:** `./gradlew check` y `./gradlew clean :app:assembleDebug` en
   verde. La prueba del Keystore solo se compila: falta emulador o dispositivo.
+
+## 4.9 — Importación del SIRA y guardado transaccional
+
+**Fecha:** 10 de diciembre de 2026
+
+- **Importar datos** abre el selector de Android (SAF). El archivo se lee con
+  permiso temporal y el flujo cierra el archivo al terminar. La vista previa
+  conserva el resultado analizado en memoria hasta confirmar o cancelar.
+- Se confirma el nombre del perfil sin inferir el orden de los apellidos.
+  Si no se pudo leer el programa, se puede completar en la vista previa.
+  Las diferencias entre las filas y el resumen impreso generan avisos.
+- Perfil, programa, matrículas y asignaturas se guardan en una sola
+  transacción cifrada. Las correcciones confirmadas conservan su marca de
+  edición y el FAB consulta el estado de importación al volver a abrir la app.
+- **Verificado:** el golden anonimizado reproduce los 3 periodos, 27 filas y
+  10 cancelaciones del plan; se probaron 200 variantes de texto corrupto. La
+  prueba de transacción fuerza un fallo al guardar la segunda asignatura y
+  comprueba que se revierten el perfil y el historial.
+- Se generaron los APK de depuración y los APK de pruebas instrumentadas del
+  lector PDF y del importador. El APK foss de publicación quedó en 14,62 MB
+  de un máximo de 25 MB. La prueba completa de importación en un dispositivo
+  sigue pendiente.
 
 ## 4.8 — Vista previa editable
 
@@ -61,9 +478,8 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - `ClaveDeAsignatura` fija la identidad periodo + código + grupo. La
   `FusionDeTabulado` inserta lo nuevo, actualiza lo que cambió y cuenta lo que
   quedó igual; reimportar dos veces el mismo PDF produce la misma lista.
-- `AsignaturaCursada` incorpora `editadoManual`. Las filas corregidas en la
-  vista previa nunca se sobrescriben con la reimportación; las filas que ya no
-  aparecen en el PDF también se conservan.
+- `AsignaturaCursada` incorpora `editadoManual`. La fusión conserva las filas
+  marcadas y las que ya no aparecen en el PDF.
 - `ValidadorDeImportacion` acumula advertencias sin abortar: descarta claves
   repetidas y avisa de notas, créditos, fechas o promedios fuera de rango. Solo
   falla si la tabla no tiene ningún periodo.
@@ -74,7 +490,7 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El esquema pasa a la versión 3: `editado_manual` en `asignatura_cursada` y
   `estimulo_puesto` en `matricula` (el estímulo del SIRA es del periodo). La
   migración 2→3 se prueba contra el `2.db` guardado y conserva los datos.
-- **Verificado:** dos importaciones seguidas dejan 27 filas y 0 nuevas en la
+- **Verificado:** dos importaciones del tabulado de prueba dejan 2 filas y 0 nuevas en la
   segunda; una fila editada a mano conserva su nombre tras reimportar; las
   sumas de control y el estímulo se leen de vuelta. `:core:domain:jvmTest`,
   `:core:database:test` y `:core:database:verifyDebugCampusDigitalBaseMigration`
@@ -542,17 +958,20 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 | M1 · Diseño y navegación | 4/4 | 100 % |
 | M2 · Seguridad y persistencia | 4/4 | 100 % |
 | M3 · Perfil | 3/3 | 100 % |
-| M4 · Importador del SIRA | 8/9 | 88 % |
-| M5–M16 | 0/71 | 0 % |
-| **Total** | **24/96** | **24,1 %** |
+| M4 · Importador del SIRA | 9/9 | 100 % |
+| M5 · Carrera | 4/4 | 100 % |
+| M6 · Horario y Tareas | 13/14 | 448 160 / 482 320 (92,9 %) |
+| M7–M16 | 0/53 | 0 % |
+| **Total** | **42/96** | **1 399 920 / 3 254 880 (43,0 %)** |
 
-Falta aproximadamente el **75,9 % del esfuerzo estimado**. La primera versión
-publicable (cierre de M6) necesita aún las fases 5.x y 6.x: alrededor del
-**18,8 % del esfuerzo total**.
+Falta aproximadamente el **57,0 % del esfuerzo estimado**. Para cerrar M6
+queda la fase 6.14: alrededor del **1,0 % del esfuerzo total**.
 
 ## Pendiente inmediato
 
-- 4.9: guardado transaccional y pruebas golden/fuzz de aceptación.
+- 6.14: archivo por cambio de semestre, receso y tareas de asignaturas
+  canceladas o ausentes tras reimportar.
+- Comprobar en Android los recordatorios con la app cerrada y tras reiniciar.
 - Ejecutar por primera vez las pruebas instrumentadas en un emulador o
   dispositivo real.
 - Decidir los puntos abiertos del plan (orden del nombre importado, espejos del

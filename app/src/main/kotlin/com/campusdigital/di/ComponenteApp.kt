@@ -1,20 +1,25 @@
 package com.campusdigital.di
 
-import android.app.Activity
 import android.content.Context
+import com.campusdigital.core.database.AlmacenDeAnexosSql
 import com.campusdigital.core.database.CampusDigitalBase
 import com.campusdigital.core.database.FactoriaDeDriver
 import com.campusdigital.core.database.RepositorioAcademicoSql
 import com.campusdigital.core.database.RepositorioDePerfilSql
-import com.campusdigital.core.domain.academico.ImportarTabulado
-import com.campusdigital.core.domain.academico.RepositorioAcademico
+import com.campusdigital.core.database.RepositorioDeTareasSql
+import com.campusdigital.core.domain.tiempo.Reloj
 import com.campusdigital.core.model.RepositorioDePerfil
+import com.campusdigital.core.model.academico.horario.RepositorioDeHorarioManual
 import com.campusdigital.core.security.claves.ProveedorDeClaveKeystore
+import com.campusdigital.core.security.preferencias.PreferenciasDeSeguridadFabrica
+import com.campusdigital.datos.AccesoAAnexos
+import com.campusdigital.datos.LectorDeHorarioAssets
 import com.campusdigital.datos.RepositorioDePerfilDiferido
-import com.campusdigital.platform.files.SelectorDeArchivos
-import com.campusdigital.platform.files.SelectorDeArchivosSaf
+import com.campusdigital.notificaciones.ReceptorDeRecordatorios
+import com.campusdigital.platform.notifications.AlarmasDeTareas
 import com.campusdigital.platform.pdf.LectorPdf
 import com.campusdigital.platform.pdf.LectorPdfPdfBox
+import com.campusdigital.tiempo.RelojDelSistema
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 
@@ -28,13 +33,25 @@ import me.tatarka.inject.annotations.Provides
 @Component
 abstract class ComponenteApp(
     @get:Provides protected val contexto: Context,
-    @get:Provides protected val actividad: Activity,
 ) {
+    // Los repositorios abren el mismo driver desde sus corrutinas de E/S.
+    private val base by lazy {
+        val clave = ProveedorDeClaveKeystore(contexto)
+        CampusDigitalBase(FactoriaDeDriver(contexto, clave).crear())
+    }
+
     abstract val repositorioDePerfil: RepositorioDePerfil
-    abstract val repositorioAcademico: RepositorioAcademico
     abstract val lectorPdf: LectorPdf
-    abstract val selectorDeArchivos: SelectorDeArchivos
-    abstract val importarTabulado: ImportarTabulado
+    val repositorioAcademico by lazy { RepositorioAcademicoSql { base } }
+    val repositorioDeTareas by lazy { RepositorioDeTareasSql { base } }
+    val alarmasDeTareas by lazy { AlarmasDeTareas(contexto, ReceptorDeRecordatorios::class.java) }
+    val almacenDeAnexos by lazy { AlmacenDeAnexosSql { base } }
+    val accesoAAnexos by lazy { AccesoAAnexos(contexto, almacenDeAnexos) }
+    val lectorDeHorario by lazy { LectorDeHorarioAssets(contexto.assets) }
+    val reloj: Reloj by lazy { RelojDelSistema() }
+    val repositorioDeHorarioManual: RepositorioDeHorarioManual by lazy {
+        PreferenciasDeSeguridadFabrica.obtenerHorarioManual(contexto)
+    }
 
     @AppScope
     @Provides
@@ -42,28 +59,8 @@ abstract class ComponenteApp(
 
     @AppScope
     @Provides
-    protected fun crearSelectorDeArchivos(): SelectorDeArchivos = SelectorDeArchivosSaf(actividad, kotlinx.coroutines.Dispatchers.Main.immediate)
-
-    @AppScope
-    @Provides
-    protected fun crearImportarTabulado(): ImportarTabulado = ImportarTabulado(lectorPdf, selectorDeArchivos)
-
-    @AppScope
-    @Provides
     protected fun crearRepositorioDePerfil(): RepositorioDePerfil =
-        RepositorioDePerfilDiferido {
-            val proveedorDeClave = ProveedorDeClaveKeystore(contexto)
-            val driver = FactoriaDeDriver(contexto, proveedorDeClave).crear()
-            RepositorioDePerfilSql(CampusDigitalBase(driver))
-        }
-
-    @AppScope
-    @Provides
-    protected fun crearRepositorioAcademico(): RepositorioAcademico {
-        val proveedorDeClave = ProveedorDeClaveKeystore(contexto)
-        val driver = FactoriaDeDriver(contexto, proveedorDeClave).crear()
-        return RepositorioAcademicoSql(CampusDigitalBase(driver))
-    }
+        RepositorioDePerfilDiferido { RepositorioDePerfilSql(base) }
 }
 
 /** Punto de entrada al grafo; se guarda una sola instancia en la Application. */

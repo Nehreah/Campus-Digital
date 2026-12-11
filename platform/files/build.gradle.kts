@@ -1,6 +1,5 @@
 plugins {
     id("campodigital.android.biblioteca")
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -9,9 +8,7 @@ android {
 
 dependencies {
     api(project(":core:common"))
-    api(project(":core:domain"))
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.kotlin.test.junit5)
     testImplementation(libs.junit.jupiter)

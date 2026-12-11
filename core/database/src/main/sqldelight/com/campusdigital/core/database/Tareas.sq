@@ -1,0 +1,121 @@
+CREATE TABLE tarea (
+    id TEXT NOT NULL PRIMARY KEY,
+    periodo_clave TEXT NOT NULL,
+    programa_codigo TEXT NOT NULL,
+    codigo TEXT NOT NULL,
+    grupo TEXT NOT NULL,
+    titulo TEXT NOT NULL,
+    fecha_entrega TEXT NOT NULL,
+    descripcion TEXT NOT NULL,
+    tipo TEXT NOT NULL,
+    prioridad TEXT NOT NULL,
+    estado TEXT NOT NULL,
+    modalidad TEXT NOT NULL,
+    peso_porcentaje INTEGER,
+    nota REAL,
+    fecha_entrega_real TEXT,
+    recordatorio TEXT NOT NULL,
+    archivada INTEGER NOT NULL DEFAULT 0,
+    fecha_recordatorio TEXT,
+    FOREIGN KEY (periodo_clave, programa_codigo, codigo, grupo)
+        REFERENCES asignatura_cursada(periodo_clave, programa_codigo, codigo, grupo)
+);
+
+CREATE INDEX tarea_asignatura ON tarea(periodo_clave, programa_codigo, codigo, grupo);
+
+CREATE TABLE companero_de_tarea (
+    tarea_id TEXT NOT NULL REFERENCES tarea(id) ON DELETE CASCADE,
+    posicion INTEGER NOT NULL,
+    nombre TEXT NOT NULL,
+    telefono TEXT,
+    correo TEXT,
+    PRIMARY KEY (tarea_id, posicion)
+);
+
+CREATE TABLE anexo_de_tarea (
+    tarea_id TEXT NOT NULL REFERENCES tarea(id) ON DELETE CASCADE,
+    posicion INTEGER NOT NULL,
+    tipo TEXT NOT NULL,
+    titulo TEXT,
+    nombre_archivo TEXT,
+    url TEXT,
+    tamano_bytes INTEGER NOT NULL,
+    archivo_id TEXT REFERENCES archivo_anexo(id) ON DELETE CASCADE,
+    PRIMARY KEY (tarea_id, posicion)
+);
+
+CREATE UNIQUE INDEX anexo_de_tarea_archivo ON anexo_de_tarea(archivo_id);
+
+estadoDeAsignatura:
+SELECT estado FROM asignatura_cursada
+WHERE periodo_clave = ? AND programa_codigo = ? AND codigo = ? AND grupo = ? AND presente_para_tareas = 1;
+
+buscarTarea:
+SELECT * FROM tarea WHERE id = ?;
+
+tareasDelSemestre:
+SELECT * FROM tarea
+WHERE periodo_clave = ? AND programa_codigo = ?
+ORDER BY fecha_entrega, id;
+
+tareasDeAsignatura:
+SELECT * FROM tarea
+WHERE periodo_clave = ? AND programa_codigo = ? AND codigo = ? AND grupo = ?
+ORDER BY fecha_entrega, id;
+
+guardarTarea:
+INSERT OR IGNORE INTO tarea (
+    id, periodo_clave, programa_codigo, codigo, grupo, titulo, fecha_entrega,
+    descripcion, tipo, prioridad, estado, modalidad, peso_porcentaje, nota,
+    fecha_entrega_real, recordatorio, fecha_recordatorio
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+actualizarTarea:
+UPDATE tarea
+SET titulo = ?, fecha_entrega = ?, descripcion = ?, tipo = ?, prioridad = ?,
+    estado = ?, modalidad = ?, peso_porcentaje = ?, nota = ?, fecha_entrega_real = ?,
+    recordatorio = ?, fecha_recordatorio = ?
+WHERE id = ?;
+
+quitarCompaneros:
+DELETE FROM companero_de_tarea WHERE tarea_id = ?;
+
+quitarAnexosSinCopia:
+DELETE FROM anexo_de_tarea WHERE tarea_id = ? AND archivo_id IS NULL;
+
+siguientePosicionDeAnexo:
+SELECT COALESCE(MAX(posicion) + 1, 0) FROM anexo_de_tarea WHERE tarea_id = ?;
+
+archivarTarea:
+UPDATE tarea SET archivada = 1 WHERE id = ?;
+
+tareasDeAsignaturaAusente:
+SELECT id FROM tarea
+WHERE periodo_clave = ? AND programa_codigo = ? AND codigo = ? AND grupo = ? AND archivada = 0;
+
+borrarMetadatosPdf:
+DELETE FROM anexo_de_tarea WHERE tarea_id = ? AND tipo = 'PDF';
+
+borrarTarea:
+DELETE FROM tarea WHERE id = ?;
+
+insertarCompanero:
+INSERT INTO companero_de_tarea (tarea_id, posicion, nombre, telefono, correo)
+VALUES (?, ?, ?, ?, ?);
+
+insertarAnexo:
+INSERT INTO anexo_de_tarea (tarea_id, posicion, tipo, titulo, nombre_archivo, url, tamano_bytes, archivo_id)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+companerosDeTarea:
+SELECT * FROM companero_de_tarea WHERE tarea_id = ? ORDER BY posicion;
+
+anexosDeTarea:
+SELECT * FROM anexo_de_tarea WHERE tarea_id = ? ORDER BY posicion;
+
+recordatoriosPendientes:
+SELECT tarea.id, tarea.fecha_entrega, tarea.recordatorio, tarea.fecha_recordatorio, tarea.periodo_clave
+FROM tarea
+JOIN asignatura_cursada AS asignatura USING (periodo_clave, programa_codigo, codigo, grupo)
+WHERE tarea.archivada = 0 AND tarea.estado IN ('PENDIENTE', 'EN_CURSO')
+    AND asignatura.estado = 'CURSADA' AND asignatura.presente_para_tareas = 1 AND tarea.recordatorio != 'NINGUNO';

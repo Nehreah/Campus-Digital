@@ -51,6 +51,14 @@ class FiltroDePaginaTest {
     }
 
     @Test
+    fun `conserva el encabezado de columnas aunque se repita`() {
+        val cabecera = "CÓDIGO GR ASIGNATURA CRD CAL"
+        val paginas = listOf(listOf(cabecera, "Primera fila"), listOf(cabecera, "Segunda fila"))
+
+        assertEquals(paginas, FiltroDePagina.filtrarPaginas(paginas))
+    }
+
+    @Test
     fun `reconoce las marcas de impresion del navegador`() {
         assertTrue(FiltroDePagina.esCabeceraOPie("Impreso el 09/12/2026"))
         assertTrue(FiltroDePagina.esCabeceraOPie("Página 3 de 7"))

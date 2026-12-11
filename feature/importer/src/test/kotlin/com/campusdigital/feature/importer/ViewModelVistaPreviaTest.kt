@@ -35,7 +35,7 @@ class ViewModelVistaPreviaTest {
     fun preparar() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
         repositorio = RepositorioFalso()
-        modelo = ViewModelVistaPrevia(repositorio)
+        modelo = ViewModelVistaPrevia()
     }
 
     @AfterEach
@@ -54,7 +54,7 @@ class ViewModelVistaPreviaTest {
             assertTrue(estado.advertencias.any { advertencia -> advertencia.codigo == "nota_invalida" })
             assertTrue(estado.puedeGuardar)
 
-            modelo.guardar(programa())
+            guardar()
 
             assertEquals(true, modelo.estado.value.guardado)
             assertNotNull(repositorio.tabla)
@@ -71,7 +71,7 @@ class ViewModelVistaPreviaTest {
 
             modelo.cambiarNombre(clave, "NOMBRE CORREGIDO")
             modelo.cambiarNota(clave, "4,7")
-            modelo.guardar(programa())
+            guardar()
 
             val tablaGuardada = repositorio.tabla
             assertNotNull(tablaGuardada)
@@ -88,7 +88,7 @@ class ViewModelVistaPreviaTest {
             repositorio.fallar = true
             modelo.cargar(tablaValida())
 
-            modelo.guardar(programa())
+            guardar()
 
             val estado = modelo.estado.value
             assertEquals(1, estado.totalAsignaturas)
@@ -115,7 +115,28 @@ class ViewModelVistaPreviaTest {
 
     private fun tablaConNotaInvalida(): TablaDeTabulado = tabla(nota = 7.0)
 
+    @Test
+    fun `un texto que no es una nota se corrige antes de guardar`() =
+        runTest {
+            modelo.cargar(tablaValida())
+            val estadoActual = modelo.estado.value
+            val periodo = estadoActual.periodos.single()
+            val clave = periodo.filas.single().clave
+            modelo.cambiarNota(clave, "NaN")
+
+            guardar()
+            assertNull(repositorio.tabla)
+
+            modelo.cambiarNota(clave, "4,5")
+            guardar()
+            assertTrue(modelo.estado.value.guardado)
+        }
+
     private fun tablaValida(): TablaDeTabulado = tabla(nota = 4.5)
+
+    private fun guardar() {
+        modelo.guardar { tabla -> repositorio.importar(tabla, programa()) }
+    }
 
     private fun tabla(nota: Double?): TablaDeTabulado =
         TablaDeTabulado(

@@ -4,9 +4,6 @@ import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.text.PDFTextStripper
 import com.tom_roush.pdfbox.text.TextPosition
-import com.campusdigital.core.domain.academico.importar.PaginaPdf
-import com.campusdigital.core.domain.academico.importar.BloqueDeTexto
-import com.campusdigital.core.domain.academico.importar.FragmentoDeTexto
 
 /**
  * Extrae las páginas de [documento] como bloques con posición (plan 4.2).
@@ -34,6 +31,7 @@ private class ExtractorDeBloques(
 ) : PDFTextStripper() {
     private val inicio = System.nanoTime()
     private val bloques = mutableListOf<BloqueDeTexto>()
+    private val palabras = mutableListOf<FragmentoDeTexto>()
 
     val paginas = mutableListOf<PaginaPdf>()
 
@@ -49,6 +47,7 @@ private class ExtractorDeBloques(
 
     override fun endPage(pagina: PDPage) {
         comprobarTiempo()
+        cerrarLinea()
         val caja = pagina.cropBox ?: pagina.mediaBox
         paginas +=
             PaginaPdf(
@@ -65,21 +64,30 @@ private class ExtractorDeBloques(
         posiciones: List<TextPosition>,
     ) {
         comprobarTiempo()
-        val limpio = texto.trim()
-        if (limpio.isEmpty() || posiciones.isEmpty()) return
-        val izquierda = posiciones.minOf { it.xDirAdj }
-        val arriba = posiciones.minOf { it.yDirAdj }
-        val derecha = posiciones.maxOf { it.xDirAdj + it.widthDirAdj }
-        val abajo = posiciones.maxOf { it.yDirAdj + it.heightDir }
+        if (texto.isNotBlank() && posiciones.isNotEmpty()) palabras += fragmentosDe(texto, posiciones)
+    }
+
+    override fun writeLineSeparator() {
+        cerrarLinea()
+        super.writeLineSeparator()
+    }
+
+    /** PdfBox llama a writeString por palabra; la tabla necesita la línea completa. */
+    private fun cerrarLinea() {
+        if (palabras.isEmpty()) return
+        val fragmentos = palabras.toList()
+        val izquierda = fragmentos.minOf { it.x }
+        val arriba = fragmentos.minOf { it.y }
         bloques +=
             BloqueDeTexto(
-                texto = limpio,
+                texto = fragmentos.joinToString(" ") { it.texto },
                 x = izquierda,
                 y = arriba,
-                ancho = derecha - izquierda,
-                alto = abajo - arriba,
-                fragmentos = fragmentosDe(texto, posiciones),
+                ancho = fragmentos.maxOf { it.x + it.ancho } - izquierda,
+                alto = fragmentos.maxOf { it.y + it.alto } - arriba,
+                fragmentos = fragmentos,
             )
+        palabras.clear()
     }
 
     /** Divide la línea en palabras usando los espacios del texto extraído. */

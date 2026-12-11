@@ -3,8 +3,6 @@ package com.campusdigital.platform.pdf
 import android.content.Context
 import com.campusdigital.core.common.resultado.ErrorDeOperacion
 import com.campusdigital.core.common.resultado.Resultado
-import com.campusdigital.core.domain.academico.importar.DocumentoPdf
-import com.campusdigital.core.domain.academico.importar.LectorPdf
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import kotlinx.coroutines.CancellationException
