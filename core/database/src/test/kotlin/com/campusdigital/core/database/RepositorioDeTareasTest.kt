@@ -40,8 +40,19 @@ class RepositorioDeTareasTest {
             val archivo = carpeta.resolve("academico.db")
             Files.copy(Path.of("src/main/sqldelight/databases/3.db"), archivo)
             conDriver("jdbc:sqlite:$archivo") { driver ->
-                assertIs<Resultado.Exito<*>>(
-                    RepositorioAcademicoSql(CampusDigitalBase(driver)).importar(tabla(), programa),
+                driver.execute(null, "INSERT INTO periodo VALUES ('II-2026', 2026, 8, 2026, 12)", 0)
+                driver.execute(null, "INSERT INTO programa VALUES ('1000', '', 'Programa de prueba')", 0)
+                driver.execute(
+                    null,
+                    "INSERT INTO matricula (periodo_clave, programa_codigo) VALUES ('II-2026', '1000')",
+                    0,
+                )
+                driver.execute(
+                    null,
+                    "INSERT INTO asignatura_cursada " +
+                        "(periodo_clave, programa_codigo, codigo, grupo, nombre, creditos, estado) " +
+                        "VALUES ('II-2026', '1000', '101', '01', 'Materia de prueba', 3, 'CURSADA')",
+                    0,
                 )
                 CampusDigitalBase.Schema.migrate(driver, 3, CampusDigitalBase.Schema.version)
                 val base = CampusDigitalBase(driver)

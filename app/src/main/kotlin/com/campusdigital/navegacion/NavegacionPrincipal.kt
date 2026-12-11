@@ -254,7 +254,8 @@ private fun RutaDeVistaPrevia(
                 importacion.tabulado = null
                 mensajes.showSnackbar(
                     if (fusion.tareasArchivadas > 0) {
-                        "Tabulado importado. ${fusion.tareasArchivadas} tarea(s) de asignaturas ausentes pasaron a Archivo."
+                        "Tabulado importado. ${fusion.tareasArchivadas} tarea(s) " +
+                            "de asignaturas ausentes pasaron a Archivo."
                     } else {
                         "Tabulado importado."
                     },

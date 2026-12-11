@@ -64,6 +64,7 @@ import com.campusdigital.core.model.tiempo.MomentoLocal
  * con su próxima clase y su próximo vencimiento. Si no hay matrícula o la
  * consulta falla, ofrece un estado vacío con reintento.
  */
+@Suppress("LongParameterList") // Fuentes y destinos de navegación de la pantalla.
 @Composable
 fun PantallaTareas(
     cargarHistorial: suspend () -> Resultado<List<MatriculaSemestre>>,

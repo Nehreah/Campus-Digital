@@ -6,6 +6,14 @@ estudiantiles e historia. Funciona **sin conexión** y no envía datos a servido
 
 > Proyecto independiente. No es una aplicación oficial de la Universidad del Valle.
 
+## Descargar e instalar
+
+[**Descargar CampusDigital para Android**](docs/CampusDigital-foss-debug.apk)
+
+El APK está en `docs/`, es la variante libre (`foss`) con firma de depuración y
+se puede instalar en Android 8.0 o posterior. Es una compilación de prueba para
+instalación directa.
+
 ## Estado
 
 | Hito | Alcance | Estado |

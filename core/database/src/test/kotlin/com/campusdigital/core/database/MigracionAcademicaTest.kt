@@ -133,7 +133,7 @@ class MigracionAcademicaTest {
                 0,
             )
 
-            CampusDigitalBase.Schema.migrate(driver, 2, 3)
+            CampusDigitalBase.Schema.migrate(driver, 2, CampusDigitalBase.Schema.version)
 
             val base = CampusDigitalBase(driver)
             val asignatura = base.academicoQueries.obtenerAsignaturas("II-2025").executeAsOne()
@@ -150,7 +150,7 @@ class MigracionAcademicaTest {
         val archivo = carpeta.resolve("campusdigital_${System.nanoTime()}.db")
         Files.copy(Path.of("src/main/sqldelight/databases/1.db"), archivo)
         val driver = JdbcSqliteDriver("jdbc:sqlite:${archivo.toAbsolutePath()}")
-        CampusDigitalBase.Schema.migrate(driver, 1, 3)
+        CampusDigitalBase.Schema.migrate(driver, 1, CampusDigitalBase.Schema.version)
         return CampusDigitalBase(driver)
     }
 }
