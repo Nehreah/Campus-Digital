@@ -11,6 +11,14 @@ import kotlin.test.assertIs
 
 class ClienteHttpFeedTest {
     @Test
+    fun `rechaza direcciones vacias sin abrir conexion`() =
+        runTest {
+            val cliente = ClienteHttpFeed()
+            assertEquals("url_invalida", assertIs<Resultado.Fallo>(cliente.consultarFeed("", "")).error.codigo)
+            assertEquals("url_invalida", assertIs<Resultado.Fallo>(cliente.descargarImagen("   ", 512)).error.codigo)
+        }
+
+    @Test
     fun `en produccion rechaza URLs sin https`() =
         runTest {
             val cliente = ClienteHttpFeed()

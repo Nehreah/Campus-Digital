@@ -9,6 +9,9 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.nio.file.Path
+import java.nio.file.Files
+import java.security.MessageDigest
+import java.util.HexFormat
 import kotlin.io.path.createDirectories
 import kotlin.io.path.writeText
 
@@ -36,7 +39,11 @@ internal fun generarCatalogoCampus(
     val leidas = LectorFuentesCampus.leer(origenUnivalle)
     val informe = AuditorDeCampus.auditar(leidas)
     val imgs = TuberiaImagenesCampus.procesar(origenUnivalle, leidas.edificios, destino.resolve("imagenes"))
-    GeneradorSqliteCampus.generar(leidas.edificios, imgs.fotos, destino.resolve("campus.db"))
+    InventarioLicenciasCampus.escribir(imgs.atribuciones, destino.resolve("inventario_licencias.csv"))
+    val db = destino.resolve("campus.db")
+    GeneradorSqliteCampus.generar(leidas.edificios, imgs.fotos, db)
+    val huella = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(db)))
+    destino.resolve("campus.db.sha256").writeText("$huella\n")
     val documento =
         buildJsonObject {
             put("schema", 1)
@@ -51,7 +58,15 @@ internal fun generarCatalogoCampus(
     destino.createDirectories()
     val textoJson = jsonFormateado.encodeToString(JsonObject.serializer(), documento)
     destino.resolve("edificios.json").writeText("$textoJson\n")
-    destino.resolve("informe_campus.md").writeText(informe.aMarkdown())
+    destino.resolve("informe_campus.md").writeText(
+        informe.aMarkdown() + "\n## Base precargada\n\n" +
+            "- SQLite schema 2 / FTS4: ${leidas.edificios.size} edificios, ${imgs.fotos.size} fotos.\n" +
+            "- Integridad SQLite, FTS y claves foráneas comprobadas.\n" +
+            "- Base: ${Files.size(db)} bytes. SHA-256: `$huella`.\n" +
+            "- Imágenes: ${imgs.bytesTotales} bytes.\n" +
+            "- Atribuciones registradas: ${imgs.atribuciones.size}; consultar `inventario_licencias.csv`.\n" +
+            "- La presencia de metadatos no acredita permiso: revisión documental pendiente.\n",
+    )
     return informe
 }
 

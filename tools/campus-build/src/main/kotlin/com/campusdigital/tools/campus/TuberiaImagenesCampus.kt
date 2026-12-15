@@ -5,7 +5,6 @@ import com.campusdigital.core.model.campus.EstadoEdificio
 import com.campusdigital.core.model.campus.FotoCampus
 import com.campusdigital.core.model.campus.ThumbHash
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
@@ -31,6 +30,7 @@ internal data class InformeImagenesCampus(
     val fotos: List<FotoCampus>,
     val bytesTotalesMiniaturas: Long,
     val bytesTotalesDetalle: Long,
+    val atribuciones: List<RegistroLicenciaCampus>,
 ) {
     val bytesTotales: Long get() = bytesTotalesMiniaturas + bytesTotalesDetalle
 }
@@ -68,14 +68,38 @@ internal object TuberiaImagenesCampus {
     ): InformeImagenesCampus {
         val carpetasPorCodigo = mapearCarpetas(origenUnivalle)
         val fotos = mutableListOf<FotoCampus>()
+        val atribuciones = mutableListOf<RegistroLicenciaCampus>()
+        val codigos = edificios.map { it.codigo }.toSet()
+        // Auditar todos los manifiestos antes de ejecutar FFmpeg o escribir resultados.
+        for ((codigo, carpeta) in carpetasPorCodigo) {
+            val dir = carpeta.resolve("imagenes")
+            val archivos = listarImagenes(dir)
+            if (archivos.isNotEmpty()) require(codigo in codigos) { "Fotos de edificio desconocido: $codigo" }
+            if (archivos.isNotEmpty() || dir.resolve("licencias.json").isRegularFile()) {
+                val licencias = leerLicencias(dir.resolve("licencias.json"))
+                val nombres = archivos.map { it.name }.toSet()
+                require(licencias.keys == nombres) {
+                    "Inventario inconsistente para $codigo: faltan ${nombres - licencias.keys}; sobran ${licencias.keys - nombres}."
+                }
+            }
+        }
+        for (edificio in edificios) {
+            if (edificio.estado == EstadoEdificio.PROYECTADO || edificio.estadoSegunCarpetas == EstadoEdificio.PROYECTADO) {
+                require(carpetasPorCodigo[edificio.codigo]?.let { listarImagenes(it.resolve("imagenes")).isEmpty() } != false) {
+                    "El edificio proyectado ${edificio.codigo} no puede incluir fotografías locales."
+                }
+            }
+        }
         var totalMini = 0L
         var totalDetalle = 0L
         destinoImagenes.createDirectories()
 
-        for (edificio in edificios) {
+        for (edificio in edificios.sortedBy { it.codigo }) {
             val carpeta = carpetasPorCodigo[edificio.codigo]
             val procesadas = procesarEdificio(edificio, carpeta, destinoImagenes, comandoFfmpeg)
-            procesadas.forEach { foto ->
+            procesadas.forEach { registro ->
+                val foto = registro.foto
+                atribuciones += registro
                 totalMini += foto.bytesMiniatura
                 totalDetalle += foto.bytesDetalle
                 fotos += foto
@@ -86,7 +110,7 @@ internal object TuberiaImagenesCampus {
             "Las imágenes del campus ($total bytes) superan el presupuesto de 10 MB."
         }
         escribirManifiesto(fotos, destinoImagenes, totalMini, totalDetalle)
-        return InformeImagenesCampus(fotos, totalMini, totalDetalle)
+        return InformeImagenesCampus(fotos, totalMini, totalDetalle, atribuciones)
     }
 
     private fun procesarEdificio(
@@ -94,12 +118,14 @@ internal object TuberiaImagenesCampus {
         carpeta: Path?,
         destinoImagenes: Path,
         comandoFfmpeg: String,
-    ): List<FotoCampus> {
+    ): List<RegistroLicenciaCampus> {
         if (carpeta == null) return emptyList()
         val dirImagenes = carpeta.resolve("imagenes")
         val archivos = listarImagenes(dirImagenes)
         if (archivos.isEmpty()) return emptyList()
-        require(edificio.estado != EstadoEdificio.PROYECTADO) {
+        require(
+            edificio.estado != EstadoEdificio.PROYECTADO && edificio.estadoSegunCarpetas != EstadoEdificio.PROYECTADO,
+        ) {
             "El edificio proyectado ${edificio.codigo} no puede incluir fotografías locales."
         }
         val licencias = leerLicencias(dirImagenes.resolve("licencias.json"))
@@ -108,7 +134,9 @@ internal object TuberiaImagenesCampus {
             require(meta != null) {
                 "Falta registro de licencia en ${dirImagenes.resolve("licencias.json")} para ${origen.fileName}."
             }
-            generarParWebp(edificio.codigo, indice + 1, origen, meta, destinoImagenes, comandoFfmpeg)
+            val huella = sha256Hex(origen.readBytes())
+            val foto = generarParWebp(edificio.codigo, indice + 1, origen, meta, destinoImagenes, comandoFfmpeg)
+            RegistroLicenciaCampus("${carpeta.name}/imagenes/${origen.name}", huella, foto)
         }
     }
 
@@ -126,8 +154,8 @@ internal object TuberiaImagenesCampus {
         val outMini = carpetaSalida.resolve(nombreMini)
         val outDet = carpetaSalida.resolve(nombreDet)
 
-        ejecutarFfmpegWebp(ffmpeg, origen, outMini, ANCHO_MINIATURA, calidad = 70)
-        ejecutarFfmpegWebp(ffmpeg, origen, outDet, ANCHO_DETALLE, calidad = 78)
+        generarWebpAcotado(ffmpeg, origen, outMini, ANCHO_MINIATURA, 70, MAX_BYTES_MINIATURA)
+        generarWebpAcotado(ffmpeg, origen, outDet, ANCHO_DETALLE, 78, MAX_BYTES_DETALLE)
 
         val bytesMini = outMini.readBytes()
         val bytesDet = outDet.readBytes()
@@ -137,7 +165,7 @@ internal object TuberiaImagenesCampus {
         require(bytesDet.size <= MAX_BYTES_DETALLE) {
             "$nombreDet (${bytesDet.size} B) supera el máximo de $MAX_BYTES_DETALLE B."
         }
-        val hashThumb = calcularThumbHash(origen)
+        val hashThumb = calcularThumbHash(ffmpeg, outMini)
         return FotoCampus(
             codigoEdificio = codigo,
             archivoMiniatura = "$codigo/$nombreMini",
@@ -156,6 +184,22 @@ internal object TuberiaImagenesCampus {
         )
     }
 
+    private fun generarWebpAcotado(
+        ffmpeg: String,
+        origen: Path,
+        destino: Path,
+        ancho: Int,
+        calidad: Int,
+        maxBytes: Int,
+    ) {
+        // Reduce la calidad gradualmente sin recortar ni deformar la fotografía.
+        for (q in (calidad downTo 30 step 5).toList() + 25) {
+            ejecutarFfmpegWebp(ffmpeg, origen, destino, ancho, q)
+            if (Files.size(destino) <= maxBytes) return
+        }
+        error("${origen.fileName} no cabe en $maxBytes B sin sacrificar la calidad mínima.")
+    }
+
     private fun ejecutarFfmpegWebp(
         ffmpeg: String,
         origen: Path,
@@ -169,10 +213,12 @@ internal object TuberiaImagenesCampus {
                 "-y",
                 "-i",
                 origen.toAbsolutePath().toString(),
+                "-frames:v",
+                "1",
                 "-map_metadata",
                 "-1",
                 "-vf",
-                "scale='min($anchoMaximo,iw)':-1",
+                "scale='min($anchoMaximo,iw)':'max(1,round(ih*min($anchoMaximo,iw)/iw))'",
                 "-c:v",
                 "libwebp",
                 "-lossless",
@@ -181,14 +227,29 @@ internal object TuberiaImagenesCampus {
                 calidad.toString(),
                 destino.toAbsolutePath().toString(),
             ).redirectErrorStream(true).start()
-        val salida = proceso.inputStream.bufferedReader().readText()
+        val salida = proceso.inputStream.bufferedReader().use { it.readText() }
         val codigo = proceso.waitFor()
         require(codigo == 0) { "ffmpeg falló ($codigo) al convertir ${origen.fileName}: $salida" }
     }
 
-    private fun calcularThumbHash(origen: Path): String {
-        val imagen = ImageIO.read(origen.toFile()) ?: return ""
-        return ThumbHash.codificarRgba(imagenARgba(imagen), imagen.width, imagen.height)
+    private fun calcularThumbHash(ffmpeg: String, origen: Path): String {
+        // ImageIO no decodifica WebP de serie. Usar la misma imagen ya orientada
+        // que se distribuye, con un límite de 100×100 para el ThumbHash real.
+        val png = Files.createTempFile("campus-thumb-", ".png")
+        try {
+            val proceso = ProcessBuilder(
+                ffmpeg, "-y", "-i", origen.toAbsolutePath().toString(),
+                "-frames:v", "1", "-vf",
+                "scale='max(1,round(iw*min(1,100/max(iw,ih))))':'max(1,round(ih*min(1,100/max(iw,ih))))'",
+                "-threads", "1", png.toAbsolutePath().toString(),
+            ).redirectErrorStream(true).start()
+            val salida = proceso.inputStream.bufferedReader().use { it.readText() }
+            require(proceso.waitFor() == 0) { "No se pudo generar ThumbHash: $salida" }
+            val imagen = requireNotNull(ImageIO.read(png.toFile())) { "PNG de muestra inválido" }
+            return ThumbHash.codificarRgba(imagenARgba(imagen), imagen.width, imagen.height)
+        } finally {
+            Files.deleteIfExists(png)
+        }
     }
 
     private fun leerLicencias(archivo: Path): Map<String, LicenciaArchivoImagen> {
@@ -203,9 +264,15 @@ internal object TuberiaImagenesCampus {
                     autor = obj.campoObligatorio("autor"),
                     licencia = obj.campoObligatorio("licencia"),
                     fuente = obj.campoObligatorio("fuente"),
-                    urlFuente = obj.campoObligatorio("url"),
+                    urlFuente = InventarioLicenciasCampus.validarUrl(obj.campoObligatorio("url")),
                     fecha = obj.campoObligatorio("fecha"),
-                    esPanoramica = (obj["panoramica"] as? JsonPrimitive)?.booleanOrNull ?: false,
+                    esPanoramica = if ("panoramica" in obj) {
+                        val campo = obj["panoramica"] as? JsonPrimitive
+                        require(campo != null && !campo.isString && campo.booleanOrNull != null) {
+                            "panoramica debe ser booleano para $archivoNombre"
+                        }
+                        campo.booleanOrNull ?: false
+                    } else false,
                 )
         }
         return mapa
@@ -228,7 +295,7 @@ internal object TuberiaImagenesCampus {
             for (p in flujo.toList()) {
                 val hallazgo = if (p.isDirectory()) regex.matchEntire(p.name) else null
                 val cod = if (hallazgo != null) hallazgo.groupValues[1] else null
-                if (cod != null) mapa[cod] = p
+                if (cod != null) require(mapa.put(cod, p) == null) { "Carpetas duplicadas para $cod" }
             }
         }
         return mapa
@@ -242,7 +309,8 @@ internal object TuberiaImagenesCampus {
     ) {
         val doc =
             buildJsonObject {
-                put("schema", 1)
+                put("schema", 2)
+                put("placeholder", "thumbhash")
                 put("bytesMiniaturas", totalMini)
                 put("bytesDetalle", totalDetalle)
                 put("bytesTotales", totalMini + totalDetalle)
@@ -301,7 +369,6 @@ private fun sha256Hex(bytes: ByteArray): String =
 
 private fun JsonObject.campoObligatorio(clave: String): String {
     val elem = get(clave)
-    val texto = if (elem == null || elem is JsonNull) "" else (elem as? JsonPrimitive)?.content.orEmpty().trim()
-    require(texto.isNotEmpty()) { "Falta el metadato obligatorio de licencia '$clave'." }
-    return texto
+    val texto = (elem as? JsonPrimitive)?.takeIf { it.isString }?.content.orEmpty().trim()
+    return InventarioLicenciasCampus.validarCampo(clave, texto)
 }

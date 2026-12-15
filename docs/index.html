@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CampusDigital — app comunitaria para Univalle</title>
-  <meta name="description" content="CampusDigital: aplicación comunitaria para la Universidad del Valle. Perfil, historial académico, horario y tareas, sin conexión y sin rastreo.">
+  <meta name="description" content="CampusDigital: aplicación comunitaria para la Universidad del Valle. Perfil, historial académico, horario y tareas, con diseño local-first.">
   <style>
     :root {
       color-scheme: light dark;
@@ -72,33 +72,30 @@
   <h1>CampusDigital</h1>
   <p class="entradilla">
     Aplicación móvil comunitaria para la Universidad del Valle (sede Meléndez):
-    perfil, historial académico, horario y tareas. Funciona sin conexión y no
-    envía tus datos a servidores centrales.
+    perfil, historial académico, horario y tareas. Diseñada para consultar datos locales sin conexión y actualizar información pública cuando haya Internet.
   </p>
 
   <div class="acciones">
-    <a class="boton" href="CampusDigital-foss-debug.apk">Descargar APK para Android</a>
+    <a class="boton" href="CampusDigital-foss-debug.apk" download="CampusDigital-foss-debug.apk">Descargar APK para Android</a>
     <a class="boton secundario" href="https://github.com/Nehreah/Campus-Digital">Código fuente</a>
   </div>
 
   <p class="aviso">
     Proyecto independiente. <strong>No es una aplicación oficial de la
-    Universidad del Valle.</strong> La descarga actual es una compilación de
-    prueba con firma de depuración, para Android 8.0 o posterior.
+    Universidad del Valle.</strong> La descarga directa corresponde a una compilación de prueba con firma de depuración (<code>CampusDigital-foss-debug.apk</code>), para Android 8.0 o posterior; aún no hay un APK release acreditado.
   </p>
 
   <div class="resumen">
-    <strong>Privacidad por diseño:</strong> la información se guarda cifrada en tu
-    dispositivo.
+    <strong>Privacidad por diseño:</strong> el diseño conserva los datos privados en el dispositivo y prevé cifrado; la versión release aún debe verificarse.
     <ul>
       <li>Sin cuentas, sin publicidad y sin analítica.</li>
-      <li>Sin permiso de Internet y sin servidores propios.</li>
-      <li>El PDF del SIRA se lee en memoria y no se conserva.</li>
+      <li>Internet para contenido público y actualizaciones; sin sincronización automática prevista de datos privados.</li>
+      <li>La importación del SIRA está diseñada para procesar el PDF localmente.</li>
       <li>Tú decides qué datos muestra tu tarjeta estudiantil.</li>
     </ul>
   </div>
 
-  <h2>Qué incluye esta versión</h2>
+  <h2>Funciones previstas del proyecto</h2>
   <div class="rejilla">
     <div class="tarjeta">
       <h3>Perfil y tarjeta</h3>
@@ -132,28 +129,25 @@
 
   <h2>Estado del proyecto</h2>
   <p>
-    La primera versión publicable cubre las fases 0 a 6 del plan. Las fases 8.1 y
-    8.2 (compartir la tarjeta y generar el contacto y el QR) están implementadas;
-    falta comprobarlas en un dispositivo. Siguen el campus con mapa, asuntos
-    estudiantiles, historia y el respaldo cifrado. El avance y las decisiones se
-    documentan en el
+    El proyecto se encuentra en preparación de publicación. Campus, Asuntos y Memoria tienen implementaciones parciales; faltan pruebas Android, revisión editorial y la actualización persistente del horario sin reinstalar. No se certifica una versión de producción. Véase el
     <a href="https://github.com/Nehreah/Campus-Digital/blob/main/CHANGELOG.md">manual de cambios</a>.
   </p>
 
   <h2>Documentos</h2>
   <ul>
-    <li><a href="privacidad.html">Política de privacidad</a></li>
-    <li><a href="eula.html">Términos de uso (EULA)</a></li>
+    <li><a href="privacidad.html">Política de privacidad (borrador)</a></li>
+    <li>Términos de uso: pendientes de recuperar y revisar.</li>
     <li><a href="https://github.com/Nehreah/Campus-Digital/blob/main/README.md">Guía de uso y estado del proyecto</a></li>
-    <li><a href="https://github.com/Nehreah/Campus-Digital/issues">Incidencias y contacto</a></li>
+    <li><a href="https://github.com/Nehreah/Campus-Digital/issues">Incidencias públicas (sin datos personales)</a></li>
   </ul>
 
-  <h2>Instalación</h2>
+  <h2>Instalación y disponibilidad</h2>
   <ol>
-    <li>Descarga el APK desde esta página.</li>
-    <li>Si Android lo pide, permite instalar aplicaciones de esta fuente para tu navegador o gestor de archivos.</li>
-    <li>Abre el archivo y confirma la instalación. La app no pide permisos de almacenamiento, contactos ni Internet.</li>
+    <li>Descarga <a href="CampusDigital-foss-debug.apk" download="CampusDigital-foss-debug.apk"><code>CampusDigital-foss-debug.apk</code></a> (variante libre <code>foss</code> con firma de depuración, ~89 MB, Android 8.0 o posterior).</li>
+    <li>Si Android lo solicita, permite instalar aplicaciones desde tu navegador o gestor de archivos.</li>
+    <li>Abre el archivo descargado y confirma la instalación.</li>
   </ol>
+  <p>Esta descarga es una compilación de prueba; la distribución de producción queda pendiente de una compilación release firmada, verificada y autorizada.</p>
 
   <footer>
     CampusDigital es software libre con licencia

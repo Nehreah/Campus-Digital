@@ -18,6 +18,37 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Pruebas de integración y preflight
+        run: |
+          python3 -B -m unittest discover -s tools/integration-audit -v
+          python3 -B tools/integration-audit/verificar.py preflight
+
+      - name: Pruebas del auditor de APK
+        run: python3 -B -m unittest discover -s tools/release-audit -v
+
+      - name: Pruebas del recolector de rendimiento
+        run: python3 -B -m unittest discover -s tools/performance -v
+
+      - name: Contraste e inventario (pruebas locales)
+        run: |
+          python3 -B -m unittest discover -s tools/quality-audit -v
+          python3 -B tools/quality-audit/auditar_calidad.py
+
+      - name: Auditoría estática de seguridad
+        run: |
+          python3 tools/security-audit/auditar.py
+          python3 -m unittest discover -s tools/security-audit -v
+
+      - name: Dependencias de la regresión de Memoria
+        run: |
+          python3 -m venv .venv-memoria
+          .venv-memoria/bin/python -m pip install Pillow==12.3.0 CairoSVG==2.8.2
+
+      - name: Verificar catálogo y regresión completa de Memoria
+        run: |
+          .venv-memoria/bin/python tools/memoria-build/catalogo_publico.py --verificar
+          .venv-memoria/bin/python -m unittest discover -s tools/memoria-build -v
+
       - name: JDK 21
         uses: actions/setup-java@v4
         with:
@@ -37,3 +68,36 @@ jobs:
 
       - name: APK de depuración
         run: ./gradlew :app:assembleDebug --no-daemon --console=plain
+
+      - name: APK FOSS release con R8
+        run: ./gradlew :app:assembleFossRelease --no-daemon --console=plain
+
+      - name: Presupuesto e inventario del APK FOSS
+        run: |
+          python3 tools/release-audit/auditar_apk.py \
+            --metadata app/build/outputs/apk/foss/release/output-metadata.json \
+            --mapping app/build/outputs/mapping/fossRelease/mapping.txt
+
+      - name: Inventario Maven de variantes release
+        run: |
+          ./gradlew -I tools/quality-audit/exportar.gradle :app:exportarInventarioRelease --no-daemon --no-configuration-cache
+          python3 -B tools/quality-audit/auditar_calidad.py --inventario build/quality-audit
+
+      - name: OSV de ambos inventarios release
+        run: |
+          set -euo pipefail
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+          scanner="$(go env GOPATH)/bin/osv-scanner"
+          status=0
+          for variant in fossRelease playRelease; do
+            "$scanner" scan source --format=json -L "build/quality-audit/${variant}.cdx.json" > "build/quality-audit/${variant}.osv.json" || status=1
+          done
+          exit "$status"
+
+      - name: Conservar evidencias de dependencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventario-dependencias-release
+          path: build/quality-audit/*.json
+          if-no-files-found: ignore

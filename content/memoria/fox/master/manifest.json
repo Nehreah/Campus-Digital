@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "fox_editorial_neutral",
+      "kind": "pose",
+      "pose": "neutral",
+      "viewBox": [
+        0,
+        0,
+        360,
+        360
+      ],
+      "rasterSize": [
+        720,
+        720
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_neutral.svg": "cfb5b94e80601cc03095d26ced1f807e81d74d61cf25f4877a1c73ff6f2f555b",
+        "content/memoria/fox/editorial/fox_editorial_neutral.webp": "6f5f03d1e1414ca7bc087d6582e9e6d42d7f12df653b506c9f9abe04f9930f16",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_neutral.xml": "c80481b67bef449313c98dcd31ec950f3660284dd66370c1292ac205d1f5da97"
+      }
+    },
+    {
+      "id": "fox_editorial_explorer",
+      "kind": "pose",
+      "pose": "explorer",
+      "viewBox": [
+        0,
+        0,
+        360,
+        360
+      ],
+      "rasterSize": [
+        720,
+        720
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_explorer.svg": "0ec12d662f72d1b4372d66ef323d8ca30e5f877c226731b7f0fdf328e7c4bea2",
+        "content/memoria/fox/editorial/fox_editorial_explorer.webp": "c457a134dc745d9107c48311b4174ba10874eb3c6831f9c3973ffcc4acfe0320",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_explorer.xml": "d5a8e416bed34b6b5400c8594a3787340194155a053696cdfe851e04273585e5"
+      }
+    },
+    {
+      "id": "fox_editorial_reading",
+      "kind": "pose",
+      "pose": "reading",
+      "viewBox": [
+        0,
+        0,
+        360,
+        360
+      ],
+      "rasterSize": [
+        720,
+        720
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_reading.svg": "6ac17ee0061b39b30a2781946fb68d9936bd38d056156d1fc5ce37a3146a8a7e",
+        "content/memoria/fox/editorial/fox_editorial_reading.webp": "9166985100f98f0ccd5c2dafc6cdc9c7a8318e943383cc57925db12496aee74c",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_reading.xml": "7d5832f68ba891a503102e65bbd93ebcd090564852719045cb84aa3c9ac2b09c"
+      }
+    },
+    {
+      "id": "fox_editorial_thinking",
+      "kind": "pose",
+      "pose": "thinking",
+      "viewBox": [
+        0,
+        0,
+        360,
+        360
+      ],
+      "rasterSize": [
+        720,
+        720
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_thinking.svg": "7233c9e54f5b5de9fe139f8ac6531963212ce9171288e18f9f6f0a6cf1382f4b",
+        "content/memoria/fox/editorial/fox_editorial_thinking.webp": "9c4019b10751884d90307b15121e2056f5e7d39d79964fc8d631c25a437dfd20",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_thinking.xml": "8f6aaf7fe722146d45f910a276e481ea64ef6217a2f4e168e3964178a1841a61"
+      }
+    },
+    {
+      "id": "fox_editorial_magnifier",
+      "kind": "pose",
+      "pose": "magnifier",
+      "viewBox": [
+        0,
+        0,
+        360,
+        360
+      ],
+      "rasterSize": [
+        720,
+        720
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_magnifier.svg": "07744aeea4d1107aca00f5bea65fa8dfc7f382c00d699b76975da1ea10b316ef",
+        "content/memoria/fox/editorial/fox_editorial_magnifier.webp": "7a692496a6e2eca1636e3e3c1abfb1e0473ce06774e8c7ce7e2eb56d0031931f",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_magnifier.xml": "e05acb6cc1807981dfe4625e7faf5a3ca6f31c33c9846e38321561ebc10ce8f8"
+      }
+    },
+    {
+      "id": "fox_editorial_celebration",
+      "kind": "pose",
+      "pose": "celebration",
+      "viewBox": [
+        0,
+        0,
+        360,
+        360
+      ],
+      "rasterSize": [
+        720,
+        720
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_celebration.svg": "5a6c4995c38fe47c58d26f111543f06f38c2b63ebe6453186368aec2fe53e446",
+        "content/memoria/fox/editorial/fox_editorial_celebration.webp": "ef5d24884c87fbf96ed68b16de3c7d7ed1b018194465dd9f2a5cf7e07b11dfec",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_celebration.xml": "0bb08b094c6688cc97e7493ad4970afb54e930153149c32f0a143b169bc002a4"
+      }
+    },
+    {
+      "id": "fox_editorial_bust_neutral",
+      "kind": "bust",
+      "pose": "neutral",
+      "viewBox": [
+        104,
+        4,
+        244,
+        264
+      ],
+      "rasterSize": [
+        488,
+        528
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_bust_neutral.svg": "accc066f135d1eb44b6e0416f3c40ddf1341e36ac66ca5dff4e93099073e690e",
+        "content/memoria/fox/editorial/fox_editorial_bust_neutral.webp": "5178cd217e07aa010619dd4c244ad62403e75f8be978eebc6180701f46ddda6d",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_bust_neutral.xml": "ca6ed43814a2eb625a7bed613428a205ed0c54b0b3357c66b6b11006f3b49852"
+      }
+    },
+    {
+      "id": "fox_editorial_bust_curioso",
+      "kind": "bust",
+      "pose": "curioso",
+      "viewBox": [
+        104,
+        4,
+        244,
+        264
+      ],
+      "rasterSize": [
+        488,
+        528
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_bust_curioso.svg": "8f3c495f28f1a8246c0aa5f06a6bf0ba76976cf55e54bd3c794b00f90a713469",
+        "content/memoria/fox/editorial/fox_editorial_bust_curioso.webp": "e9db5881a9d180ed32aafc3d1dab21c31517a4a53fbd7363d197f6381bc96a65",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_bust_curioso.xml": "f552dc301284f1a02004f2df7ea48c584c42b1365aa24dae53b7bab827138716"
+      }
+    },
+    {
+      "id": "fox_editorial_bust_concentrado",
+      "kind": "bust",
+      "pose": "concentrado",
+      "viewBox": [
+        104,
+        4,
+        244,
+        264
+      ],
+      "rasterSize": [
+        488,
+        528
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_bust_concentrado.svg": "f2a579a52891a53cef0619de8ae9b71b74d1e035e484bf7c22ce7a75c351e20c",
+        "content/memoria/fox/editorial/fox_editorial_bust_concentrado.webp": "135b1e7d2a53993b53febeb9fbdf284d5614fabc02534ac168dd0ff5c0250376",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_bust_concentrado.xml": "113675c5adb707499bf2840492995add561463f238e21c0bb2ead206a14ff44b"
+      }
+    },
+    {
+      "id": "fox_editorial_bust_satisfecho",
+      "kind": "bust",
+      "pose": "satisfecho",
+      "viewBox": [
+        104,
+        4,
+        244,
+        264
+      ],
+      "rasterSize": [
+        488,
+        528
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_bust_satisfecho.svg": "0b37097519c2217a37492e48f98485e04d35f547eb8009d699202d9d43c686e7",
+        "content/memoria/fox/editorial/fox_editorial_bust_satisfecho.webp": "b4788475cdd31d55f6b1d0bd4baeecb9278ea1ed31b050cb8a86cc6031531f42",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_bust_satisfecho.xml": "e7324276e28e2a8e8650a6d422bc9cbcbc8b7eda231cc052d09f921d35225466"
+      }
+    },
+    {
+      "id": "fox_editorial_bust_amable",
+      "kind": "bust",
+      "pose": "amable",
+      "viewBox": [
+        104,
+        4,
+        244,
+        264
+      ],
+      "rasterSize": [
+        488,
+        528
+      ],
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "content/memoria/fox/editorial/fox_editorial_bust_amable.svg": "ab8dbb0ace6c0db81ad0b369eb0403ce99576e60ede4c5e74a898ea29c89cbb2",
+        "content/memoria/fox/editorial/fox_editorial_bust_amable.webp": "0c6f09241b250971878cde949f4fae4252dba9dd683df44baf595fa154a6f56c",
+        "feature/historia/src/main/res/drawable/memoria_fox_editorial_bust_amable.xml": "5b28dc7ed59754e7c6cb9b4db2afd429b6b6db676ea4ec6e686a6a88f1b63d0d"
+      }
+    }
+  ]
+}

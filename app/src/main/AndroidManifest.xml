@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Ubicación puntual del mapa; elimina el límite de SDK del permiso BLE heredado. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:remove="android:maxSdkVersion" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- allowBackup=false: los datos personales no salen del dispositivo.
@@ -8,6 +17,9 @@
     <application
         android:name=".AplicacionCampusDigital"
         android:allowBackup="false"
+        android:fullBackupContent="@xml/excluir_respaldo"
+        android:dataExtractionRules="@xml/excluir_extraccion"
+        android:usesCleartextTraffic="false"
         android:label="CampusDigital"
         android:networkSecurityConfig="@xml/seguridad_red"
         android:supportsRtl="true">
@@ -17,6 +29,8 @@
             android:authorities="${applicationId}.anexos"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <receiver android:name="com.campusdigital.platform.notifications.ReceptorAlarmaModeracion" android:exported="false" />
 
         <receiver
             android:name=".notificaciones.ReceptorDeRecordatorios"

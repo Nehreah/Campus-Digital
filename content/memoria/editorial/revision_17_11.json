@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "microfase": "17.11",
+  "fechaConsulta": "2026-12-15",
+  "sha256Base": "154153f9d823e3a34600ca90c204a93ed5b7e531463958a292a72c0a3da861cf",
+  "sha256CapaAnterior": "4acbbcbb4ad196b5ff2af6075d5fd0b8b484d274a6032c66baa1d410f203062d",
+  "publicable": false,
+  "alcance": [
+    "hito_001",
+    "hito_002",
+    "hito_004",
+    "hito_005",
+    "hito_006",
+    "hito_008",
+    "hito_013"
+  ],
+  "acontecimientos": [
+    {
+      "id": "hito_001",
+      "fecha": {
+        "etiqueta": "1906",
+        "inicio": {
+          "anio": 1906,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Nace la FECh",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Se conserva la precisión anual; la reseña indica 21 de octubre, pero no se cambia la fecha canónica."
+      }
+    },
+    {
+      "id": "hito_002",
+      "fecha": {
+        "etiqueta": "1908",
+        "inicio": {
+          "anio": 1908,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Congreso de estudiantes en Montevideo",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "La ficha registra enero–febrero; no se afirma causalidad única ni se fija día en el esquema."
+      }
+    },
+    {
+      "id": "hito_004",
+      "fecha": {
+        "etiqueta": "1918",
+        "inicio": {
+          "anio": 1918,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reforma de Córdoba",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "El manifiesto documenta reivindicaciones; no prueba que todas fueran realizadas simultáneamente."
+      }
+    },
+    {
+      "id": "hito_005",
+      "fecha": {
+        "etiqueta": "1919–1920s",
+        "inicio": {
+          "anio": 1919,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": true
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reformismo continental",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "No se impone una fecha final exacta ni se presume un proceso homogéneo."
+      }
+    },
+    {
+      "id": "hito_006",
+      "fecha": {
+        "etiqueta": "1929",
+        "inicio": {
+          "anio": 1929,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Autonomía universitaria en México",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "No se afirma autonomía plena ni que fuera la demanda inicial única; falta cotejar texto de 1929."
+      }
+    },
+    {
+      "id": "hito_008",
+      "fecha": {
+        "etiqueta": "1937",
+        "inicio": {
+          "anio": 1937,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Unión Nacional de Estudiantes de Brasil",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "La organización fecha su fundación el 11 de agosto; distingue creación de reconocimiento legal posterior."
+      }
+    },
+    {
+      "id": "hito_013",
+      "fecha": {
+        "etiqueta": "1958",
+        "inicio": {
+          "anio": 1958,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Cogobierno en Uruguay",
+      "pais": null,
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Se retira del hecho aprobado la relación específica con sindicatos por falta de evidencia localizada para 1958."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_001_fact",
+      "acontecimientoId": "hito_001",
+      "tipo": "HECHO",
+      "texto": "La Federación de Estudiantes de la Universidad de Chile (FECh) fue fundada en 1906.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Se conserva la precisión anual; la reseña indica 21 de octubre, pero no se cambia la fecha canónica."
+      }
+    },
+    {
+      "id": "hito_001_reading",
+      "acontecimientoId": "hito_001",
+      "tipo": "INTERPRETACION",
+      "texto": "Una organización que perdura permite transmisión entre generaciones.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    },
+    {
+      "id": "hito_002_fact",
+      "acontecimientoId": "hito_002",
+      "tipo": "HECHO",
+      "texto": "En 1908 se celebró en Montevideo el Primer Congreso Internacional de Estudiantes Americanos, antecedente de los intercambios estudiantiles regionales.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "La ficha registra enero–febrero; no se afirma causalidad única ni se fija día en el esquema."
+      }
+    },
+    {
+      "id": "hito_002_reading",
+      "acontecimientoId": "hito_002",
+      "tipo": "INTERPRETACION",
+      "texto": "La narrativa regional precede al reformismo de 1918.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    },
+    {
+      "id": "hito_004_fact",
+      "acontecimientoId": "hito_004",
+      "tipo": "HECHO",
+      "texto": "En 1918, la Federación Universitaria de Córdoba cuestionó el régimen docente y reclamó participación estudiantil en el gobierno universitario.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "El manifiesto documenta reivindicaciones; no prueba que todas fueran realizadas simultáneamente."
+      }
+    },
+    {
+      "id": "hito_004_reading",
+      "acontecimientoId": "hito_004",
+      "tipo": "INTERPRETACION",
+      "texto": "La universidad se convierte en objeto de disputa y espacio de formación cívica.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    },
+    {
+      "id": "hito_005_fact",
+      "acontecimientoId": "hito_005",
+      "tipo": "HECHO",
+      "texto": "Desde 1919 se difundieron propuestas reformistas fuera de Argentina, con experiencias en Perú y conexiones con Cuba durante los primeros años de la década de 1920.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "No se impone una fecha final exacta ni se presume un proceso homogéneo."
+      }
+    },
+    {
+      "id": "hito_005_reading",
+      "acontecimientoId": "hito_005",
+      "tipo": "INTERPRETACION",
+      "texto": "Las narrativas circulan, pero no determinan de modo uniforme las experiencias.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    },
+    {
+      "id": "hito_006_fact",
+      "acontecimientoId": "hito_006",
+      "tipo": "HECHO",
+      "texto": "En 1929, tras movilizaciones estudiantiles, la Universidad Nacional de México obtuvo autonomía mediante una nueva ley orgánica.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "No se afirma autonomía plena ni que fuera la demanda inicial única; falta cotejar texto de 1929."
+      }
+    },
+    {
+      "id": "hito_006_reading",
+      "acontecimientoId": "hito_006",
+      "tipo": "INTERPRETACION",
+      "texto": "La movilización transforma reglas institucionales y no solo opiniones.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    },
+    {
+      "id": "hito_008_fact",
+      "acontecimientoId": "hito_008",
+      "tipo": "HECHO",
+      "texto": "La União Nacional dos Estudantes (UNE) fue fundada en Brasil en 1937 durante una reunión nacional estudiantil.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "La organización fecha su fundación el 11 de agosto; distingue creación de reconocimiento legal posterior."
+      }
+    },
+    {
+      "id": "hito_008_reading",
+      "acontecimientoId": "hito_008",
+      "tipo": "INTERPRETACION",
+      "texto": "La continuidad institucional puede coexistir con pluralismo interno.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    },
+    {
+      "id": "hito_013_fact",
+      "acontecimientoId": "hito_013",
+      "tipo": "HECHO",
+      "texto": "La Ley Orgánica de 1958 estableció el marco de autonomía y gobierno universitario con representación de los órdenes en la Universidad de la República de Uruguay.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Se retira del hecho aprobado la relación específica con sindicatos por falta de evidencia localizada para 1958."
+      }
+    },
+    {
+      "id": "hito_013_reading",
+      "acontecimientoId": "hito_013",
+      "tipo": "INTERPRETACION",
+      "texto": "Los derechos de gobierno interno pueden vincularse a demandas sociales.",
+      "revision": {
+        "numero": 6,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas conservada; requiere fuente teórica y revisión humana antes de publicación."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_al_fech",
+      "titulo": "La Federación de Estudiantes de la Universidad de Chile (1906-1984)",
+      "autores": [
+        "Biblioteca Nacional de Chile"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Biblioteca Nacional de Chile. (s. f.). La Federación de Estudiantes de la Universidad de Chile (1906-1984).",
+      "anio": null,
+      "publicacion": "Memoria Chilena",
+      "doi": null,
+      "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-547182.html",
+      "notaAcceso": "Consulta 2026-12-15. Reseña y cronología en Memoria Chilena; no se consultó acta original.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_al_montevideo",
+      "titulo": "Evolución, año 3, números 21–24",
+      "autores": [
+        "Congreso Internacional de Estudiantes Americanos"
+      ],
+      "tipo": "ARCHIVO",
+      "referenciaApa": "Congreso Internacional de Estudiantes Americanos. (1908). Evolución, año 3, números 21–24.",
+      "anio": 1908,
+      "publicacion": "Evolución",
+      "doi": null,
+      "urlOriginal": "https://anaforas.fic.edu.uy/jspui/handle/123456789/75?mode=full",
+      "notaAcceso": "Consulta 2026-12-15. Ficha del repositorio Anáforas; no se leyó el facsímil de 375 páginas.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_al_manifiesto",
+      "titulo": "Manifiesto Liminar",
+      "autores": [
+        "Federación Universitaria de Córdoba"
+      ],
+      "tipo": "ARCHIVO",
+      "referenciaApa": "Federación Universitaria de Córdoba. (1918). Manifiesto Liminar.",
+      "anio": 1918,
+      "publicacion": "Universidad Nacional de Córdoba",
+      "doi": null,
+      "urlOriginal": "https://www.unc.edu.ar/sobre-la-unc/manifiesto-liminar",
+      "notaAcceso": "Consulta 2026-12-15. Transcripción institucional fechada 21 de junio de 1918; no facsímil.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_al_buchbinder",
+      "titulo": "Pensar la reforma universitaria cien años después",
+      "autores": [
+        "Buchbinder, P."
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Buchbinder, P. (2018). Pensar la reforma universitaria cien años después. Revista Iberoamericana de Educación Superior, 9(25). https://doi.org/10.22201/iisue.20072872e.2019.25.343",
+      "anio": 2018,
+      "publicacion": "Revista Iberoamericana de Educación Superior, 9(25)",
+      "doi": "10.22201/iisue.20072872e.2019.25.343",
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S2007-28722018000200086&script=sci_arttext",
+      "notaAcceso": "Consulta 2026-12-15. Texto HTML, sección de proyección regional; año según volumen y número, no según sufijo del DOI.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_al_ley12549",
+      "titulo": "Ley Orgánica de la Universidad de la República, Ley 12.549",
+      "autores": [
+        "República Oriental del Uruguay"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "República Oriental del Uruguay. (1958). Ley Orgánica de la Universidad de la República, Ley 12.549.",
+      "anio": 1958,
+      "publicacion": "IMPO",
+      "doi": null,
+      "urlOriginal": "https://www.impo.com.uy/bases/leyes/12549-1958",
+      "notaAcceso": "Consulta 2026-12-15. Texto normativo consolidado con notas de vigencia; artículos 1, 5, 6 y 8.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_a1",
+      "titulo": "Cronología de la gesta estudiantil",
+      "autores": [
+        "Universidad Nacional de Córdoba"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad Nacional de Córdoba. (s. f.). Cronología de la gesta estudiantil.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.unc.edu.ar/sobre-la-unc/cronolog%C3%ADa-de-la-gesta-estudiantil",
+      "notaAcceso": "Consulta 2026-12-15. Cronología institucional; no se consultaron actas originales.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_a2",
+      "titulo": "Una Hora Americana: centenario de la Reforma Universitaria 1918–2018",
+      "autores": [
+        "UNCiencia"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "UNCiencia. (2018). Una Hora Americana: centenario de la Reforma Universitaria 1918–2018.",
+      "anio": 2018,
+      "publicacion": "Universidad Nacional de Córdoba",
+      "doi": null,
+      "urlOriginal": "https://difusion.pci.unc.edu.ar/unciencia/2018/hora-americana/uha.html",
+      "notaAcceso": "Consulta 2026-12-15. Introducción del especial; no se verificó cada elemento interactivo.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_a7",
+      "titulo": "Resonancias históricas del movimiento estudiantil",
+      "autores": [
+        "Universidad Nacional Autónoma de México"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad Nacional Autónoma de México. (s. f.). Resonancias históricas del movimiento estudiantil.",
+      "anio": null,
+      "publicacion": "PUEDJS",
+      "doi": null,
+      "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/resonancias-historicas/",
+      "notaAcceso": "Consulta 2026-12-15. Secciones 1908 y 1929 consultadas directamente; no se certifica el resto de la cronología.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    },
+    {
+      "id": "fuente_a8",
+      "titulo": "História",
+      "autores": [
+        "União Nacional dos Estudantes"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "União Nacional dos Estudantes. (s. f.). História.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.une.org.br/memoria/historia/",
+      "notaAcceso": "Consulta 2026-12-15. Memoria institucional de la organización; sección de fundación. No es una fuente independiente.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Identidad y contenido localizado; revisión limitada al alcance de las evidencias."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_001_fact",
+      "fuenteId": "fuente_al_fech",
+      "papel": "RESPALDA",
+      "localizador": "Reseña, primer párrafo histórico y cronología 1906",
+      "nota": "Reseña institucional; no acredita continuidad ininterrumpida.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_002_fact",
+      "fuenteId": "fuente_al_montevideo",
+      "papel": "RESPALDA",
+      "localizador": "Campos dc.creator, dc.date.issued y dc.description.tableofcontents",
+      "nota": "Metadatos del documento de época; no contenido íntegro.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_002_fact",
+      "fuenteId": "fuente_a7",
+      "papel": "RESPALDA",
+      "localizador": "1908: Primer Congreso de Estudiantes Americanos",
+      "nota": "Cronología institucional que identifica el encuentro.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_004_fact",
+      "fuenteId": "fuente_al_manifiesto",
+      "papel": "RESPALDA",
+      "localizador": "Pasajes sobre gobierno universitario y método docente",
+      "nota": "Transcripción institucional del documento de 1918.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_004_fact",
+      "fuenteId": "fuente_a2",
+      "papel": "RESPALDA",
+      "localizador": "Introducción: principios de democratización y cogobierno",
+      "nota": "Contexto histórico del centenario.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_005_fact",
+      "fuenteId": "fuente_al_buchbinder",
+      "papel": "RESPALDA",
+      "localizador": "Párrafos de proyección continental: movimiento peruano de 1919 e intercambios con Cuba",
+      "nota": "Análisis historiográfico; diferencia los contextos.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_005_fact",
+      "fuenteId": "fuente_a2",
+      "papel": "RESPALDA",
+      "localizador": "Introducción: resonancias continentales",
+      "nota": "Contexto general de difusión, no fechas específicas.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_006_fact",
+      "fuenteId": "fuente_a7",
+      "papel": "RESPALDA",
+      "localizador": "1929: Movilización estudiantil por la autonomía de la Universidad Nacional",
+      "nota": "Identifica la promulgación del 10 de julio; no se consultó la ley original.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_008_fact",
+      "fuenteId": "fuente_a8",
+      "papel": "RESPALDA",
+      "localizador": "Fundação da UNE e primeiras lutas",
+      "nota": "Relato institucional en portugués; paráfrasis en español.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_013_fact",
+      "fuenteId": "fuente_al_ley12549",
+      "papel": "RESPALDA",
+      "localizador": "Artículos 1, 5, 6, 8 y 14",
+      "nota": "Norma institucional; no acredita el proceso de movilización previo.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Respaldo limitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_004_fact",
+      "fuenteId": "fuente_a1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Cronología de 1918",
+      "nota": "Cronología institucional complementaria al manifiesto.",
+      "revision": {
+        "numero": 6,
+        "estado": "APROBADO",
+        "nota": "Contexto de la reforma."
+      }
+    }
+  ]
+}

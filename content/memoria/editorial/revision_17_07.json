@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "microfase": "17.07",
+  "fechaConsulta": "2026-12-15",
+  "sha256Base": "8042953ebd39bd950cb1fc3947d9513a98c666a4a2433b92e6dc33092076c0b4",
+  "publicable": false,
+  "alcance": [
+    "hito_009",
+    "hito_012",
+    "hito_020",
+    "hito_022"
+  ],
+  "acontecimientos": [
+    {
+      "id": "hito_009",
+      "fecha": {
+        "etiqueta": "11 de junio de 1945",
+        "inicio": {
+          "anio": 1945,
+          "mes": 6,
+          "dia": 11
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Creación de la Universidad Industrial del Valle",
+      "pais": null,
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "El nombre y la fecha se precisan. Se retienen listados de programas iniciales y lugares de apertura porque las reseñas difieren."
+      }
+    },
+    {
+      "id": "hito_012",
+      "fecha": {
+        "etiqueta": "1957",
+        "inicio": {
+          "anio": 1957,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Participación estudiantil en las protestas de 1957",
+      "pais": null,
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Se delimita la participación a estudiantes y se atribuye el relato a la historia institucional; no se afirma unanimidad ni causalidad política."
+      }
+    },
+    {
+      "id": "hito_020",
+      "fecha": {
+        "etiqueta": "1968–1970",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1970,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Debates sobre modernización y autonomía",
+      "pais": null,
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Se restringe el periodo a lo documentado; las disputas por la composición de órganos de gobierno se desarrollarán con evidencia específica del ciclo de 1971."
+      }
+    },
+    {
+      "id": "hito_022",
+      "fecha": {
+        "etiqueta": "26 de febrero de 1971",
+        "inicio": {
+          "anio": 1971,
+          "mes": 2,
+          "dia": 26
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "26 de febrero de 1971: memoria en Cali",
+      "pais": null,
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Se conserva la fecha y el contexto de memoria. No se fija una cifra de víctimas ni una versión individual controvertida."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_009_fact",
+      "acontecimientoId": "hito_009",
+      "tipo": "HECHO",
+      "texto": "La Asamblea Departamental creó la universidad mediante la Ordenanza 12 del 11 de junio de 1945. En 1954, la Ordenanza 10 adoptó la denominación Universidad del Valle.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "El nombre y la fecha se precisan. Se retienen listados de programas iniciales y lugares de apertura porque las reseñas difieren."
+      }
+    },
+    {
+      "id": "hito_009_reading",
+      "acontecimientoId": "hito_009",
+      "tipo": "INTERPRETACION",
+      "texto": "La existencia de una universidad pública crea oportunidades materiales y simbólicas.",
+      "revision": {
+        "numero": 2,
+        "estado": "RETENIDO",
+        "nota": "Lectura del atlas conservada para revisión teórica; no se dispone de respaldo específico suficiente para publicarla."
+      }
+    },
+    {
+      "id": "hito_012_fact",
+      "acontecimientoId": "hito_012",
+      "tipo": "HECHO",
+      "texto": "En mayo de 1957, estudiantes de la Universidad del Valle participaron en el paro nacional contra el gobierno de Gustavo Rojas Pinilla, según la historia institucional de 2025.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Se delimita la participación a estudiantes y se atribuye el relato a la historia institucional; no se afirma unanimidad ni causalidad política."
+      }
+    },
+    {
+      "id": "hito_012_reading",
+      "acontecimientoId": "hito_012",
+      "tipo": "INTERPRETACION",
+      "texto": "Se configura una identidad que conecta lo regional con lo nacional.",
+      "revision": {
+        "numero": 2,
+        "estado": "RETENIDO",
+        "nota": "Lectura del atlas conservada para revisión teórica; no se dispone de respaldo específico suficiente para publicarla."
+      }
+    },
+    {
+      "id": "hito_020_fact",
+      "acontecimientoId": "hito_020",
+      "tipo": "HECHO",
+      "texto": "Entre 1968 y 1970, sectores universitarios cuestionaron programas vinculados a actores extranjeros y discutieron decisiones académicas y administrativas, en el marco de debates sobre autonomía.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Se restringe el periodo a lo documentado; las disputas por la composición de órganos de gobierno se desarrollarán con evidencia específica del ciclo de 1971."
+      }
+    },
+    {
+      "id": "hito_020_reading",
+      "acontecimientoId": "hito_020",
+      "tipo": "INTERPRETACION",
+      "texto": "El conflicto no es solo ideológico: trata de quién decide sobre el conocimiento.",
+      "revision": {
+        "numero": 2,
+        "estado": "RETENIDO",
+        "nota": "Lectura del atlas conservada para revisión teórica; no se dispone de respaldo específico suficiente para publicarla."
+      }
+    },
+    {
+      "id": "hito_022_fact",
+      "acontecimientoId": "hito_022",
+      "tipo": "HECHO",
+      "texto": "El 26 de febrero de 1971, la represión de las protestas en Cali causó pérdidas humanas. El episodio ha sido objeto de reconstrucciones históricas y testimoniales en la Universidad del Valle.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Se conserva la fecha y el contexto de memoria. No se fija una cifra de víctimas ni una versión individual controvertida."
+      }
+    },
+    {
+      "id": "hito_022_reading",
+      "acontecimientoId": "hito_022",
+      "tipo": "INTERPRETACION",
+      "texto": "Los significados del acontecimiento se transmiten mediante conmemoraciones y relatos.",
+      "revision": {
+        "numero": 2,
+        "estado": "RETENIDO",
+        "nota": "Lectura del atlas conservada para revisión teórica; no se dispone de respaldo específico suficiente para publicarla."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_v1",
+      "titulo": "Universidad del Valle 1945–2025",
+      "autores": [
+        "Universidad del Valle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad del Valle. (2025). Universidad del Valle 1945–2025.",
+      "anio": 2025,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025/",
+      "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    },
+    {
+      "id": "fuente_v2",
+      "titulo": "75 años de la Universidad del Valle",
+      "autores": [
+        "Universidad del Valle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad del Valle. (2020). 75 años de la Universidad del Valle.",
+      "anio": 2020,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+      "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    },
+    {
+      "id": "fuente_v6",
+      "titulo": "Síntesis de una historia brillante",
+      "autores": [
+        "Universidad del Valle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad del Valle. (2020). Síntesis de una historia brillante.",
+      "anio": 2020,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://univalle.edu.co/resena-historica-75-aniversario/sintesis-de-una-historia-brillante",
+      "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    },
+    {
+      "id": "fuente_v3",
+      "titulo": "La protesta estudiantil en la Universidad del Valle entre 1968-1971 y 2007-2011. Una lectura comparada",
+      "autores": [
+        "Y. H. Sosa Londoño"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Sosa Londoño, Y. H. (2018). La protesta estudiantil en la Universidad del Valle entre 1968-1971 y 2007-2011. Una lectura comparada. Forum. Revista Departamento de Ciencia Política, (13), 33–74. https://doi.org/10.15446/frdcp.n13.69625",
+      "anio": 2018,
+      "publicacion": "Forum. Revista Departamento de Ciencia Política",
+      "doi": "10.15446/frdcp.n13.69625",
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/forum/article/view/69625",
+      "notaAcceso": "Consulta: 2026-12-15. Ficha editorial y resumen consultados; no se acredita revisión del texto completo.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    },
+    {
+      "id": "fuente_v4",
+      "titulo": "El movimiento estudiantil de 1971 desde la División de Ciencias Sociales y Económicas de la Universidad del Valle",
+      "autores": [
+        "Andrés Vélez Quintero"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Vélez Quintero, A. (2024). El movimiento estudiantil de 1971 desde la División de Ciencias Sociales y Económicas de la Universidad del Valle. Sociedad y Economía, 1(53), e10112961. https://doi.org/10.25100/sye.v0i53.12961",
+      "anio": 2024,
+      "publicacion": "Sociedad y Economía",
+      "doi": "10.25100/sye.v0i53.12961",
+      "urlOriginal": "https://sociedadyeconomia.univalle.edu.co/index.php/sociedad_y_economia/article/view/12961",
+      "notaAcceso": "Consulta: 2026-12-15. Ficha editorial y resumen consultados; no se acredita revisión del texto completo.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    },
+    {
+      "id": "fuente_local_facultad_2020",
+      "titulo": "Historia de la Facultad de Ciencias Sociales y Económicas",
+      "autores": [
+        "Universidad del Valle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad del Valle. (2020). Historia de la Facultad de Ciencias Sociales y Económicas.",
+      "anio": 2020,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/historia-de-la-facultad-de-ciencias-sociales-y-economicas",
+      "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    },
+    {
+      "id": "fuente_local_memoria_2026",
+      "titulo": "26 de febrero, el día que todo estuvo a punto de estallar",
+      "autores": [
+        "Agencia de Noticias Univalle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Agencia de Noticias Univalle. (2026, 2 de junio). 26 de febrero, el día que todo estuvo a punto de estallar.",
+      "anio": 2026,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://univalle.edu.co/arte-y-cultura/26-de-febrero-el-dia-que-todo-estuvo-a-punto-de-estallar",
+      "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia documental revisadas; no certifica todas las afirmaciones del atlas."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_009_fact",
+      "fuenteId": "fuente_v6",
+      "papel": "RESPALDA",
+      "localizador": "Párrafo inicial de la reseña",
+      "nota": "Identifica la ordenanza y la fecha de creación.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    },
+    {
+      "afirmacionId": "hito_009_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "RESPALDA",
+      "localizador": "Párrafo correspondiente a 1954",
+      "nota": "Confirma el cambio de nombre y la ordenanza.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    },
+    {
+      "afirmacionId": "hito_012_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "RESPALDA",
+      "localizador": "Pasaje sobre mayo de 1957",
+      "nota": "La reseña atribuye al estudiantado local participación en el paro.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    },
+    {
+      "afirmacionId": "hito_020_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "RESPALDA",
+      "localizador": "Pasajes sobre finales de los sesenta",
+      "nota": "Documenta cuestionamientos a fundaciones, financiación y decisiones administrativas.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    },
+    {
+      "afirmacionId": "hito_020_fact",
+      "fuenteId": "fuente_local_facultad_2020",
+      "papel": "RESPALDA",
+      "localizador": "Pasaje sobre la División a finales de los sesenta",
+      "nota": "Registra oposición de sectores estudiantiles y profesorales al programa Cuerpos de Paz y cambios académicos.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    },
+    {
+      "afirmacionId": "hito_022_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "RESPALDA",
+      "localizador": "Pasaje dedicado a las protestas de 1971",
+      "nota": "Registra consecuencias humanas de la represión.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    },
+    {
+      "afirmacionId": "hito_022_fact",
+      "fuenteId": "fuente_local_memoria_2026",
+      "papel": "RESPALDA",
+      "localizador": "Introducción y sección La historia de un movimiento",
+      "nota": "Documenta una investigación retrospectiva basada en testimonios y otras fuentes.",
+      "revision": {
+        "numero": 2,
+        "estado": "APROBADO",
+        "nota": "Pasaje identificado en la consulta documental."
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "acontecimientoId": "hito_009",
+      "nota": "El nombre y la fecha se precisan. Se retienen listados de programas iniciales y lugares de apertura porque las reseñas difieren."
+    },
+    {
+      "acontecimientoId": "hito_012",
+      "nota": "Se delimita la participación a estudiantes y se atribuye el relato a la historia institucional; no se afirma unanimidad ni causalidad política."
+    },
+    {
+      "acontecimientoId": "hito_020",
+      "nota": "Se restringe el periodo a lo documentado; las disputas por la composición de órganos de gobierno se desarrollarán con evidencia específica del ciclo de 1971."
+    },
+    {
+      "acontecimientoId": "hito_022",
+      "nota": "Se conserva la fecha y el contexto de memoria. No se fija una cifra de víctimas ni una versión individual controvertida."
+    }
+  ],
+  "incidencias": [
+    {
+      "fuenteId": "fuente_c6",
+      "estado": "PENDIENTE",
+      "nota": "La búsqueda devolvió ficha y resumen, pero la apertura directa falló. No se valida su cita completa ni se promueve como respaldo."
+    },
+    {
+      "fuenteId": "fuente_v4",
+      "estado": "APROBADO",
+      "nota": "Se conserva URL original en extracción; la capa referencia la ficha editorial estable. Solo metadatos y resumen."
+    },
+    {
+      "fuenteId": "fuente_v3",
+      "estado": "APROBADO",
+      "nota": "Metadatos editoriales confirmados; no se usa como respaldo directo en esta fase."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+-- Progreso privado: no depende de las versiones del catálogo ni almacena texto de respuestas.
+CREATE TABLE memoria_exploracion (
+    contenido_id TEXT NOT NULL CHECK (length(contenido_id) BETWEEN 1 AND 96 AND contenido_id GLOB '[a-z]*' AND contenido_id NOT GLOB '*[^a-z0-9_]*' AND substr(contenido_id,-1) != '_' AND instr(contenido_id,'__')=0),
+    tipo TEXT NOT NULL CHECK (tipo IN ('ACONTECIMIENTO','LECTURA')),
+    primera_vez INTEGER NOT NULL CHECK (primera_vez BETWEEN 0 AND 253402300799999),
+    ultima_vez INTEGER NOT NULL CHECK (ultima_vez BETWEEN 0 AND 253402300799999),
+    CHECK (ultima_vez >= primera_vez),
+    PRIMARY KEY (contenido_id, tipo)
+);
+CREATE TABLE memoria_marcador (
+    contenido_id TEXT NOT NULL CHECK (length(contenido_id) BETWEEN 1 AND 96 AND contenido_id GLOB '[a-z]*' AND contenido_id NOT GLOB '*[^a-z0-9_]*' AND substr(contenido_id,-1) != '_' AND instr(contenido_id,'__')=0),
+    tipo TEXT NOT NULL CHECK (tipo IN ('ACONTECIMIENTO','LECTURA')),
+    creado INTEGER NOT NULL CHECK (creado BETWEEN 0 AND 253402300799999),
+    PRIMARY KEY (contenido_id, tipo)
+);
+CREATE TABLE memoria_intento (
+    intento_id TEXT NOT NULL CHECK (length(intento_id) BETWEEN 1 AND 96 AND intento_id GLOB '[a-z]*' AND intento_id NOT GLOB '*[^a-z0-9_]*' AND substr(intento_id,-1) != '_' AND instr(intento_id,'__')=0) PRIMARY KEY,
+    actividad_id TEXT NOT NULL CHECK (length(actividad_id) BETWEEN 1 AND 96 AND actividad_id GLOB '[a-z]*' AND actividad_id NOT GLOB '*[^a-z0-9_]*' AND substr(actividad_id,-1) != '_' AND instr(actividad_id,'__')=0),
+    realizado INTEGER NOT NULL CHECK (realizado BETWEEN 0 AND 253402300799999),
+    aciertos INTEGER NOT NULL CHECK (aciertos >= 0),
+    total INTEGER NOT NULL CHECK (total BETWEEN 1 AND 1000 AND aciertos <= total)
+);
+CREATE TABLE memoria_sello (
+    sello_id TEXT NOT NULL CHECK (length(sello_id) BETWEEN 1 AND 96 AND sello_id GLOB '[a-z]*' AND sello_id NOT GLOB '*[^a-z0-9_]*' AND substr(sello_id,-1) != '_' AND instr(sello_id,'__')=0) PRIMARY KEY,
+    obtenido INTEGER NOT NULL CHECK (obtenido BETWEEN 0 AND 253402300799999)
+);

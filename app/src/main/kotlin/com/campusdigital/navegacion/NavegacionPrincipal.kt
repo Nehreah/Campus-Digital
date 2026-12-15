@@ -1,6 +1,7 @@
 package com.campusdigital.navegacion
 
 import android.content.ActivityNotFoundException
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -44,26 +46,30 @@ import com.campusdigital.actualizaciones.BannerActualizacionApp
 import com.campusdigital.arranque.ArranqueDePerfil
 import com.campusdigital.arranque.CargadorDePerfil
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.database.campus.LectorDeCampusSqlite
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.FabImportarDatos
 import com.campusdigital.core.designsystem.componentes.rememberEstadoFab
 import com.campusdigital.core.domain.actualizaciones.EstadoActualizacion
 import com.campusdigital.core.model.Perfil
+import com.campusdigital.core.model.campus.EdificioCampus
+import com.campusdigital.core.model.campus.FotoCampus
 import com.campusdigital.core.model.academico.AsignaturaCursada
 import com.campusdigital.core.model.academico.MatriculaSemestre
 import com.campusdigital.core.model.academico.tareas.Tarea
 import com.campusdigital.di.ComponenteApp
 import com.campusdigital.estado.EstadoImportacion
 import com.campusdigital.feature.asuntos.PantallaAsuntos
+import com.campusdigital.feature.asuntos.SeccionAsuntos
 import com.campusdigital.feature.campus.PantallaCampus
 import com.campusdigital.feature.carrera.PantallaCarrera
-import com.campusdigital.feature.historia.PantallaHistoria
 import com.campusdigital.feature.perfil.PantallaPerfil
 import com.campusdigital.feature.perfil.onboarding.PantallaOnboarding
 import com.campusdigital.feature.tasks.PantallaAsignatura
 import com.campusdigital.feature.tasks.PantallaTarea
 import com.campusdigital.feature.tasks.PantallaTareas
 import com.campusdigital.notificaciones.reprogramarRecordatorio
+import com.campusdigital.notificaciones.recordarAvisosDeModeracion
 import com.campusdigital.notificaciones.solicitarPermisoDeRecordatorios
 import com.campusdigital.platform.pdf.LectorPdf
 import kotlinx.coroutines.CoroutineScope
@@ -85,10 +91,24 @@ fun NavegacionPrincipal(
         mutableStateOf<ArranqueDePerfil>(ArranqueDePerfil.Cargando)
     }
 
-    LaunchedEffect(repositorioDePerfil) {
+    var respaldoAbierto by remember { mutableStateOf(false) }
+    var revisionRespaldo by remember { mutableIntStateOf(0) }
+    LaunchedEffect(repositorioDePerfil, revisionRespaldo) {
         arranque = CargadorDePerfil(repositorioDePerfil).cargar()
     }
 
+    if (respaldoAbierto) {
+        com.campusdigital.respaldo.PantallaRespaldo(
+            componente = componente,
+            alCerrar = { respaldoAbierto = false },
+            alRestaurar = {
+                arranque = ArranqueDePerfil.Cargando
+                revisionRespaldo++
+                respaldoAbierto = false
+            },
+        )
+        return
+    }
     when (val estado = arranque) {
         ArranqueDePerfil.Cargando -> PantallaDeCarga(modifier = modifier)
         ArranqueDePerfil.Onboarding ->
@@ -102,6 +122,7 @@ fun NavegacionPrincipal(
             NavegacionConPerfil(
                 perfil = estado.perfil,
                 componente = componente,
+                alAbrirRespaldo = { respaldoAbierto = true },
                 alActualizarPerfil = { actualizado ->
                     arranque = ArranqueDePerfil.Listo(actualizado)
                 },
@@ -138,6 +159,7 @@ private fun NavegacionConPerfil(
     perfil: Perfil,
     componente: ComponenteApp,
     alActualizarPerfil: (Perfil) -> Unit,
+    alAbrirRespaldo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val controlador = rememberNavController()
@@ -162,7 +184,7 @@ private fun NavegacionConPerfil(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(hostState = mensajes) },
         floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
-        bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutaActual = rutaActual) },
+        bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = entradaActual?.destination?.hierarchy?.mapNotNull { it.route }?.toSet().orEmpty()) },
     ) { relleno ->
         Box(modifier = Modifier.padding(relleno)) {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -185,6 +207,7 @@ private fun NavegacionConPerfil(
                     importacion = importacion,
                     mensajes = mensajes,
                     alActualizarPerfil = alActualizarPerfil,
+                    alAbrirRespaldo = alAbrirRespaldo,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -203,13 +226,16 @@ private fun GrafoPrincipal(
     importacion: ImportacionPendiente,
     mensajes: SnackbarHostState,
     alActualizarPerfil: (Perfil) -> Unit,
+    alAbrirRespaldo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val ambitoCorrutinas = rememberCoroutineScope()
     var edificioSeleccionado by rememberSaveable { mutableStateOf<String?>(null) }
+    var codigoDetalleCampus by rememberSaveable { mutableStateOf<String?>(null) }
     var recargaTareas by remember { mutableIntStateOf(0) }
     val abrirEdificio: (String) -> Unit = { edificio ->
         edificioSeleccionado = edificio
+        codigoDetalleCampus = null
         controlador.navigate(Destino.CAMPUS.ruta) { launchSingleTop = true }
     }
 
@@ -219,7 +245,7 @@ private fun GrafoPrincipal(
         modifier = modifier,
     ) {
         composable(Destino.PERFIL.ruta) {
-            RutaDePerfil(componente, perfil, controlador, alActualizarPerfil)
+            RutaDePerfil(componente, perfil, controlador, alActualizarPerfil, alAbrirRespaldo)
         }
         composable(RutasExtra.COMPARTIR_BLUETOOTH) {
             RutaDeBluetooth(componente, perfil) { controlador.popBackStack() }
@@ -227,7 +253,29 @@ private fun GrafoPrincipal(
         composable(Destino.CARRERA.ruta) {
             RutaDeCarrera(componente, importacion, controlador, abrirEdificio)
         }
-        composable(Destino.CAMPUS.ruta) { PantallaCampus(edificioSeleccionado) }
+        composable(Destino.CAMPUS.ruta) {
+            val contexto = LocalContext.current.applicationContext
+            val lector = remember(contexto) { LectorDeCampusSqlite(contexto) }
+            val cargar: suspend () -> List<EdificioCampus> = remember(lector) { suspend { lector.buscar() } }
+            val cargarFotos: suspend (String) -> List<FotoCampus> = remember(lector) { { codigo -> lector.fotografiasPorCodigo(codigo) } }
+            val buscar: suspend (String, com.campusdigital.feature.campus.FiltrosCampus) -> List<EdificioCampus> =
+                remember(lector) { { texto, filtros ->
+                    lector.buscar(consulta = texto, zona = filtros.zona, categoria = filtros.categoria,
+                        estado = if (filtros.soloProyectados) com.campusdigital.core.model.campus.EstadoEdificio.PROYECTADO else null,
+                        ocultarProyectados = filtros.ocultarProyectados)
+                } }
+            BackHandler(enabled = codigoDetalleCampus != null) { codigoDetalleCampus = null }
+            PantallaCampus(
+                cargarCatalogo = cargar,
+                edificioSeleccionado = edificioSeleccionado,
+                alLimpiarSeleccion = { edificioSeleccionado = null },
+                codigoDetalle = codigoDetalleCampus,
+                alAbrirDetalle = { codigoDetalleCampus = it },
+                alCerrarDetalle = { codigoDetalleCampus = null },
+                cargarFotos = cargarFotos,
+                buscarCatalogo = buscar,
+            )
+        }
         composable(RutasExtra.TAREAS) { RutaDeTareas(componente, controlador) }
         composable(RutasExtra.ARCHIVO_TAREAS) { RutaDeArchivo(componente) { controlador.popBackStack() } }
         composable("${RutasExtra.ASIGNATURA_TAREAS}/{periodo}/{programa}/{codigo}/{grupo}") { entrada ->
@@ -243,8 +291,14 @@ private fun GrafoPrincipal(
             controlador.popBackStack()
             recargaTareas++
         }
-        composable(Destino.ASUNTOS.ruta) { PantallaAsuntos() }
-        composable(Destino.HISTORIA.ruta) { PantallaHistoria() }
+        composable(Destino.ASUNTOS.ruta) {
+            var idSeccion by rememberSaveable { mutableStateOf(SeccionAsuntos.INICIO.id) }
+            val seccion = SeccionAsuntos.desdeId(idSeccion)
+            val padre = seccion.padre
+            BackHandler(enabled = padre != null) { padre?.let { idSeccion = it.id } }
+            PantallaAsuntos(seccion = seccion, alAbrir = { idSeccion = it.id }, avisos = recordarAvisosDeModeracion(), objetos = componente.accesoObjetos)
+        }
+        grafoMemoria(controlador, componente.progresoMemoria)
         composable(RutasExtra.VISTA_PREVIA_IMPORTACION) {
             RutaDeVistaPrevia(
                 importacion = importacion,
@@ -264,6 +318,7 @@ private fun RutaDePerfil(
     perfil: Perfil,
     controlador: NavHostController,
     alActualizarPerfil: (Perfil) -> Unit,
+    alAbrirRespaldo: () -> Unit,
 ) {
     PantallaPerfil(
         repositorio = componente.repositorioDePerfil,
@@ -272,7 +327,10 @@ private fun RutaDePerfil(
         alAbrirBluetooth = {
             controlador.navigate(RutasExtra.COMPARTIR_BLUETOOTH) { launchSingleTop = true }
         },
-        moduloNoticias = { ModuloNoticiasDesdeApp(componente) },
+        moduloNoticias = {
+            androidx.compose.material3.TextButton(onClick = alAbrirRespaldo) { Text("Copias de seguridad") }
+            ModuloNoticiasDesdeApp(componente)
+        },
     )
 }
 
@@ -655,17 +713,17 @@ private fun FabDelTabulado(
 
 /** Barra inferior de cinco destinos; conserva el estado de cada pestaña. */
 @Composable
-private fun BarraInferior(
+internal fun BarraInferior(
     controlador: NavHostController,
-    rutaActual: String?,
+    rutasActuales: Set<String>,
     modifier: Modifier = Modifier,
 ) {
     NavigationBar(modifier = modifier) {
         Destino.entries.forEach { destino ->
             NavigationBarItem(
-                selected = rutaActual == destino.ruta,
+                selected = destino.ruta in rutasActuales,
                 onClick = {
-                    controlador.navigate(destino.ruta) {
+                    if (destino != Destino.HISTORIA || destino.ruta !in rutasActuales) controlador.navigate(destino.ruta) {
                         popUpTo(controlador.graph.findStartDestination().id) {
                             saveState = true
                         }

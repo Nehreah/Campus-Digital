@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "id": "lectura_financiacion_ley30",
+  "titulo": "Ley 30: financiación, matrícula y reforma de 2026",
+  "fechaConsulta": "2026-12-15",
+  "estado": "PENDIENTE",
+  "publicable": false,
+  "acontecimientos": [
+    "hito_028",
+    "hito_034",
+    "hito_040",
+    "hito_041",
+    "hito_050"
+  ],
+  "secciones": [
+    {
+      "titulo": "Origen y fórmula",
+      "texto": "El Congreso aprobó la Ley 30, sancionada el 28 de diciembre de 1992 por César Gaviria Trujillo y su ministro de Educación Carlos Holmes Trujillo García. El artículo 86 tomó como referencia el presupuesto de 1993 para mantener los aportes en pesos constantes; en la práctica se indexaron al IPC. El artículo 87 ordenó, desde el sexto año de vigencia, aportes adicionales ligados al menos al 30 % del crecimiento real del PIB. No fijó una matrícula legal estática ni estableció una transferencia por estudiante.",
+      "fuentes": [
+        "ley92",
+        "men"
+      ]
+    },
+    {
+      "titulo": "El problema de la base histórica",
+      "texto": "El ajuste por inflación no incorpora por sí mismo la expansión de la matrícula ni de la planta docente, bienestar, investigación, infraestructura y otros costos. El SUE registra 159.218 estudiantes de pregrado en 1993 y 576.393 en 2017: un aumento aproximado del 262 %. La base crecía nominalmente, pero la financiación real por estudiante podía reducirse. Existieron otros aportes, de modo que esto no implica que el presupuesto total permaneciera fijo.",
+      "fuentes": [
+        "sue",
+        "ascun",
+        "men"
+      ]
+    },
+    {
+      "titulo": "Ejemplo hipotético",
+      "texto": "Con 100 millones de pesos constantes y 1.000 estudiantes, el aporte medio sería de 100.000 pesos. Con 4.000 estudiantes y la misma base real, sería de 25.000 pesos. Es una simulación aislada del artículo 86, no una cifra histórica ni el costo efectivo de formar un estudiante.",
+      "fuentes": [
+        "men"
+      ]
+    },
+    {
+      "titulo": "Quién sostuvo o intentó modificar el régimen",
+      "texto": "La fórmula se mantuvo durante gobiernos sucesivos. No se atribuye una defensa personal a cada presidente sin pruebas. En 2011 el gobierno de Juan Manuel Santos, con la ministra María Fernanda Campo, presentó una reforma integral; el viceministro Javier Botero defendió esa propuesta. La iniciativa ofrecía aumentos y criterios de distribución, pero fue cuestionada por el movimiento estudiantil por su enfoque y por sus posibles efectos sobre autonomía y financiación. La MANE se movilizó y el proyecto fue retirado. En 2015 se permitió financiar infraestructura excepcional sin sumarla a la base: no se sustituyó la indexación general.",
+      "fuentes": [
+        "proyecto11",
+        "debate11",
+        "mane",
+        "retiro",
+        "ley2015"
+      ]
+    },
+    {
+      "titulo": "Protestas, negociación y propuestas",
+      "texto": "En 2018, durante el gobierno de Iván Duque, participaron UNEES, ACREES, FENARES, ASPU y Sintraunicol, entre otros sectores. El acuerdo del 14 de diciembre previó aportes por encima del IPC y una discusión de los artículos 86 y 87. El SUE también documentó las brechas y reclamó una reforma estructural; su presidente Jairo Torres Oviedo señaló en 2022 que el acuerdo no había reemplazado la fórmula legal. No confundir compromisos con ejecución presupuestal.",
+      "fuentes": [
+        "cut",
+        "acuerdo",
+        "ascun"
+      ]
+    },
+    {
+      "titulo": "Quién cambió la ley",
+      "texto": "El Congreso tramitó el proyecto 212 de 2024 Senado / 398 de 2025 Cámara, con el ministro José Daniel Rojas Medellín y numerosos congresistas, entre ellos Jennifer Pedraza, Catherine Juvinao, David Racero, Wilson Arias y Humberto de la Calle. La Ley 2568 fue sancionada el 19 de febrero de 2026 por Gustavo Petro Urrego, con los ministros Daniel Rojas y Germán Ávila Plazas. Se trata de una reforma legislativa colectiva precedida por reivindicaciones de estudiantes, docentes y rectores.",
+      "fuentes": [
+        "congreso26",
+        "ley26",
+        "texto26"
+      ]
+    },
+    {
+      "titulo": "Qué cambió en 2026",
+      "texto": "El nuevo artículo 86 usa el ICES de universidades públicas calculado por el DANE, con el IPC como piso cuando es mayor. El artículo 87 eleva la regla general al menos al 70 % del crecimiento real del PIB, con reglas especiales si el PIB decrece o su tasa supera el doble de la vigencia previa; esos recursos no integran la base. La ley incluye criterios de cobertura, permanencia y cierre de brechas para recursos adicionales y un horizonte progresivo de financiación. El Decreto 931 de 2026 reglamentó la asignación. La norma no garantiza por sí sola que se haya cerrado la brecha ni una asignación automática por cada estudiante adicional.",
+      "fuentes": [
+        "ley26",
+        "texto26",
+        "decreto26"
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "ley92",
+      "referencia": "Congreso de Colombia. (1992). Ley 30 de 1992.",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?0=&i=253",
+      "localizador": "Artículos 86 y 87 originales; firmas finales."
+    },
+    {
+      "id": "men",
+      "referencia": "Ministerio de Educación Nacional. (s. f.). Financiación de la educación superior.",
+      "url": "https://www.mineducacion.gov.co/1780/w3-article-235797.html?_noredirect=1",
+      "localizador": "Explicación de aportes a la base de 1993 y actualización por inflación."
+    },
+    {
+      "id": "sue",
+      "referencia": "Sistema Universitario Estatal. (2018). Financiación y sostenibilidad de las universidades públicas.",
+      "url": "https://media.utp.edu.co/vicerrectoria-administrativa/archivos/Financiaci%C3%B3n%20y%20Sostenibilidad%20Universidades%20P%C3%BAblicas%202018%20SUE-digital.pdf",
+      "localizador": "Comparación de cobertura 1993–2017; extracto indexado de la p. 87 del PDF; falta inspección integral."
+    },
+    {
+      "id": "ascun",
+      "referencia": "ASCUN. (2022, 25 de agosto). Presidente del SUE explicó las razones de la desfinanciación de las IES públicas del país.",
+      "url": "https://ascun.org.co/noticias-ies/presidente-del-sue-explico-las-razones-de-la-desfinanciacion-de-las-ies-publicas-del-pais/",
+      "localizador": "Declaraciones de Jairo Torres Oviedo y balance de acuerdos 2018."
+    },
+    {
+      "id": "proyecto11",
+      "referencia": "Universidad de los Andes, Congreso Visible. (2011). Reforma a la Ley de Educación.",
+      "url": "https://congresovisible.uniandes.edu.co/proyectos-de-ley/ppor-la-cual-se-organiza-el-sistema-de-educacion-superior-y-se-regula-la-prestacion-del-servicio-publico-de-la-educacion-superior-reforma-a-la-ley-de-educacion/6475/",
+      "localizador": "Ficha del proyecto y autora, María Fernanda Campo."
+    },
+    {
+      "id": "debate11",
+      "referencia": "Universidad Nacional de Colombia. (2011, 18 de agosto). Reforma a la Ley 30: analizada en profundidad en UN Análisis.",
+      "url": "https://agenciadenoticias.unal.edu.co/detalle/reforma-a-la-ley-30-analizada-en-profundidad-en-un-analisis",
+      "localizador": "Defensa de la propuesta por el viceministro Javier Botero."
+    },
+    {
+      "id": "mane",
+      "referencia": "Universidad Externado de Colombia. (s. f.). La chispa de la MANE.",
+      "url": "https://www.uexternado.edu.co/135-uexternado/2012-2021/la-chispa-de-la-mane/",
+      "localizador": "Relato institucional de oposición estudiantil."
+    },
+    {
+      "id": "retiro",
+      "referencia": "El Observatorio de la Universidad Colombiana. (2011). El oxígeno de los estudiantes a la oposición.",
+      "url": "https://www.universidad.edu.co/el-oxigeno-de-los-estudiantes-a-la-oposicion/",
+      "localizador": "Retiro del proyecto y archivo por la comisión; fuente periodística."
+    },
+    {
+      "id": "cut",
+      "referencia": "Central Unitaria de Trabajadores. (2018). Triunfó la educación superior pública.",
+      "url": "https://cut.org.co/triunfo-la-educacion-superior-publica/",
+      "localizador": "Organizaciones participantes según comunicado sindical."
+    },
+    {
+      "id": "acuerdo",
+      "referencia": "Ministerio de Educación Nacional. (2018, 14 de diciembre). Como resultado del diálogo logramos un acuerdo.",
+      "url": "https://www.mineducacion.gov.co/1759/w3-printer-379952.html",
+      "localizador": "Compromisos y discusión de reforma de los artículos 86 y 87."
+    },
+    {
+      "id": "ley2015",
+      "referencia": "Congreso de Colombia. (2015). Ley 1753 de 2015, artículo 223 (según compilación de Ley 30).",
+      "url": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_0030_1992_pr002.htm",
+      "localizador": "Adición de aportes excepcionales de infraestructura fuera de la base."
+    },
+    {
+      "id": "ley26",
+      "referencia": "Congreso de Colombia. (2026, 19 de febrero). Ley 2568 de 2026.",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=272156",
+      "localizador": "Artículos 2, 4 y 5; texto normativo indexado."
+    },
+    {
+      "id": "texto26",
+      "referencia": "El Observatorio de la Universidad Colombiana. (2026). Texto final de la ley que cambia el modelo de asignación de recursos.",
+      "url": "https://www.universidad.edu.co/texto-final-de-la-ley-que-cambia-el-modelo-de-asignacion-de-recursos-a-las-ies-publicas-art-86-y-87-de-la-ley-30-1992/",
+      "localizador": "Reproducción del articulado y firmas; cotejo con extractos normativos."
+    },
+    {
+      "id": "congreso26",
+      "referencia": "Cámara de Representantes. (2026). Financiación de universidades e instituciones públicas.",
+      "url": "https://www.camara.gov.co/financiacion-de-universidades-e-instituciones-publicas/",
+      "localizador": "Ficha PL 212/2024 Senado, 398/2025 Cámara; autores, coordinadores y ponentes."
+    },
+    {
+      "id": "decreto26",
+      "referencia": "Gobierno de Colombia. (2026). Decreto 931 de 2026.",
+      "url": "https://cancilleria.gov.co/normograma/compilacion/docs/decreto_0931_2026.htm",
+      "localizador": "Reglamentación de los artículos modificados y adicionados."
+    }
+  ],
+  "datosMatricula": {
+    "fuente": "sue",
+    "poblacion": "pregrado de las 32 universidades del SUE",
+    "valores": [
+      {
+        "anio": 1993,
+        "estudiantes": 159218
+      },
+      {
+        "anio": 2017,
+        "estudiantes": 576393
+      }
+    ]
+  },
+  "limitaciones": "Lectura editorial complementaria aún no conectada a la interfaz. Cifras SUE recuperadas de un extracto indexado; no se verificaron actas originales de 1992 o 2011, votos individuales ni ejecución de acuerdos o reforma."
+}

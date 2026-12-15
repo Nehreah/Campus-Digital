@@ -36,15 +36,7 @@ class ProveedorDeAnexos : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     override fun getType(uri: Uri): String? {
-        val uid = Binder.getCallingUid()
-        val permiso =
-            requireNotNull(context).checkUriPermission(
-                uri,
-                Binder.getCallingPid(),
-                uid,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION,
-            )
-        if (uid != Process.myUid() && permiso != PackageManager.PERMISSION_GRANTED) return null
+        if (!lecturaAutorizada(uri)) return null
         return ficha(uri)?.mime
     }
 
@@ -55,6 +47,7 @@ class ProveedorDeAnexos : ContentProvider() {
         selectionArgs: Array<out String>?,
         sortOrder: String?,
     ): Cursor? {
+        if (!lecturaAutorizada(uri)) return null
         val ficha = ficha(uri) ?: return null
         val columnas = projection ?: arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)
         return MatrixCursor(columnas).apply {
@@ -74,6 +67,7 @@ class ProveedorDeAnexos : ContentProvider() {
         uri: Uri,
         mode: String,
     ): ParcelFileDescriptor {
+        if (!lecturaAutorizada(uri)) throw FileNotFoundException("Adjunto no disponible.")
         val id = idDe(uri)
         if (mode != "r" || id == null) throw FileNotFoundException("Adjunto no disponible.")
         val tamano = ficha(uri)?.tamano ?: throw FileNotFoundException("Adjunto no disponible.")
@@ -102,6 +96,16 @@ class ProveedorDeAnexos : ContentProvider() {
         selection: String?,
         selectionArgs: Array<out String>?,
     ): Int = throw UnsupportedOperationException()
+
+    // Comprobar también metadatos y llamadas directas, además del control del manifiesto.
+    private fun lecturaAutorizada(uri: Uri): Boolean {
+        val ctx = requireNotNull(context)
+        if (uri.scheme != "content" || uri.authority != "${ctx.packageName}.anexos" || idDe(uri) == null) return false
+        val uid = Binder.getCallingUid()
+        return uid == Process.myUid() ||
+            ctx.checkUriPermission(uri, Binder.getCallingPid(), uid, Intent.FLAG_GRANT_READ_URI_PERMISSION) ==
+            PackageManager.PERMISSION_GRANTED
+    }
 
     private fun ficha(uri: Uri) =
         idDe(uri)?.let { id ->

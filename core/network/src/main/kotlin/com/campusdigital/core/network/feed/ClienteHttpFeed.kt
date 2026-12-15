@@ -136,7 +136,9 @@ class ClienteHttpFeed internal constructor(
     }
 
     private fun validarUrl(url: String): ErrorDeOperacion? =
-        if (soloHttps) {
+        if (url.isBlank()) {
+            ErrorDeOperacion("url_invalida", "URL inválida.")
+        } else if (soloHttps) {
             ValidadorDeUrl.validar(url)
         } else if (url.startsWith("http://") || url.startsWith("https://")) {
             null

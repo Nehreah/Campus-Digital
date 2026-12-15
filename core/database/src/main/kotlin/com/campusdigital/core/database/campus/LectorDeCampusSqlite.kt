@@ -3,70 +3,19 @@ package com.campusdigital.core.database.campus
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
-import com.campusdigital.core.common.texto.NormalizadorDeBusqueda
 import com.campusdigital.core.model.campus.CategoriaCampus
 import com.campusdigital.core.model.campus.EdificioCampus
+import com.campusdigital.core.model.campus.FotoCampus
 import com.campusdigital.core.model.campus.EstadoEdificio
 import com.campusdigital.core.model.campus.UbicacionCampus
 import com.campusdigital.core.model.campus.ZonaCampus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-
-/**
- * Construye consultas SQL y filtros sobre el esquema precargado `campus.db`
- * (`edificios` + `edificios_fts`, plan 11.4 y 12.3).
- */
-object ConsultasCampusSql {
-    private val SEPARADOR_ESPACIOS = Regex("\\s+")
-
-    /**
-     * Convierte una búsqueda de usuario (posiblemente con tildes o signos) en
-     * expresión segura `FTS4 MATCH` con prefijos (`agora*`, `sistemas*`).
-     */
-    fun expresionFts(consulta: String): String? {
-        val normalizada = NormalizadorDeBusqueda.normalizar(consulta)
-        if (normalizada.isBlank()) return null
-        val terminos = normalizada.split(SEPARADOR_ESPACIOS).filter { it.isNotBlank() }
-        if (terminos.isEmpty()) return null
-        return terminos.joinToString(" AND ") { "$it*" }
-    }
-
-    fun sqlConsulta(
-        tieneFts: Boolean,
-        zona: ZonaCampus?,
-        estado: EstadoEdificio?,
-        categoria: CategoriaCampus?,
-        ocultarProyectados: Boolean,
-    ): Pair<String, List<String>> {
-        val selects =
-            "SELECT e.codigo, e.zona, e.nombre_zona, e.numero, e.nomenclatura_previa, " +
-                "e.nombre_completo, e.edificio_principal, e.nombre_propio, e.estado, " +
-                "e.estado_carpetas, e.categorias, e.dependencias, e.dependencias_leyenda, " +
-                "e.descripcion, e.latitud, e.longitud, e.precision_geo, e.metodo_geo, e.fuentes " +
-                "FROM edificios e"
-        val condiciones = mutableListOf<String>()
-        val args = mutableListOf<String>()
-        if (tieneFts) {
-            condiciones += "e.codigo IN (SELECT codigo FROM edificios_fts WHERE contenido_norm MATCH ?)"
-        }
-        if (zona != null) {
-            condiciones += "e.zona = ?"
-            args += zona.clave
-        }
-        val estadoEfectivo = if (ocultarProyectados) EstadoEdificio.EXISTENTE else estado
-        if (estadoEfectivo != null) {
-            condiciones += "e.estado = ?"
-            args += estadoEfectivo.clave
-        }
-        if (categoria != null) {
-            condiciones += "(',' || e.categorias || ',') LIKE ?"
-            args += "%,${categoria.clave},%"
-        }
-        val where = if (condiciones.isEmpty()) "" else " WHERE ${condiciones.joinToString(" AND ")}"
-        return "$selects$where ORDER BY e.zona, e.numero, e.codigo" to args
-    }
-}
+import java.io.FileNotFoundException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 
 /**
  * Abre la copia local de `assets/campus/campus.db` en solo lectura y ejecuta
@@ -75,7 +24,6 @@ object ConsultasCampusSql {
 class LectorDeCampusSqlite(
     private val contexto: Context,
 ) {
-    private val archivoLocal: File get() = File(contexto.noBackupFilesDir, "campus/campus.db")
 
     suspend fun buscar(
         consulta: String = "",
@@ -87,6 +35,7 @@ class LectorDeCampusSqlite(
         withContext(Dispatchers.IO) {
             val dbFile = asegurarCopiaLocal() ?: return@withContext emptyList()
             val fts = ConsultasCampusSql.expresionFts(consulta)
+            if (consulta.isNotBlank() && fts == null) return@withContext emptyList()
             val (sql, filtroArgs) =
                 ConsultasCampusSql.sqlConsulta(
                     tieneFts = fts != null,
@@ -119,31 +68,57 @@ class LectorDeCampusSqlite(
             }
         }
 
-    private fun asegurarCopiaLocal(): File? {
-        val destino = archivoLocal
-        val carpeta = destino.parentFile ?: return null
-        carpeta.mkdirs()
-        val temporal = File(carpeta, "campus.db.tmp")
-        val copiado =
-            runCatching {
-                contexto.assets.open(RUTA_ASSET_DB).use { entrada ->
-                    temporal.outputStream().use { salida -> entrada.copyTo(salida) }
+    /** Fotografías locales, en el orden estable del catálogo. No accede a la red. */
+    suspend fun fotografiasPorCodigo(codigo: String): List<FotoCampus> = withContext(Dispatchers.IO) {
+        val dbFile = asegurarCopiaLocal() ?: return@withContext emptyList()
+        val sql = "SELECT codigo_edificio, miniatura, detalle, sha256_mini, sha256_detalle, " +
+            "bytes_mini, bytes_detalle, thumb_hash, autor, licencia, fuente, url_fuente, fecha, es_panoramica " +
+            "FROM fotos_campus WHERE codigo_edificio = ? ORDER BY id"
+        SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            db.rawQuery(sql, arrayOf(codigo)).use { c ->
+                buildList {
+                    while (c.moveToNext()) {
+                        add(FotoCampus(
+                            codigoEdificio = c.getString(0), archivoMiniatura = c.getString(1),
+                            archivoDetalle = c.getString(2), sha256Miniatura = c.getString(3),
+                            sha256Detalle = c.getString(4), bytesMiniatura = c.getInt(5),
+                            bytesDetalle = c.getInt(6), thumbHash = c.getString(7), autor = c.getString(8),
+                            licencia = c.getString(9), fuente = c.getString(10), urlFuente = c.getString(11),
+                            fecha = c.getString(12), esPanoramica = c.getInt(13) != 0,
+                        ))
+                    }
                 }
-                true
-            }.getOrDefault(false)
-        if (!copiado) {
-            temporal.delete()
-            return destino.takeIf(File::isFile)
-        }
-        if (!destino.exists() || destino.length() != temporal.length()) {
-            if (!temporal.renameTo(destino)) {
-                temporal.copyTo(destino, overwrite = true)
-                temporal.delete()
             }
-        } else {
+        }
+    }
+
+    private fun asegurarCopiaLocal(): File? = synchronized(BLOQUEO_COPIA) {
+        val huella = try {
+            contexto.assets.open("$RUTA_ASSET_DB.sha256").bufferedReader().use { it.readText().trim() }
+        } catch (_: FileNotFoundException) {
+            return@synchronized null
+        }
+        require(huella.matches(Regex("[a-f0-9]{64}"))) { "Huella de campus inválida." }
+        val carpeta = File(contexto.noBackupFilesDir, "campus")
+        check(carpeta.isDirectory || carpeta.mkdirs()) { "No se pudo crear el directorio del campus." }
+        // El nombre versionado evita sustituir una base abierta por otra consulta.
+        val destino = File(carpeta, "campus-$huella.db")
+        if (destino.isFile) return@synchronized destino
+        val temporal = File.createTempFile("campus-", ".tmp", carpeta)
+        try {
+            val digest = MessageDigest.getInstance("SHA-256")
+            contexto.assets.open(RUTA_ASSET_DB).use { entrada ->
+                temporal.outputStream().use { salida ->
+                    java.security.DigestInputStream(entrada, digest).use { it.copyTo(salida) }
+                }
+            }
+            val real = digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+            check(real == huella) { "El catálogo de campus no coincide con su huella." }
+            Files.move(temporal.toPath(), destino.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            destino
+        } finally {
             temporal.delete()
         }
-        return destino
     }
 
     private fun leerFila(c: Cursor): EdificioCampus {
@@ -190,6 +165,7 @@ class LectorDeCampusSqlite(
         texto.orEmpty().split("\n").mapNotNull { it.trim().ifBlank { null } }
 
     private companion object {
+        private val BLOQUEO_COPIA = Any()
         const val RUTA_ASSET_DB = "campus/campus.db"
     }
 }

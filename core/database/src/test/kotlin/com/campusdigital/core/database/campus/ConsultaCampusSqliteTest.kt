@@ -11,6 +11,13 @@ import java.sql.DriverManager
 
 class ConsultaCampusSqliteTest {
     @Test
+    fun `fts trata signos y operadores como texto literal`() {
+        assertEquals("\"agora*\" AND \"sistemas*\"", ConsultasCampusSql.expresionFts("A\u0301gora, SÍSTEMAS!"))
+        assertEquals("\"or*\" AND \"near*\"", ConsultasCampusSql.expresionFts("OR NEAR OR"))
+        assertEquals(null, ConsultasCampusSql.expresionFts("***\""))
+    }
+
+    @Test
     fun `construye fts sin tildes y ejecuta filtros de zona estado y categoria`(
         @TempDir temp: Path,
     ) {
@@ -43,7 +50,7 @@ class ConsultaCampusSqliteTest {
             }
 
             val fts = requireNotNull(ConsultasCampusSql.expresionFts("Ágora"))
-            assertEquals("agora*", fts)
+            assertEquals("\"agora*\"", fts)
             val (sql, filtros) =
                 ConsultasCampusSql.sqlConsulta(
                     tieneFts = true,

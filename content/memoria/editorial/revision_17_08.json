@@ -1,0 +1,765 @@
+{
+  "version": 1,
+  "microfase": "17.08",
+  "fechaConsulta": "2026-12-15",
+  "sha256Base": "eb128d71a3e542dbd71d10e37fe6f9316f7ec973f1b1bf5dcd29607d732b1454",
+  "sha256CapaAnterior": "fefe0242ba70d6a72eefc3966a19f472cc965b5bfff84cd9af49dc1e9b5a921f",
+  "publicable": false,
+  "alcance": [
+    "hito_025",
+    "hito_026",
+    "hito_029",
+    "hito_031",
+    "hito_033",
+    "hito_035",
+    "hito_042",
+    "hito_045",
+    "hito_047"
+  ],
+  "acontecimientos": [
+    {
+      "id": "hito_025",
+      "fecha": {
+        "etiqueta": "1980",
+        "inicio": {
+          "anio": 1980,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Cierre de las residencias estudiantiles (fecha por cotejar)",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "El índice de una ficha patrimonial municipal menciona 1981 como fin del funcionamiento; no se conoce si describe otra etapa del cierre. Se conserva la fecha del atlas sin certificarla."
+      }
+    },
+    {
+      "id": "hito_026",
+      "fecha": {
+        "etiqueta": "1986",
+        "inicio": {
+          "anio": 1986,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Reivindicación de las residencias estudiantiles",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se acredita el objeto de la reivindicación, no una reapertura efectiva ni todos los resultados del movimiento."
+      }
+    },
+    {
+      "id": "hito_029",
+      "fecha": {
+        "etiqueta": "1998–2000",
+        "inicio": {
+          "anio": 1998,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2000,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Crisis financiera e institucional y recuperación",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "No se presenta 2000 como cierre definitivo de la recuperación; no se incorporan causas exclusivas ni cifras sin documentos financieros."
+      }
+    },
+    {
+      "id": "hito_031",
+      "fecha": {
+        "etiqueta": "2005–2007",
+        "inicio": {
+          "anio": 2005,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2007,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Memoria universitaria de las pérdidas de 2005–2007",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se limita al registro retrospectivo; no se infieren responsables, causas comunes ni circunstancias individuales."
+      }
+    },
+    {
+      "id": "hito_033",
+      "fecha": {
+        "etiqueta": "2007–2011",
+        "inicio": {
+          "anio": 2007,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Nuevo ciclo de movilizaciones universitarias",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se atribuye la periodización a la investigación comparada; no se supone continuidad homogénea."
+      }
+    },
+    {
+      "id": "hito_035",
+      "fecha": {
+        "etiqueta": "2011",
+        "inicio": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Univalle en el ciclo de la MANE",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se distingue la coordinación nacional de la participación local, sin afirmar unanimidad del estudiantado."
+      }
+    },
+    {
+      "id": "hito_042",
+      "fecha": {
+        "etiqueta": "2018–2019",
+        "inicio": {
+          "anio": 2018,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2019,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Movilización universitaria y garantías académicas",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se distingue lo dispuesto de su cumplimiento real; el artículo base del atlas no se ha cotejado para la interpretación."
+      }
+    },
+    {
+      "id": "hito_045",
+      "fecha": {
+        "etiqueta": "2020",
+        "inicio": {
+          "anio": 2020,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Pandemia y virtualización académica",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "La nota no demuestra acceso universal ni cuantifica por sí sola desigualdades históricas."
+      }
+    },
+    {
+      "id": "hito_047",
+      "fecha": {
+        "etiqueta": "2021",
+        "inicio": {
+          "anio": 2021,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Cali y el Paro Nacional de 2021",
+      "pais": null,
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Las explicaciones son hipótesis atribuidas al investigador, no causas demostradas. Se distingue protesta urbana de movimiento estudiantil."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_025_fact",
+      "acontecimientoId": "hito_025",
+      "tipo": "HECHO",
+      "texto": "Forero Medina (2026) sitúa el desmantelamiento de las residencias en 1980 y lo relaciona con dificultades de permanencia de estudiantes de otros municipios.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "El índice de una ficha patrimonial municipal menciona 1981 como fin del funcionamiento; no se conoce si describe otra etapa del cierre. Se conserva la fecha del atlas sin certificarla."
+      }
+    },
+    {
+      "id": "hito_025_reading",
+      "acontecimientoId": "hito_025",
+      "tipo": "INTERPRETACION",
+      "texto": "El espacio vital depende de recursos para habitarlo.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_026_fact",
+      "acontecimientoId": "hito_026",
+      "tipo": "HECHO",
+      "texto": "En 1986, el movimiento estudiantil de Univalle reclamó la recuperación del alojamiento universitario, según la investigación histórica de Forero Medina.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se acredita el objeto de la reivindicación, no una reapertura efectiva ni todos los resultados del movimiento."
+      }
+    },
+    {
+      "id": "hito_026_reading",
+      "acontecimientoId": "hito_026",
+      "tipo": "INTERPRETACION",
+      "texto": "Conecta bienestar material, vínculos cotidianos y participación.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_029_fact",
+      "acontecimientoId": "hito_029",
+      "tipo": "HECHO",
+      "texto": "En 1998 la Universidad del Valle afrontó una crisis financiera e institucional. Las reseñas de la universidad documentan esfuerzos posteriores de recuperación que se prolongaron más allá de 2000.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "No se presenta 2000 como cierre definitivo de la recuperación; no se incorporan causas exclusivas ni cifras sin documentos financieros."
+      }
+    },
+    {
+      "id": "hito_029_reading",
+      "acontecimientoId": "hito_029",
+      "tipo": "INTERPRETACION",
+      "texto": "El campus existe gracias a condiciones presupuestales y laborales.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_031_fact",
+      "acontecimientoId": "hito_031",
+      "tipo": "HECHO",
+      "texto": "La reseña histórica de los 80 años recuerda las pérdidas humanas de estudiantes entre 2005 y 2007 como episodios dolorosos para la comunidad universitaria.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se limita al registro retrospectivo; no se infieren responsables, causas comunes ni circunstancias individuales."
+      }
+    },
+    {
+      "id": "hito_031_reading",
+      "acontecimientoId": "hito_031",
+      "tipo": "INTERPRETACION",
+      "texto": "La memoria del conflicto atraviesa las percepciones sobre el campus y el Estado.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_033_fact",
+      "acontecimientoId": "hito_033",
+      "tipo": "HECHO",
+      "texto": "Sosa Londoño (2018) estudia el resurgimiento de la protesta estudiantil entre 2007 y 2011 desde las particularidades del movimiento de la Universidad del Valle.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se atribuye la periodización a la investigación comparada; no se supone continuidad homogénea."
+      }
+    },
+    {
+      "id": "hito_033_reading",
+      "acontecimientoId": "hito_033",
+      "tipo": "INTERPRETACION",
+      "texto": "Las generaciones reactivan problemas heredados con nuevas formas expresivas.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_035_fact",
+      "acontecimientoId": "hito_035",
+      "tipo": "HECHO",
+      "texto": "En 2011 la Mesa Amplia Nacional Estudiantil articuló la oposición a la propuesta de reforma de la Ley 30. La cronología de Cruz Rodríguez registra una reunión de la MANE en la Universidad del Valle.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se distingue la coordinación nacional de la participación local, sin afirmar unanimidad del estudiantado."
+      }
+    },
+    {
+      "id": "hito_035_reading",
+      "acontecimientoId": "hito_035",
+      "tipo": "INTERPRETACION",
+      "texto": "El campus es nodo de una red nacional, no un espacio aislado.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_042_fact",
+      "acontecimientoId": "hito_042",
+      "tipo": "HECHO",
+      "texto": "El Consejo Académico reconoció las movilizaciones de estudiantes y docentes iniciadas en octubre de 2018. En enero de 2019 dispuso el reinicio del semestre con garantías académicas y de bienestar.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Se distingue lo dispuesto de su cumplimiento real; el artículo base del atlas no se ha cotejado para la interpretación."
+      }
+    },
+    {
+      "id": "hito_042_reading",
+      "acontecimientoId": "hito_042",
+      "tipo": "INTERPRETACION",
+      "texto": "Es el periodo de referencia directa del artículo base.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_045_fact",
+      "acontecimientoId": "hito_045",
+      "tipo": "HECHO",
+      "texto": "En abril de 2020, Univalle informó que parte de los cursos se desarrollaban en modalidad virtual y anunció ajustes de evaluación para estudiantes con dificultades de conexión.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "La nota no demuestra acceso universal ni cuantifica por sí sola desigualdades históricas."
+      }
+    },
+    {
+      "id": "hito_045_reading",
+      "acontecimientoId": "hito_045",
+      "tipo": "INTERPRETACION",
+      "texto": "La virtualidad modifica el espacio vital y sus desigualdades.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    },
+    {
+      "id": "hito_047_fact",
+      "acontecimientoId": "hito_047",
+      "tipo": "HECHO",
+      "texto": "En agosto de 2021, la Agencia de Noticias Univalle divulgó un análisis académico sobre Cali como centro de las movilizaciones del Paro Nacional y sobre problemas de exclusión social y nuevas formas de organización.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Las explicaciones son hipótesis atribuidas al investigador, no causas demostradas. Se distingue protesta urbana de movimiento estudiantil."
+      }
+    },
+    {
+      "id": "hito_047_reading",
+      "acontecimientoId": "hito_047",
+      "tipo": "INTERPRETACION",
+      "texto": "El espacio vital se desborda del campus hacia la ciudad; no toda protesta es estudiantil.",
+      "revision": {
+        "numero": 3,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada para revisión teórica y editorial; no publicable."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_v5",
+      "titulo": "Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986",
+      "autores": [
+        "J. R. Forero Medina"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Forero Medina, J. R. (2026). Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986. Revista Historia de la Educación Colombiana, 37(37), 35–55. https://doi.org/10.22267/rhec.263737.142",
+      "anio": 2026,
+      "publicacion": "Revista Historia de la Educación Colombiana",
+      "doi": "10.22267/rhec.263737.142",
+      "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/10370",
+      "notaAcceso": "Consulta 2026-12-15. Ficha editorial y resumen, publicado el 30-09-2026; no texto completo.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia revisadas; no certifica otras afirmaciones."
+      }
+    },
+    {
+      "id": "fuente_local_residencias_bic",
+      "titulo": "Ficha patrimonial BICN-08-383",
+      "autores": [
+        "Santiago de Cali"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Santiago de Cali. (s. f.). Ficha patrimonial BICN-08-383.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://idesc.cali.gov.co/download/bic_2014/BICN-08-383.pdf",
+      "notaAcceso": "Consulta 2026-12-15. Solo fragmento indexado; apertura directa fallida. Fecha y autoría exactas por confirmar.",
+      "revision": {
+        "numero": 3,
+        "estado": "PENDIENTE",
+        "nota": "Documento completo no accesible; no usar como respaldo aprobado."
+      }
+    },
+    {
+      "id": "fuente_c7",
+      "titulo": "La MANE y el paro nacional universitario de 2011 en Colombia",
+      "autores": [
+        "E. Cruz Rodríguez"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia. Ciencia Política, (14).",
+      "anio": 2012,
+      "publicacion": "Ciencia Política",
+      "doi": null,
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+      "notaAcceso": "Consulta 2026-12-15. Ficha editorial y tabla cronológica en copia indexada en Academia.edu; no lectura integral.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia revisadas; no certifica otras afirmaciones."
+      }
+    },
+    {
+      "id": "fuente_local_consejo_2019",
+      "titulo": "Univalle vuelve a clase con garantías académicas",
+      "autores": [
+        "Consejo Académico de la Universidad del Valle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Consejo Académico de la Universidad del Valle. (2019, 24 de enero). Univalle vuelve a clase con garantías académicas.",
+      "anio": 2019,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/comunicado-del-consejo-academico-sobre-el-reinicio-de-clases",
+      "notaAcceso": "Consulta 2026-12-15. Texto institucional consultado.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia revisadas; no certifica otras afirmaciones."
+      }
+    },
+    {
+      "id": "fuente_local_evaluacion_2020",
+      "titulo": "Definida evaluación de cursos durante la contingencia",
+      "autores": [
+        "Agencia de Noticias Univalle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Agencia de Noticias Univalle. (2020, 8 de abril). Definida evaluación de cursos durante la contingencia.",
+      "anio": 2020,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/definida-evaluacion-de-cursos-durante-la-contingencia",
+      "notaAcceso": "Consulta 2026-12-15. Texto institucional consultado.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia revisadas; no certifica otras afirmaciones."
+      }
+    },
+    {
+      "id": "fuente_v7",
+      "titulo": "Pistas para entender el estallido social en Cali",
+      "autores": [
+        "Agencia de Noticias Univalle"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Agencia de Noticias Univalle. (2021, 6 de agosto). Pistas para entender el estallido social en Cali.",
+      "anio": 2021,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/pistas-para-entender-el-estallido-social-en-cali",
+      "notaAcceso": "Consulta 2026-12-15. Nota institucional sobre hipótesis de investigación, no prueba de causalidad.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia revisadas; no certifica otras afirmaciones."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_025_fact",
+      "fuenteId": "fuente_v5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Resumen",
+      "nota": "Atribuye el desmantelamiento a 1980.",
+      "revision": {
+        "numero": 3,
+        "estado": "PENDIENTE",
+        "nota": "Pendiente de cotejo de fechas."
+      }
+    },
+    {
+      "afirmacionId": "hito_025_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Sección sobre 1980, antes de la rectoría de 1982",
+      "nota": "Relato institucional sobre cierre; cronología precisa pendiente.",
+      "revision": {
+        "numero": 3,
+        "estado": "PENDIENTE",
+        "nota": "Pendiente de cotejo de fechas."
+      }
+    },
+    {
+      "afirmacionId": "hito_025_fact",
+      "fuenteId": "fuente_local_residencias_bic",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Fragmento indexado, página 1",
+      "nota": "Menciona funcionamiento hasta 1981; documento sin acceso directo.",
+      "revision": {
+        "numero": 3,
+        "estado": "PENDIENTE",
+        "nota": "Pendiente de cotejo de fechas."
+      }
+    },
+    {
+      "afirmacionId": "hito_026_fact",
+      "fuenteId": "fuente_v5",
+      "papel": "RESPALDA",
+      "localizador": "Título y resumen",
+      "nota": "Estudia la movilización de 1986 centrada en recuperar las residencias.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_029_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "RESPALDA",
+      "localizador": "Pasaje de la crisis de 1998",
+      "nota": "Identifica la crisis financiera e institucional.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_029_fact",
+      "fuenteId": "fuente_v6",
+      "papel": "RESPALDA",
+      "localizador": "Pasaje sobre crisis de 1998 y Plan Estratégico 2005–2015",
+      "nota": "Documenta la continuidad de los esfuerzos de recuperación.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_031_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "RESPALDA",
+      "localizador": "Párrafo posterior a la acreditación institucional de 2005",
+      "nota": "La reseña registra las pérdidas y su impacto comunitario.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_033_fact",
+      "fuenteId": "fuente_v3",
+      "papel": "RESPALDA",
+      "localizador": "Resumen en español",
+      "nota": "Delimita el ciclo y la perspectiva regional.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_035_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "RESPALDA",
+      "localizador": "Párrafos sobre la creación de la MANE en 2011",
+      "nota": "Explica la coordinación nacional y el objeto de la controversia.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_035_fact",
+      "fuenteId": "fuente_c7",
+      "papel": "RESPALDA",
+      "localizador": "Tabla cronológica, fila del tercer comité operativo; copia indexada https://www.academia.edu/37119995/La_MANE_y_el_paro_nacional_universitario_de_2011_en_Colombia",
+      "nota": "Identifica a Univalle como sede de una reunión.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_042_fact",
+      "fuenteId": "fuente_local_consejo_2019",
+      "papel": "RESPALDA",
+      "localizador": "Considerandos y decisiones 1–19 del comunicado de 24-01-2019",
+      "nota": "Documenta movilización, reinicio y garantías.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_045_fact",
+      "fuenteId": "fuente_local_evaluacion_2020",
+      "papel": "RESPALDA",
+      "localizador": "Primeros párrafos y balance de conectividad",
+      "nota": "Documenta modalidades virtuales y flexibilización de evaluación.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    },
+    {
+      "afirmacionId": "hito_047_fact",
+      "fuenteId": "fuente_v7",
+      "papel": "RESPALDA",
+      "localizador": "Introducción y apartado sobre exclusión durante la pandemia",
+      "nota": "Presenta hipótesis y contexto territorial.",
+      "revision": {
+        "numero": 3,
+        "estado": "APROBADO",
+        "nota": "Pasaje localizado."
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "acontecimientoId": "hito_025",
+      "nota": "El índice de una ficha patrimonial municipal menciona 1981 como fin del funcionamiento; no se conoce si describe otra etapa del cierre. Se conserva la fecha del atlas sin certificarla."
+    },
+    {
+      "acontecimientoId": "hito_026",
+      "nota": "Se acredita el objeto de la reivindicación, no una reapertura efectiva ni todos los resultados del movimiento."
+    },
+    {
+      "acontecimientoId": "hito_029",
+      "nota": "No se presenta 2000 como cierre definitivo de la recuperación; no se incorporan causas exclusivas ni cifras sin documentos financieros."
+    },
+    {
+      "acontecimientoId": "hito_031",
+      "nota": "Se limita al registro retrospectivo; no se infieren responsables, causas comunes ni circunstancias individuales."
+    },
+    {
+      "acontecimientoId": "hito_033",
+      "nota": "Se atribuye la periodización a la investigación comparada; no se supone continuidad homogénea."
+    },
+    {
+      "acontecimientoId": "hito_035",
+      "nota": "Se distingue la coordinación nacional de la participación local, sin afirmar unanimidad del estudiantado."
+    },
+    {
+      "acontecimientoId": "hito_042",
+      "nota": "Se distingue lo dispuesto de su cumplimiento real; el artículo base del atlas no se ha cotejado para la interpretación."
+    },
+    {
+      "acontecimientoId": "hito_045",
+      "nota": "La nota no demuestra acceso universal ni cuantifica por sí sola desigualdades históricas."
+    },
+    {
+      "acontecimientoId": "hito_047",
+      "nota": "Las explicaciones son hipótesis atribuidas al investigador, no causas demostradas. Se distingue protesta urbana de movimiento estudiantil."
+    }
+  ],
+  "incidencias": [
+    {
+      "fuenteId": "fuente_local_residencias_bic",
+      "estado": "PENDIENTE",
+      "nota": "Fragmento indexado incompatible o referido a una etapa distinta; sin acceso directo al PDF, no se certifica 1981."
+    },
+    {
+      "fuenteId": "fuente_v10",
+      "estado": "PENDIENTE",
+      "nota": "Variante de URL de fuente_v1; se conserva ID original, no se cuenta como corroboración independiente."
+    },
+    {
+      "fuenteId": "fuente_c8",
+      "estado": "PENDIENTE",
+      "nota": "Ficha editorial consultada: Torres Benítez (2021), enfoque nacional; no acredita por sí misma hechos locales."
+    },
+    {
+      "fuenteId": "fuente_v8",
+      "estado": "PENDIENTE",
+      "nota": "Página institucional abierta, sin revisión integral de las contribuciones."
+    },
+    {
+      "fuenteId": "fuente_c15",
+      "estado": "PENDIENTE",
+      "nota": "No revisada en esta fase; se conserva para contraste nacional posterior."
+    }
+  ]
+}

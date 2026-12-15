@@ -1,0 +1,1204 @@
+{
+  "version": 1,
+  "microfase": "17.12",
+  "fechaConsulta": "2026-12-15",
+  "sha256Base": "0c279875c45e6c1b5b223969def5ce588be33270a36b90c175999617418af7f0",
+  "sha256CapaAnterior": "2bf0eaf0e5721d710eab8386b98fcf2771c4125d2529261727643ea5b08cfa3d",
+  "publicable": false,
+  "alcance": [
+    "hito_015",
+    "hito_016",
+    "hito_017",
+    "hito_018",
+    "hito_019",
+    "hito_023",
+    "hito_024",
+    "hito_030",
+    "hito_032",
+    "hito_036",
+    "hito_037",
+    "hito_038",
+    "hito_039",
+    "hito_044",
+    "hito_049"
+  ],
+  "acontecimientos": [
+    {
+      "id": "hito_015",
+      "fecha": {
+        "etiqueta": "1966",
+        "inicio": {
+          "anio": 1966,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Argentina: intervención universitaria",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_016",
+      "fecha": {
+        "etiqueta": "1967–1968",
+        "inicio": {
+          "anio": 1967,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reforma universitaria en Chile",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_017",
+      "fecha": {
+        "etiqueta": "1968",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "México: movimiento estudiantil",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_018",
+      "fecha": {
+        "etiqueta": "1968",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Brasil: oposición a la dictadura",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_019",
+      "fecha": {
+        "etiqueta": "1968",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Uruguay: estudiantes y trabajadores",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_023",
+      "fecha": {
+        "etiqueta": "1973–1980s",
+        "inicio": {
+          "anio": 1973,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": true
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Dictaduras del Cono Sur",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_024",
+      "fecha": {
+        "etiqueta": "1979",
+        "inicio": {
+          "anio": 1979,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reconstrucción de la UNE brasileña",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_030",
+      "fecha": {
+        "etiqueta": "1999–2000",
+        "inicio": {
+          "anio": 1999,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2000,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Huelga en la UNAM",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_032",
+      "fecha": {
+        "etiqueta": "2006",
+        "inicio": {
+          "anio": 2006,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Revolución pingüina en Chile",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_036",
+      "fecha": {
+        "etiqueta": "2011",
+        "inicio": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Movilización chilena por la educación",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_037",
+      "fecha": {
+        "etiqueta": "2012",
+        "inicio": {
+          "anio": 2012,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "#YoSoy132 en México",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_038",
+      "fecha": {
+        "etiqueta": "2014",
+        "inicio": {
+          "anio": 2014,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Ayotzinapa",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_039",
+      "fecha": {
+        "etiqueta": "2018",
+        "inicio": {
+          "anio": 2018,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Mayo feminista en Chile",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_044",
+      "fecha": {
+        "etiqueta": "2019",
+        "inicio": {
+          "anio": 2019,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Chile: estallido social",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_049",
+      "fecha": {
+        "etiqueta": "23 de abril de 2024",
+        "inicio": {
+          "anio": 2024,
+          "mes": 4,
+          "dia": 23
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Marcha federal universitaria argentina",
+      "pais": null,
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_015_fact",
+      "acontecimientoId": "hito_015",
+      "tipo": "HECHO",
+      "texto": "En 1966, el gobierno de facto de Juan Carlos Onganía intervino las universidades nacionales argentinas. En la UBA hubo rechazo institucional y renuncias docentes.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_015_reading",
+      "acontecimientoId": "hito_015",
+      "tipo": "INTERPRETACION",
+      "texto": "Los cambios de régimen alteran las condiciones de la vida intelectual.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_016_fact",
+      "acontecimientoId": "hito_016",
+      "tipo": "HECHO",
+      "texto": "Desde 1967, la reforma universitaria chilena promovió cambios en las funciones académicas y la participación de la comunidad en el gobierno universitario.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_016_reading",
+      "acontecimientoId": "hito_016",
+      "tipo": "INTERPRETACION",
+      "texto": "El espacio vital incluye autoridades, currículos y formas de conocimiento.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_017_fact",
+      "acontecimientoId": "hito_017",
+      "tipo": "HECHO",
+      "texto": "En 1968, el movimiento estudiantil mexicano reclamó libertades políticas y respeto por la autonomía universitaria, en un contexto de represión estatal.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_017_reading",
+      "acontecimientoId": "hito_017",
+      "tipo": "INTERPRETACION",
+      "texto": "La lucha universitaria puede redefinirse como defensa de derechos civiles.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_018_fact",
+      "acontecimientoId": "hito_018",
+      "tipo": "HECHO",
+      "texto": "En 1968, estudiantes y sectores artísticos brasileños participaron en manifestaciones por las libertades democráticas frente a la dictadura militar.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_018_reading",
+      "acontecimientoId": "hito_018",
+      "tipo": "INTERPRETACION",
+      "texto": "La participación cambia bajo restricciones políticas.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_019_fact",
+      "acontecimientoId": "hito_019",
+      "tipo": "HECHO",
+      "texto": "En 1968, estudiantes uruguayos se movilizaron por el costo del transporte y la autonomía universitaria en un contexto de restricciones políticas. Las organizaciones estudiantiles mantenían vínculos con el sindicalismo.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_019_reading",
+      "acontecimientoId": "hito_019",
+      "tipo": "INTERPRETACION",
+      "texto": "La identidad estudiantil se vincula con otras experiencias sociales.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_023_fact",
+      "acontecimientoId": "hito_023",
+      "tipo": "HECHO",
+      "texto": "Durante las dictaduras del Cono Sur, la organización estudiantil sufrió restricciones. En Chile se proscribió la FECh tras el golpe de 1973; en Uruguay hubo intervención y restricciones universitarias, sin desaparecer toda organización estudiantil.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_023_reading",
+      "acontecimientoId": "hito_023",
+      "tipo": "INTERPRETACION",
+      "texto": "La falta de protesta visible no equivale a inexistencia de redes o memoria.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_024_fact",
+      "acontecimientoId": "hito_024",
+      "tipo": "HECHO",
+      "texto": "La UNE brasileña celebró su congreso de reconstrucción en Salvador en 1979, durante la apertura política del régimen militar.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_024_reading",
+      "acontecimientoId": "hito_024",
+      "tipo": "INTERPRETACION",
+      "texto": "La memoria institucional puede sobrevivir a periodos de represión.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_030_fact",
+      "acontecimientoId": "hito_030",
+      "tipo": "HECHO",
+      "texto": "La reforma del reglamento de cuotas de la UNAM originó una huelga estudiantil que se extendió de 1999 a 2000.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_030_reading",
+      "acontecimientoId": "hito_030",
+      "tipo": "INTERPRETACION",
+      "texto": "La gratuidad puede articular una identidad colectiva de defensa del acceso.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_032_fact",
+      "acontecimientoId": "hito_032",
+      "tipo": "HECHO",
+      "texto": "En 2006, estudiantes secundarios chilenos protagonizaron movilizaciones por cambios en el sistema educativo y cuestionaron desigualdades en el acceso y la calidad.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_032_reading",
+      "acontecimientoId": "hito_032",
+      "tipo": "INTERPRETACION",
+      "texto": "El sujeto estudiantil rebasa la universidad: secundaria también es un espacio político.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_036_fact",
+      "acontecimientoId": "hito_036",
+      "tipo": "HECHO",
+      "texto": "En 2011, estudiantes chilenos movilizaron demandas de educación pública, gratuidad y cuestionamiento de la lógica de mercado del sistema educativo.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_036_reading",
+      "acontecimientoId": "hito_036",
+      "tipo": "INTERPRETACION",
+      "texto": "Una reivindicación sectorial se convierte en debate público sobre derechos sociales.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_037_fact",
+      "acontecimientoId": "hito_037",
+      "tipo": "HECHO",
+      "texto": "En el contexto electoral mexicano de 2012 surgió #YoSoy132, con participación estudiantil y demandas de democratización de los medios de comunicación.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_037_reading",
+      "acontecimientoId": "hito_037",
+      "tipo": "INTERPRETACION",
+      "texto": "Las redes digitales son espacios de identidad y visibilidad política.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_038_fact",
+      "acontecimientoId": "hito_038",
+      "tipo": "HECHO",
+      "texto": "La desaparición de estudiantes de la Escuela Normal Rural de Ayotzinapa en 2014 dio lugar a una demanda sostenida de búsqueda, verdad y justicia por sus familias y organizaciones acompañantes.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_038_reading",
+      "acontecimientoId": "hito_038",
+      "tipo": "INTERPRETACION",
+      "texto": "La memoria colectiva puede articular estudiantes, familias y otros actores.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_039_fact",
+      "acontecimientoId": "hito_039",
+      "tipo": "HECHO",
+      "texto": "En 2018, estudiantes chilenas protagonizaron movilizaciones feministas contra el acoso y la violencia de género y por la igualdad.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_039_reading",
+      "acontecimientoId": "hito_039",
+      "tipo": "INTERPRETACION",
+      "texto": "La universidad es también escenario de relaciones de género y disputas cotidianas.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_044_fact",
+      "acontecimientoId": "hito_044",
+      "tipo": "HECHO",
+      "texto": "Las movilizaciones estudiantiles y feministas previas integran los antecedentes del estallido social chileno de 2019, junto con otros movimientos. No se establece una causa única.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_044_reading",
+      "acontecimientoId": "hito_044",
+      "tipo": "INTERPRETACION",
+      "texto": "El aprendizaje político se acumula y puede reaparecer en contextos nuevos.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    },
+    {
+      "id": "hito_049_fact",
+      "acontecimientoId": "hito_049",
+      "tipo": "HECHO",
+      "texto": "La UBA y otros actores universitarios convocaron una marcha federal para el 23 de abril de 2024 por la financiación de la educación pública argentina. La UBA conmemoró su realización al año siguiente.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "hito_049_reading",
+      "acontecimientoId": "hito_049",
+      "tipo": "INTERPRETACION",
+      "texto": "La defensa de lo público reaparece bajo condiciones históricas distintas.",
+      "revision": {
+        "numero": 7,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original conservada, no validada como hecho; revisión del marco teórico pendiente."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_al_uba1966",
+      "titulo": "Recorrido histórico",
+      "autores": [
+        "Universidad de Buenos Aires"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de Buenos Aires. (s. f.). Recorrido histórico. Historia y Memoria. https://academica.rec.uba.ar/historiaymemoria/recorrido-historico/",
+      "anio": null,
+      "publicacion": "Historia y Memoria",
+      "doi": null,
+      "urlOriginal": "https://academica.rec.uba.ar/historiaymemoria/recorrido-historico/",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_a11",
+      "titulo": "La reforma universitaria y el movimiento estudiantil",
+      "autores": [
+        "Biblioteca Nacional de Chile"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Biblioteca Nacional de Chile. (s. f.). La reforma universitaria y el movimiento estudiantil. Memoria Chilena. https://www.memoriachilena.gob.cl/602/w3-article-705.html",
+      "anio": null,
+      "publicacion": "Memoria Chilena",
+      "doi": null,
+      "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-705.html",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_une1979",
+      "titulo": "Reconstrução da UNE",
+      "autores": [
+        "Arquivo Nacional do Brasil"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Arquivo Nacional do Brasil. (s. f.). Reconstrução da UNE. Memórias Reveladas. https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/reconstrucao-da-une",
+      "anio": null,
+      "publicacion": "Memórias Reveladas",
+      "doi": null,
+      "urlOriginal": "https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/reconstrucao-da-une",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_a9",
+      "titulo": "Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968",
+      "autores": [
+        "Vania Markarian"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Markarian, V. (2011). Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968. Secuencia, (81). https://doi.org/10.18234/secuencia.v0i81.1326",
+      "anio": 2011,
+      "publicacion": "Secuencia, 81",
+      "doi": "10.18234/secuencia.v0i81.1326",
+      "urlOriginal": "https://secuencia.mora.edu.mx/Secuencia/article/view/1326",
+      "notaAcceso": "Consulta 2026-12-15. Resumen y número editorial; la plataforma muestra fecha de publicación digital de 2015, no confundir con el número de 2011.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_udelar1968",
+      "titulo": "Día de las y los Mártires Estudiantiles: la llama continúa encendida",
+      "autores": [
+        "Universidad de la República"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de la República. (2023). Día de las y los Mártires Estudiantiles: la llama continúa encendida. Portal Udelar. https://udelar.edu.uy/noticias/dia-de-las-y-los-martires-estudiantiles-la-llama-continua-encendida",
+      "anio": 2023,
+      "publicacion": "Portal Udelar",
+      "doi": null,
+      "urlOriginal": "https://udelar.edu.uy/noticias/dia-de-las-y-los-martires-estudiantiles-la-llama-continua-encendida",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_udelar1973",
+      "titulo": "Huelga General de 1973: resistencia y solidaridad",
+      "autores": [
+        "Universidad de la República"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de la República. (2022). Huelga General de 1973: resistencia y solidaridad. Portal Udelar. https://udelar.edu.uy/noticias/huelga-general-de-1973-resistencia-y-solidaridad",
+      "anio": 2022,
+      "publicacion": "Portal Udelar",
+      "doi": null,
+      "urlOriginal": "https://udelar.edu.uy/noticias/huelga-general-de-1973-resistencia-y-solidaridad",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_unamcuotas",
+      "titulo": "¡Cuotas No! El movimiento estudiantil de 1999-2000 en la UNAM",
+      "autores": [
+        "Universidad Nacional Autónoma de México"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad Nacional Autónoma de México. (s. f.). ¡Cuotas No! El movimiento estudiantil de 1999-2000 en la UNAM. Repositorio de libros de acceso abierto. https://librosoa.unam.mx/handle/123456789/4269",
+      "anio": null,
+      "publicacion": "Repositorio de libros de acceso abierto",
+      "doi": null,
+      "urlOriginal": "https://librosoa.unam.mx/handle/123456789/4269",
+      "notaAcceso": "Consulta 2026-12-15. Ficha bibliográfica y sinopsis del libro, no lectura integral; autoría del libro pendiente de normalización, institución responsable del registro.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_chile2006",
+      "titulo": "A 20 años de la Revolución Pingüina: el grito que remeció la educación chilena y dejó deudas abiertas",
+      "autores": [
+        "Universidad de Chile"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de Chile. (2026). A 20 años de la Revolución Pingüina: el grito que remeció la educación chilena y dejó deudas abiertas. Noticias Universidad de Chile. https://uchile.cl/noticias/241711/revolucion-pinguina-las-deudas-que-siguen-en-la-sala-de-clases",
+      "anio": 2026,
+      "publicacion": "Noticias Universidad de Chile",
+      "doi": null,
+      "urlOriginal": "https://uchile.cl/noticias/241711/revolucion-pinguina-las-deudas-que-siguen-en-la-sala-de-clases",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_chile2011",
+      "titulo": "Cinco efectos del movimiento estudiantil que cuestionó el modelo de mercado en la educación",
+      "autores": [
+        "Universidad de Chile"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de Chile. (2021). Cinco efectos del movimiento estudiantil que cuestionó el modelo de mercado en la educación. Noticias Universidad de Chile. https://uchile.cl/noticias/178464/efectos-del-movimiento-estudiantil-que-cuestiono-el-modelo-educacional",
+      "anio": 2021,
+      "publicacion": "Noticias Universidad de Chile",
+      "doi": null,
+      "urlOriginal": "https://uchile.cl/noticias/178464/efectos-del-movimiento-estudiantil-que-cuestiono-el-modelo-educacional",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_yosoy132",
+      "titulo": "El movimiento #YoSoy132 y la democratización de los medios",
+      "autores": [
+        "Mario Ortega Olivares"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Ortega Olivares, M. (2013). El movimiento #YoSoy132 y la democratización de los medios. Veredas, (26). https://veredasojs.xoc.uam.mx/index.php/veredas/article/view/306",
+      "anio": 2013,
+      "publicacion": "Veredas, 26",
+      "doi": null,
+      "urlOriginal": "https://veredasojs.xoc.uam.mx/index.php/veredas/article/view/306",
+      "notaAcceso": "Consulta 2026-12-15. Ficha editorial y resumen; paginación no comprobada.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_cidh_ayotzinapa",
+      "titulo": "A 11 años de Ayotzinapa, persisten las obligaciones de búsqueda, verdad y justicia: CIDH",
+      "autores": [
+        "Comisión Interamericana de Derechos Humanos"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Comisión Interamericana de Derechos Humanos. (2025). A 11 años de Ayotzinapa, persisten las obligaciones de búsqueda, verdad y justicia: CIDH. Comunicados de prensa. https://www.oas.org/es/CIDH/jsForm/?File=%2Fes%2Fcidh%2Fprensa%2Fcomunicados%2F2025%2F196.asp",
+      "anio": 2025,
+      "publicacion": "Comunicados de prensa",
+      "doi": null,
+      "urlOriginal": "https://www.oas.org/es/CIDH/jsForm/?File=%2Fes%2Fcidh%2Fprensa%2Fcomunicados%2F2025%2F196.asp",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_a13",
+      "titulo": "Reivindicaciones feministas en los movimientos sociales de Chile (2006-2019). Documentar la participación no convencional de las mujeres",
+      "autores": [
+        "Iskra Pavez-Soto"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Pavez-Soto, I. (2026). Reivindicaciones feministas en los movimientos sociales de Chile (2006-2019). Documentar la participación no convencional de las mujeres. FIGURAS Revista Académica de Investigación. https://doi.org/10.22201/fesa.26832917e.2026.8.1.545",
+      "anio": 2026,
+      "publicacion": "FIGURAS Revista Académica de Investigación",
+      "doi": "10.22201/fesa.26832917e.2026.8.1.545",
+      "urlOriginal": "https://revistafiguras.acatlan.unam.mx/index.php/figuras/article/view/545",
+      "notaAcceso": "Consulta 2026-12-15. Ficha editorial, resumen y pasajes indexados; no revisión integral.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_a14",
+      "titulo": "Convocatoria a la marcha federal universitaria",
+      "autores": [
+        "Universidad de Buenos Aires"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de Buenos Aires. (2024, 19 de abril). Convocatoria a la marcha federal universitaria. https://www.uba.ar/ubanoticias/noticias/315",
+      "anio": 2024,
+      "publicacion": "UBA Noticias",
+      "doi": null,
+      "urlOriginal": "https://www.uba.ar/ubanoticias/noticias/315",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "id": "fuente_al_uba2025",
+      "titulo": "A un año de la Marcha Federal Universitaria",
+      "autores": [
+        "Universidad de Buenos Aires"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de Buenos Aires. (2025). A un año de la Marcha Federal Universitaria. UBA Noticias. https://www.uba.ar/ubanoticias/noticias/676",
+      "anio": 2025,
+      "publicacion": "UBA Noticias",
+      "doi": null,
+      "urlOriginal": "https://www.uba.ar/ubanoticias/noticias/676",
+      "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_015_fact",
+      "fuenteId": "fuente_al_uba1966",
+      "papel": "RESPALDA",
+      "localizador": "Recorrido histórico, apartado sobre intervención de 1966",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_016_fact",
+      "fuenteId": "fuente_a11",
+      "papel": "RESPALDA",
+      "localizador": "Reseña histórica sobre origen y transformaciones de la reforma",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_017_fact",
+      "fuenteId": "fuente_a7",
+      "papel": "RESPALDA",
+      "localizador": "Cronología del movimiento de 1968; pliego petitorio y defensa de la autonomía",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_018_fact",
+      "fuenteId": "fuente_a8",
+      "papel": "RESPALDA",
+      "localizador": "Historia institucional, apartado sobre la dictadura y 1968",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_019_fact",
+      "fuenteId": "fuente_al_udelar1968",
+      "papel": "RESPALDA",
+      "localizador": "Entrevista histórica: demandas de 1968 y relaciones con sindicatos",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_019_fact",
+      "fuenteId": "fuente_a9",
+      "papel": "RESPALDA",
+      "localizador": "Resumen del artículo, participación juvenil en 1968",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_023_fact",
+      "fuenteId": "fuente_al_fech",
+      "papel": "RESPALDA",
+      "localizador": "Reseña de la FECh, etapa posterior a 1973",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_023_fact",
+      "fuenteId": "fuente_al_udelar1968",
+      "papel": "RESPALDA",
+      "localizador": "Testimonio histórico sobre restricciones durante la dictadura",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_023_fact",
+      "fuenteId": "fuente_al_udelar1973",
+      "papel": "RESPALDA",
+      "localizador": "Contexto histórico de 1973 y relaciones estudiantiles y sindicales",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_024_fact",
+      "fuenteId": "fuente_a8",
+      "papel": "RESPALDA",
+      "localizador": "Apartado de reconstrucción en 1979",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_024_fact",
+      "fuenteId": "fuente_al_une1979",
+      "papel": "RESPALDA",
+      "localizador": "Reseña archivística de la reconstrucción de la UNE",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_030_fact",
+      "fuenteId": "fuente_al_unamcuotas",
+      "papel": "RESPALDA",
+      "localizador": "Sinopsis del libro: reforma de cuotas y periodo de huelga",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_032_fact",
+      "fuenteId": "fuente_al_chile2006",
+      "papel": "RESPALDA",
+      "localizador": "Balance de los veinte años y demandas educativas",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_036_fact",
+      "fuenteId": "fuente_al_chile2011",
+      "papel": "RESPALDA",
+      "localizador": "Balance del movimiento de 2011 y del modelo educativo",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_037_fact",
+      "fuenteId": "fuente_al_yosoy132",
+      "papel": "RESPALDA",
+      "localizador": "Resumen editorial, origen y demandas",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_038_fact",
+      "fuenteId": "fuente_al_cidh_ayotzinapa",
+      "papel": "RESPALDA",
+      "localizador": "Comunicado de 2025, antecedentes y obligaciones de búsqueda y justicia",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_039_fact",
+      "fuenteId": "fuente_a13",
+      "papel": "RESPALDA",
+      "localizador": "Resumen, Mayo feminista de 2018",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_044_fact",
+      "fuenteId": "fuente_al_chile2011",
+      "papel": "RESPALDA",
+      "localizador": "Balance retrospectivo, pregunta sobre estallido de 2019",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_044_fact",
+      "fuenteId": "fuente_a13",
+      "papel": "RESPALDA",
+      "localizador": "Resumen, continuidad de reivindicaciones hacia 2019",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_049_fact",
+      "fuenteId": "fuente_a14",
+      "papel": "RESPALDA",
+      "localizador": "Convocatoria del 19 de abril de 2024",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    },
+    {
+      "afirmacionId": "hito_049_fact",
+      "fuenteId": "fuente_al_uba2025",
+      "papel": "RESPALDA",
+      "localizador": "Balance de aniversario de la marcha",
+      "nota": "Respaldo acotado a la proposición correspondiente; no certifica todo el hito original.",
+      "revision": {
+        "numero": 7,
+        "estado": "APROBADO",
+        "nota": "Revisión documental provisional y limitada al alcance de la afirmación."
+      }
+    }
+  ]
+}

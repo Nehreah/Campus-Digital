@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "microfase": "17.09",
+  "fechaConsulta": "2026-12-15",
+  "sha256Base": "bc044023ab64a314273ac93922801e83a103f8704d3a96a8f94b682fcff0dcd6",
+  "sha256CapaAnterior": "a5ef9142bcb284f63eae5680424ca7ed16adb3bbd839b4dfaf569bc97a07b749",
+  "publicable": false,
+  "alcance": [
+    "hito_003",
+    "hito_007",
+    "hito_010",
+    "hito_011",
+    "hito_014",
+    "hito_021",
+    "hito_027"
+  ],
+  "acontecimientos": [
+    {
+      "id": "hito_003",
+      "fecha": {
+        "etiqueta": "1909–1929",
+        "inicio": {
+          "anio": 1909,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1929,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Primeros ciclos de organización estudiantil",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "El intervalo 1909–1929 se conserva como periodización del atlas, no como fechas exactas de fundación."
+      }
+    },
+    {
+      "id": "hito_007",
+      "fecha": {
+        "etiqueta": "8 de junio de 1929",
+        "inicio": {
+          "anio": 1929,
+          "mes": 6,
+          "dia": 8
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Gonzalo Bravo Pérez: fecha por cotejar",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Señal Memoria distingue el fallecimiento el 7 de junio de las exequias el 8; Uniandes lo fecha el 8. Fecha retenida hasta cotejo primario."
+      }
+    },
+    {
+      "id": "hito_010",
+      "fecha": {
+        "etiqueta": "8–9 de junio de 1954",
+        "inicio": {
+          "anio": 1954,
+          "mes": 6,
+          "dia": 8
+        },
+        "fin": {
+          "anio": 1954,
+          "mes": 6,
+          "dia": 9
+        },
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Represión estudiantil y conmemoración",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "No se incorporan cifras. La identificación onomástica de la reseña Uniandes no coincide con Señal Memoria."
+      }
+    },
+    {
+      "id": "hito_011",
+      "fecha": {
+        "etiqueta": "1957",
+        "inicio": {
+          "anio": 1957,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Participación estudiantil frente al gobierno militar",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "No se atribuye la caída del régimen exclusivamente a estudiantes."
+      }
+    },
+    {
+      "id": "hito_014",
+      "fecha": {
+        "etiqueta": "1963",
+        "inicio": {
+          "anio": 1963,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Federación Universitaria Nacional (FUN)",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Nombre según Cruz Rodríguez (2016); otras publicaciones alternan el orden de los términos."
+      }
+    },
+    {
+      "id": "hito_021",
+      "fecha": {
+        "etiqueta": "1971",
+        "inicio": {
+          "anio": 1971,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Programa Mínimo de 1971",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Cláusulas específicas requieren cotejo del documento original."
+      }
+    },
+    {
+      "id": "hito_027",
+      "fecha": {
+        "etiqueta": "1989–1991",
+        "inicio": {
+          "anio": 1989,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1991,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Séptima Papeleta y proceso constituyente",
+      "pais": null,
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Se distingue la papeleta informal de marzo de la consulta oficial posterior."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_003_fact",
+      "acontecimientoId": "hito_003",
+      "tipo": "HECHO",
+      "texto": "Los congresos estudiantiles colombianos de 1910 y 1924 reflejan la organización universitaria y los debates sobre reforma educativa de ese periodo.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "El intervalo 1909–1929 se conserva como periodización del atlas, no como fechas exactas de fundación."
+      }
+    },
+    {
+      "id": "hito_003_reading",
+      "acontecimientoId": "hito_003",
+      "tipo": "INTERPRETACION",
+      "texto": "La identidad gremial y la identidad política no son equivalentes.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    },
+    {
+      "id": "hito_007_fact",
+      "acontecimientoId": "hito_007",
+      "tipo": "HECHO",
+      "texto": "La muerte de Gonzalo Bravo Pérez en junio de 1929 se convirtió en referencia de la memoria estudiantil.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Señal Memoria distingue el fallecimiento el 7 de junio de las exequias el 8; Uniandes lo fecha el 8. Fecha retenida hasta cotejo primario."
+      }
+    },
+    {
+      "id": "hito_007_reading",
+      "acontecimientoId": "hito_007",
+      "tipo": "INTERPRETACION",
+      "texto": "Una fecha adquiere significado colectivo más allá del hecho original.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    },
+    {
+      "id": "hito_010_fact",
+      "acontecimientoId": "hito_010",
+      "tipo": "HECHO",
+      "texto": "Las conmemoraciones estudiantiles del 8 y 9 de junio de 1954 estuvieron marcadas por la represión y se incorporaron a la memoria del movimiento.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "No se incorporan cifras. La identificación onomástica de la reseña Uniandes no coincide con Señal Memoria."
+      }
+    },
+    {
+      "id": "hito_010_reading",
+      "acontecimientoId": "hito_010",
+      "tipo": "INTERPRETACION",
+      "texto": "Los recuerdos de la represión moldean identidad y legitimidad del movimiento.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    },
+    {
+      "id": "hito_011_fact",
+      "acontecimientoId": "hito_011",
+      "tipo": "HECHO",
+      "texto": "Sectores estudiantiles participaron en las movilizaciones cívicas de 1957 que precedieron al fin del gobierno militar de Rojas Pinilla.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "No se atribuye la caída del régimen exclusivamente a estudiantes."
+      }
+    },
+    {
+      "id": "hito_011_reading",
+      "acontecimientoId": "hito_011",
+      "tipo": "INTERPRETACION",
+      "texto": "Una demanda democrática puede ampliar alianzas más allá del campus.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    },
+    {
+      "id": "hito_014_fact",
+      "acontecimientoId": "hito_014",
+      "tipo": "HECHO",
+      "texto": "En 1963 se constituyó la Federación Universitaria Nacional, una instancia de coordinación estudiantil de alcance nacional.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Nombre según Cruz Rodríguez (2016); otras publicaciones alternan el orden de los términos."
+      }
+    },
+    {
+      "id": "hito_014_reading",
+      "acontecimientoId": "hito_014",
+      "tipo": "INTERPRETACION",
+      "texto": "Las federaciones amplían representación, aunque no borran diferencias.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    },
+    {
+      "id": "hito_021_fact",
+      "acontecimientoId": "hito_021",
+      "tipo": "HECHO",
+      "texto": "El movimiento universitario de 1971 articuló reivindicaciones académicas y demandas de mayores recursos públicos para el funcionamiento universitario.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Cláusulas específicas requieren cotejo del documento original."
+      }
+    },
+    {
+      "id": "hito_021_reading",
+      "acontecimientoId": "hito_021",
+      "tipo": "INTERPRETACION",
+      "texto": "Un programa común puede reunir corrientes sin producir homogeneidad.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    },
+    {
+      "id": "hito_027_fact",
+      "acontecimientoId": "hito_027",
+      "tipo": "HECHO",
+      "texto": "La iniciativa estudiantil de la Séptima Papeleta de 1990 contribuyó, junto con otros actores y decisiones institucionales, al proceso constituyente de 1991.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Se distingue la papeleta informal de marzo de la consulta oficial posterior."
+      }
+    },
+    {
+      "id": "hito_027_reading",
+      "acontecimientoId": "hito_027",
+      "tipo": "INTERPRETACION",
+      "texto": "La acción estudiantil puede trasladarse a una transformación institucional nacional.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Interpretación del atlas; requiere respaldo teórico específico."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_co_soto2018",
+      "titulo": "La generación del movimiento estudiantil en Colombia. 1910-1924",
+      "autores": [
+        "D. E. Soto Arango",
+        "J. A. Rivadeneira",
+        "J. E. Duarte Acero",
+        "S. L. Bernal Villate"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Soto Arango, D. E., Rivadeneira, J. A., Duarte Acero, J. E., y Bernal Villate, S. L. (2018). La generación del movimiento estudiantil en Colombia. 1910-1924. Revista Historia de la Educación Latinoamericana, 20(30), 217–241.",
+      "anio": 2018,
+      "publicacion": "Revista Historia de la Educación Latinoamericana",
+      "doi": "10.19053/01227238.8056",
+      "urlOriginal": "https://investiga.upo.es/documentos/61b997b98bc05f42e93864f3",
+      "notaAcceso": "Consulta 2026-12-15. Ficha y resumen UPO; portal original no accesible.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    },
+    {
+      "id": "fuente_co_senal",
+      "titulo": "Día del estudiante caído",
+      "autores": [
+        "Señal Memoria"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Señal Memoria. (s. f.). Día del estudiante caído.",
+      "anio": null,
+      "publicacion": "Señal Memoria",
+      "doi": null,
+      "urlOriginal": "https://www.senalmemoria.co/estudiante-caido-historia",
+      "notaAcceso": "Consulta 2026-12-15. Texto web; material audiovisual no visionado.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    },
+    {
+      "id": "fuente_c4",
+      "titulo": "Libros sí, botas no",
+      "autores": [
+        "Universidad de los Andes"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de los Andes. (s. f.). Libros sí, botas no.",
+      "anio": null,
+      "publicacion": "Universidad de los Andes",
+      "doi": null,
+      "urlOriginal": "https://www.uniandes.edu.co/es/noticias/comunidad/libros-si-botas-no",
+      "notaAcceso": "Consulta 2026-12-15. Discrepancia cronológica y onomástica frente a Señal Memoria.",
+      "revision": {
+        "numero": 4,
+        "estado": "RETENIDO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    },
+    {
+      "id": "fuente_co_cruz2016",
+      "titulo": "La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta",
+      "autores": [
+        "E. Cruz Rodríguez"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Cruz Rodríguez, E. (2016). La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta. Izquierdas, (29).",
+      "anio": 2016,
+      "publicacion": "Izquierdas",
+      "doi": null,
+      "urlOriginal": "https://www.scielo.cl/scielo.php?pid=S0718-50492016000400008&script=sci_arttext",
+      "notaAcceso": "Consulta 2026-12-15. Secciones sobre 1954–1957 y estructuras organizativas; referencias primarias indirectas.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    },
+    {
+      "id": "fuente_c5",
+      "titulo": "El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país",
+      "autores": [
+        "I. Hernández Arteaga"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Hernández Arteaga, I. (2007). El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país. Revista Historia de la Educación Colombiana, 10(10), 29–57.",
+      "anio": 2007,
+      "publicacion": "Revista Historia de la Educación Colombiana",
+      "doi": null,
+      "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/1039",
+      "notaAcceso": "Consulta 2026-12-15. Ficha y resumen, no texto íntegro.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    },
+    {
+      "id": "fuente_co_cev",
+      "titulo": "La Constituyente",
+      "autores": [
+        "Comisión de la Verdad"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Comisión de la Verdad. (2022). La Constituyente. Informe final.",
+      "anio": 2022,
+      "publicacion": "Informe final",
+      "doi": null,
+      "urlOriginal": "https://www.comisiondelaverdad.co/la-constituyente",
+      "notaAcceso": "Consulta 2026-12-15. Capítulo web sobre iniciativa ciudadana y respuesta institucional.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    },
+    {
+      "id": "fuente_co_uniandes2020",
+      "titulo": "Séptima papeleta: 30 años del movimiento estudiantil",
+      "autores": [
+        "Universidad de los Andes"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Universidad de los Andes. (2020). Séptima papeleta: 30 años del movimiento estudiantil.",
+      "anio": 2020,
+      "publicacion": "Universidad de los Andes",
+      "doi": null,
+      "urlOriginal": "https://www.uniandes.edu.co/es/noticias/derecho/septima-papeleta-30-anos-del-movimiento-estudiantil",
+      "notaAcceso": "Consulta 2026-12-15. Texto web del conversatorio de marzo de 2020.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Identidad y pertinencia limitadas al alcance documentado."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_003_fact",
+      "fuenteId": "fuente_co_soto2018",
+      "papel": "RESPALDA",
+      "localizador": "Resumen, periodo 1910–1924",
+      "nota": "Congresos y propuestas de reforma.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_007_fact",
+      "fuenteId": "fuente_co_senal",
+      "papel": "CONTRADICE",
+      "localizador": "Manifestaciones de protesta y la muerte de Gonzalo Bravo Pérez",
+      "nota": "Distingue muerte y conmemoración.",
+      "revision": {
+        "numero": 4,
+        "estado": "PENDIENTE",
+        "nota": "Discrepancia sin resolver."
+      }
+    },
+    {
+      "afirmacionId": "hito_007_fact",
+      "fuenteId": "fuente_c4",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Párrafo inicial",
+      "nota": "Fecha discrepante respecto de Señal Memoria.",
+      "revision": {
+        "numero": 4,
+        "estado": "PENDIENTE",
+        "nota": "Discrepancia sin resolver."
+      }
+    },
+    {
+      "afirmacionId": "hito_010_fact",
+      "fuenteId": "fuente_co_senal",
+      "papel": "RESPALDA",
+      "localizador": "El 8 de junio y Uriel Gutiérrez",
+      "nota": "Conmemoración y represión.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_010_fact",
+      "fuenteId": "fuente_co_cruz2016",
+      "papel": "RESPALDA",
+      "localizador": "1.1. La ruptura con las élites bipartidistas",
+      "nota": "Contexto de las jornadas de 1954.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_011_fact",
+      "fuenteId": "fuente_co_cruz2016",
+      "papel": "RESPALDA",
+      "localizador": "1.1. La ruptura con las élites bipartidistas",
+      "nota": "Participación estudiantil en 1957.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_014_fact",
+      "fuenteId": "fuente_co_cruz2016",
+      "papel": "RESPALDA",
+      "localizador": "Párrafo sobre la creación de la FUN en 1963",
+      "nota": "Nombre y fundación.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_021_fact",
+      "fuenteId": "fuente_c5",
+      "papel": "RESPALDA",
+      "localizador": "Resumen",
+      "nota": "Demandas académicas y presupuestales.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_027_fact",
+      "fuenteId": "fuente_co_cev",
+      "papel": "RESPALDA",
+      "localizador": "Párrafos sobre la Séptima Papeleta y la Constituyente",
+      "nota": "Iniciativa ciudadana y respuesta institucional.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_027_fact",
+      "fuenteId": "fuente_co_uniandes2020",
+      "papel": "RESPALDA",
+      "localizador": "La séptima papeleta: un breve repaso de la historia",
+      "nota": "Diferencia entre votaciones de marzo y mayo.",
+      "revision": {
+        "numero": 4,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado."
+      }
+    }
+  ]
+}

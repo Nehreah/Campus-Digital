@@ -1,67 +1,223 @@
 package com.campusdigital.feature.campus
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.model.campus.CategoriaCampus
+import com.campusdigital.core.model.campus.EdificioCampus
+import com.campusdigital.core.model.campus.FotoCampus
+import com.campusdigital.core.model.campus.ZonaCampus
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
-/**
- * Pantalla de campus. Se completa en las fases 11, 12 y 13.
- *
- * Mientras tanto, «Ir al edificio» desde el horario deja el código elegido y
- * esta pantalla confirma la selección en lugar de fallar o abrir una vista
- * inexistente.
- */
+/** Catálogo local. El lector se proporciona desde la aplicación, no desde la UI. */
 @Composable
 fun PantallaCampus(
+    cargarCatalogo: suspend () -> List<EdificioCampus>,
     edificioSeleccionado: String? = null,
+    alLimpiarSeleccion: () -> Unit = {},
     modifier: Modifier = Modifier,
+    codigoDetalle: String? = null,
+    alAbrirDetalle: (String) -> Unit = {},
+    alCerrarDetalle: () -> Unit = {},
+    cargarFotos: suspend (String) -> List<FotoCampus> = { emptyList() },
+    buscarCatalogo: (suspend (String, FiltrosCampus) -> List<EdificioCampus>)? = null,
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
-        EncabezadoSeccion(titulo = "Campus", subtitulo = "Sede Meléndez")
-        if (edificioSeleccionado != null) {
-            TarjetaDeEdificio(edificioSeleccionado)
+    var intento by remember { mutableIntStateOf(0) }
+    var estado by remember(cargarCatalogo) { mutableStateOf<EstadoCatalogoCampus>(EstadoCatalogoCampus.Cargando) }
+    LaunchedEffect(cargarCatalogo, intento) {
+        estado = EstadoCatalogoCampus.Cargando
+        estado = try {
+            val edificios = cargarCatalogo()
+            if (edificios.isEmpty()) EstadoCatalogoCampus.NoDisponible else EstadoCatalogoCampus.Listo(edificios)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            EstadoCatalogoCampus.Error
         }
-        EstadoVacio(
-            titulo = "Explora el campus",
-            mensaje = "Aquí encontrarás los edificios, zonas y espacios deportivos y culturales.",
-        )
+    }
+    val estadosPantalla = rememberSaveableStateHolder()
+    var verMapa by rememberSaveable { mutableStateOf(false) }
+    var destinoRuta by rememberSaveable { mutableStateOf<String?>(null) }
+    val detalle = (estado as? EstadoCatalogoCampus.Listo)?.edificios?.singleOrNull { it.codigo == codigoDetalle }
+    Column(modifier = modifier.fillMaxSize()) {
+        if (detalle != null) {
+            PantallaDetalleEdificio(detalle, cargarFotos, alCerrarDetalle) {
+                destinoRuta = detalle.codigo; verMapa = true; alCerrarDetalle()
+            }
+            return@Column
+        }
+        EncabezadoSeccion(titulo = "Campus", subtitulo = "Sede Meléndez · Explora sus espacios")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = !verMapa, onClick = { verMapa = false }, label = { Text("Listado") })
+            FilterChip(selected = verMapa, onClick = { verMapa = true }, label = { Text("Mapa") })
+        }
+        if (verMapa) {
+            PantallaMapaCampus(Modifier.weight(1f), (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(), alAbrirDetalle, destinoRuta) { destinoRuta = null }
+            return@Column
+        }
+        when (val actual = estado) {
+            EstadoCatalogoCampus.Cargando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.semantics { contentDescription = "Cargando catálogo del campus" })
+            }
+            EstadoCatalogoCampus.NoDisponible -> EstadoSinCatalogo(edificioSeleccionado, false) { intento++ }
+            EstadoCatalogoCampus.Error -> EstadoSinCatalogo(edificioSeleccionado, true) { intento++ }
+            is EstadoCatalogoCampus.Listo -> estadosPantalla.SaveableStateProvider("lista-campus") {
+                ListaCampus(actual.edificios, edificioSeleccionado, alLimpiarSeleccion, alAbrirDetalle, buscarCatalogo)
+            }
+        }
     }
 }
 
 @Composable
-private fun TarjetaDeEdificio(codigo: String) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-        modifier =
-            Modifier
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+private fun EstadoSinCatalogo(codigo: String?, error: Boolean, reintentar: () -> Unit) {
+    val seleccion = codigo?.let { " Edificio solicitado: $it." }.orEmpty()
+    EstadoVacio(
+        titulo = if (error) "No se pudo abrir el catálogo" else "Catálogo no disponible",
+        mensaje = if (error) {
+            "No fue posible leer los datos locales del campus.$seleccion"
+        } else {
+            "Esta instalación no contiene el catálogo del campus. No se mostrarán edificios inventados.$seleccion"
+        },
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        textoAccion = "Reintentar",
+        onAccion = reintentar,
+    )
+}
+
+@Composable
+private fun ListaCampus(
+    edificios: List<EdificioCampus>, codigo: String?, alLimpiarSeleccion: () -> Unit,
+    alAbrirDetalle: (String) -> Unit,
+    buscarCatalogo: (suspend (String, FiltrosCampus) -> List<EdificioCampus>)?,
+) {
+    var zonaClave by rememberSaveable { mutableStateOf<String?>(null) }
+    var categoriaClave by rememberSaveable { mutableStateOf<String?>(null) }
+    var ocultar by rememberSaveable { mutableStateOf(true) }
+    var consulta by rememberSaveable { mutableStateOf("") }
+    var soloProyectados by rememberSaveable { mutableStateOf(false) }
+    var reintentoBusqueda by remember { mutableIntStateOf(0) }
+    val filtros = FiltrosCampus(
+        zona = zonaClave?.let { ZonaCampus.desdeClave(it) },
+        categoria = CategoriaCampus.entries.firstOrNull { it.clave == categoriaClave },
+        ocultarProyectados = ocultar,
+        soloProyectados = soloProyectados,
+    )
+    val buscarTexto = consulta.isNotBlank() && buscarCatalogo != null
+    var resultado by remember(consulta, filtros, buscarCatalogo, edificios, reintentoBusqueda) {
+        mutableStateOf<List<EdificioCampus>?>(null)
+    }
+    var errorBusqueda by remember(consulta, filtros, buscarCatalogo, edificios, reintentoBusqueda) { mutableStateOf(false) }
+    LaunchedEffect(consulta, filtros, buscarCatalogo, edificios, reintentoBusqueda) {
+        if (buscarTexto && buscarCatalogo != null) {
+            delay(250)
+            try {
+                resultado = buscarCatalogo(consulta, filtros)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                errorBusqueda = true
+            }
+        }
+    }
+    val pendientes = buscarTexto && resultado == null && !errorBusqueda
+    val filtrados = remember(edificios, filtros) { filtros.aplicar(edificios) }
+    val visibles = if (buscarTexto) resultado.orEmpty() else filtrados
+    val seleccionado = remember(edificios, codigo) { resolverEdificioCampus(edificios, codigo) }
+    val limpiarFiltros = {
+        zonaClave = null
+        categoriaClave = null
+        ocultar = true
+        soloProyectados = false
+        consulta = ""
+    }
+    LazyColumn(
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 96.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxSize().testTag("lista_campus"),
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
+        if (!codigo.isNullOrBlank()) {
+            item(key = "seleccion") {
+                SeleccionHorario(codigo, seleccionado, seleccionado != null && seleccionado in visibles, alLimpiarSeleccion,
+                    alAbrir = { seleccionado?.let { alAbrirDetalle(it.codigo) } }) {
+                    zonaClave = null
+                    categoriaClave = null
+                    consulta = ""
+                    soloProyectados = false
+                    if (seleccionado?.esProyectadoOPendiente() == true) ocultar = false
+                }
+            }
+        }
+        item(key = "filtros") {
+            ControlesCampus(filtros, { zonaClave = it?.clave }, { categoriaClave = it?.clave },
+                { ocultar = it; if (it) soloProyectados = false }, { soloProyectados = it },
+                consulta, { consulta = it.take(160) }, buscarCatalogo != null)
+        }
+        item(key = "resultados") {
             Text(
-                "Edificio $codigo",
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
+                text = when {
+                    pendientes -> "Buscando…"
+                    errorBusqueda -> "Búsqueda no disponible"
+                    else -> "${visibles.size} de ${edificios.size} espacios"
+                },
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite },
             )
-            Text("Elegido desde el horario del semestre.")
-            Text(
-                "La ficha y el mapa del campus llegan en las fases 11 a 13.",
-                style = MaterialTheme.typography.bodySmall,
-            )
+        }
+        if (pendientes) {
+            item(key = "buscando") { CircularProgressIndicator(Modifier.semantics { contentDescription = "Buscando en el catálogo" }) }
+        } else if (errorBusqueda) {
+            item(key = "error-busqueda") {
+                EstadoVacio("No se pudo buscar", "No fue posible consultar el índice local.",
+                    textoAccion = "Reintentar búsqueda", onAccion = { reintentoBusqueda++ })
+            }
+        } else if (visibles.isEmpty()) {
+            item(key = "vacio") {
+                EstadoVacio("Sin resultados", "No hay espacios que coincidan con estos filtros.",
+                    textoAccion = "Restablecer filtros", onAccion = limpiarFiltros)
+            }
+        }
+        visibles.groupBy { it.zona }.forEach { (zona, grupo) ->
+            item(key = "zona-${zona.clave}") {
+                Text("Zona ${zona.clave} · ${zona.descripcion}", style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+            }
+            items(grupo, key = { "edificio-${it.codigo}" }) { edificio ->
+                TarjetaEdificioCampus(edificio, edificio.codigo == seleccionado?.codigo) { alAbrirDetalle(edificio.codigo) }
+            }
         }
     }
 }

@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "microfase": "17.12",
+  "fechaConsulta": "2026-12-15",
+  "sha256Inventario": "6f52e21704ab1b5a3b3e2864e3a9f8047bca078841d54bf0c41a4f48573a14a7",
+  "publicable": false,
+  "nota": "Auditoría bibliográfica preliminar, no certificación de texto completo ni de todos los enlaces secundarios. Los enlaces originales se conservan como trazabilidad; urlConsulta identifica la fuente de contraste preferente.",
+  "fichas": [
+    {
+      "id": "lectura_01",
+      "idOriginal": "doc-1",
+      "tituloOriginal": "Revolución y cultura en América Latina: el movimiento estudiantil como objeto de estudio en la historiografía colombiana y continental",
+      "referenciaApaProvisional": "Acevedo Tarazona, Á., & Samacá Alonso, G. (2011). Revolución y cultura en América Latina: el movimiento estudiantil como objeto de estudio en la historiografía colombiana y continental. Memoria y Sociedad, 15(31), 104–119. https://revistas.javeriana.edu.co/index.php/memoysociedad/article/view/8286",
+      "urlConsulta": "https://revistas.javeriana.edu.co/index.php/memoysociedad/article/view/8286",
+      "estadoIdentificacion": "DISCREPANCIA",
+      "nota": "Número 2011; cita automática 2014. Se conserva año del número provisionalmente; no se cotejó impreso.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesEl número de la revista corresponde a 2011, aunque la ficha automática indica 2014. Mantener esa discrepancia explícita hasta revisar la edición impresa.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.javeriana.edu.co/index.php/memoysociedad/article/view/8286"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_02",
+      "idOriginal": "doc-2",
+      "tituloOriginal": "Movilización y protesta estudiantil en Colombia (1971). Una lectura desde la organización gremial por el cogobierno universitario y la memoria de protagonistas y testigos",
+      "referenciaApaProvisional": "Acevedo Tarazona, Á., & González Rey, D. C. (2011). Movilización y protesta estudiantil en Colombia (1971). Una lectura desde la organización gremial por el cogobierno universitario y la memoria de protagonistas y testigos. Anuario de Historia Regional y de las Fronteras, 16(1). https://revistas.uis.edu.co/index.php/anuariohistoria/article/view/2492",
+      "urlConsulta": "https://revistas.uis.edu.co/index.php/anuariohistoria/article/view/2492",
+      "estadoIdentificacion": "INDIZADO",
+      "nota": "Autoría cotejada en resultado indexado; apertura directa falló; páginas pendientes.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesLa cita «Acevedo y Crucelly» debe cotejarse con la autoría registrada: Acevedo Tarazona y González Rey. No se reconstruyen testimonios individuales no consultados.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.uis.edu.co/index.php/anuariohistoria/article/view/2492"
+        },
+        {
+          "etiqueta": "Registro UIS alternativo ↗",
+          "url": "https://noesis.uis.edu.co/entities/publication/90abcd40-63cb-4e65-af68-3020ecccec8a/full"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_03",
+      "idOriginal": "doc-3",
+      "tituloOriginal": "La MANE y el paro nacional universitario de 2011 en Colombia",
+      "referenciaApaProvisional": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia. Ciencia Política, 7(14), 140–193. https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+      "urlConsulta": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+      "estadoIdentificacion": "IDENTIFICADO",
+      "nota": "Ficha de revista localizada; no equivale a confirmar otra obra de 2013.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesLa ficha de Ciencia Política registra 2012, no 2013. Puede existir otra publicación de Cruz de 2013; no se ha demostrado que sea la citada.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_04",
+      "idOriginal": "doc-4",
+      "tituloOriginal": "Hacia la historia del movimiento estudiantil en Colombia: elementos teórico-metodológicos fundamentales",
+      "referenciaApaProvisional": "Yepes Grisales, D., & Calle León, V. S. (2014). Hacia la historia del movimiento estudiantil en Colombia: elementos teórico-metodológicos fundamentales. Trans-pasando Fronteras, (6). https://redcol.minciencias.gov.co/Record/ICESI2_5979ce621ec29063364200af86adb304/Description",
+      "urlConsulta": "https://redcol.minciencias.gov.co/Record/ICESI2_5979ce621ec29063364200af86adb304/Description",
+      "estadoIdentificacion": "INDIZADO",
+      "nota": "Registro RedCol localizado; página editorial directa no abrió; DOI original conservado.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesEl DOI identifica el artículo de 2014. Las categorías adicionales no se atribuyen al ensayo sin verificar su enumeración íntegra.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://doi.org/10.18046/retf.i6.1869"
+        },
+        {
+          "etiqueta": "Ficha RedCol ↗",
+          "url": "https://redcol.minciencias.gov.co/Record/ICESI2_5979ce621ec29063364200af86adb304/Description"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_05",
+      "idOriginal": "doc-5",
+      "tituloOriginal": "La movilización estudiantil chilena en 2011: una cronología",
+      "referenciaApaProvisional": "Urra Rossi, J. (2012). La movilización estudiantil chilena en 2011: una cronología. OSAL, 13(31), 23–38. https://libreria.clacso.org/publicacion.php?c=11&p=683",
+      "urlConsulta": "https://libreria.clacso.org/publicacion.php?c=11&p=683",
+      "estadoIdentificacion": "IDENTIFICADO",
+      "nota": "Sumario editorial confirma autor y título; páginas conservadas del inventario, no cotejadas con ejemplar.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesNo se reproduce la cronología completa ni se atribuyen fechas adicionales sin cotejo. Fuente contextual UNICEF diferenciada.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=24"
+        },
+        {
+          "etiqueta": "UNICEF: La voz del movimiento estudiantil 2011 ↗",
+          "url": "https://www.unicef.org/chile/informes/la-voz-del-movimiento-estudiantil-2011"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_06",
+      "idOriginal": "doc-6",
+      "tituloOriginal": "El movimiento estudiantil en la actualidad argentina: una aproximación sociohistórica",
+      "referenciaApaProvisional": "Bonavena, P. A., & Millán, M. I. (2012). El movimiento estudiantil en la actualidad argentina: una aproximación sociohistórica. OSAL, 13(31), 105–122. https://ri.conicet.gov.ar/items/d899b2a0-a626-479c-974b-539972a73195",
+      "urlConsulta": "https://ri.conicet.gov.ar/items/d899b2a0-a626-479c-974b-539972a73195",
+      "estadoIdentificacion": "IDENTIFICADO",
+      "nota": "Registro CONICET y sumario; paginación contrastada.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesEl registro CONICET indica páginas 105–122. Su resumen permite reconstruir preguntas y perspectiva, no todas las conclusiones particulares.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://hdl.handle.net/11336/195449"
+        },
+        {
+          "etiqueta": "Registro nacional argentino ↗",
+          "url": "https://repositoriosdigitales.sicyt.gob.ar/vufind/Record/CONICETDig_67222d85c0ce094edce870cb4038b303"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_07",
+      "idOriginal": "doc-7",
+      "tituloOriginal": "La defensa de la Universidad Autónoma de la Ciudad de México frente a la contrarreforma neoliberal",
+      "referenciaApaProvisional": "Vega Ruiz, R. (2012). La defensa de la Universidad Autónoma de la Ciudad de México frente a la contrarreforma neoliberal. OSAL, 13(31). https://libreria.clacso.org/publicacion.php?c=11&p=683",
+      "urlConsulta": "https://libreria.clacso.org/publicacion.php?c=11&p=683",
+      "estadoIdentificacion": "IDENTIFICADO",
+      "nota": "Sumario confirma identidad; intervalo de páginas pendiente, no se inventa cierre.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesLa fuente es una lectura crítica del conflicto. No se atribuyen intenciones verificadas a los actores más allá de la interpretación declarada por Vega.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=124"
+        },
+        {
+          "etiqueta": "Sumario CLACSO ↗",
+          "url": "https://libreria.clacso.org/publicacion.php?c=11&p=683"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_08",
+      "idOriginal": "doc-8",
+      "tituloOriginal": "Participación política del movimiento estudiantil en Medellín: imaginarios sobre la educación superior y posturas contra hegemónicas",
+      "referenciaApaProvisional": "Serrano Rojas, L. A. (2019). Participación política del movimiento estudiantil en Medellín: imaginarios sobre la educación superior y posturas contra hegemónicas [Trabajo de grado, Universidad de Antioquia]. https://redcol.minciencias.gov.co/Record/UDEA2_804835f3b16d4767649f0bcccc199d23/Description",
+      "urlConsulta": "https://redcol.minciencias.gov.co/Record/UDEA2_804835f3b16d4767649f0bcccc199d23/Description",
+      "estadoIdentificacion": "IDENTIFICADO",
+      "nota": "Registro y resumen; no se verificó metodología completa.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesEs un trabajo de grado de 2019, no un artículo de revista. No se verificó el número de entrevistas ni el listado completo de subcategorías.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://redcol.minciencias.gov.co/Record/UDEA2_804835f3b16d4767649f0bcccc199d23/Description"
+        },
+        {
+          "etiqueta": "Repositorio UdeA ↗",
+          "url": "https://hdl.handle.net/10495/14953"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_09",
+      "idOriginal": "doc-9",
+      "tituloOriginal": "El movimiento estudiantil en Colombia, una mirada histórica",
+      "referenciaApaProvisional": "Archila, M. (2012). El movimiento estudiantil en Colombia, una mirada histórica. OSAL, 13(31), 71–103. https://libreria.clacso.org/publicacion.php?c=11&p=683",
+      "urlConsulta": "https://libreria.clacso.org/publicacion.php?c=11&p=683",
+      "estadoIdentificacion": "COMPLEMENTARIA",
+      "nota": "Sumario confirma autor y título; paginación del inventario, pendiente cotejo del ejemplar.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesPublicado en OSAL 31, pp. 71–103. No está citado directamente en el archivo original; se mantiene como complemento.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=72"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_10",
+      "idOriginal": "doc-10",
+      "tituloOriginal": "Juventud y revolución. Mayo del 68 en el sistema mundo",
+      "referenciaApaProvisional": "Acevedo Tarazona, Á. (s. f.). Juventud y revolución. Mayo del 68 en el sistema mundo. Revista UIS Humanidades, 39(1). https://revistas.uis.edu.co/index.php/revistahumanidades/article/view/2636",
+      "urlConsulta": "https://revistas.uis.edu.co/index.php/revistahumanidades/article/view/2636",
+      "estadoIdentificacion": "ALTERNATIVA",
+      "nota": "Resultado indexado confirma título y autor; acceso directo falló. Año y equivalencia con cita de 2015 no confirmados.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesFuente alternativa a Acevedo (2015), no identificación exacta. El acceso consultado fue un resumen indexado, por lo que no se presentan resultados específicos como comprobados.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.uis.edu.co/index.php/revistahumanidades/article/view/2636"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_11",
+      "idOriginal": "doc-11",
+      "tituloOriginal": "La reforma universitaria, el movimiento de Córdoba y sus repercusiones en Colombia",
+      "referenciaApaProvisional": "Pastrana Rodríguez, E. (2008). La reforma universitaria, el movimiento de Córdoba y sus repercusiones en Colombia. Educere, 12(41). https://ve.scielo.org/scielo.php?pid=S1316-49102008000200011&script=sci_arttext",
+      "urlConsulta": "https://ve.scielo.org/scielo.php?pid=S1316-49102008000200011&script=sci_arttext",
+      "estadoIdentificacion": "COMPLEMENTARIA",
+      "nota": "Artículo localizado en SciELO; no corresponde a Carli (2008). Páginas pendientes.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesEsta publicación de Eduardo Pastrana no es la cita de Sandra Carli (2008); es una fuente complementaria verificable sobre el mismo tema.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://ve.scielo.org/scielo.php?pid=S1316-49102008000200011&script=sci_arttext"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_12",
+      "idOriginal": "doc-12",
+      "tituloOriginal": "Movimiento estudiantil 2018-2019 en el marco de la Colombia contemporánea",
+      "referenciaApaProvisional": "Torres Benítez, S. G. (2021). Movimiento estudiantil 2018-2019 en el marco de la Colombia contemporánea. Goliardos, 25, 82–87. https://revistas.unal.edu.co/index.php/gol/article/view/94848",
+      "urlConsulta": "https://revistas.unal.edu.co/index.php/gol/article/view/94848",
+      "estadoIdentificacion": "ALTERNATIVA",
+      "nota": "Identidad editorial localizada; no corresponde a González (2020). Páginas del inventario.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesLa autora es Sara Gabriela Torres Benítez y la publicación es de 2021. No corresponde a González (2020); esa referencia continúa sin identificar.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.unal.edu.co/index.php/gol/article/view/94848"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_13",
+      "idOriginal": "doc-13",
+      "tituloOriginal": "Sin cuarentena: necropolítica y acción colectiva juvenil en Colombia (2020)",
+      "referenciaApaProvisional": "Aguilar-Forero, N. (2021). Sin cuarentena: necropolítica y acción colectiva juvenil en Colombia (2020). Revista Latinoamericana de Ciencias Sociales, Niñez y Juventud, 19(1), 1–23. https://doi.org/10.11600/rlcsnj.19.1.4539",
+      "urlConsulta": "https://doi.org/10.11600/rlcsnj.19.1.4539",
+      "estadoIdentificacion": "PROBABLE",
+      "nota": "Número 2021 y publicación anticipada 2020; coincidencia con cita original aún no demostrada.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesPublicado en línea el 16 de diciembre de 2020; pertenece al volumen de 2021. La ficha indica DOI 10.11600/rlcsnj.19.1.4539. Coincidencia probable de autor y año, pero no se confirmó la cita exacta.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://doi.org/10.11600/rlcsnj.19.1.4539"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    },
+    {
+      "id": "lectura_14",
+      "idOriginal": "doc-14",
+      "tituloOriginal": "Presentación del Manifiesto Liminar de la Reforma Universitaria",
+      "referenciaApaProvisional": "Carli, S. (2008). Presentación del Manifiesto Liminar de la Reforma Universitaria de 1918. Revista Trasatlántica, V, 35–43. https://bicyt.conicet.gov.ar/fichas/produccion/513080",
+      "urlConsulta": "https://bicyt.conicet.gov.ar/fichas/produccion/513080",
+      "estadoIdentificacion": "PROBABLE",
+      "nota": "CONICET confirma autora, año, revista y páginas; edición exacta citada en manuscrito no demostrada.",
+      "advertenciaOriginal": "Verificación bibliográfica y límitesEs una candidata para Carli (2008), apoyada en registros indexados. No se comprobó la ficha bibliográfica completa ni que sea exactamente el texto utilizado en la tesis.",
+      "enlacesOriginales": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://www.uepc.org.ar/conectate/wp-content/uploads/2018/06/ManifiestoLiminarDeLaReformaUniversitaria-Carli.pdf"
+        }
+      ],
+      "estadoEditorial": "PENDIENTE",
+      "nivelConsulta": "INDICE_O_FICHA_BIBLIOGRAFICA"
+    }
+  ]
+}

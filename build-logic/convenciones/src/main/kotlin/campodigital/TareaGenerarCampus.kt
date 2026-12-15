@@ -42,7 +42,13 @@ abstract class TareaGenerarCampus : DefaultTask() {
     @TaskAction
     fun generar() {
         val fuente = origenCampus.orNull?.asFile
-        if (fuente == null || !fuente.isDirectory) return
+        if (fuente == null || !fuente.isDirectory) {
+            // Sin fuentes no se debe volver a empaquetar un catálogo de otro build.
+            archivos.delete { delete(assets.get().asFile) }
+            assets.get().asFile.mkdirs()
+            logger.warn("Campus: fuentes ausentes; no se empaqueta catálogo precargado.")
+            return
+        }
         val provisional = Files.createTempDirectory(temporaryDir.toPath(), "campus").toFile()
         val destinoCampus = provisional.resolve("campus").apply { mkdirs() }
         try {

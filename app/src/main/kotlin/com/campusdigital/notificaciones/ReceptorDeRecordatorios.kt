@@ -77,7 +77,7 @@ internal suspend fun ComponenteApp.reprogramarRecordatorio(tareaId: String): Boo
     return alarmasDeTareas.programar(recordatorio)
 }
 
-private suspend fun ComponenteApp.recordatoriosVigentes() =
+internal suspend fun ComponenteApp.recordatoriosVigentes() =
     repositorioDeTareas.recordatoriosPendientes().map { pendientes ->
         val ahora = reloj.ahora()
         val semestre = SemestreActual.claveEn(ahora.anio, ahora.mes)

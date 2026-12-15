@@ -2,9 +2,11 @@ package com.campusdigital.tools.campus
 
 import com.campusdigital.core.common.texto.NormalizadorDeBusqueda
 import com.campusdigital.core.model.campus.EdificioCampus
+import com.campusdigital.core.model.campus.EstadoEdificio
 import com.campusdigital.core.model.campus.FotoCampus
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.Types
@@ -19,21 +21,55 @@ internal object GeneradorSqliteCampus {
         fotos: List<FotoCampus>,
         archivoDb: Path,
     ) {
-        archivoDb.parent?.let(Files::createDirectories)
-        Files.deleteIfExists(archivoDb)
-        DriverManager.getConnection("jdbc:sqlite:${archivoDb.toAbsolutePath()}").use { conn ->
-            conn.autoCommit = false
-            crearEsquema(conn)
-            insertarEdificios(conn, edificios)
-            insertarFotos(conn, fotos)
-            conn.commit()
+        val destino = archivoDb.toAbsolutePath()
+        Files.createDirectories(destino.parent)
+        require(edificios.isNotEmpty()) { "El catálogo de campus está vacío." }
+        val porCodigo = edificios.associateBy { it.codigo }
+        require(porCodigo.size == edificios.size) { "Códigos de edificio duplicados." }
+        for (foto in fotos) {
+            val edificio = requireNotNull(porCodigo[foto.codigoEdificio]) { "Foto huérfana: ${foto.codigoEdificio}" }
+            require(edificio.estado == EstadoEdificio.EXISTENTE && edificio.estadoSegunCarpetas == EstadoEdificio.EXISTENTE) {
+                "Foto de edificio proyectado: ${foto.codigoEdificio}"
+            }
+        }
+        val temporal = Files.createTempFile(destino.parent, "campus-", ".db")
+        try {
+            DriverManager.getConnection("jdbc:sqlite:$temporal").use { conn ->
+                conn.createStatement().use { st ->
+                    st.execute("PRAGMA journal_mode = DELETE")
+                    st.execute("PRAGMA foreign_keys = ON")
+                }
+                conn.autoCommit = false
+                crearEsquema(conn)
+                insertarEdificios(conn, edificios.sortedBy { it.codigo })
+                insertarFotos(conn, fotos.sortedWith(compareBy({ it.codigoEdificio }, { it.archivoMiniatura })))
+                verificar(conn, edificios.size, fotos.size)
+                conn.commit()
+            }
+            Files.move(temporal, destino, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            Files.deleteIfExists(temporal)
+        }
+    }
+
+    private fun verificar(conn: Connection, edificios: Int, fotos: Int) {
+        conn.createStatement().use { st ->
+            for ((tabla, esperado) in listOf("edificios" to edificios, "edificios_fts" to edificios, "fotos_campus" to fotos)) {
+                st.executeQuery("SELECT COUNT(*) FROM $tabla").use { rs ->
+                    check(rs.next() && rs.getInt(1) == esperado) { "Conteo incorrecto: $tabla" }
+                }
+            }
+            st.executeQuery("PRAGMA foreign_key_check").use { rs -> check(!rs.next()) { "Referencias huérfanas" } }
+            st.execute("INSERT INTO edificios_fts(edificios_fts) VALUES ('integrity-check')")
+            st.executeQuery("PRAGMA integrity_check").use { rs ->
+                check(rs.next() && rs.getString(1) == "ok" && !rs.next()) { "SQLite no supera integrity_check" }
+            }
         }
     }
 
     private fun crearEsquema(conn: Connection) {
         conn.createStatement().use { st ->
-            st.execute("PRAGMA journal_mode = DELETE")
-            st.execute("PRAGMA user_version = 1")
+            st.execute("PRAGMA user_version = 2")
             st.execute(
                 """
                 CREATE TABLE edificios (
@@ -63,9 +99,9 @@ internal object GeneradorSqliteCampus {
                 """
                 CREATE TABLE fotos_campus (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    codigo_edificio TEXT NOT NULL,
-                    miniatura TEXT NOT NULL,
-                    detalle TEXT NOT NULL,
+                    codigo_edificio TEXT NOT NULL REFERENCES edificios(codigo),
+                    miniatura TEXT NOT NULL UNIQUE,
+                    detalle TEXT NOT NULL UNIQUE,
                     sha256_mini TEXT NOT NULL,
                     sha256_detalle TEXT NOT NULL,
                     bytes_mini INTEGER NOT NULL,
@@ -84,10 +120,13 @@ internal object GeneradorSqliteCampus {
                 """
                 CREATE VIRTUAL TABLE edificios_fts USING fts4(
                     codigo,
-                    contenido_norm
+                    contenido_norm,
+                    tokenize=unicode61
                 )
                 """.trimIndent(),
             )
+            st.execute("CREATE INDEX idx_edificios_filtro ON edificios(zona, estado, numero)")
+            st.execute("CREATE INDEX idx_fotos_edificio ON fotos_campus(codigo_edificio)")
         }
     }
 

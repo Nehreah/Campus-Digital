@@ -1,0 +1,4207 @@
+{
+  "versionEsquema": 1,
+  "revisionContenido": 1,
+  "acontecimientos": [
+    {
+      "id": "hito_001",
+      "fecha": {
+        "etiqueta": "1906",
+        "inicio": {
+          "anio": 1906,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Nace la FECh",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_002",
+      "fecha": {
+        "etiqueta": "1908",
+        "inicio": {
+          "anio": 1908,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Congreso de estudiantes en Montevideo",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_003",
+      "fecha": {
+        "etiqueta": "1909–1929",
+        "inicio": {
+          "anio": 1909,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1929,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Primeras asociaciones estudiantiles",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_004",
+      "fecha": {
+        "etiqueta": "1918",
+        "inicio": {
+          "anio": 1918,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reforma de Córdoba",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_005",
+      "fecha": {
+        "etiqueta": "1919–1920s",
+        "inicio": {
+          "anio": 1919,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": true
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reformismo continental",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_006",
+      "fecha": {
+        "etiqueta": "1929",
+        "inicio": {
+          "anio": 1929,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Autonomía universitaria en México",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_007",
+      "fecha": {
+        "etiqueta": "8 de junio de 1929",
+        "inicio": {
+          "anio": 1929,
+          "mes": 6,
+          "dia": 8
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Muerte de Gonzalo Bravo",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_008",
+      "fecha": {
+        "etiqueta": "1937",
+        "inicio": {
+          "anio": 1937,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Unión Nacional de Estudiantes de Brasil",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_009",
+      "fecha": {
+        "etiqueta": "11 de junio de 1945",
+        "inicio": {
+          "anio": 1945,
+          "mes": 6,
+          "dia": 11
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Creación de la Universidad Industrial del Valle",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_010",
+      "fecha": {
+        "etiqueta": "8–9 de junio de 1954",
+        "inicio": {
+          "anio": 1954,
+          "mes": 6,
+          "dia": 8
+        },
+        "fin": {
+          "anio": 1954,
+          "mes": 6,
+          "dia": 9
+        },
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Represión estudiantil y conmemoración",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_011",
+      "fecha": {
+        "etiqueta": "1957",
+        "inicio": {
+          "anio": 1957,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Oposición a Rojas Pinilla",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_012",
+      "fecha": {
+        "etiqueta": "1957",
+        "inicio": {
+          "anio": 1957,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Univalle participa en las protestas",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_013",
+      "fecha": {
+        "etiqueta": "1958",
+        "inicio": {
+          "anio": 1958,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Cogobierno en Uruguay",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_014",
+      "fecha": {
+        "etiqueta": "1963",
+        "inicio": {
+          "anio": 1963,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Federación Nacional Universitaria",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_015",
+      "fecha": {
+        "etiqueta": "1966",
+        "inicio": {
+          "anio": 1966,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Argentina: intervención universitaria",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_016",
+      "fecha": {
+        "etiqueta": "1967–1968",
+        "inicio": {
+          "anio": 1967,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reforma universitaria en Chile",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_017",
+      "fecha": {
+        "etiqueta": "1968",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "México: movimiento estudiantil",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_018",
+      "fecha": {
+        "etiqueta": "1968",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Brasil: oposición a la dictadura",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_019",
+      "fecha": {
+        "etiqueta": "1968",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Uruguay: estudiantes y trabajadores",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_020",
+      "fecha": {
+        "etiqueta": "1968–1970",
+        "inicio": {
+          "anio": 1968,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1970,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Debates sobre modernización y poder",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_021",
+      "fecha": {
+        "etiqueta": "1971",
+        "inicio": {
+          "anio": 1971,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Programa Mínimo",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_022",
+      "fecha": {
+        "etiqueta": "26 de febrero de 1971",
+        "inicio": {
+          "anio": 1971,
+          "mes": 2,
+          "dia": 26
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Hito de memoria en Cali",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_023",
+      "fecha": {
+        "etiqueta": "1973–1980s",
+        "inicio": {
+          "anio": 1973,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": true
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Dictaduras del Cono Sur",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_024",
+      "fecha": {
+        "etiqueta": "1979",
+        "inicio": {
+          "anio": 1979,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Reconstrucción de la UNE brasileña",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_025",
+      "fecha": {
+        "etiqueta": "1980",
+        "inicio": {
+          "anio": 1980,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Desmantelamiento de residencias",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_026",
+      "fecha": {
+        "etiqueta": "1986",
+        "inicio": {
+          "anio": 1986,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Lucha por residencias estudiantiles",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_027",
+      "fecha": {
+        "etiqueta": "1989–1991",
+        "inicio": {
+          "anio": 1989,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 1991,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Séptima Papeleta y Constituyente",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_028",
+      "fecha": {
+        "etiqueta": "1992",
+        "inicio": {
+          "anio": 1992,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Ley 30 de educación superior",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_029",
+      "fecha": {
+        "etiqueta": "1998–2000",
+        "inicio": {
+          "anio": 1998,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2000,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Crisis institucional y recuperación",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_030",
+      "fecha": {
+        "etiqueta": "1999–2000",
+        "inicio": {
+          "anio": 1999,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2000,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Huelga en la UNAM",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_031",
+      "fecha": {
+        "etiqueta": "2005–2007",
+        "inicio": {
+          "anio": 2005,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2007,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Pérdidas y tensiones universitarias",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_032",
+      "fecha": {
+        "etiqueta": "2006",
+        "inicio": {
+          "anio": 2006,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Revolución pingüina en Chile",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_033",
+      "fecha": {
+        "etiqueta": "2007–2011",
+        "inicio": {
+          "anio": 2007,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Reactivación de la protesta universitaria",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_034",
+      "fecha": {
+        "etiqueta": "2011",
+        "inicio": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "MANE y oposición a la reforma",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_035",
+      "fecha": {
+        "etiqueta": "2011",
+        "inicio": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Univalle y la MANE",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_036",
+      "fecha": {
+        "etiqueta": "2011",
+        "inicio": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Movilización chilena por la educación",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_037",
+      "fecha": {
+        "etiqueta": "2012",
+        "inicio": {
+          "anio": 2012,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "#YoSoy132 en México",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_038",
+      "fecha": {
+        "etiqueta": "2014",
+        "inicio": {
+          "anio": 2014,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Ayotzinapa",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_039",
+      "fecha": {
+        "etiqueta": "2018",
+        "inicio": {
+          "anio": 2018,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Mayo feminista en Chile",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_040",
+      "fecha": {
+        "etiqueta": "2018",
+        "inicio": {
+          "anio": 2018,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "UNEES y movilización universitaria",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_041",
+      "fecha": {
+        "etiqueta": "14 de diciembre de 2018",
+        "inicio": {
+          "anio": 2018,
+          "mes": 12,
+          "dia": 14
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Acuerdo con el Gobierno",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_042",
+      "fecha": {
+        "etiqueta": "2018–2019",
+        "inicio": {
+          "anio": 2018,
+          "mes": null,
+          "dia": null
+        },
+        "fin": {
+          "anio": 2019,
+          "mes": null,
+          "dia": null
+        },
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Ciclo estudiantil local y nacional",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_043",
+      "fecha": {
+        "etiqueta": "21 de noviembre de 2019",
+        "inicio": {
+          "anio": 2019,
+          "mes": 11,
+          "dia": 21
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Paro Nacional",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_044",
+      "fecha": {
+        "etiqueta": "2019",
+        "inicio": {
+          "anio": 2019,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Chile: estallido social",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_045",
+      "fecha": {
+        "etiqueta": "2020",
+        "inicio": {
+          "anio": 2020,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Pandemia y virtualización",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_046",
+      "fecha": {
+        "etiqueta": "28 de abril de 2021",
+        "inicio": {
+          "anio": 2021,
+          "mes": 4,
+          "dia": 28
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Paro Nacional",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_047",
+      "fecha": {
+        "etiqueta": "2021",
+        "inicio": {
+          "anio": 2021,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "CALI_UNIVALLE",
+      "titulo": "Cali como epicentro",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_048",
+      "fecha": {
+        "etiqueta": "31 de julio de 2023",
+        "inicio": {
+          "anio": 2023,
+          "mes": 7,
+          "dia": 31
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Ley 2307",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_049",
+      "fecha": {
+        "etiqueta": "23 de abril de 2024",
+        "inicio": {
+          "anio": 2024,
+          "mes": 4,
+          "dia": 23
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "AMERICA_LATINA",
+      "titulo": "Marcha federal universitaria argentina",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_050",
+      "fecha": {
+        "etiqueta": "19 de febrero de 2026",
+        "inicio": {
+          "anio": 2026,
+          "mes": 2,
+          "dia": 19
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Ley 2568",
+      "pais": null,
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_a1",
+      "titulo": "Universidad Nacional de Córdoba. Cronología de la gesta estudiantil.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad Nacional de Córdoba. Cronología de la gesta estudiantil.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.unc.edu.ar/sobre-la-unc/cronolog%C3%ADa-de-la-gesta-estudiantil",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a10",
+      "titulo": "Archivo General de la Nación de México. Memoria del movimiento estudiantil de 1968.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Archivo General de la Nación de México. Memoria del movimiento estudiantil de 1968.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.gob.mx/agn/es/articulos/agnrecuerda-el-movimiento-estudiantil-de-1968-a-50-anos-del-2-de-octubre",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a11",
+      "titulo": "Memoria Chilena. La reforma universitaria y el movimiento estudiantil.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Memoria Chilena. La reforma universitaria y el movimiento estudiantil.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-705.html",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a12",
+      "titulo": "UNAM. Fuentes para el estudio del activismo estudiantil.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "UNAM. Fuentes para el estudio del activismo estudiantil.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/fuentes-para-el-estudio/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a13",
+      "titulo": "Pavez-Soto, I. Reivindicaciones feministas en los movimientos sociales de Chile (2006–2019).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Pavez-Soto, I. Reivindicaciones feministas en los movimientos sociales de Chile (2006–2019).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistafiguras.acatlan.unam.mx/index.php/figuras/article/view/545",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a14",
+      "titulo": "Universidad de Buenos Aires. Convocatoria a la marcha federal universitaria (19 de abril de 2024).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad de Buenos Aires. Convocatoria a la marcha federal universitaria (19 de abril de 2024).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.uba.ar/ubanoticias/noticias/315",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a15",
+      "titulo": "Memoria Chilena. Cronología: 2000–actualidad.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Memoria Chilena. Cronología: 2000–actualidad.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-propertyvalue-158840.html",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a16",
+      "titulo": "Reseña de Dip, N. Movimientos estudiantiles en América Latina (2024).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Reseña de Dip, N. Movimientos estudiantiles en América Latina (2024).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.scielo.org.pe/scielo.php?pid=S2415-09592024000200018&script=sci_arttext",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a17",
+      "titulo": "Universidad de Chile. Rasgos comunes de los movimientos estudiantiles de la región (2020).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad de Chile. Rasgos comunes de los movimientos estudiantiles de la región (2020).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://uchile.cl/noticias/163917/estudio-analizo-los-rasgos-de-movimientos-estudiantiles-de-la-region",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a18",
+      "titulo": "Reseña de Movimientos estudiantiles en América Latina (2025).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Reseña de Movimientos estudiantiles en América Latina (2025).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S2448-65312025000400989&script=sci_arttext",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a2",
+      "titulo": "UNCiencia. Una Hora Americana: centenario de la Reforma Universitaria (2018).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "UNCiencia. Una Hora Americana: centenario de la Reforma Universitaria (2018).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://difusion.pci.unc.edu.ar/unciencia/2018/hora-americana/uha.html",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a3",
+      "titulo": "Movimientos estudiantiles en América Latina (1918–2011): aproximación historiográfica a sus rasgos compartidos (2020).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Movimientos estudiantiles en América Latina (1918–2011): aproximación historiográfica a sus rasgos compartidos (2020).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.scielo.br/j/rbh/a/ksczD4mkmrjck74bzgVdHyp/?lang=es",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a4",
+      "titulo": "Movimientos estudiantiles en América Latina: bases para una aproximación sociohistórica (2022).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Movimientos estudiantiles en América Latina: bases para una aproximación sociohistórica (2022).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S0188-76532022000200014&script=sci_arttext",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a5",
+      "titulo": "Donoso, S. (2023). Student Movements in Latin America: Pushing the Education Agenda and Beyond.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Donoso, S. (2023). Student Movements in Latin America: Pushing the Education Agenda and Beyond.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://doi.org/10.1093/oxfordhb/9780190870362.013.19",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a6",
+      "titulo": "Un balance de los movimientos estudiantiles en América Latina: ensayo de aproximación sociohistórica (2024).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Un balance de los movimientos estudiantiles en América Latina: ensayo de aproximación sociohistórica (2024).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://doi.org/10.22370/syt.2024.10.4168",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a7",
+      "titulo": "UNAM. Resonancias históricas del activismo estudiantil.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "UNAM. Resonancias históricas del activismo estudiantil.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/resonancias-historicas/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a8",
+      "titulo": "UNE Brasil. História (memoria institucional de la organización).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "UNE Brasil. História (memoria institucional de la organización).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.une.org.br/memoria/historia/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_a9",
+      "titulo": "Markarian, V. (2011). Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Markarian, V. (2011). Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S0186-03482011000300004&script=sci_arttext",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c1",
+      "titulo": "Archila, M. (2012). El movimiento estudiantil en Colombia, una mirada histórica. OSAL, 31.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Archila, M. (2012). El movimiento estudiantil en Colombia, una mirada histórica. OSAL, 31.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=72",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c10",
+      "titulo": "Ministerio de Educación. Ruta y acta del acuerdo de 2018.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Ministerio de Educación. Ruta y acta del acuerdo de 2018.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379952.html",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c11",
+      "titulo": "Colombia. Ley 30 de 1992 (texto consolidado, incluye modificaciones posteriores).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Colombia. Ley 30 de 1992 (texto consolidado, incluye modificaciones posteriores).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://cancilleria.gov.co/normograma/compilacion/docs/ley_0030_1992.htm",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c12",
+      "titulo": "Colombia. Ley 2307 de 2023, gratuidad de matrícula.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Colombia. Ley 2307 de 2023, gratuidad de matrícula.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=215190",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c13",
+      "titulo": "Colombia. Ley 2568 de 2026, financiación de instituciones públicas.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Colombia. Ley 2568 de 2026, financiación de instituciones públicas.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=272156",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c14",
+      "titulo": "Cámara de Representantes. Trámite legislativo y Ley 2568, 19 de febrero de 2026.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Cámara de Representantes. Trámite legislativo y Ley 2568, 19 de febrero de 2026.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.camara.gov.co/financiacion-de-universidades-e-instituciones-publicas/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c15",
+      "titulo": "ONU Derechos Humanos. El Paro Nacional 2021: lecciones aprendidas.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "ONU Derechos Humanos. El Paro Nacional 2021: lecciones aprendidas.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.hchr.org.co/documentos/el-paro-nacional-2021-lecciones-aprendidas-para-el-ejercicio-del-derecho-de-reunion-pacifica-en-colombia/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c16",
+      "titulo": "CIDH. Observaciones y recomendaciones tras su visita de trabajo a Colombia (2021).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "CIDH. Observaciones y recomendaciones tras su visita de trabajo a Colombia (2021).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.oas.org/es/CIDH/jsForm/?File=%2Fes%2Fcidh%2Fprensa%2Fcomunicados%2F2021%2F167.asp",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c17",
+      "titulo": "Ministerio de Educación. Reforma integral 2026 (presentación oficial; distinguir propuesta y norma).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Ministerio de Educación. Reforma integral 2026 (presentación oficial; distinguir propuesta y norma).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.mineducacion.gov.co/portal/micrositios-superior/Reforma-a-la-ley-30/Reforma-Integral-2026/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c2",
+      "titulo": "Jiménez Becerra, A. Una mirada al movimiento estudiantil colombiano. 1954–1978.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Jiménez Becerra, A. Una mirada al movimiento estudiantil colombiano. 1954–1978.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://publicaciones.banrepcultural.org/index.php/boletin_cultural/article/view/9523",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c3",
+      "titulo": "Historización del movimiento estudiantil colombiano: las seis generaciones de lucha desde 1900 hasta 2014 (2022).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Historización del movimiento estudiantil colombiano: las seis generaciones de lucha desde 1900 hasta 2014 (2022).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/100346",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c4",
+      "titulo": "Universidad de los Andes. Libros sí, botas no.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad de los Andes. Libros sí, botas no.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.uniandes.edu.co/es/noticias/comunidad/libros-si-botas-no",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c5",
+      "titulo": "Hernández Arteaga, I. El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Hernández Arteaga, I. El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/1039",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c6",
+      "titulo": "Acevedo Tarazona, A., y González Rey, D. C. (2011). Movilización y protesta estudiantil en Colombia (1971).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Acevedo Tarazona, A., y González Rey, D. C. (2011). Movilización y protesta estudiantil en Colombia (1971).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.uis.edu.co/index.php/anuariohistoria/article/view/2492",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c7",
+      "titulo": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c8",
+      "titulo": "Torres Benítez, S. G. (2021). Movimiento estudiantil 2018–2019 en el marco de la Colombia contemporánea.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Torres Benítez, S. G. (2021). Movimiento estudiantil 2018–2019 en el marco de la Colombia contemporánea.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/gol/article/view/94848",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_c9",
+      "titulo": "Ministerio de Educación. Acuerdo de financiación del 14 de diciembre de 2018.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Ministerio de Educación. Acuerdo de financiación del 14 de diciembre de 2018.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379966.html",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v1",
+      "titulo": "Universidad del Valle. Universidad del Valle 1945–2025 (historia institucional).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad del Valle. Universidad del Valle 1945–2025 (historia institucional).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025/",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v10",
+      "titulo": "Universidad del Valle. Memoria institucional de las movilizaciones de 2018.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad del Valle. Memoria institucional de las movilizaciones de 2018.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v2",
+      "titulo": "Universidad del Valle. 75 años de la Universidad del Valle (2020).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad del Valle. 75 años de la Universidad del Valle (2020).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v3",
+      "titulo": "La protesta estudiantil en la Universidad del Valle entre 1968–1971 y 2007–2011. Una lectura comparada.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "La protesta estudiantil en la Universidad del Valle entre 1968–1971 y 2007–2011. Una lectura comparada.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/forum/article/view/69625",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v4",
+      "titulo": "El movimiento estudiantil de 1971 desde la División de Ciencias Sociales y Económicas de la Universidad del Valle (2024).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "El movimiento estudiantil de 1971 desde la División de Ciencias Sociales y Económicas de la Universidad del Valle (2024).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://sociedadyeconomia.univalle.edu.co/index.php/sociedad_y_economia/article/view/12961/18379",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v5",
+      "titulo": "Forero Medina, J. R. (2026). Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Forero Medina, J. R. (2026). Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/10370",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v6",
+      "titulo": "Universidad del Valle. Síntesis de una historia brillante (2020).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad del Valle. Síntesis de una historia brillante (2020).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/resena-historica-75-aniversario/sintesis-de-una-historia-brillante",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v7",
+      "titulo": "Universidad del Valle. Pistas para entender el estallido social en Cali (6 de agosto de 2021).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad del Valle. Pistas para entender el estallido social en Cali (6 de agosto de 2021).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/pistas-para-entender-el-estallido-social-en-cali",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v8",
+      "titulo": "Facultad de Ciencias Sociales y Económicas. Las reflexiones de nuestra comunidad académica en torno al paro nacional.",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Facultad de Ciencias Sociales y Económicas. Las reflexiones de nuestra comunidad académica en torno al paro nacional.",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://socioeconomia.univalle.edu.co/noticias-y-eventos/1261-las-reflexiones-de-nuestra-comunidad-academica",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "fuente_v9",
+      "titulo": "Universidad del Valle. Pensar la resistencia: mayo del 2021 en Cali y Colombia (registro RedCol).",
+      "autores": [],
+      "tipo": "OTRA",
+      "referenciaApa": "Universidad del Valle. Pensar la resistencia: mayo del 2021 en Cali y Colombia (registro RedCol).",
+      "anio": null,
+      "publicacion": null,
+      "doi": null,
+      "urlOriginal": "https://redcol.minciencias.gov.co/Record/UNIVALLE2_70f9865e921f7284a18093a260538f2d/Details",
+      "notaAcceso": "Referencia literal del atlas, no normalizada ni verificada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_001_fact",
+      "acontecimientoId": "hito_001",
+      "tipo": "HECHO",
+      "texto": "La Federación de Estudiantes de Chile se constituye a principios del siglo XX.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_001_reading",
+      "acontecimientoId": "hito_001",
+      "tipo": "INTERPRETACION",
+      "texto": "Una organización que perdura permite transmisión entre generaciones.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_002_fact",
+      "acontecimientoId": "hito_002",
+      "tipo": "HECHO",
+      "texto": "Encuentro continental anterior a Córdoba: las redes estudiantiles no nacieron de un único episodio.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_002_reading",
+      "acontecimientoId": "hito_002",
+      "tipo": "INTERPRETACION",
+      "texto": "La narrativa regional precede al reformismo de 1918.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_003_fact",
+      "acontecimientoId": "hito_003",
+      "tipo": "HECHO",
+      "texto": "El estudiantado aparece de forma creciente como actor colectivo en la vida pública colombiana.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_003_reading",
+      "acontecimientoId": "hito_003",
+      "tipo": "INTERPRETACION",
+      "texto": "La identidad gremial y la identidad política no son equivalentes.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_004_fact",
+      "acontecimientoId": "hito_004",
+      "tipo": "HECHO",
+      "texto": "La juventud universitaria reclama renovación académica y participación en el gobierno universitario.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_004_reading",
+      "acontecimientoId": "hito_004",
+      "tipo": "INTERPRETACION",
+      "texto": "La universidad se convierte en objeto de disputa y espacio de formación cívica.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_005_fact",
+      "acontecimientoId": "hito_005",
+      "tipo": "HECHO",
+      "texto": "Las reivindicaciones reformistas se difunden en Perú, Cuba y otros países, adaptándose a sus conflictos locales.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_005_reading",
+      "acontecimientoId": "hito_005",
+      "tipo": "INTERPRETACION",
+      "texto": "Las narrativas circulan, pero no determinan de modo uniforme las experiencias.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_006_fact",
+      "acontecimientoId": "hito_006",
+      "tipo": "HECHO",
+      "texto": "El movimiento estudiantil impulsa la autonomía de la Universidad Nacional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_006_reading",
+      "acontecimientoId": "hito_006",
+      "tipo": "INTERPRETACION",
+      "texto": "La movilización transforma reglas institucionales y no solo opiniones.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_007_fact",
+      "acontecimientoId": "hito_007",
+      "tipo": "HECHO",
+      "texto": "La muerte del estudiante durante la represión de una protesta se convierte en referencia conmemorativa.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_007_reading",
+      "acontecimientoId": "hito_007",
+      "tipo": "INTERPRETACION",
+      "texto": "Una fecha adquiere significado colectivo más allá del hecho original.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_008_fact",
+      "acontecimientoId": "hito_008",
+      "tipo": "HECHO",
+      "texto": "Se consolida la UNE como organización nacional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_008_reading",
+      "acontecimientoId": "hito_008",
+      "tipo": "INTERPRETACION",
+      "texto": "La continuidad institucional puede coexistir con pluralismo interno.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_009_fact",
+      "acontecimientoId": "hito_009",
+      "tipo": "HECHO",
+      "texto": "La institución departamental que luego sería Universidad del Valle abre un nuevo horizonte educativo regional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_009_reading",
+      "acontecimientoId": "hito_009",
+      "tipo": "INTERPRETACION",
+      "texto": "La existencia de una universidad pública crea oportunidades materiales y simbólicas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_010_fact",
+      "acontecimientoId": "hito_010",
+      "tipo": "HECHO",
+      "texto": "Las jornadas estudiantiles bajo el gobierno militar se convierten en un hito nacional de memoria.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_010_reading",
+      "acontecimientoId": "hito_010",
+      "tipo": "INTERPRETACION",
+      "texto": "Los recuerdos de la represión moldean identidad y legitimidad del movimiento.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_011_fact",
+      "acontecimientoId": "hito_011",
+      "tipo": "HECHO",
+      "texto": "Estudiantes participan en la coalición cívica que contribuye a la caída del régimen militar.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_011_reading",
+      "acontecimientoId": "hito_011",
+      "tipo": "INTERPRETACION",
+      "texto": "Una demanda democrática puede ampliar alianzas más allá del campus.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_012_fact",
+      "acontecimientoId": "hito_012",
+      "tipo": "HECHO",
+      "texto": "La comunidad estudiantil local se incorpora al movimiento nacional contra el régimen.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_012_reading",
+      "acontecimientoId": "hito_012",
+      "tipo": "INTERPRETACION",
+      "texto": "Se configura una identidad que conecta lo regional con lo nacional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_013_fact",
+      "acontecimientoId": "hito_013",
+      "tipo": "HECHO",
+      "texto": "La lucha universitaria por el cogobierno fortalece un horizonte de autonomía y relación con sindicatos.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_013_reading",
+      "acontecimientoId": "hito_013",
+      "tipo": "INTERPRETACION",
+      "texto": "Los derechos de gobierno interno pueden vincularse a demandas sociales.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_014_fact",
+      "acontecimientoId": "hito_014",
+      "tipo": "HECHO",
+      "texto": "La FUN constituye un referente nacional de coordinación estudiantil en los sesenta.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_014_reading",
+      "acontecimientoId": "hito_014",
+      "tipo": "INTERPRETACION",
+      "texto": "Las federaciones amplían representación, aunque no borran diferencias.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_015_fact",
+      "acontecimientoId": "hito_015",
+      "tipo": "HECHO",
+      "texto": "La dictadura de Onganía interviene las universidades, quebrando la autonomía y provocando oposición.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_015_reading",
+      "acontecimientoId": "hito_015",
+      "tipo": "INTERPRETACION",
+      "texto": "Los cambios de régimen alteran las condiciones de la vida intelectual.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_016_fact",
+      "acontecimientoId": "hito_016",
+      "tipo": "HECHO",
+      "texto": "Organizaciones estudiantiles protagonizan debates por cambios en el gobierno y la misión universitaria.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_016_reading",
+      "acontecimientoId": "hito_016",
+      "tipo": "INTERPRETACION",
+      "texto": "El espacio vital incluye autoridades, currículos y formas de conocimiento.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_017_fact",
+      "acontecimientoId": "hito_017",
+      "tipo": "HECHO",
+      "texto": "El movimiento reclama libertades democráticas; la represión de Tlatelolco se convierte en un hito de memoria.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_017_reading",
+      "acontecimientoId": "hito_017",
+      "tipo": "INTERPRETACION",
+      "texto": "La lucha universitaria puede redefinirse como defensa de derechos civiles.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_018_fact",
+      "acontecimientoId": "hito_018",
+      "tipo": "HECHO",
+      "texto": "La movilización estudiantil se articula con sectores culturales y democráticos frente al régimen militar.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_018_reading",
+      "acontecimientoId": "hito_018",
+      "tipo": "INTERPRETACION",
+      "texto": "La participación cambia bajo restricciones políticas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_019_fact",
+      "acontecimientoId": "hito_019",
+      "tipo": "HECHO",
+      "texto": "La movilización se relaciona con conflictos laborales y el deterioro de las libertades públicas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_019_reading",
+      "acontecimientoId": "hito_019",
+      "tipo": "INTERPRETACION",
+      "texto": "La identidad estudiantil se vincula con otras experiencias sociales.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_020_fact",
+      "acontecimientoId": "hito_020",
+      "tipo": "HECHO",
+      "texto": "Se discute la influencia de actores externos, las prioridades académicas y la composición de órganos universitarios.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_020_reading",
+      "acontecimientoId": "hito_020",
+      "tipo": "INTERPRETACION",
+      "texto": "El conflicto no es solo ideológico: trata de quién decide sobre el conocimiento.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_021_fact",
+      "acontecimientoId": "hito_021",
+      "tipo": "HECHO",
+      "texto": "El movimiento nacional presenta demandas de democratización, financiación y reorganización de la universidad.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_021_reading",
+      "acontecimientoId": "hito_021",
+      "tipo": "INTERPRETACION",
+      "texto": "Un programa común puede reunir corrientes sin producir homogeneidad.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_022_fact",
+      "acontecimientoId": "hito_022",
+      "tipo": "HECHO",
+      "texto": "La represión de la protesta estudiantil en Cali deja pérdidas humanas y marca la memoria institucional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_022_reading",
+      "acontecimientoId": "hito_022",
+      "tipo": "INTERPRETACION",
+      "texto": "Los significados del acontecimiento se transmiten mediante conmemoraciones y relatos.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_023_fact",
+      "acontecimientoId": "hito_023",
+      "tipo": "HECHO",
+      "texto": "Las restricciones a la organización universitaria cambian los repertorios y las posibilidades de participación.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_023_reading",
+      "acontecimientoId": "hito_023",
+      "tipo": "INTERPRETACION",
+      "texto": "La falta de protesta visible no equivale a inexistencia de redes o memoria.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_024_fact",
+      "acontecimientoId": "hito_024",
+      "tipo": "HECHO",
+      "texto": "La organización estudiantil nacional se recompone en un contexto de apertura política.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_024_reading",
+      "acontecimientoId": "hito_024",
+      "tipo": "INTERPRETACION",
+      "texto": "La memoria institucional puede sobrevivir a periodos de represión.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_025_fact",
+      "acontecimientoId": "hito_025",
+      "tipo": "HECHO",
+      "texto": "La desaparición del alojamiento universitario afecta especialmente la permanencia de estudiantes de fuera de Cali.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_025_reading",
+      "acontecimientoId": "hito_025",
+      "tipo": "INTERPRETACION",
+      "texto": "El espacio vital depende de recursos para habitarlo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_026_fact",
+      "acontecimientoId": "hito_026",
+      "tipo": "HECHO",
+      "texto": "Estudiantes reclaman la recuperación de las residencias como condición de acceso y permanencia.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_026_reading",
+      "acontecimientoId": "hito_026",
+      "tipo": "INTERPRETACION",
+      "texto": "Conecta bienestar material, vínculos cotidianos y participación.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_027_fact",
+      "acontecimientoId": "hito_027",
+      "tipo": "HECHO",
+      "texto": "Movimientos universitarios impulsan una iniciativa ciudadana constituyente, entre otros actores del proceso.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_027_reading",
+      "acontecimientoId": "hito_027",
+      "tipo": "INTERPRETACION",
+      "texto": "La acción estudiantil puede trasladarse a una transformación institucional nacional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_028_fact",
+      "acontecimientoId": "hito_028",
+      "tipo": "HECHO",
+      "texto": "Establece el marco general de la educación superior y de los aportes públicos.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_028_reading",
+      "acontecimientoId": "hito_028",
+      "tipo": "INTERPRETACION",
+      "texto": "La discusión financiera se vuelve parte de la memoria organizativa.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_029_fact",
+      "acontecimientoId": "hito_029",
+      "tipo": "HECHO",
+      "texto": "La Universidad del Valle enfrenta una grave crisis financiera e institucional; la recuperación exige esfuerzos colectivos.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_029_reading",
+      "acontecimientoId": "hito_029",
+      "tipo": "INTERPRETACION",
+      "texto": "El campus existe gracias a condiciones presupuestales y laborales.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_030_fact",
+      "acontecimientoId": "hito_030",
+      "tipo": "HECHO",
+      "texto": "El conflicto por cuotas de inscripción reactualiza la defensa de la educación pública.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_030_reading",
+      "acontecimientoId": "hito_030",
+      "tipo": "INTERPRETACION",
+      "texto": "La gratuidad puede articular una identidad colectiva de defensa del acceso.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_031_fact",
+      "acontecimientoId": "hito_031",
+      "tipo": "HECHO",
+      "texto": "La historia institucional registra muertes de estudiantes y una etapa de intensa conflictividad.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_031_reading",
+      "acontecimientoId": "hito_031",
+      "tipo": "INTERPRETACION",
+      "texto": "La memoria del conflicto atraviesa las percepciones sobre el campus y el Estado.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_032_fact",
+      "acontecimientoId": "hito_032",
+      "tipo": "HECHO",
+      "texto": "Estudiantes secundarios ponen en cuestión la desigualdad del sistema educativo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_032_reading",
+      "acontecimientoId": "hito_032",
+      "tipo": "INTERPRETACION",
+      "texto": "El sujeto estudiantil rebasa la universidad: secundaria también es un espacio político.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_033_fact",
+      "acontecimientoId": "hito_033",
+      "tipo": "HECHO",
+      "texto": "La comparación histórica identifica un nuevo ciclo de movilizaciones regionales y nacionales.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_033_reading",
+      "acontecimientoId": "hito_033",
+      "tipo": "INTERPRETACION",
+      "texto": "Las generaciones reactivan problemas heredados con nuevas formas expresivas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_034_fact",
+      "acontecimientoId": "hito_034",
+      "tipo": "HECHO",
+      "texto": "Una amplia coordinación estudiantil se opone al proyecto de modificación de la educación superior; el Gobierno retira la propuesta.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_034_reading",
+      "acontecimientoId": "hito_034",
+      "tipo": "INTERPRETACION",
+      "texto": "El éxito coyuntural no resuelve por sí mismo el problema de la continuidad organizativa.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_035_fact",
+      "acontecimientoId": "hito_035",
+      "tipo": "HECHO",
+      "texto": "Los estudiantes locales se articulan al ciclo nacional de defensa de la educación pública.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_035_reading",
+      "acontecimientoId": "hito_035",
+      "tipo": "INTERPRETACION",
+      "texto": "El campus es nodo de una red nacional, no un espacio aislado.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_036_fact",
+      "acontecimientoId": "hito_036",
+      "tipo": "HECHO",
+      "texto": "Estudiantes universitarios y secundarios cuestionan la mercantilización y la desigualdad educativa.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_036_reading",
+      "acontecimientoId": "hito_036",
+      "tipo": "INTERPRETACION",
+      "texto": "Una reivindicación sectorial se convierte en debate público sobre derechos sociales.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_037_fact",
+      "acontecimientoId": "hito_037",
+      "tipo": "HECHO",
+      "texto": "Estudiantes cuestionan la cobertura informativa y plantean demandas de democratización mediática.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_037_reading",
+      "acontecimientoId": "hito_037",
+      "tipo": "INTERPRETACION",
+      "texto": "Las redes digitales son espacios de identidad y visibilidad política.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_038_fact",
+      "acontecimientoId": "hito_038",
+      "tipo": "HECHO",
+      "texto": "La desaparición de estudiantes normalistas provoca movilizaciones por verdad y justicia.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_038_reading",
+      "acontecimientoId": "hito_038",
+      "tipo": "INTERPRETACION",
+      "texto": "La memoria colectiva puede articular estudiantes, familias y otros actores.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_039_fact",
+      "acontecimientoId": "hito_039",
+      "tipo": "HECHO",
+      "texto": "Las estudiantes impugnan el acoso, la violencia de género y la desigualdad dentro de las instituciones.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_039_reading",
+      "acontecimientoId": "hito_039",
+      "tipo": "INTERPRETACION",
+      "texto": "La universidad es también escenario de relaciones de género y disputas cotidianas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_040_fact",
+      "acontecimientoId": "hito_040",
+      "tipo": "HECHO",
+      "texto": "Distintas plataformas estudiantiles reclaman mayores recursos y cambios estructurales en financiación.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_040_reading",
+      "acontecimientoId": "hito_040",
+      "tipo": "INTERPRETACION",
+      "texto": "La experiencia organizativa no se reduce a una sola organización.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_041_fact",
+      "acontecimientoId": "hito_041",
+      "tipo": "HECHO",
+      "texto": "El acuerdo anuncia recursos adicionales superiores a 4,5 billones de pesos durante el cuatrienio.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_041_reading",
+      "acontecimientoId": "hito_041",
+      "tipo": "INTERPRETACION",
+      "texto": "Conviene separar compromisos, ejecución presupuestal y satisfacción de las demandas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_042_fact",
+      "acontecimientoId": "hito_042",
+      "tipo": "HECHO",
+      "texto": "Las movilizaciones universitarias reactivan debates sobre presupuesto, bienestar y representación.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_042_reading",
+      "acontecimientoId": "hito_042",
+      "tipo": "INTERPRETACION",
+      "texto": "Es el periodo de referencia directa del artículo base.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_043_fact",
+      "acontecimientoId": "hito_043",
+      "tipo": "HECHO",
+      "texto": "El estudiantado participa en una movilización multisectorial con una agenda que excede la educación.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_043_reading",
+      "acontecimientoId": "hito_043",
+      "tipo": "INTERPRETACION",
+      "texto": "El paso de identidad sectorial a coalición social no es automático.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_044_fact",
+      "acontecimientoId": "hito_044",
+      "tipo": "HECHO",
+      "texto": "Las luchas educativas previas forman parte de la trayectoria de la protesta social, junto a otros sectores y demandas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_044_reading",
+      "acontecimientoId": "hito_044",
+      "tipo": "INTERPRETACION",
+      "texto": "El aprendizaje político se acumula y puede reaparecer en contextos nuevos.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_045_fact",
+      "acontecimientoId": "hito_045",
+      "tipo": "HECHO",
+      "texto": "Las condiciones de acceso a educación y encuentro universitario se alteran durante la pandemia.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_045_reading",
+      "acontecimientoId": "hito_045",
+      "tipo": "INTERPRETACION",
+      "texto": "La virtualidad modifica el espacio vital y sus desigualdades.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_046_fact",
+      "acontecimientoId": "hito_046",
+      "tipo": "HECHO",
+      "texto": "La protesta contra una reforma tributaria se amplía hacia múltiples demandas sociales; organismos de derechos humanos documentan graves vulneraciones.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_046_reading",
+      "acontecimientoId": "hito_046",
+      "tipo": "INTERPRETACION",
+      "texto": "Distinguir estudiantes organizados, juventud no universitaria y coalición nacional.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_047_fact",
+      "acontecimientoId": "hito_047",
+      "tipo": "HECHO",
+      "texto": "La movilización reúne juventudes, sectores barriales y múltiples organizaciones. La investigación local examina exclusión, reconocimiento y participación.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_047_reading",
+      "acontecimientoId": "hito_047",
+      "tipo": "INTERPRETACION",
+      "texto": "El espacio vital se desborda del campus hacia la ciudad; no toda protesta es estudiantil.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_048_fact",
+      "acontecimientoId": "hito_048",
+      "tipo": "HECHO",
+      "texto": "La ley establece la garantía de financiación de la gratuidad de matrícula de pregrado en instituciones públicas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_048_reading",
+      "acontecimientoId": "hito_048",
+      "tipo": "INTERPRETACION",
+      "texto": "Matrícula gratuita no equivale a permanencia material plenamente garantizada.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_049_fact",
+      "acontecimientoId": "hito_049",
+      "tipo": "HECHO",
+      "texto": "Universidades y organizaciones de la comunidad académica convocan una movilización en defensa del presupuesto universitario.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_049_reading",
+      "acontecimientoId": "hito_049",
+      "tipo": "INTERPRETACION",
+      "texto": "La defensa de lo público reaparece bajo condiciones históricas distintas.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_050_fact",
+      "acontecimientoId": "hito_050",
+      "tipo": "HECHO",
+      "texto": "Reforma parcialmente el marco de financiación de las instituciones públicas de educación superior.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "hito_050_reading",
+      "acontecimientoId": "hito_050",
+      "tipo": "INTERPRETACION",
+      "texto": "Un resultado legislativo permite estudiar continuidades de la reivindicación presupuestal, no atribuir causalidad a una sola protesta.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_001_fact",
+      "fuenteId": "fuente_a17",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_002_fact",
+      "fuenteId": "fuente_a16",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_002_fact",
+      "fuenteId": "fuente_a2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_003_fact",
+      "fuenteId": "fuente_c1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_003_fact",
+      "fuenteId": "fuente_c3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_004_fact",
+      "fuenteId": "fuente_a1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_004_fact",
+      "fuenteId": "fuente_a2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_005_fact",
+      "fuenteId": "fuente_a16",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_005_fact",
+      "fuenteId": "fuente_a2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_006_fact",
+      "fuenteId": "fuente_a7",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_007_fact",
+      "fuenteId": "fuente_c2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_007_fact",
+      "fuenteId": "fuente_c4",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_008_fact",
+      "fuenteId": "fuente_a8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_009_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_009_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_010_fact",
+      "fuenteId": "fuente_c2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_010_fact",
+      "fuenteId": "fuente_c4",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_011_fact",
+      "fuenteId": "fuente_c2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_011_fact",
+      "fuenteId": "fuente_c3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_012_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_013_fact",
+      "fuenteId": "fuente_a9",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_014_fact",
+      "fuenteId": "fuente_c2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_014_fact",
+      "fuenteId": "fuente_c3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_015_fact",
+      "fuenteId": "fuente_a1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_015_fact",
+      "fuenteId": "fuente_a5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_016_fact",
+      "fuenteId": "fuente_a11",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_017_fact",
+      "fuenteId": "fuente_a10",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_017_fact",
+      "fuenteId": "fuente_a7",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_018_fact",
+      "fuenteId": "fuente_a3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_018_fact",
+      "fuenteId": "fuente_a8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_019_fact",
+      "fuenteId": "fuente_a9",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_020_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_020_fact",
+      "fuenteId": "fuente_v3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_020_fact",
+      "fuenteId": "fuente_v4",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_021_fact",
+      "fuenteId": "fuente_c5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_021_fact",
+      "fuenteId": "fuente_c6",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_022_fact",
+      "fuenteId": "fuente_c6",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_022_fact",
+      "fuenteId": "fuente_v3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_022_fact",
+      "fuenteId": "fuente_v4",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_023_fact",
+      "fuenteId": "fuente_a11",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_023_fact",
+      "fuenteId": "fuente_a5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_024_fact",
+      "fuenteId": "fuente_a8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_025_fact",
+      "fuenteId": "fuente_v5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_026_fact",
+      "fuenteId": "fuente_v5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_027_fact",
+      "fuenteId": "fuente_c3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_027_fact",
+      "fuenteId": "fuente_c4",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_028_fact",
+      "fuenteId": "fuente_c11",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_029_fact",
+      "fuenteId": "fuente_v2",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_029_fact",
+      "fuenteId": "fuente_v6",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_030_fact",
+      "fuenteId": "fuente_a12",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_030_fact",
+      "fuenteId": "fuente_a18",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_031_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_031_fact",
+      "fuenteId": "fuente_v3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_032_fact",
+      "fuenteId": "fuente_a13",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_032_fact",
+      "fuenteId": "fuente_a15",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_033_fact",
+      "fuenteId": "fuente_v3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_034_fact",
+      "fuenteId": "fuente_c1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_034_fact",
+      "fuenteId": "fuente_c7",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_035_fact",
+      "fuenteId": "fuente_v1",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_035_fact",
+      "fuenteId": "fuente_v3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_036_fact",
+      "fuenteId": "fuente_a3",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_036_fact",
+      "fuenteId": "fuente_a5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_037_fact",
+      "fuenteId": "fuente_a18",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_037_fact",
+      "fuenteId": "fuente_a7",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_038_fact",
+      "fuenteId": "fuente_a18",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_039_fact",
+      "fuenteId": "fuente_a13",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_040_fact",
+      "fuenteId": "fuente_c8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_040_fact",
+      "fuenteId": "fuente_c9",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_041_fact",
+      "fuenteId": "fuente_c10",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_041_fact",
+      "fuenteId": "fuente_c9",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_042_fact",
+      "fuenteId": "fuente_c8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_042_fact",
+      "fuenteId": "fuente_v10",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_043_fact",
+      "fuenteId": "fuente_c15",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_043_fact",
+      "fuenteId": "fuente_c8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_044_fact",
+      "fuenteId": "fuente_a13",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_044_fact",
+      "fuenteId": "fuente_a5",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_045_fact",
+      "fuenteId": "fuente_v7",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_046_fact",
+      "fuenteId": "fuente_c15",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_046_fact",
+      "fuenteId": "fuente_c16",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_047_fact",
+      "fuenteId": "fuente_c15",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_047_fact",
+      "fuenteId": "fuente_v7",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_047_fact",
+      "fuenteId": "fuente_v8",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_048_fact",
+      "fuenteId": "fuente_c12",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_049_fact",
+      "fuenteId": "fuente_a14",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_050_fact",
+      "fuenteId": "fuente_c13",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "afirmacionId": "hito_050_fact",
+      "fuenteId": "fuente_c14",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "",
+      "nota": "Referencia listada en el atlas; relación exacta pendiente de cotejo.",
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    }
+  ],
+  "medios": [],
+  "lugares": [],
+  "conceptos": [],
+  "vinculosConceptos": [],
+  "vinculosLugares": [],
+  "relaciones": [],
+  "alias": [
+    {
+      "original": "atlas_v1_allEvents_001",
+      "destino": "hito_001"
+    },
+    {
+      "original": "atlas_v1_allEvents_002",
+      "destino": "hito_002"
+    },
+    {
+      "original": "atlas_v1_allEvents_003",
+      "destino": "hito_003"
+    },
+    {
+      "original": "atlas_v1_allEvents_004",
+      "destino": "hito_004"
+    },
+    {
+      "original": "atlas_v1_allEvents_005",
+      "destino": "hito_005"
+    },
+    {
+      "original": "atlas_v1_allEvents_006",
+      "destino": "hito_006"
+    },
+    {
+      "original": "atlas_v1_allEvents_007",
+      "destino": "hito_007"
+    },
+    {
+      "original": "atlas_v1_allEvents_008",
+      "destino": "hito_008"
+    },
+    {
+      "original": "atlas_v1_allEvents_009",
+      "destino": "hito_009"
+    },
+    {
+      "original": "atlas_v1_allEvents_010",
+      "destino": "hito_010"
+    },
+    {
+      "original": "atlas_v1_allEvents_011",
+      "destino": "hito_011"
+    },
+    {
+      "original": "atlas_v1_allEvents_012",
+      "destino": "hito_012"
+    },
+    {
+      "original": "atlas_v1_allEvents_013",
+      "destino": "hito_013"
+    },
+    {
+      "original": "atlas_v1_allEvents_014",
+      "destino": "hito_014"
+    },
+    {
+      "original": "atlas_v1_allEvents_015",
+      "destino": "hito_015"
+    },
+    {
+      "original": "atlas_v1_allEvents_016",
+      "destino": "hito_016"
+    },
+    {
+      "original": "atlas_v1_allEvents_017",
+      "destino": "hito_017"
+    },
+    {
+      "original": "atlas_v1_allEvents_018",
+      "destino": "hito_018"
+    },
+    {
+      "original": "atlas_v1_allEvents_019",
+      "destino": "hito_019"
+    },
+    {
+      "original": "atlas_v1_allEvents_020",
+      "destino": "hito_020"
+    },
+    {
+      "original": "atlas_v1_allEvents_021",
+      "destino": "hito_021"
+    },
+    {
+      "original": "atlas_v1_allEvents_022",
+      "destino": "hito_022"
+    },
+    {
+      "original": "atlas_v1_allEvents_023",
+      "destino": "hito_023"
+    },
+    {
+      "original": "atlas_v1_allEvents_024",
+      "destino": "hito_024"
+    },
+    {
+      "original": "atlas_v1_allEvents_025",
+      "destino": "hito_025"
+    },
+    {
+      "original": "atlas_v1_allEvents_026",
+      "destino": "hito_026"
+    },
+    {
+      "original": "atlas_v1_allEvents_027",
+      "destino": "hito_027"
+    },
+    {
+      "original": "atlas_v1_allEvents_028",
+      "destino": "hito_028"
+    },
+    {
+      "original": "atlas_v1_allEvents_029",
+      "destino": "hito_029"
+    },
+    {
+      "original": "atlas_v1_allEvents_030",
+      "destino": "hito_030"
+    },
+    {
+      "original": "atlas_v1_allEvents_031",
+      "destino": "hito_031"
+    },
+    {
+      "original": "atlas_v1_allEvents_032",
+      "destino": "hito_032"
+    },
+    {
+      "original": "atlas_v1_allEvents_033",
+      "destino": "hito_033"
+    },
+    {
+      "original": "atlas_v1_allEvents_034",
+      "destino": "hito_034"
+    },
+    {
+      "original": "atlas_v1_allEvents_035",
+      "destino": "hito_035"
+    },
+    {
+      "original": "atlas_v1_allEvents_036",
+      "destino": "hito_036"
+    },
+    {
+      "original": "atlas_v1_allEvents_037",
+      "destino": "hito_037"
+    },
+    {
+      "original": "atlas_v1_allEvents_038",
+      "destino": "hito_038"
+    },
+    {
+      "original": "atlas_v1_allEvents_039",
+      "destino": "hito_039"
+    },
+    {
+      "original": "atlas_v1_allEvents_040",
+      "destino": "hito_040"
+    },
+    {
+      "original": "atlas_v1_allEvents_041",
+      "destino": "hito_041"
+    },
+    {
+      "original": "atlas_v1_allEvents_042",
+      "destino": "hito_042"
+    },
+    {
+      "original": "atlas_v1_allEvents_043",
+      "destino": "hito_043"
+    },
+    {
+      "original": "atlas_v1_allEvents_044",
+      "destino": "hito_044"
+    },
+    {
+      "original": "atlas_v1_allEvents_045",
+      "destino": "hito_045"
+    },
+    {
+      "original": "atlas_v1_allEvents_046",
+      "destino": "hito_046"
+    },
+    {
+      "original": "atlas_v1_allEvents_047",
+      "destino": "hito_047"
+    },
+    {
+      "original": "atlas_v1_allEvents_048",
+      "destino": "hito_048"
+    },
+    {
+      "original": "atlas_v1_allEvents_049",
+      "destino": "hito_049"
+    },
+    {
+      "original": "atlas_v1_allEvents_050",
+      "destino": "hito_050"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+classDiagram
+    PantallaRetosMemoria --> PantallaJuegoAdicionalMemoria
+    PantallaJuegoAdicionalMemoria --> BancoJuegosAdicionalesMemoria
+    BancoJuegosAdicionalesMemoria --> MotorJuegosAdicionalesMemoria
+    MotorJuegosAdicionalesMemoria --> CatalogoMemoria
+    MotorJuegosAdicionalesMemoria --> FichaJuegoI
+    FichaJuegoI <|-- Fragmento
+    FichaJuegoI <|-- Epoca
+    FichaJuegoI <|-- Paralela
+    MotorJuegosAdicionalesMemoria --> MotorEducativoMemoria
+    MotorJuegosAdicionalesMemoria --> SesionJuegoI
+    SesionJuegoI --> SesionEducativa
+    SesionJuegoI --> ContextoParalelo
+    ContextoParalelo --> CitaEducativa
+    PantallaJuegoAdicionalMemoria --> SesionJuegoI

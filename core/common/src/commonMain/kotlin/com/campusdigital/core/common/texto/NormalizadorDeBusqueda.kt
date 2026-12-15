@@ -13,6 +13,10 @@ object NormalizadorDeBusqueda {
         val sb = StringBuilder(texto.length)
         var espacioPendiente = false
         for (c in texto.trim().lowercase()) {
+            if (c.category == CharCategory.NON_SPACING_MARK ||
+                c.category == CharCategory.COMBINING_SPACING_MARK ||
+                c.category == CharCategory.ENCLOSING_MARK
+            ) continue
             val base = quitarTilde(c)
             if (base.isLetterOrDigit()) {
                 if (espacioPendiente && sb.isNotEmpty()) sb.append(' ')

@@ -23,6 +23,7 @@ import com.campusdigital.core.security.compartir.CriptografiaBleTink
 import com.campusdigital.core.security.preferencias.PreferenciasDeSeguridadFabrica
 import com.campusdigital.datos.AccesoAAnexos
 import com.campusdigital.datos.FeedApp
+import com.campusdigital.datos.crearAccesoObjetos
 import com.campusdigital.datos.LectorDeHorarioAssets
 import com.campusdigital.datos.RepositorioDePerfilDiferido
 import com.campusdigital.notificaciones.ReceptorDeRecordatorios
@@ -49,10 +50,10 @@ abstract class ComponenteApp(
     @get:Provides protected val contexto: Context,
 ) {
     // Los repositorios abren el mismo driver desde sus corrutinas de E/S.
-    private val base by lazy {
-        val clave = ProveedorDeClaveKeystore(contexto)
-        CampusDigitalBase(FactoriaDeDriver(contexto, clave).crear())
-    }
+    private val driver by lazy { FactoriaDeDriver(contexto, ProveedorDeClaveKeystore(contexto)).crear() }
+    private val base by lazy { CampusDigitalBase(driver) }
+    val progresoMemoria by lazy { com.campusdigital.core.database.memoria.RepositorioProgresoSql { base } }
+    val respaldo by lazy { com.campusdigital.core.database.respaldo.RespaldoSql { base to driver } }
 
     abstract val repositorioDePerfil: RepositorioDePerfil
     abstract val lectorPdf: LectorPdf
@@ -73,6 +74,7 @@ abstract class ComponenteApp(
     val ajustesFeed: RepositorioAjustesFeed by lazy {
         PreferenciasDeSeguridadFabrica.obtenerAjustesFeed(contexto)
     }
+    val accesoObjetos by lazy { crearAccesoObjetos(contexto, ajustesFeed) }
     val sincronizadorFeed: SincronizadorDeFeed by lazy { FeedApp.crearSincronizador(contexto) }
     val sincronizadorHorario: SincronizadorDeHorario by lazy {
         FeedApp.crearSincronizadorHorario(contexto, lectorDeHorario::leer)

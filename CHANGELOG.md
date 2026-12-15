@@ -14,6 +14,393 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
 
+## 16.6 — Cierre de intervención global (avance parcial)
+
+- Preflight de integración, comparación binaria de dos APK, inventario SHA-256, notas de versión internas y acta con bloqueos y matriz local-first. Doce pruebas nuevas aprobadas. Regresión Memoria JVM 16/16, Python 257/266; seguridad 0/9 por manifiesto ausente. Release 20/20, rendimiento 12/12, calidad 12/12, grafo 10/10 y editor JS 1/1 ejecutor. Once archivos base ausentes según preflight. Se retira enlace de APK inexistente del README. 121/121 intervenidas, 59/121 acreditadas históricamente; no release certificado. Horario actualizable, doble compilación y demás requisitos pendientes. Véase `docs/release/CIERRE_GLOBAL_16_6.md`.
+
+## 7.1 — Preparación de publicación (avance parcial)
+
+- Política de privacidad como borrador, ficha Play, matriz de seguridad de datos y protocolo de pruebas cerradas en `docs/publicacion/`. Requisitos oficiales consultados el 15 de diciembre de 2026. Se corrige el sitio público: Internet para actualizaciones, sin descarga debug inexistente ni EULA no recuperado. Ocho controles documentales nuevos; sin cuenta, AAB, política definitiva, pruebas iniciadas ni publicación. Mantener ADR 0005, horario actualizable pendiente. Intervenidas 120/121; acreditadas 59/121. Siguiente 16.6.
+
+## 16.5 — Accesibilidad y SBOM (avance parcial)
+
+- Control de contraste de 28 pares reales de Memoria y token táctil de 48 dp; 12 pruebas Python aprobadas. Extracción Gradle de componentes Maven resueltos por variante, generación CycloneDX 1.6 y puerta OSV en CI. Matriz manual TalkBack y local-first en `docs/release/CALIDAD_16_5.md`. Sin Gradle completo, APK ni dispositivo: no se acredita escaneo real ni accesibilidad integral. 119/121 intervenidas, 59/121 acreditadas. Siguiente 7.1.
+
+## 16.4 — Rendimiento y perfiles base (avance parcial)
+
+- Recolector ADB de arranque frío de proceso y PSS; compara mediana y p90 en condiciones equivalentes, valida hash del APK instalado y no borra datos. Doce pruebas sintéticas aprobadas; CI ampliada.
+- Protocolo de generación versionada del perfil, Macrobenchmark y matriz local-first en `docs/release/RENDIMIENTO_16_4.md`. Sin APK, dispositivo ni Gradle completo: no se generan perfiles ni se acredita mejora de arranque. Memoria 257/266, nueve incidencias de base ausente. 118/121 intervenidas, 59/121 acreditadas. Siguiente 16.5.
+
+## 16.3 — Auditoría de R8 y tamaño (avance parcial)
+
+- Añade `tools/release-audit/auditar_apk.py`: verifica metadata `fossRelease`, APK universal, presupuesto de 25 MiB, recursos offline conocidos, archivos editoriales prohibidos, presencia de mapping y desglose de bytes por ABI/grupo. CI incorpora pruebas y ejecución tras `assembleFossRelease`. No publica mapping.
+- 12 pruebas sintéticas aprobadas; Memoria 257/266 (mismas incidencias por base ausente). No se modifican reglas R8 ni recursos de ejecución sin el Gradle base. No hay APK real ni medición de tamaño; pendientes minificación efectiva, firma, humo release, horario inicial y persistencia offline real. Ver `docs/release/R8_TAMANO_16_3.md`. 117/121 intervenidas, 59/121 acreditadas. Siguiente 16.4.
+
+## Anotación transversal posterior a 17.32 — Local-first
+
+- Requisito del usuario: persistencia local de noticias, horario y demás datos consultables; conexión solo para actualizaciones y operaciones inherentemente remotas. Se incorpora ADR 0005 y se actualizan README y plan HTML con reglas de activación atómica, conservación de datos, privacidad y criterios de aceptación.
+- El feed firmado ya tenía prevista la conservación de la última versión válida; se añade la actualización del horario en ejecución sin reinstalar. No se modifica código ni se acredita ninguna microfase. Pendiente integrar/verificar con el proyecto base. Se mantiene 116/121 intervenidas y 59/121 acreditadas; siguiente fase 16.3.
+
+## 17.32 — Cierre de implementación de Memoria (avance parcial)
+
+- Regresión conjunta JVM 16/16; corregida expectativa antigua del acceso Archivo. Ocho nuevos controles aprobados; suite 257/266, nueve incidencias por archivos base ausentes. Auditoría de seguridad global bloqueada (0/9 por manifiesto de red ausente).
+- Base SQLite histórica abierta en solo lectura; comparación DDL y esquema de respaldo con 8.db, sin certificar migración real. Prueba instrumentada de los nueve retos escrita, CI ampliada, sin ejecución remota ni Android. Catálogo público vacío. Véase `docs/memoria/CIERRE_17_32.md`. Acreditación 59/121; siguiente 16.3.
+
+## 17.31 — Juegos adicionales II (avance parcial)
+
+- Hecho o interpretación con cuatro categorías canónicas; Rastreador de fuentes con papeles de evidencia, síntesis revisadas, APA y apertura externa confirmada; Anatomía del movimiento/campus con lecturas conceptuales no calificadas. Tres bancos públicos vacíos, nueve modos en Retos, pistas, Zorrito contextual y repetición sin penalización. Sin permisos ni almacenamiento de respuestas.
+- 57 comprobaciones Kotlin aisladas y ocho contratos estáticos aprobados; suite 249/258, mismas nueve incidencias de la base ausente. Dos pruebas Android escritas, no compiladas ni ejecutadas. Acreditación 59/121. Véase `docs/memoria/JUEGOS_II_17_31.md`. Siguiente 17.32.
+
+## 17.30 — Juegos adicionales I (avance parcial)
+
+- Fragmentos reconstruye afirmaciones aprobadas, Adivina la época exige décadas inequívocas e Historias paralelas exige aristas revisadas y evidencia de ambos acontecimientos. Interfaz común en Retos, pistas, APA, Zorrito contextual y repetición sin penalización. Sin almacenamiento, permisos ni contenido público nuevo.
+- 52 comprobaciones Kotlin aisladas y ocho contratos estáticos aprobados; suite 241/250, mismas nueve incidencias de la base ausente. Dos pruebas Android escritas, no compiladas ni ejecutadas. Pendientes Android, TalkBack y revisión editorial. Acreditación 59/121. Véase `docs/memoria/JUEGOS_I_17_30.md`. Siguiente 17.31.
+
+## 17.29 — Mapa histórico y archivo visual (avance parcial)
+
+- Índice por territorio, lugares públicos por ID y APA, navegación a detalle, capa GeoJSON en MapLibre con la cartografía local de Campus y respaldo textual. Pares fotográficos explícitamente revisados, créditos y lector WebP con límites y hash; registro de pares y distribución vacío. Sin ubicación del dispositivo, rutas obligatorias, ni nuevas fotos o teselas.
+- 34 comprobaciones Kotlin aisladas y ocho contratos estáticos aprobados; suite 233/242, nueve incidencias de la base ausente. Dos pruebas Android escritas, no compiladas ni ejecutadas. Pendientes validación nativa, visual, TalkBack, locks y autorización editorial. Acreditación 59/121. Véase `docs/memoria/MAPA_HISTORICO_17_29.md`. Siguiente 17.30.
+
+## 17.28 — Cronología comparada y constelación (avance parcial)
+
+- Tres carriles con escala gregoriana común, bandas de precisión, zoom y navegación por ventana, lista alternativa; constelación focal de acontecimientos y conceptos con aristas aprobadas, fundamentos y APA, índice textual, zoom gráfico y retorno desde Atlas. Catálogo público vacío.
+- 40 comprobaciones Kotlin aisladas y ocho contratos estáticos aprobados; suite 225/234, mismas nueve incidencias verificadas en 17.27. Dos pruebas Android escritas, pendientes de compilación y ejecución; TalkBack, rendimiento, validación visual y autorización editorial pendientes. Acreditación 59/121. Véase `docs/memoria/COMPARADA_17_28.md`. Siguiente 17.29.
+
+## 17.27 — Archivo vivo y Pasaporte (avance parcial)
+
+- Colección privada por tipo, favoritos separados de hallazgos, tres sellos deterministas de registro voluntario, referencias vigentes únicamente, retorno desde Lecturas y detalle, borrado confirmado y acceso libre. Sin nuevas tablas ni telemetría.
+- 28 comprobaciones Kotlin aisladas y ocho contratos estáticos aprobados; suite 217/226, nueve incidencias de la base ausente. Dos pruebas Android escritas, pendientes de compilación y ejecución; SQLCipher, concurrencia y autorización editorial pendientes. Acreditación 59/121. Véase `docs/memoria/ARCHIVO_VIVO_17_27.md`. Siguiente 17.28.
+
+## 17.26 — Conexiones vivas (avance parcial)
+
+- Emparejamiento por aristas aprobadas, alternativas documentadas equivalentes, citas por conexión y distinción entre asociación y causalidad. Lista accesible y tarjetas opcionales, sesiones deterministas y repetición sin penalización ni persistencia. Catálogo público vacío.
+- 39 comprobaciones Kotlin aisladas y ocho contratos estáticos aprobados; suite 209/218, mismas nueve incidencias de la base ausente. Dos pruebas Android escritas, pendientes de compilación y ejecución; autorización editorial pendiente. Acreditación 59/121. Véase `docs/memoria/CONEXIONES_17_26.md`. Siguiente 17.27.
+
+## 17.25 — Detective de archivo (avance parcial)
+
+- Selector de Retos, identificación de acontecimientos por pistas revisadas, distractores publicados, descripciones textuales de medios autorizados, retroalimentación con citas, repetición y poses contextuales estáticas del Zorrito. Banco público vacío y distribución visual retenida.
+- 40 comprobaciones Kotlin aisladas y ocho contratos estáticos nuevos aprobados; suite 201/210 con nueve incidencias de archivos base ausentes. Dos pruebas Android escritas, pendientes de compilación y ejecución; Gradle, TalkBack, animación y autorización editorial pendientes. Acreditación 59/121. Véase `docs/memoria/DETECTIVE_17_25.md`. Siguiente 17.26.
+
+## 17.24 — Huellas del tiempo (avance parcial)
+
+- Retos habilita Huellas del tiempo con motor cronológico determinista, empates exactos intercambiables, exclusión de fechas ambiguas, botones de ordenamiento y arrastre de una posición, explicaciones y citas. Banco específico vacío hasta revisión editorial; sesiones temporales sin penalización ni persistencia.
+- 38 comprobaciones Kotlin aisladas, seis de navegación y ocho pruebas estáticas nuevas aprobadas; suite 193/202, nueve incidencias por ausencia de archivos base. Dos pruebas Android escritas, pendientes junto a gestos, teclado y TalkBack. Acreditación 59/121. Véase `docs/memoria/HUELLAS_17_24.md`. Siguiente 17.25.
+
+## 17.23 — Motor educativo determinista (avance parcial)
+
+- Motor común offline con sesiones por semilla, banco revisado y versionado, control de evidencia, alternativas equivalentes, pistas y retroalimentación con cita. Repetición sin penalización ni persistencia. El banco público permanece vacío; Retos no se habilita.
+- 39 comprobaciones Kotlin aisladas y ocho pruebas estáticas nuevas aprobadas; suite 185/194 con nueve incidencias por ausencia de archivos base. Gradle/Android y autorización editorial pendientes. Acreditación 59/121. Véase `docs/memoria/MOTOR_EDUCATIVO_17_23.md`. Siguiente 17.24.
+
+## 17.22 — Rutas y reflexiones (avance parcial)
+
+- Cuatro capítulos libres de lectura crítica y convivencia, rutas por concepto aprobado con afirmaciones y evidencias trazables, navegación a detalle, notas temporales sin persistencia y progreso explícito opcional limitado a capítulos generales. Se conserva la capa editorial retenida; sus rutas específicas no se publican.
+- 18 comprobaciones Kotlin aisladas y ocho pruebas estáticas nuevas aprobadas; suite de Memoria 177/186, nueve incidencias por ausencia de la base original. Dos pruebas Android escritas, pendientes. Acreditación 59/121 sin cambios. Véase `docs/memoria/RUTAS_17_22.md`. Siguiente 17.23.
+
+## 17.21 — Biblioteca y buscador (avance parcial)
+
+- Biblioteca offline con búsqueda insensible a tildes, filtros combinables por autor, año, tipo y territorio, referencias APA copiables, enlaces originales HTTPS con dominio visible y confirmación externa, navegación cruzada con el detalle histórico y conservación del estado. Las afirmaciones documentadas no sustituyen síntesis integrales de publicaciones; sin nuevas autorizaciones ni copias.
+- 23 comprobaciones Kotlin aisladas y ocho pruebas estáticas nuevas aprobadas; suite de Memoria 169/178, nueve incidencias por archivos base ausentes. Dos pruebas Android escritas, pendientes. Acreditación 59/121 sin cambios. Véase `docs/memoria/BIBLIOTECA_17_21.md`. Siguiente 17.22.
+
+## 17.20 — Detalle histórico (avance parcial)
+
+- Destino interno por ID desde Atlas, hechos e interpretaciones diferenciados, evidencia con papel y localizador, referencias APA deduplicadas, marcador y exploración explícitos, y preparación de medios y relaciones. Sin ampliar la distribución autorizada; el contexto se muestra sin inferir relevancia.
+- 20 comprobaciones Kotlin aisladas y ocho pruebas estáticas nuevas aprobadas; suite acumulada 161/170, nueve incidencias preexistentes por ausencia del proyecto base. Dos pruebas Android escritas, pendientes. Catálogo vacío, visualización de medios y validación Android pendientes. Acreditación 59/121 sin cambios. Véase `docs/memoria/DETALLE_17_20.md`. Siguiente 17.21.
+
+## 17.19 — Cronología (avance parcial)
+
+- Lista cronológica pública offline, filtros combinables por territorio, década y tema, fechas editoriales y precisión explícita, selección por ID, estado guardable y apertura del Atlas con retorno. Catálogo vacío por autorización editorial pendiente.
+- Ocho pruebas estáticas nuevas y 24 comprobaciones Kotlin aisladas aprobadas; seis comprobaciones de navegación aprobadas. Suite acumulada del ZIP: 153/162 aprobadas; una falla y ocho errores idénticos a los del ZIP 17.18 sin proyecto original. Tres pruebas Android escritas, pendientes. Acreditación 59/121 sin cambios. Véase `docs/memoria/CRONOLOGIA_17_19.md`. Siguiente 17.20.
+
+## 17.18 — Inicio y territorios (avance parcial)
+
+- Portada editorial con Zorrito vectorial, tres tarjetas territoriales con recuentos reales, buscador, accesos secundarios y continuación del último acontecimiento público explorado. Inicio no depende del progreso; no modifica datos privados. Selecciones internas mediante savedStateHandle sin cambiar rutas.
+- Ocho pruebas estáticas nuevas (154 acumuladas) y diez comprobaciones Kotlin aisladas aprobadas; dos pruebas instrumentadas nuevas escritas, no ejecutadas. Catálogo público vacío; Gradle y renderizado Android pendientes. Acreditación 59/121 sin cambios. Véase `docs/memoria/INICIO_17_18.md`. Siguiente 17.19.
+
+## 17.17 — Navegación de Memoria (avance parcial)
+
+- Etiqueta Memoria, ruta `historia` como grafo anidado, ocho accesos internos y una sola barra inferior. Selección por jerarquía, restauración declarativa, regreso al índice y protección contra aperturas duplicadas. Atlas y Pasaporte conservan funciones locales; seis secciones en preparación.
+- 8 pruebas Python nuevas (146 acumuladas), 6 comprobaciones Kotlin aisladas; 3 pruebas instrumentadas escritas, no ejecutadas. Gradle y pruebas reales de navegación, muerte del proceso y enlaces profundos pendientes. Sin nuevos permisos, dependencias ni enlaces externos. Acreditación 59/121 sin cambios. Véase `docs/memoria/NAVEGACION_17_17.md`. Siguiente 17.18.
+
+## 17.16 — Progreso privado (avance parcial)
+
+- Migración aditiva SQLDelight 7→8, cuatro tablas, repositorio de dominio, favoritos/exploraciones, intentos y sellos idempotentes, borrado confirmado y extensión del respaldo cifrado; las copias antiguas preservan el progreso local.
+- 8 pruebas SQLite/Python nuevas (138 acumuladas), 8 comprobaciones Kotlin aisladas y auditoría estática aprobadas. Pruebas JDBC escritas; Gradle bloqueado por DNS, pendientes SQLCipher, restauración real y Compose. Acreditación 59/121 sin cambios. Véase `docs/memoria/PROGRESO_PRIVADO_17_16.md`. Siguiente 17.17.
+
+## 17.15 — Catálogo público offline (avance parcial)
+
+- Proyección con autorización final individual y hash; no publica los 48 hechos aprobados provisionalmente. Asset v1 vacío, preserva lectura Ley 30 y marco teórico fuera del APK.
+- Lector Kotlin Serialization, validador público, repositorio Flow, caché AtomicFile con digest, filtros y pantalla provisional de búsqueda. Verificación de proyección en CI.
+- 10 pruebas Python nuevas (130 acumuladas) y 6 grupos JVM aislados con decodificador inyectado aprobados. Seis pruebas del lector real escritas, no ejecutadas. Pendientes Gradle, Compose, persistencia Android y revisión humana. Acreditación 59/121 sin cambios. Véase `docs/memoria/CATALOGO_OFFLINE_17_15.md`. Siguiente 17.16.
+
+## 17.14 — Pipeline multimedia (avance parcial)
+
+- Inventario de siete apariciones, tres originales distintos retenidos por derechos o acceso. No se descargan fotos ni se extrae la figura del manuscrito.
+- Generador offline de ZIP de revisión, 11 vectores y cuatro spritesheets (77 544 bytes), hashes, créditos, textos alternativos, límites y conversión WebP sin recorte; salida no publicable.
+- 11 pruebas Python nuevas y 120 acumuladas aprobadas. Pendientes derechos, originales reales, aprobación artística y Android/AAB. Acreditación 59/121 sin cambios. Véase `docs/memoria/PIPELINE_MULTIMEDIA_17_14.md`. Siguiente 17.15.
+
+## 17.13 — Marco del manuscrito (avance editorial provisional)
+
+- Profundización de caudillismo: protagonismo, reconocimiento personal, asistencia visible y trabajo sin cámaras; hipótesis retenida con cuatro criterios de contraste y tres preguntas, sin atribuciones individuales.
+
+- Ampliación de Problemáticas: fragmentación organizativa, caudillismo, relevo generacional y despotismo ilustrado como analogía. Se distinguen síntesis del manuscrito e hipótesis nuevas; cuatro ejes retenidos, sin publicación ni modificación de las afirmaciones históricas.
+
+- Cinco dimensiones de estudio y narrativa transversal; seis conceptos, seis rutas y 18 preguntas/vínculos. Cinco síntesis de resultados retenidas, diferenciadas de hechos históricos; sin testimonios ni datos identificables.
+- Discrepancia entre periodos de metodología y ética registrada, sin resolverla por inferencia. Se conserva y vincula la lectura de financiación de Ley 30 a dos rutas.
+- 100 pruebas Python aprobadas (11 nuevas) y validador Kotlin/JVM aislado aprobado (162 incidencias de publicación esperadas); autorización editorial, contraste de obras teóricas e integración Android pendientes. Véase `docs/memoria/MARCO_MANUSCRITO_17_13.md`. Acreditación 59/121 sin cambios; siguiente 17.14.
+
+## 17.12 — Revisión América Latina II (avance editorial provisional)
+
+- Capa encadenada de quince hitos regionales, 14 fuentes (10 nuevas, cuatro normalizadas), 21 respaldos acotados; las interpretaciones siguen retenidas.
+- Auditoría bibliográfica preliminar de las 14 fichas con referencias APA provisionales, enlaces preferentes y trazabilidad; se conserva la lectura de financiación de la Ley 30.
+- 89 pruebas Python aprobadas y validador Kotlin/JVM aislado: 50 alias, 137 incidencias de publicación esperadas. Sin acreditación de Gradle ni publicación.
+- Véase [`docs/memoria/REVISION_LATAM_17_12.md`](docs/memoria/REVISION_LATAM_17_12.md). Siguiente 17.13; cierre técnico M16 diferido.
+
+## 17.11 — Revisión América Latina I (avance editorial provisional)
+
+- Siete hitos regionales revisados; siete interpretaciones retenidas. Cinco fuentes nuevas y cuatro normalizadas, diez respaldos y una asociación contextual. Lectura complementaria sobre artículos 86 y 87 de Ley 30 y reforma de 2026, vinculada a cinco hitos, sin modificar capas anteriores. Véase `docs/memoria/REVISION_LATAM_17_11.md`.
+- **Verificación parcial:** 80 pruebas Python (7 nuevas), validador Kotlin/JVM y 50 alias aprobados; 179 incidencias de publicación esperadas en catálogo canónico. Lectura no integrada al APK. Avance acreditado 59/121; 36 microfases parciales. Siguiente 17.12.
+
+## 17.10 — Revisión Colombia II (avance editorial provisional)
+
+- Ocho hitos nacionales restantes, ocho hechos acotados aprobados provisionalmente y ocho interpretaciones retenidas. Cinco fuentes normalizadas y cuatro nuevas, diez respaldos y dos asociaciones contextuales. Véase `docs/memoria/REVISION_COLOMBIA_17_10.md`.
+- **Verificación parcial:** 73 pruebas Python (10 nuevas) y validador Kotlin/JVM aprobados; 202 incidencias de publicación esperadas. Pendientes fuentes primarias, revisión humana y Gradle. Avance acreditado 59/121; 35 microfases parciales. Siguiente 17.11.
+
+## 17.09 — Revisión Colombia I (avance editorial provisional)
+
+- Siete hitos nacionales; seis hechos aprobados provisionalmente, uno retenido por discrepancia cronológica y siete interpretaciones retenidas. Siete referencias en capa, ocho respaldos aprobados y dos pendientes. Véase `docs/memoria/REVISION_COLOMBIA_17_09.md`.
+- **Verificación parcial:** 63 pruebas Python (9 nuevas) y validador Kotlin/JVM aprobados; 229 incidencias de publicación esperadas. Pendientes documentos primarios, revisión humana y Gradle. Avance acreditado 59/121; 34 microfases parciales. Siguiente 17.10.
+
+## 17.08 — Revisión Cali/Univalle II (avance editorial provisional)
+
+- Nueve hitos locales: ocho hechos aprobados provisionalmente, uno retenido por discrepancia 1980/1981 y nueve interpretaciones retenidas. Seis referencias en capa, diez respaldos aprobados y tres pendientes. Se conserva la extracción y revisión 17.07. Véase `docs/memoria/REVISION_LOCAL_17_08.md`.
+- **Verificación parcial:** 54 pruebas Python (10 nuevas) y validador Kotlin/JVM aislado aprobados; 242 incidencias de publicación esperadas. Pendientes revisión humana, documentos primarios y Gradle. Avance acreditado 59/121, 33 microfases parciales. Siguiente 17.09.
+
+## 17.07 — Revisión Cali/Univalle I (avance editorial provisional)
+
+- Cuatro hitos locales de 1945–1971, cuatro hechos acotados con evidencia localizada, cuatro interpretaciones retenidas, siete fuentes normalizadas (dos nuevas), siete respaldos. Capa separada y combinador con SHA-256, sin alterar extracción original. Véase `docs/memoria/REVISION_LOCAL_17_07.md`.
+- **Verificación parcial:** ocho pruebas Python nuevas y 36 anteriores aprobadas; validación Kotlin/JVM de catálogo combinado superada. 265 incidencias de publicación esperadas. Pendientes revisión humana, fuentes primarias, referencia UIS y Gradle. Avance acreditado 59/121, 32 microfases parciales. Siguiente 17.08.
+
+## 17.06 — Extractor del atlas (avance, validación editorial pendiente)
+
+- Parser HTML/JSON sin ejecución, mapa de 50 IDs/alias persistentes, catálogo editorial de 50 hitos (22/15/13), 100 afirmaciones, 45 referencias y 86 asociaciones documentales pendientes. Inventario de 14 fichas, dos incidencias de fechas por década y trazabilidad del original sin cambios. Véase `docs/memoria/EXTRACTOR_ATLAS_17_06.md`.
+- **Verificación parcial:** 10 pruebas Python nuevas y 26 anteriores aprobadas; regeneración idéntica. No se consultaron las fuentes externas ni se acredita contenido publicado. Pendientes revisión documental, serialización y Gradle. Avance acreditado 59/121; 31 microfases parciales. Siguiente desarrollo 17.07 (revisión Cali/Univalle I).
+
+## 17.05 — Esquema canónico de Memoria (avance, validación pendiente)
+
+- Modelos Kotlin común en `:core:model` y reglas en `:core:domain`: identidad persistente, fechas parciales y orden, acontecimientos, fuentes, afirmaciones, evidencias, medios, lugares, conceptos, relaciones, alias y revisión. Validación estructural y de elegibilidad editorial declarada. Sin importación de datos históricos ni dependencias nuevas. Véase `docs/memoria/ESQUEMA_CANONICO_17_05.md`.
+- **Verificación parcial:** doce grupos Kotlin/JVM aislados aprobados; pendientes Gradle, serialización, extracción, almacenamiento y revisión documental. Avance acreditado 59/121; 30 microfases parciales. Siguiente desarrollo 17.06 (extractor del atlas).
+
+## 17.04 — Zorrito Cañero pixel art (avance, validación pendiente)
+
+- Veinte sprites de 48 × 48, 16 colores, cuatro hojas nodpi, pivote estable, tiempos por frame, generador, manifiesto SHA-256 y hoja de revisión. Canvas Compose reutilizable con escala física entera, filtro desactivado, pausa por visibilidad, movimiento reducido y hallazgo de una sola reproducción. Sin dependencias nuevas ni integración anticipada en la pantalla. Véase `docs/memoria/ZORRITO_PIXEL_17_04.md`.
+- **Verificación parcial:** siete pruebas Python nuevas y cuatro ciclos Kotlin con seis casos de escala aprobados; 19 pruebas anteriores de Memoria aprobadas. Pendientes aprobación artística, Gradle/AAPT2, Compose y preferencias de visibilidad/movimiento en dispositivo. Avance acreditado 59/121; 29 microfases parciales. Siguiente desarrollo 17.05 (esquema canónico).
+
+## 17.03 — Zorrito Cañero editorial (avance, validación pendiente)
+
+- Modelo gris original vectorial a partir de la dirección del mockup móvil, seis poses y cinco bustos, hoja maestra, silueta, paleta y generador reproducible. Once SVG y WebP transparentes de trabajo, once VectorDrawable en el módulo historia, manifiesto SHA-256 y licencia propuesta GPL-3.0-or-later. Sin siglas institucionales, fondos incrustados ni integración de pantalla anticipada. Véase `docs/memoria/ZORRITO_EDITORIAL_17_03.md`.
+- **Verificación parcial:** siete pruebas Python aprobadas, revisión visual de la hoja maestra con CairoSVG. Pendientes aprobación artística, AAPT2 y renderizado en Android. Avance acreditado 59/121; 28 microfases parciales. Siguiente desarrollo 17.04 (pixel art).
+
+## 17.02 — Sistema visual de Memoria (avance, validación pendiente)
+
+- Tema anidado Material 3 claro/oscuro, tokens semánticos del mockup móvil gris, tipografía local de respaldo, seis componentes reutilizables, nueve estados visuales y cuatro previews (320 dp/200%, 360×800 y 393×852). Sin cambio del shell, ruta, tema global ni dependencias. Véase `docs/memoria/SISTEMA_VISUAL_17_02.md`.
+- **Verificación parcial:** seis pruebas Python aprobadas (22 pares de texto y 8 de controles), tokens puros compilados con kotlinc. Tres pruebas instrumentadas escritas, no ejecutadas. Gradle y descarga de fuentes bloqueados por DNS; Plus Jakarta Sans/Lora con licencias, renderizado y accesibilidad pendientes. Avance acreditado 59/121; 27 microfases parciales. Siguiente desarrollo 17.03 (zorrito editorial gris).
+
+## 17.01 — Auditoría de entrada a Memoria (avance, validación pendiente)
+
+- Por decisión del propietario, M17 se adelanta y 16.3–16.5 pasan al cierre anterior a 7.1/16.6. IDs y 121 microfases conservados. Se mantiene la ruta `historia`, cinco destinos, SQLDelight/SQLCipher y las protecciones existentes.
+- Auditor reproducible en `tools/memoria-build/auditar_base.py`, acta y registro de hashes en `docs/memoria/`. 50 eventos inventariados sin ejecutar HTML, 41 IDs de fuentes; APK debug histórico medido (no release), fuentes y cartografía real ausentes. No se incorpora el borrador al APK.
+- **Verificación parcial:** seis pruebas Python nuevas, nueve de seguridad, diez del grafo y suite del editor aprobadas. Gradle 9.5.0 bloqueado por `UnknownHostException`; sin rama Git, compilación, medición release ni pruebas Android. Avance acreditado 59/121; 26 microfases parciales. Siguiente desarrollo 17.02 (sistema visual); no publicar antes de completar las validaciones.
+
+## 16.2 — Auditoría de permisos y seguridad (avance, validación pendiente)
+
+- Inventario de 13 permisos declarados y revisión de cuatro manifiestos propios, reglas de exclusión de respaldo y transferencia D2D, TLS solo con CA del sistema y HTTP deshabilitado, comprobación explícita de lectura de anexos y rechazo de URL vacías en cliente de red. Auditoría estática Python y pruebas integradas en CI; ver `SECURITY.md`.
+- **Verificación parcial:** nueve pruebas Python superadas y tres comprobaciones aisladas Kotlin/JVM sobre URL vacías o HTTP. Pendientes Gradle, manifiestos fusionados de Play y FOSS, análisis del APK, dependencias y pruebas reales Android. Avance acreditado 59/121. Siguiente desarrollo 16.3.
+
+## 16.1 — Copias de seguridad cifradas (avance, validación pendiente)
+
+- Exportación e importación de diez tablas privadas mediante selector SAF, formato `.cdbak` v1: PBKDF2-HMAC-SHA256 600.000 iteraciones, AES-256-GCM por registros numerados y fin autenticado. No se exportan claves del dispositivo, páginas SQLCipher, ni DataStore independiente. Límites explícitos y restauración confirmada por reemplazo en transacción; no fusiona registros. Recarga del perfil e intento de reconstruir recordatorios después de confirmar.
+- **Verificación parcial:** diez pruebas de criptografía Kotlin/JVM aisladas superadas; códec de las diez tablas compilado con adaptadores temporales de la API SQLDelight, sin ejecutar ese driver. Consultas de validación y contrato contrastados con SQLite v7. Prueba JDBC escrita, no ejecutada. Pendientes Gradle, integración SQLCipher, Compose, SAF y migración real entre dispositivos. Véase `docs/seguridad/RESPALDO.md`. Avance acreditado 59/121. Siguiente desarrollo 16.2; Memoria permanece al final.
+
+## 14.10 — Objetos perdidos: pantalla y correo (avance, validación pendiente)
+
+- Nuevo destino en Asuntos, acceso a caché verificada al abrir, actualización manual bajo la preferencia de imágenes solo Wi-Fi del feed. Sin origen o clave configurados se muestra indisponibilidad. Búsqueda sin tildes, filtros por estado, orden por fecha y paginación de diez avisos. Fotos locales verificadas por el repositorio; se comprueban las dimensiones y se reduce su resolución durante la decodificación. Créditos visibles. No se muestra un catálogo vencido.
+- Reporte perdido/encontrado mediante confirmación del destinatario y borrador genérico `ACTION_SENDTO`/`mailto`, sin envío automático, adjuntos, datos de perfil ni ubicación automática. Sin buzón autorizado se desactiva el botón. Configuración de producción deliberadamente vacía; las claves de prueba del feed no se reutilizan. No se incluyen avisos ficticios.
+- **Verificación parcial:** seis pruebas de lógica Kotlin ejecutadas con aserciones kotlin.test en un runner temporal, sin Gradle. Prueba instrumentada de navegación y estado no configurado escrita, no ejecutada. Pendientes Gradle, Compose, firma Tink, imágenes reales, TalkBack y correo desde Android. Avance acreditado 59/121. Siguiente desarrollo 16.1 (backup cifrado). Memoria permanece al final.
+
+## 14.9 — Objetos perdidos: dominio, catálogo firmado y CLI (avance, validación pendiente)
+
+- Esquema v1 independiente con identificadores, título, descripción, lugar o fecha, estado perdido/encontrado/entregado e imagen WebP opcional con atribución. Reutiliza validadores del feed, rechaza campos desconocidos, identificadores duplicados, correos/teléfonos detectables y metadatos inválidos. Revisión editorial manual obligatoria.
+- Repositorio con origen HTTPS y conjunto de claves específicos inyectados, firma Ed25519 sobre bytes exactos, coincidencia de kid, expiración y versión creciente; caché de catálogo e imágenes en paquete único con reemplazo atómico, ETag y reutilización de imágenes por SHA-256. Ante fallo, solo se entrega el último catálogo íntegro y vigente. El límite inicial es 256 KiB de JSON, 200 registros, 40 imágenes distintas de hasta 300 KiB y 13 MiB de caché. No es un contador antirretroceso resistente a eliminación de archivos locales.
+- CLI `feedctl objetos validar|firmar|verificar`, verificación de imágenes locales y firma separada. No incluye claves, servidor, reportes reales ni pantalla. Guía en `content/objetos/README.md`. El correo de recepción sigue sin confirmarse.
+- **Verificación parcial:** seis grupos de pruebas aisladas Kotlin/JVM ejecutados (cinco de repositorio/esquema y uno de CLI); Ed25519 real del JDK, adaptador temporal de serialización antigua y Tink no ejecutado. Pendientes Gradle/JUnit, biblioteca oficial, Tink Android, decodificación visual, origen y clave reales. Avance acreditado 59/121; siguiente 14.10 (pantalla y correo). Memoria permanece al final.
+
+## 14.8 — Organizaciones estudiantiles (avance, validación pendiente)
+
+- Se habilita el destino Organizaciones en Autosuficiencia y se reutiliza la interfaz de fichas desplegables. Seis fichas, cinco fuentes institucionales, lectura local y enlaces externos. Se distingue la autonomía de las agrupaciones de la representación institucional. No se incluyen contactos personales, afiliaciones, listados de integrantes, ni afirmaciones sobre grupos actualmente activos. No se agregan permisos ni dependencias.
+- Fuentes consultadas el 14 de diciembre de 2026: [Asuntos Estudiantiles](https://vicebienestar.univalle.edu.co/desarrollo-humano-y-promocion-socioeconomica/programa-de-asuntos-estudiantiles), [Semilleros](https://dipfai.univalle.edu.co/investigacion-y-postgrados/semilleros-de-investigacion), [Cultura](https://vicebienestar.univalle.edu.co/area-de-cultura), [Arquitectura](https://arquitectura.univalle.edu.co/estudiantes-arquitectura/grupos-estudiantiles) y [Comunicación Social](https://comunicacionsocial.univalle.edu.co/estudiantes/grupos-estudiantiles). Contenido orientativo, no directorio oficial.
+- **Verificación parcial:** once pruebas Kotlin aisladas (seis de catálogo y cinco de navegación) ejecutadas con aserciones JUnit temporales. Prueba instrumentada añadida y navegación de regresión actualizada, sin ejecución. Pendientes Gradle, Compose, Android, accesibilidad y revisión editorial. Avance acreditado 59/121. Siguiente 14.9 (Objetos perdidos: dominio, JSON firmado y CLI). Memoria permanece al final.
+
+## 14.7 — Consejos y representantes estudiantiles (avance, validación pendiente)
+
+- Dos destinos Compose con nueve fichas desplegables, referencias por ficha, enlaces externos y acceso cruzado. Se distingue el CEU y los consejos estudiantiles de facultad de los órganos colegiados institucionales. No se publican nombres, contactos, afiliaciones ni resultados electorales; la convocatoria 2026–2028 se presenta como antecedente documental, no como elección abierta ni acreditación de titulares. Lectura local sin dependencias nuevas. Contenido informativo, no reglamento oficial.
+- Fuentes oficiales consultadas el 14 de diciembre de 2026: [Reglamento de pregrado](https://secretariageneral.univalle.edu.co/reglamento-estudiantil-pregrado), [Estatuto General](https://secretariageneral.univalle.edu.co/estatuto-general), [Consejo Superior](https://secretariageneral.univalle.edu.co/consejo-superior), [Consejo Académico](https://secretariageneral.univalle.edu.co/consejo-academico), [Representación en Ingeniería](https://ingenieria.univalle.edu.co/representantes-estudiantiles-de-la-facultad-de-ingenieria), [procesos electorales](https://secretariageneral.univalle.edu.co/index.php/eleccion-representante-estudiantil-cs-ca-cf) y [Artes Integradas](https://fai.univalle.edu.co/eleccion-de-representantes/11-eleccion-de-representantes). Se consultaron las páginas públicas; no se certificó la totalidad de normas enlazadas ni la vigencia de cada titular.
+- **Verificación parcial:** cuatro pruebas Kotlin de catálogo y cinco de navegación ejecutadas de forma aislada con aserciones temporales. Pruebas instrumentadas actualizadas, sin ejecución. Pendientes Gradle, Android, accesibilidad, apertura de enlaces desde el dispositivo y aprobación editorial. Avance acreditado 59/121; siguiente desarrollo 14.8 (Organizaciones estudiantiles). Memoria permanece al final.
+
+## 14.6 — Formulario y generación Word de relatoría (avance, validación pendiente)
+
+- Formulario Compose desplegable en La Asamblea. Identificación, agenda, desarrollo, mociones con resultados registrados, varios y compromisos. Filas dinámicas (hasta 30 por sección), validación de fecha ISO, horas, votos y texto XML; firmas manuales. Borrador en memoria, sin persistencia propia ni red; se puede perder al recrear o salir de la pantalla. Se conserva la descarga en blanco.
+- Generador Kotlin/JVM sin nuevas dependencias: usa la plantilla empaquetada, verifica el contrato de 23 marcadores, clona filas y escribe texto mediante DOM con saltos Word; conserva las demás partes ZIP. Genera antes de abrir SAF, nombre sugerido por fecha, guarda solo por elección explícita; no certifica mayorías ni firmas. Fallos de escritura pueden dejar un archivo incompleto en el proveedor elegido.
+- **Verificado parcialmente:** ocho grupos de comprobaciones Kotlin ejecutadas contra la plantilla real, dos páginas de un ejemplo renderizadas y revisadas en LibreOffice. Cinco pruebas JUnit y una prueba instrumentada añadidas, sin ejecución oficial. Pendientes Gradle, Compose/Android, selector SAF real, Microsoft Word, accesibilidad y documentos extensos. Avance oficial 59/121; siguiente desarrollo 14.7 (Consejos y representantes). Memoria permanece al final.
+
+## 14.5 — Plantilla de relatoría Word (avance, validación pendiente)
+
+- Dos plantillas editables A4: versión en blanco y base técnica con marcadores para 14.6. Identificación, quórum, agenda, desarrollo, mociones y votaciones, compromisos y firmas.
+- Descarga sin conexión mediante SAF desde La Asamblea; se incluye el recurso en el source set Android. Se utiliza Activity Compose ya presente en otros módulos; ajuste provisional del lockfile, pendiente regeneración.
+- Verificado: apertura y renderizado de ambas plantillas en LibreOffice, dos páginas por archivo; estructura OOXML y marcadores. Pendientes Microsoft Word, Gradle, compilación Android y prueba del selector. Avance acreditado 59/121; siguiente 14.6.
+
+## 14.4 — La Asamblea: alarma de moderación (avance, validación pendiente)
+
+- `:platform:notifications` programa un aviso único mediante `setAlarmClock` cuando Android autoriza alarmas exactas; alternativa aproximada `setAndAllowWhileIdle` con reloj monotónico. Receptor explícito no exportado, token de programación, validación de arranque y consumo único; pausa, reinicio y salida cancelan la alarma. No se reprograma tras reiniciar el dispositivo. Avisos con retraso superior a cinco minutos se descartan. Cambios de reloj civil pueden alterar la puntualidad de `setAlarmClock`; se rechazan entregas prematuras y se reprograman.
+- Canal independiente de notificaciones con sonido y vibración configurables por Android. Solicitud explícita de permisos, sin pantalla completa ni anulación de No molestar; opción de mantener la pantalla encendida mientras corre el temporizador. Después de cambiar permisos se puede actualizar el aviso. La pantalla bloqueada y la puntualidad no se garantizan sin permisos o con restricciones del sistema. No se guardan nombres ni turnos en la alarma. Puerto inyectado desde app, sin nuevas bibliotecas.
+- **Verificado parcialmente:** siete pruebas Kotlin aisladas de política y seis de regresión (aserciones temporales), 13 en total. Gradle bloqueado al descargar la distribución. Pendientes compilación Android, prueba de pantalla bloqueada, rotación, permiso denegado/revocado, sonido, vibración y Doze. Avance oficial 59/121. Siguiente desarrollo 14.5 (plantilla de relatoría).
+- Documentación: [alarmas Android](https://developer.android.com/develop/background-work/services/alarms) y [canales de notificación](https://developer.android.com/reference/android/app/NotificationChannel).
+
+## 14.3 — La Asamblea: temporizador de moderación (avance, validación pendiente)
+
+- Estado independiente de Android y reloj monotónico `SystemClock.elapsedRealtime()` en la UI, sin contar ticks acumulados. Perfiles orientativos de 1, 2, 3 y 5 minutos; pausa, reanudación, reinicio y extensión de 30 segundos, con límite provisional de 60 minutos restantes. Elegir perfil reinicia el turno solo cuando está detenido. El tiempo agotado se indica visualmente y no concede ni cambia turnos automáticamente.
+- Cola FIFO numerada (máximo 100 turnos pendientes), agregar, quitar y avanzar manualmente con reloj detenido. No se solicitan nombres, afiliaciones ni datos de contacto. Estado local restaurable mediante `rememberSaveable` durante recreaciones de la pantalla; salir de La Asamblea descarta la sesión. No se garantiza recuperación tras reiniciar el dispositivo. Sin base de datos nueva, red, permisos ni dependencias añadidas. Sonido, vibración y alarmas se reservan a 14.4.
+- **Verificado parcialmente:** seis pruebas nuevas de lógica compiladas y ejecutadas con Kotlin y aserciones JUnit temporales, sobre reloj, pausa, extensiones, perfiles, FIFO y límites. Se añadió una prueba instrumentada de perfil, extensión y cola; no se ejecutó. `bash gradlew --offline :feature:asuntos:compileDebugKotlin :app:testFossDebugUnitTest` no pudo iniciar por fallo de descarga de Gradle. Pendientes compilación Compose, JUnit oficial, rotación, accesibilidad y comportamiento en dispositivo. Avance oficial 59/121; siguiente desarrollo 14.4 (alarma). Memoria permanece al final.
+
+## 14.2 — La Asamblea: contenido (avance, validación pendiente)
+
+- Cuatro fichas desplegables sobre asamblea, moderación, relatoría y mociones, y siete entradas orientativas de catálogo. Configuración editorial versionada en `CatalogoAsamblea.kt`, separada de Compose; puede sustituirse tras revisión del reglamento aplicable. No se afirma que exista un número universal de mociones ni se codifican mayorías automáticas. No es un reglamento oficial de Univalle.
+- Fuentes consultadas el 14 de diciembre de 2026: [Reglamento estudiantil de pregrado, Secretaría General de Univalle](https://secretariageneral.univalle.edu.co/reglamento-estudiantil-pregrado) (referencia normativa institucional); [Robert’s Rules of Order, preguntas frecuentes](https://robertsrules.com/frequently-asked-questions/) (procedimiento general); [UT Dallas, guía de procedimiento](https://hr.utdallas.edu/employees/erg/roberts-rules/) (ejemplos orientativos). Textos redactados en español, no transcripciones. Enlaces abren navegador externo por acción explícita; contenido local sin nuevas dependencias.
+- **Verificado parcialmente:** nueve pruebas aisladas con Kotlin 1.9 y aserciones temporales (cuatro de catálogo y cinco de navegación anterior). Se actualizó la prueba instrumentada y se agregó la de expansión de moción; no se ejecutaron. `bash gradlew --offline :feature:asuntos:compileDebugKotlin :app:testFossDebugUnitTest` bloqueado por `UnknownHostException: services.gradle.org` al descargar Gradle 9.5.0. Pendientes compilación, pruebas UI, accesibilidad y aprobación editorial. Temporizador y relatoría documental se reservan a 14.3–14.6. Avance oficial 59/121. Siguiente desarrollo 14.3; Memoria sigue como último módulo funcional.
+
+## 14.1 — Asuntos estudiantiles: pantallas (avance, validación pendiente)
+
+- Portada nativa Compose con tres opciones; Denuncias y Consejería muestran avisos de servicio no operativo, sin formularios, almacenamiento ni transmisión de datos sensibles. Se aclara que el proyecto es independiente y que estas pantallas no son servicios de emergencia.
+- Autosuficiencia permite navegar a La Asamblea, Consejos, Representantes y Organizaciones. Los cuatro destinos son informativos provisionales; no se anticipan las herramientas de M14.2–14.10. Estado de navegación local restaurable por ID y retorno mediante botón o BackHandler de la app. Se conserva el sistema de diseño y no se añaden dependencias.
+- **Verificado parcialmente:** cinco pruebas de lógica compiladas y ejecutadas de forma aislada con Kotlin y aserciones compatibles temporales (no JUnit oficial). Se escribieron dos pruebas instrumentadas de navegación, sin ejecutar. Pendientes Gradle, Compose, accesibilidad, retorno del sistema y aprobación de textos por el titular del proyecto. Avance oficial 59/121; siguiente desarrollo 14.2, La Asamblea (contenido con fuentes). Memoria permanece como último módulo funcional.
+
+## 13.6 — Campus: Cómo llegar (avance, validación pendiente)
+
+- Selector de origen y destino manual con búsqueda de accesos revisados; acceso desde ficha y marcador. Se excluyen edificios proyectados o discrepantes y códigos ambiguos. `accesos.tsv` vinculado al SHA-256 de `senderos.geojson`, con fuente por acceso; no se infieren conexiones por proximidad.
+- Cálculo A* fuera del hilo UI y cancelable, línea vectorial local, ajuste de cámara, distancia y aviso de accesibilidad referencial. Sin ruta exterior; una lectura fuera de cobertura solo sugiere la entrada documentada más cercana en línea recta, que el usuario debe confirmar al calcular. No se guarda la coordenada ni se dibuja un tramo externo.
+- Dependencia interna `:core:domain` en `:feature:campus`; locks de serialización ajustados provisionalmente con las configuraciones de `:feature:horario`, no regenerados con Gradle. No se añaden bibliotecas nuevas al catálogo.
+- **Verificado parcialmente:** cinco pruebas aisladas Kotlin sobre accesos, hash, duplicados, nodos, cobertura y elección de entrada. Pendientes Gradle/JUnit, integración Compose/MapLibre, datos y accesos reales, revisión de campo y tamaños de APK. Avance oficial 59/121; siguiente desarrollo 14.1, Asuntos estudiantiles. Memoria continúa como último módulo funcional.
+
+## 13.5 — Campus: A* peatonal en código común (avance, validación pendiente)
+
+- Motor en `:core:domain/commonMain`, sin APIs de Android, Java ni dependencias nuevas. Cola de prioridad binaria, pesos enteros en milímetros, heurística Haversine escalada por la mínima razón peso/distancia para respetar el redondeo, sentidos del grafo, reconstrucción de nodos y tramos, cancelación cooperativa y resultados explícitos. Las conexiones solo se establecen por ID de nodo; no se infieren entradas a edificios.
+- Lector GeoJSON v1 con límite de 8 MiB, validación de coordenadas, cobertura, geometría, peso, conteos, conectividad dirigida y metadatos de procedencia. No certifica accesibilidad ni autenticidad del extracto a partir de los hashes declarados.
+- **Verificado parcialmente:** compilación aislada con Kotlin 1.9 y `kotlin.test`, siete pruebas del motor con lanzador temporal (3.456 pares contrastados con Floyd–Warshall); cuatro pruebas del lector con un adaptador temporal para la biblioteca antigua de serialización incluida en el compilador. Se conserva únicamente el código para la API oficial del proyecto, no el adaptador. Las pruebas JUnit/KMP oficiales no se ejecutaron.
+- **Pendiente:** Gradle 9.5.0 no disponible, compilación con Kotlin y serialización del catálogo, grafo real revisado, entradas documentadas y pares de edificios reales, medidas de rendimiento y conexión con la UI. El contador oficial permanece en 59/121. Siguiente desarrollo 13.6: «Cómo llegar». Memoria permanece como último módulo funcional.
+
+## 13.4 — Campus: grafo peatonal documentado (avance, validación pendiente)
+
+- Generador offline OSM JSON → GeoJSON RFC 7946 con nodos y segmentos, distancias Haversine, direcciones, atributos de superficie y accesibilidad referencial, procedencia y hashes de las entradas. Conserva identidad de nodos OSM, sin unir cruces por proximidad. Política conservadora de acceso y barreras; no interpreta todas las restricciones complejas.
+- Correcciones documentadas por exclusión de tramos, validación de conectividad dirigida y publicación atómica; conserva la salida anterior si falla. Contrato de datos y guía en `content/campus/geo/README.md`. No se añade cartografía ficticia, no se modifica Kotlin ni se empaqueta el grafo en el APK.
+- **Verificado parcialmente:** `python3 -m unittest discover -s tools/campus-map -p 'test_grafo_senderos.py' -v`: diez pruebas sintéticas superadas, incluidas intersecciones a distinto nivel, sentidos, restricciones, correcciones y preservación de salida.
+- **Pendiente:** extracto OSM real, revisión de caminos y accesos, conectividad de la cobertura definitiva, integración Android y bloqueos Gradle de fases previas. Avance oficial 59/121. Siguiente desarrollo: 13.5, A* en código común. Memoria permanece al final.
+
+## 13.3 — Campus: ubicación puntual (avance, validación pendiente)
+
+- Botón de centrado explícito con permisos aproximado/preciso de Android, únicamente en primer plano. Adaptador nativo `LocationManager`, sin dependencia de Google Play Services; consulta puntual de hasta 20 segundos, cancelable. El permiso BLE heredado se mantiene compatible mediante la eliminación del límite de SDK en el manifiesto de la app; no se solicita permiso de fondo.
+- Solo se muestran lecturas recientes (hasta 30 s), válidas, con precisión estimada de hasta 150 m y dentro de la cobertura cartográfica. Estos límites son decisiones editoriales provisionales. Se distingue denegación, proveedor no disponible, falta de señal, imprecisión y fuera de cobertura. No hay rutas ni geolocalización automática al entrar.
+- Marcador de ubicación efímero, sin historial, persistencia, sincronización ni transmisión de coordenadas por el módulo. Al salir o pasar a segundo plano se descarta la lectura y se cancela la adquisición. Listado y mapa permanecen utilizables sin permisos. Se agrega dependencia directa de Activity Compose, ya presente en el proyecto; el adaptador queda en feature/campus hasta justificar su extracción a platform/location.
+- **Verificado parcialmente:** compilación aislada de la política Kotlin y cinco pruebas con kotlin.test y lanzador temporal; no se ejecutó JUnit. Cubren coordenadas, precisión, antigüedad y límites de cobertura. No comprueban LocationManager, permisos ni Compose.
+- **Bloqueado:** `bash gradlew --offline :feature:campus:compileDebugKotlin :app:testFossDebugUnitTest` no inició por `UnknownHostException` en services.gradle.org al descargar Gradle 9.5.0. Pendientes regeneración de locks, manifiesto fusionado, proveedores reales, ciclo de vida en dispositivo, pruebas visuales y cartografía real. Avance oficial 59/121.
+- **Siguiente desarrollo:** 13.4, grafo documentado de senderos. Memoria permanece como último módulo funcional; entrega acumulativa desde v2.5.
+
+## 13.2 — Campus: marcadores, agrupación y zonas (avance, validación pendiente)
+
+- Marcadores derivados exclusivamente del catálogo y contenidos dentro de la cobertura PMTiles. Se omiten coordenadas inválidas, ausentes y códigos duplicados; los proyectados y discrepantes se ocultan por defecto. Filtro por categoría y símbolos locales diferenciados.
+- Agrupación determinista por cuadrícula Web Mercator de 64 px a zoom entero, con contador gráfico y selección de grupos, incluso cuando coinciden las coordenadas. El resumen permite abrir la ficha o ampliar un grupo. No usa glifos o sprites remotos.
+- Capa opcional `campus_zonas` con polígonos A–E y atributo `zona`; si falta no se dibujan límites estimados. La herramienta de empaquetado exige procedencia y licencia de zonas. Se conserva el listado alternativo y la atribución OSM.
+- **Verificado parcialmente:** cinco pruebas Kotlin aisladas con kotlin.test y lanzador temporal, sin JUnit; cubren validez, estados, categorías, orden, zoom y solapamientos. No se incluyen datos geográficos sintéticos en el APK.
+- **Bloqueado:** `bash gradlew --offline :feature:campus:compileDebugKotlin :app:testFossDebugUnitTest` no inició al descargar Gradle 9.5.0. Pendientes dependencias y locks de 13.1, compilación Android, renderizado, toque real, revisión de polígonos, TalkBack y pruebas de rendimiento. Avance oficial 59/121.
+- **Siguiente desarrollo:** 13.3, ubicación bajo permiso explícito. Memoria continúa al final; entrega acumulativa desde v2.5.
+
+## 13.1 — Campus: mapa base y PMTiles (avance, validación pendiente)
+
+- Pestañas Listado/Mapa en la pantalla Campus, manteniendo el estado guardable del listado. MapLibre Native con la versión del catálogo, estilo vectorial local, límites de cámara derivados de la cabecera y restablecimiento de vista; atribución OSM y alternativa accesible en listado. La vista se vincula al ciclo de vida y se destruye al salir. No solicita ubicación ni incorpora marcadores o rutas todavía.
+- Se añade el contrato PMTiles v3/MVT, validación de tamaño, cabecera, cobertura local, capas y SHA-256, copia privada verificada y tratamiento explícito de paquete ausente o inválido. No se cargan estilos ni teselas remotas. `tools/campus-map/preparar.py` prepara assets desde un archivo revisado y registra procedencia; el manual `docs/campus/MAPA_OFFLINE.md` describe generación y cierre.
+- **Verificado parcialmente:** compilación aislada Kotlin del lector/instalador y seis pruebas ejecutadas con kotlin.test y un lanzador temporal en lugar de JUnit; seis comprobaciones Python con cabeceras y metadatos sintéticos (incluyendo gzip y empaquetado SHA-256). Los ejemplos no contienen teselas reales ni se incluyen en producción.
+- **Bloqueado:** `bash gradlew --offline :feature:campus:compileDebugKotlin :app:testFossDebugUnitTest` no inició al intentar obtener Gradle 9.5.0 (`UnknownHostException` en services.gradle.org). Las nuevas dependencias MapLibre y Lifecycle Compose requieren regenerar locks de feature y app; no se fabrican bloqueos. Pendientes generación de cartografía real OSM, compilación Android, pruebas en modo avión y medición de APK por ABI. Sin mapa real no se acredita 13.1; avance oficial 59/121.
+- **Siguiente desarrollo:** 13.2, marcadores y agrupación. Memoria continúa como último módulo funcional. Entrega acumulativa desde el plan v2.5.
+
+## 12.3 — Campus: búsqueda FTS4 y filtros (avance, validación pendiente)
+
+- Campo de búsqueda nativo por código, nombre y dependencias, con prefijos y términos combinados. Espera de 250 ms antes de consultar el lector local; se cancelan efectos previos y se distingue carga, error, reintento y ausencia de resultados. Consulta y filtros se guardan al entrar en una ficha. Borrar consulta y restablecer filtros disponibles; el contador anuncia cambios mediante live region.
+- Se añade el filtro de solo proyectados/discrepantes cuando se permite mostrarlos. El SQL compara ambos estados, utiliza coincidencia exacta de categorías mediante `instr` y parámetros enlazados. Los términos FTS se entrecomillan para tratarlos como literales, se deduplican y se limita la entrada a 160 caracteres. El normalizador común también elimina marcas diacríticas Unicode descompuestas; regenerar el índice con el catálogo original antes de publicar.
+- **Verificado parcialmente:** compilación aislada de los modelos, normalizador, constructor SQL y filtros Kotlin; seis comprobaciones ejecutadas. Cinco consultas emitidas por el constructor Kotlin se ejecutaron contra SQLite FTS4 sintético, verificando prefijos múltiples, zona, categoría exacta, ambos estados y filtros contradictorios. Se añadieron pruebas JUnit y Compose, sin ejecutarlas.
+- **Bloqueado:** `bash gradlew --offline :feature:campus:compileDebugKotlin :app:testFossDebugUnitTest :app:compileFossDebugAndroidTestKotlin` no inició por `UnknownHostException` en `services.gradle.org`; Gradle 9.5.0 no disponible. Sin `Univalle/` no se regenera el índice real. Pendientes compilación Android, pruebas visuales, rendimiento y TalkBack. No se acredita la microfase; avance oficial 59/121.
+- **Entrega acumulativa:** incluye los archivos nuevos y modificados desde el plan v2.5 hasta 12.3, con las versiones más recientes de cada ruta. Se aplica sobre el ZIP original o una entrega anterior. No incorpora APK ni fuentes originales ausentes.
+- **Siguiente desarrollo:** 13.1 (mapa base y teselas offline). Memoria permanece como último módulo funcional.
+
+## 12.2 — Campus: detalle y galería (avance, validación pendiente)
+
+- Las tarjetas abren una ficha nativa Compose; también se accede desde la selección del horario. Se conserva el estado guardable del listado y se puede volver mediante el botón de la ficha o el retroceso de Android.
+- Ficha con «Información referencial», estados originales (incluidas discrepancias), descripción, pertenencia, dependencias, nomenclatura, categorías, coordenadas y precisión, y referencias documentales. Los proyectados no muestran fotografías; no se inventan campos faltantes.
+- Consulta parametrizada de `fotos_campus` por código y orden por ID; galería de assets WebP, avance y retroceso, contador, ThumbHash durante la carga, lectura fuera del hilo principal, límite de dimensiones y alternativa de miniatura. Los créditos (autor, licencia, fuente, fecha y URL) se mantienen si el archivo no existe. No se hace hotlinking ni se descargan imágenes automáticamente. Enlaces externos HTTP(S) únicamente por acción expresa; no se incorporan dependencias nuevas.
+- **Verificado parcialmente:** `kotlinc` compiló el modelo real, `GaleriaCampus.kt` y cinco pruebas con `kotlin.test`, ejecutadas con un lanzador aislado y una anotación temporal en lugar de JUnit. Se verificó la consulta SQL extraída del lector contra el DDL real de fotos con SQLite sintético (14 columnas, orden, selección por código y ausencia). Prueba Compose de abrir ficha, consultar atribución y volver al listado añadida, no ejecutada.
+- **Bloqueado:** `bash gradlew --offline :feature:campus:compileDebugKotlin :app:testFossDebugUnitTest :app:compileFossDebugAndroidTestKotlin` no inició: Gradle 9.5.0 ausente y `UnknownHostException` en `services.gradle.org`. Sin fuentes `Univalle/`, falta comprobar imágenes reales, licencias, decodificación y atribuciones en dispositivo; también faltan TalkBack y compilación integral. No se acredita la fase; avance oficial 59/121.
+- **Alcance:** no se implementan todavía el mapa, «Cómo llegar» ni la descarga de paquetes opcionales. Se mantiene Memoria al final. Siguiente desarrollo: 12.3, búsqueda FTS y filtros avanzados.
+
+## 12.1 — Campus: listado y categorías (avance, validación pendiente)
+
+- Se reemplaza la pantalla provisional por una lista nativa Compose con tarjetas del sistema de diseño, secciones por zonas A–E, categorías funcionales del modelo, conteo de resultados y estados de carga, ausencia de datos y error con reintento. Se lee el catálogo precargado mediante `LectorDeCampusSqlite` desde la ruta de navegación; no se requiere red ni se generan edificios de ejemplo en producción.
+- Los filtros se combinan localmente y por defecto ocultan registros proyectados en cualquiera de las dos fuentes de estado. Si se decide mostrarlos, se distinguen proyecciones y discrepancias. La selección desde horario busca primero el código canónico y luego una nomenclatura anterior única; no selecciona coincidencias ambiguas. Permite limpiar la selección o mostrar un registro excluido por filtros. Se preservan los filtros mediante estado guardable mientras se mantiene la lista.
+- Se usa `:core:model` sin incorporar bibliotecas externas nuevas. Se alinea provisionalmente el lockfile de coroutines con `:feature:carrera` y la versión que ya usa el modelo (1.11.0); queda verificar la resolución con Gradle, no se declara regenerado automáticamente.
+- **Verificado parcialmente:** `kotlinc` compiló los modelos reales, `CatalogoCampusUi.kt` y seis métodos de pruebas sintéticas; se ejecutaron mediante un lanzador aislado y una anotación temporal, con `kotlin.test` real, sin ejecutar JUnit. Pasaron ocultación, orden, filtros combinados, código canónico, alias único y rechazo de ambigüedades.
+- **Bloqueado:** `bash gradlew --offline :feature:campus:compileDebugKotlin :app:testFossDebugUnitTest :app:compileFossDebugAndroidTestKotlin` no pudo iniciar por `UnknownHostException` en `services.gradle.org` (Gradle 9.5.0 ausente). Las nuevas pruebas Compose instrumentadas no se han compilado ni ejecutado; tampoco se ha comprobado TalkBack, la interfaz real o la carga de los assets de `Univalle/`, ausentes en el ZIP. Avance oficial sin cambio: 59/121.
+- **Siguiente desarrollo:** 12.2, detalle y galería con atribución. Búsqueda FTS y filtros avanzados en 12.3, mapa y rutas en M13. Memoria sigue como último módulo funcional.
+
+## 11.6 — Campus: inventario de licencias (avance, validación pendiente)
+
+- Auditoría previa a FFmpeg: correspondencia exacta entre archivos y manifiestos, rechazo de registros huérfanos, fotos de edificios desconocidos o proyectados, marcadores de licencia pendientes y enlaces no HTTP(S). Se valida el tipo booleano de panorámica.
+- `inventario_licencias.csv` contiene una fila por original, SHA-256 original y derivado, atribución, procedencia y rutas de salida. CSV protegido frente a fórmulas; el catálogo conserva metadatos originales. No hay inferencia de permisos ni descarga automática de fotos.
+- Manual `docs/campus/LICENCIAS.md` con estructura de manifiestos, procedimiento de revisión documental y criterios de cierre. Todas las filas generadas requieren revisión documental.
+- **Verificado parcialmente:** compilación aislada de `InventarioLicenciasCampus.kt` con el modelo `FotoCampus.kt` y prueba ejecutable Kotlin: siete metadatos inválidos, cuatro URLs inseguras, URL válida, escape CSV, protección de fórmula, persistencia y rechazo de originales duplicados. Python leyó las 13 columnas del CSV sintético correctamente.
+- **Pendiente:** compilación y ejecución de la tubería integrada y pruebas JUnit; `bash gradlew --offline :tools:campus-build:check :app:generarCampus` falló al intentar obtener Gradle 9.5.0 (`UnknownHostException`). No hay fuentes reales `Univalle/`, por tanto no se certifican licencias ni cobertura del catálogo. No se cambia el APK ni el avance oficial (59/121).
+- **Siguiente desarrollo:** 12.1, lista y categorías del campus. El cierre de M11 exige validar conjuntamente 11.3–11.6 antes de publicación. Memoria sigue al final.
+
+## 11.5 — Campus: editor local del catálogo (avance, validación pendiente)
+
+- Nuevo `tools/catalogo-editor/catalogo.html`, con HTML/CSS/JS offline, búsqueda por código o nombre, filtro de zona, edición de fichas y validación del esquema generado. No existía el HTML previo indicado en el plan; se implementa como herramienta independiente sin módulo Gradle ni dependencias del APK.
+- Exporta `correcciones_catalogo.json` (schema 1), con cambios parciales por código y conservación de correcciones anteriores si se importan. El lector Kotlin aplica el parche desde `_fuentes_datos/` antes de generar JSON/SQLite/FTS. Conserva identidad y ambos estados de fuente; no resuelve B6–B12 ni D11. No escribe directamente los archivos de origen ni la base SQLite.
+- **Verificado parcialmente:** `node tools/catalogo-editor/catalogo.test.js` y `node --check tools/catalogo-editor/interfaz.js`: validación, edición, serialización, fusión y doce casos de rechazo. Se añadieron pruebas JUnit del lector, aún no ejecutadas.
+- **Pendiente:** navegador (la política del entorno bloquea `file://`), Gradle/JUnit (distribución no disponible en las entregas previas), catálogo real `Univalle/`, regeneración y verificación de JSON/SQLite/FTS. No cambia el avance oficial 59/121. Memoria permanece al final. Véase `tools/catalogo-editor/README.md`.
+
+## 11.4 — Campus: base SQLite precargada (avance, validación pendiente)
+
+- Se conserva el esquema de lectura existente y se genera `campus.db` con `user_version=2`, FTS4 (`unicode61` y normalización compartida), índices de zona/estado y fotografías, claves foráneas y rutas de fotos únicas. Se rechazan catálogos vacíos, edificios duplicados, fotos huérfanas y fotos de edificios proyectados según cualquiera de las fuentes de estado.
+- Inserción en orden estable, transacción única, comprobaciones de conteos, `foreign_key_check`, `integrity_check` de SQLite y del índice FTS. Publicación atómica del archivo temporal; una generación fallida no sustituye la base previa.
+- Se añade `campus.db.sha256` a los assets generados y se registran conteos, tamaño, integridad y huella en el informe. El lector Android utiliza una copia privada identificada por su SHA-256, comprobada al copiarla y abierta en solo lectura; evita conservar por error una versión anterior del mismo tamaño. Si no existe el asset de huella, no usa datos antiguos. Las copias de otras versiones se conservan por ahora para no interrumpir lectores abiertos; su limpieza queda pendiente.
+- La tarea de Gradle limpia sus assets de salida si no hay fuentes, en lugar de empaquetar resultados anteriores. Se mantiene la base pública separada de la base privada SQLCipher.
+- **Verificado parcialmente:** compilación aislada con `kotlinc` del generador y modelos reales. Pruebas sintéticas con Python/SQLite 3.46.1 ejecutaron el DDL extraído del generador, índices, búsquedas por prefijos y términos, conteos, claves foráneas, rutas únicas, comprobaciones de integridad y comparación binaria de dos bases generadas en orden estable. Esto no sustituye la ejecución del generador mediante JDBC ni pruebas Android.
+- **Bloqueado:** `bash gradlew --offline :tools:campus-build:check :core:database:testDebugUnitTest :app:generarCampus` falla antes de ejecutar tareas: Gradle 9.5.0 no está instalado y `services.gradle.org` no resuelve. No se dispone de las fuentes reales del catálogo; las pruebas JUnit nuevas, el empaquetado de assets y el lector Android (actualización y concurrencia) siguen sin ejecutarse. No se cambia el avance oficial (59/121).
+- **Próximo paso:** validar conjuntamente 11.3 y 11.4 con fuentes y herramientas reales; después 11.5 (editor de catálogo). Memoria permanece como último módulo funcional.
+
+## 11.3 — Campus: tubería WebP y ThumbHash (avance, validación pendiente)
+
+- Se corrigió el marcador anterior (promedios RGB 4×3) por un codificador del formato ThumbHash, con muestra acotada a 100 px y decodificación ARGB 4×3 compatible con la interfaz anterior. Referencia técnica: https://evanw.github.io/thumbhash/.
+- La muestra se obtiene de la miniatura WebP ya generada mediante FFmpeg; no se depende de un lector WebP de ImageIO. Se evita producir hashes vacíos y se admiten imágenes diminutas o panorámicas.
+- Compresión en dos tamaños con reintentos de calidad descendente y rechazo explícito si no cabe en los límites (15 KiB / 140 KiB; total 10 MiB). Sin recorte ni ampliación de la foto en los WebP. El manifiesto de imágenes ahora usa `schema: 2` e identifica el formato del marcador; se debe regenerar `campus.db` junto con las imágenes, no reutilizar marcadores previos.
+- Se rechazan fotos en registros proyectados en cualquiera de las dos fuentes de estado; se exigen metadatos textuales de licencia y se detectan carpetas duplicadas. Se añadieron pruebas de regresión (incluida entrada WebP y discrepancia de estado).
+- **Verificado parcialmente:** compilación aislada de `FotoCampus.kt` con `kotlinc` 1.9.0 y ejecución de 10 casos sintéticos (dimensiones, transparencia, tamaño máximo, decodificación y determinismo), más rechazo de hash inválido. FFmpeg ejecutó conversiones sintéticas PNG→WebP→PNG y produjo muestras de 100×56 y 100×1. Una foto sintética de ruido excedió 140 KiB incluso a calidad 25: debe rechazarse, no falsear el presupuesto.
+- **Bloqueado:** `bash gradlew --offline :tools:campus-build:check` no inició: el wrapper intenta descargar Gradle 9.5.0 y recibe `UnknownHostException: services.gradle.org`. Tampoco está incluida la carpeta `Univalle/` ni `content/campus/fuentes/`. No se ejecutaron los nuevos tests JUnit, la generación real de `campus.db`, la comparación WebP/AVIF con fotos reales ni el presupuesto del catálogo completo. No se modificó el APK ni se certifica la microfase como terminada.
+- **Próximo paso:** disponer de las fuentes y del entorno Gradle/SDK y FFmpeg; ejecutar `./gradlew :tools:campus-build:check :core:model:check :app:generarCampus`, revisar licencias y tamaños reales y fijar/versionar el encoder para builds reproducibles. Continuar 11.4 después de aprobar 11.3.
+
+## Plan v2.5 — cambio documental (sin microfase completada)
+
+- Se conserva el avance declarado de 59 microfases y la siguiente 11.3.
+- Se sustituye el M15 original por M17 Memoria, 32 microfases al final del desarrollo funcional, después de 16.1–16.5. La publicación 7.1 y 16.6 se difiere hasta cerrarlo; se conservan IDs históricos. Total 121 microfases.
+- El plan adopta navegación superior horizontal y especificación de diseño Android, zorrito cañero gris editorial/pixel, catálogo y biblioteca, cronologías, rutas, juegos y progreso privado.
+- Se adapta a `:feature:historia`, SQLDelight/SQLCipher, kotlin-inject y los sabores existentes. No hay cambios en Kotlin, Gradle, APK ni bases de datos.
+- Validación de entrega: estructura de HTML, anclas, conteos y sintaxis JavaScript; Chromium bloqueó la carga local por política del entorno, por lo que la interacción visual no pudo comprobarse. No se ejecutó Gradle ni se certificaron los datos históricos.
+
 ## 11.1 y 11.2 — Campus: esquema, migración, inconsistencias e informe
 
 - Modelos canónicos en `:core:model/campus`: `EdificioCampus`, `ZonaCampus`,

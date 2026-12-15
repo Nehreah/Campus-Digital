@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "origen": "content/memoria/borradores/atlas_historico.html",
+  "entradas": [
+    {
+      "huellaIdentidad": "373b0772f425be9e9a85011ffc99dfd53cad26a8d487b4c72927d4c7404963a1",
+      "id": "hito_001",
+      "alias": "atlas_v1_allEvents_001"
+    },
+    {
+      "huellaIdentidad": "e7cc9d41bfb9370daf23e7da97ee087bc5edc5d24c915c16c6878060fbcd9d28",
+      "id": "hito_002",
+      "alias": "atlas_v1_allEvents_002"
+    },
+    {
+      "huellaIdentidad": "88345f7f7aa76411b87de7750b83a18f1634a08178fc2dce109f0797e689b476",
+      "id": "hito_003",
+      "alias": "atlas_v1_allEvents_003"
+    },
+    {
+      "huellaIdentidad": "220af698a5c406468794b0961e1f65dc95a6d787cd7dd2d87a7dd40f58dd11b3",
+      "id": "hito_004",
+      "alias": "atlas_v1_allEvents_004"
+    },
+    {
+      "huellaIdentidad": "f93b56e14eb806c4c343137a4e30fddf264de7d37b2e9398b2288fe1ddda6b61",
+      "id": "hito_005",
+      "alias": "atlas_v1_allEvents_005"
+    },
+    {
+      "huellaIdentidad": "f9ceb7aee79330d9b1183811af2987a5a1bda322999a643869f6be592ea55c76",
+      "id": "hito_006",
+      "alias": "atlas_v1_allEvents_006"
+    },
+    {
+      "huellaIdentidad": "9333358901900c6855a9e1b091d64f7817c8971e22af6f94acea007a333bc154",
+      "id": "hito_007",
+      "alias": "atlas_v1_allEvents_007"
+    },
+    {
+      "huellaIdentidad": "2d091f029021f9c07975c32f088791e571aa63151f219fd526c568426a7b5f3a",
+      "id": "hito_008",
+      "alias": "atlas_v1_allEvents_008"
+    },
+    {
+      "huellaIdentidad": "806776848bfe235b7db3012d2e9c46d1386d555963e78fbbed564ae3da25e842",
+      "id": "hito_009",
+      "alias": "atlas_v1_allEvents_009"
+    },
+    {
+      "huellaIdentidad": "db1e4a4803b09a8dc8ede23324004ec24f78e396e755fbdbcb89bb4b10641a8f",
+      "id": "hito_010",
+      "alias": "atlas_v1_allEvents_010"
+    },
+    {
+      "huellaIdentidad": "e50ad01749db795006c98950e07a430b38daad11c50697ceb5589b052e8991ad",
+      "id": "hito_011",
+      "alias": "atlas_v1_allEvents_011"
+    },
+    {
+      "huellaIdentidad": "521f6f2f9090e95a7ecaac53393eaa3fb63fe931cb223580d6af803c81bb471b",
+      "id": "hito_012",
+      "alias": "atlas_v1_allEvents_012"
+    },
+    {
+      "huellaIdentidad": "959dacf549f4bd80069df39c3fb6a9b9c7f21adc49597743bddd6b15925f63ed",
+      "id": "hito_013",
+      "alias": "atlas_v1_allEvents_013"
+    },
+    {
+      "huellaIdentidad": "b637d7776b69c68ab924ca0f6cfa1fc8e2ed0b78600f8670a9ba31ff0f5b4ca8",
+      "id": "hito_014",
+      "alias": "atlas_v1_allEvents_014"
+    },
+    {
+      "huellaIdentidad": "15ec425d6e0f8c471184f0b281f5d7da4cb77a4de56d1b1530c40f7b839b3e07",
+      "id": "hito_015",
+      "alias": "atlas_v1_allEvents_015"
+    },
+    {
+      "huellaIdentidad": "77b6bd36bdab061af057e5ed7f52a13446357e0778c27346e342b54c62467658",
+      "id": "hito_016",
+      "alias": "atlas_v1_allEvents_016"
+    },
+    {
+      "huellaIdentidad": "beee35365edfdc1fb3c66d5aa20146f0c51760163669ec6ef158851c07b40c26",
+      "id": "hito_017",
+      "alias": "atlas_v1_allEvents_017"
+    },
+    {
+      "huellaIdentidad": "d80e70348d3f21786cb8f8e3863644aca3ec07d96b9e83e1a9e6b555765c9c1b",
+      "id": "hito_018",
+      "alias": "atlas_v1_allEvents_018"
+    },
+    {
+      "huellaIdentidad": "8de6b4bb2aac6c6496857c7db7b8527ad34b7d63fb01716fe0ba929f0ff2b808",
+      "id": "hito_019",
+      "alias": "atlas_v1_allEvents_019"
+    },
+    {
+      "huellaIdentidad": "efeead5a090bc2ff27d54c711d8dbf69612426b3220fe222810d35b9734db7bd",
+      "id": "hito_020",
+      "alias": "atlas_v1_allEvents_020"
+    },
+    {
+      "huellaIdentidad": "6d913c9c0e97694a1e7c343c595bbcaccfea4ef02dac07aa92a603cf332ef141",
+      "id": "hito_021",
+      "alias": "atlas_v1_allEvents_021"
+    },
+    {
+      "huellaIdentidad": "6d43433ee9b15fd54479e94e05125a610e9116e3e23b0ceac8c8c0946ffdef3d",
+      "id": "hito_022",
+      "alias": "atlas_v1_allEvents_022"
+    },
+    {
+      "huellaIdentidad": "1b99f6a85d27c45c6cc02020d95d9ec52ee2d549d6cdf128858ff1b34bcda3f1",
+      "id": "hito_023",
+      "alias": "atlas_v1_allEvents_023"
+    },
+    {
+      "huellaIdentidad": "0adace7810990e37c78a5a10d516f499e3154dac7f343a950e9954109b016d7d",
+      "id": "hito_024",
+      "alias": "atlas_v1_allEvents_024"
+    },
+    {
+      "huellaIdentidad": "c2665dded3446ca8ff25d2387321b9d88b2da3d90487b0bebc27dfd6149c4914",
+      "id": "hito_025",
+      "alias": "atlas_v1_allEvents_025"
+    },
+    {
+      "huellaIdentidad": "c236645c8b3834e5ed958f96cef0274e7f9a3a95d2e9fa3378d56d53cb8c50d2",
+      "id": "hito_026",
+      "alias": "atlas_v1_allEvents_026"
+    },
+    {
+      "huellaIdentidad": "0460b95db9da5e24518bdca8a80870277781d9cb8f09384d94f9b52a45238f08",
+      "id": "hito_027",
+      "alias": "atlas_v1_allEvents_027"
+    },
+    {
+      "huellaIdentidad": "2f8eed853b0135be1ffcb1177d53b0a8aa1373c7fc8be88e2d384c612ebcef46",
+      "id": "hito_028",
+      "alias": "atlas_v1_allEvents_028"
+    },
+    {
+      "huellaIdentidad": "45681503c0d03f3c894010667158523f96f25662d640f5506c3fcaff47981d0a",
+      "id": "hito_029",
+      "alias": "atlas_v1_allEvents_029"
+    },
+    {
+      "huellaIdentidad": "d11a9e07e3811754e17145e823499054b704530deed3394bdc18bfda37fd5613",
+      "id": "hito_030",
+      "alias": "atlas_v1_allEvents_030"
+    },
+    {
+      "huellaIdentidad": "55fd6e99c5e232a5e8ed996963f299070fac9699e1f4522dd9689390df6827a6",
+      "id": "hito_031",
+      "alias": "atlas_v1_allEvents_031"
+    },
+    {
+      "huellaIdentidad": "4f5ea7be561ee2a1cd5a2c32c7aeb14fabecf30f33f3c2e1141072935ec581c7",
+      "id": "hito_032",
+      "alias": "atlas_v1_allEvents_032"
+    },
+    {
+      "huellaIdentidad": "4634424f149349a4b72672433ae0b50e73feb534c366df34d5e9be78538499b4",
+      "id": "hito_033",
+      "alias": "atlas_v1_allEvents_033"
+    },
+    {
+      "huellaIdentidad": "fab53876beb21f33c9af17d8c1b23495da5b98751ee7b832d261edd72fff3e20",
+      "id": "hito_034",
+      "alias": "atlas_v1_allEvents_034"
+    },
+    {
+      "huellaIdentidad": "8a4d8aaece075df1b936293d0d1786ffcc1c53a739a469feeceb74b848712e5a",
+      "id": "hito_035",
+      "alias": "atlas_v1_allEvents_035"
+    },
+    {
+      "huellaIdentidad": "d12951731a5f7996b05de99faea68de0cc30ae3490499169bd69fba8a6f82104",
+      "id": "hito_036",
+      "alias": "atlas_v1_allEvents_036"
+    },
+    {
+      "huellaIdentidad": "f2fce1af057b440f3d60c4ec2b59d44afabd290806681ec982a6596ed455f62f",
+      "id": "hito_037",
+      "alias": "atlas_v1_allEvents_037"
+    },
+    {
+      "huellaIdentidad": "0c36b4efc3a5fcf08de74c4dfbcc772c988ee3fe9f0dd212f0a8d189f7340a37",
+      "id": "hito_038",
+      "alias": "atlas_v1_allEvents_038"
+    },
+    {
+      "huellaIdentidad": "2a6d97badad41dea436f657217434d5e4bb35a81bfc648d7f4da9b303f2dea17",
+      "id": "hito_039",
+      "alias": "atlas_v1_allEvents_039"
+    },
+    {
+      "huellaIdentidad": "dc92d804048e92338e57820ba4bb0a71e54cc8ba979d20a79db49015639579a6",
+      "id": "hito_040",
+      "alias": "atlas_v1_allEvents_040"
+    },
+    {
+      "huellaIdentidad": "f6b2b6e9eb6556ff6cde4273eae4994beceb1fa3009320c1976667383384b0c5",
+      "id": "hito_041",
+      "alias": "atlas_v1_allEvents_041"
+    },
+    {
+      "huellaIdentidad": "33e134824d29b1b2bbeaf03cb4bdaceaed81ac651b52457c8a0c0c165888c398",
+      "id": "hito_042",
+      "alias": "atlas_v1_allEvents_042"
+    },
+    {
+      "huellaIdentidad": "34d310e657669374b4afe00074b2003e04ea38e998d189ebe25f85c6da8643d9",
+      "id": "hito_043",
+      "alias": "atlas_v1_allEvents_043"
+    },
+    {
+      "huellaIdentidad": "83c666aafd85677da8cd03c36b086790de301a36fc632375d3bbc89767c287df",
+      "id": "hito_044",
+      "alias": "atlas_v1_allEvents_044"
+    },
+    {
+      "huellaIdentidad": "124201672d229ee30d706e8e0cf5a6833a149b1d7e31996284e1602291a821b7",
+      "id": "hito_045",
+      "alias": "atlas_v1_allEvents_045"
+    },
+    {
+      "huellaIdentidad": "8ad2c5f27e5a3e763e781f582a80cfaf503300c59c7dec0bce2412ff69fba5bf",
+      "id": "hito_046",
+      "alias": "atlas_v1_allEvents_046"
+    },
+    {
+      "huellaIdentidad": "feb1c7c93987e970e21a4b06df9cbd766a16ed31b361e65f91fcb9b29b53e94f",
+      "id": "hito_047",
+      "alias": "atlas_v1_allEvents_047"
+    },
+    {
+      "huellaIdentidad": "fc24fa6b172446865d45146d944846ebba94aeea67ea9b92897ad252e7b10b2d",
+      "id": "hito_048",
+      "alias": "atlas_v1_allEvents_048"
+    },
+    {
+      "huellaIdentidad": "3574016cb8ea9bcdfacc2ffc24f645eb6151b9eaa0838d65e6ffdd8ade10d24b",
+      "id": "hito_049",
+      "alias": "atlas_v1_allEvents_049"
+    },
+    {
+      "huellaIdentidad": "727716494f8a3079a1517810ef422e453a9ced3496a1d14bb1fb374b09380260",
+      "id": "hito_050",
+      "alias": "atlas_v1_allEvents_050"
+    }
+  ]
+}

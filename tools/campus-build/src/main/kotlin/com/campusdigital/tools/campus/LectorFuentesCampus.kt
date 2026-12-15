@@ -71,7 +71,7 @@ internal object LectorFuentesCampus {
         }
         val ordenados = edificios.sortedWith(compareBy({ it.zona.clave }, { it.numero }, { it.codigo }))
         return FuentesCampusLeidas(
-            edificios = ordenados,
+            edificios = CorreccionesCatalogoCampus.aplicar(origenUnivalle, ordenados),
             codigosJson = codigosJson,
             codigosCsv = codigosCsv,
             codigosCarpetas = fichas.keys,

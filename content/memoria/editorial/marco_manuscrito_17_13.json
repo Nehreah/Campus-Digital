@@ -1,0 +1,637 @@
+{
+  "version": 1,
+  "microfase": "17.13",
+  "publicable": false,
+  "estado": "PENDIENTE",
+  "sha256Base": "7e10fe7481c4725bf73adf4c3aab8a028774e857419485b8b373daad80adbf0e",
+  "sha256Manuscrito": "31ddf24d6bd597a4d7a13353388d1e16b5eb8f621e98ecfb44e8f6db12316f18",
+  "fuente": {
+    "id": "fuente_manuscrito_marco",
+    "titulo": "Revisión articulo — manuscrito de investigación",
+    "autores": [],
+    "tipo": "OTRA",
+    "referenciaApa": "Manuscrito de investigación proporcionado para el proyecto (s. f.). Revisión articulo [manuscrito no publicado]. Referencia provisional.",
+    "anio": null,
+    "publicacion": null,
+    "doi": null,
+    "urlOriginal": null,
+    "notaAcceso": "ODT original consultado localmente. No se distribuye el manuscrito ni material de entrevista. Autoría y permiso de publicación por confirmar.",
+    "revision": {
+      "numero": 8,
+      "estado": "PENDIENTE",
+      "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+    }
+  },
+  "conceptos": [
+    {
+      "id": "concepto_marco_e",
+      "titulo": "Espacio vital",
+      "definicion": "El entorno universitario comprende condiciones materiales, relaciones, experiencias y significados que cambian con el tiempo y posibilitan distintas formas de actuación.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_i",
+      "titulo": "Identidad",
+      "definicion": "La manera en que una persona se reconoce y se relaciona con otros y con el entorno se modifica mediante experiencias compartidas; pertenecer no supone una identidad fija ni uniforme.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_m",
+      "titulo": "Motivaciones",
+      "definicion": "Emociones, valores, experiencias previas y percepción de necesidades comunes pueden dar sentido a las decisiones de participar o no participar.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_p",
+      "titulo": "Participación",
+      "definicion": "La acción colectiva incluye deliberación, organización, actividades cotidianas y otras formas de relación con asuntos comunes; no se reduce a la protesta pública.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_z",
+      "titulo": "Problemáticas",
+      "definicion": "El estudio considera tensiones en la continuidad organizativa, la pertenencia y la motivación como una categoría surgida durante el análisis, no como diagnóstico general de estudiantes.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_n",
+      "titulo": "Narrativa",
+      "definicion": "Los relatos organizan experiencias, transmiten memoria y permiten contrastar perspectivas; atraviesan el espacio vital, la identidad, las motivaciones y la participación.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    }
+  ],
+  "dimensiones": [
+    {
+      "conceptoId": "concepto_marco_e",
+      "codigo": "E",
+      "rol": "DIMENSION_INICIAL",
+      "localizador": "Bases teóricas: Espacio Vital; Tabla 1; Análisis: Espacio vital",
+      "atribucionProvisional": "Lewin (2005), según el manuscrito."
+    },
+    {
+      "conceptoId": "concepto_marco_i",
+      "codigo": "I",
+      "rol": "DIMENSION_INICIAL",
+      "localizador": "Bases teóricas: Identidad; Tabla 1; Análisis: Identidad",
+      "atribucionProvisional": "Pleyers (2018) y Páez et al. (2013), según el manuscrito."
+    },
+    {
+      "conceptoId": "concepto_marco_m",
+      "codigo": "M",
+      "rol": "DIMENSION_INICIAL",
+      "localizador": "Bases teóricas: Motivación; Tabla 1; Análisis: Motivaciones",
+      "atribucionProvisional": "Pleyers (2018), Villagrán et al. (2019) y Reguillo (2000), según el manuscrito."
+    },
+    {
+      "conceptoId": "concepto_marco_p",
+      "codigo": "P",
+      "rol": "DIMENSION_INICIAL",
+      "localizador": "Bases teóricas: Participación; Tabla 1; Análisis: Participación",
+      "atribucionProvisional": "Pleyers (2018), Parales (2020) y Reguillo (2000), según el manuscrito."
+    },
+    {
+      "conceptoId": "concepto_marco_z",
+      "codigo": "Z",
+      "rol": "DIMENSION_EMERGENTE",
+      "localizador": "Metodología: Codificación de los datos; Tabla 1; Análisis: Problemáticas",
+      "atribucionProvisional": "Categoría emergente del manuscrito; no atribuida a un autor externo."
+    },
+    {
+      "conceptoId": "concepto_marco_n",
+      "codigo": null,
+      "rol": "EJE_TRANSVERSAL",
+      "localizador": "Bases teóricas: Narrativa; Discusiones; Conclusiones",
+      "atribucionProvisional": "Bruner (2003) y Larrosa (2011), según el manuscrito."
+    }
+  ],
+  "vinculosConceptos": [
+    {
+      "acontecimientoId": "hito_009",
+      "conceptoId": "concepto_marco_e",
+      "afirmacionId": "hito_009_reading",
+      "explicacion": "¿Qué condiciones institucionales cambiaron al crearse la universidad?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_025",
+      "conceptoId": "concepto_marco_e",
+      "afirmacionId": "hito_025_reading",
+      "explicacion": "¿Qué evidencia permitiría relacionar alojamiento y acceso?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_045",
+      "conceptoId": "concepto_marco_e",
+      "afirmacionId": "hito_045_reading",
+      "explicacion": "¿Cómo distinguir el campus físico de las relaciones mediadas por tecnología?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_004",
+      "conceptoId": "concepto_marco_i",
+      "afirmacionId": "hito_004_reading",
+      "explicacion": "¿Qué identidades colectivas se expresan en los documentos reformistas?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_014",
+      "conceptoId": "concepto_marco_i",
+      "afirmacionId": "hito_014_reading",
+      "explicacion": "¿Qué diferencias hay entre pertenencia a una federación y pertenencia universitaria?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_039",
+      "conceptoId": "concepto_marco_i",
+      "afirmacionId": "hito_039_reading",
+      "explicacion": "¿Qué perspectivas sobre pertenencia aparecen en fuentes del movimiento chileno?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_028",
+      "conceptoId": "concepto_marco_m",
+      "afirmacionId": "hito_028_reading",
+      "explicacion": "¿Cómo distinguir una condición económica de las motivaciones individuales?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_040",
+      "conceptoId": "concepto_marco_m",
+      "afirmacionId": "hito_040_reading",
+      "explicacion": "¿Qué demandas están documentadas y qué motivaciones no pueden inferirse?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_048",
+      "conceptoId": "concepto_marco_m",
+      "afirmacionId": "hito_048_reading",
+      "explicacion": "¿Qué diferencias hay entre una política de acceso y las experiencias de quienes estudian?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_013",
+      "conceptoId": "concepto_marco_p",
+      "afirmacionId": "hito_013_reading",
+      "explicacion": "¿Qué mecanismos institucionales de participación describe la fuente?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_027",
+      "conceptoId": "concepto_marco_p",
+      "afirmacionId": "hito_027_reading",
+      "explicacion": "¿Qué distingue la participación estudiantil de los mecanismos constitucionales?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_034",
+      "conceptoId": "concepto_marco_p",
+      "afirmacionId": "hito_034_reading",
+      "explicacion": "¿Qué formas de deliberación y representación están documentadas?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_024",
+      "conceptoId": "concepto_marco_z",
+      "afirmacionId": "hito_024_reading",
+      "explicacion": "¿Qué fuentes permiten examinar la continuidad de una organización?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_029",
+      "conceptoId": "concepto_marco_z",
+      "afirmacionId": "hito_029_reading",
+      "explicacion": "¿Qué problemas institucionales se documentan y cuáles requieren otras fuentes?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_041",
+      "conceptoId": "concepto_marco_z",
+      "afirmacionId": "hito_041_reading",
+      "explicacion": "¿Cómo diferenciar un compromiso presupuestal de su cumplimiento?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_022",
+      "conceptoId": "concepto_marco_n",
+      "afirmacionId": "hito_022_reading",
+      "explicacion": "¿Cómo distinguir conmemoración, fuente histórica e interpretación?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_038",
+      "conceptoId": "concepto_marco_n",
+      "afirmacionId": "hito_038_reading",
+      "explicacion": "¿Qué diferencias existen entre memoria pública y evidencia documental?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_047",
+      "conceptoId": "concepto_marco_n",
+      "afirmacionId": "hito_047_reading",
+      "explicacion": "¿Cómo contrastar relatos sobre una ciudad sin asumir que uno representa a todos?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    }
+  ],
+  "rutas": [
+    {
+      "id": "ruta_marco_e",
+      "titulo": "Espacio vital",
+      "conceptoId": "concepto_marco_e",
+      "pasos": [
+        {
+          "acontecimientoId": "hito_009",
+          "pregunta": "¿Qué condiciones institucionales cambiaron al crearse la universidad?"
+        },
+        {
+          "acontecimientoId": "hito_025",
+          "pregunta": "¿Qué evidencia permitiría relacionar alojamiento y acceso?"
+        },
+        {
+          "acontecimientoId": "hito_045",
+          "pregunta": "¿Cómo distinguir el campus físico de las relaciones mediadas por tecnología?"
+        }
+      ],
+      "actividad": "Comparar dos fuentes disponibles, registrar su alcance y separar observación documental de interpretación. No se exige adhesión a ninguna posición.",
+      "criterio": "Identifica la fuente, distingue hechos de hipótesis y reconoce una limitación o perspectiva alternativa.",
+      "lecturasComplementarias": [],
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": "ruta_marco_i",
+      "titulo": "Identidad",
+      "conceptoId": "concepto_marco_i",
+      "pasos": [
+        {
+          "acontecimientoId": "hito_004",
+          "pregunta": "¿Qué identidades colectivas se expresan en los documentos reformistas?"
+        },
+        {
+          "acontecimientoId": "hito_014",
+          "pregunta": "¿Qué diferencias hay entre pertenencia a una federación y pertenencia universitaria?"
+        },
+        {
+          "acontecimientoId": "hito_039",
+          "pregunta": "¿Qué perspectivas sobre pertenencia aparecen en fuentes del movimiento chileno?"
+        }
+      ],
+      "actividad": "Comparar dos fuentes disponibles, registrar su alcance y separar observación documental de interpretación. No se exige adhesión a ninguna posición.",
+      "criterio": "Identifica la fuente, distingue hechos de hipótesis y reconoce una limitación o perspectiva alternativa.",
+      "lecturasComplementarias": [],
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": "ruta_marco_m",
+      "titulo": "Motivaciones",
+      "conceptoId": "concepto_marco_m",
+      "pasos": [
+        {
+          "acontecimientoId": "hito_028",
+          "pregunta": "¿Cómo distinguir una condición económica de las motivaciones individuales?"
+        },
+        {
+          "acontecimientoId": "hito_040",
+          "pregunta": "¿Qué demandas están documentadas y qué motivaciones no pueden inferirse?"
+        },
+        {
+          "acontecimientoId": "hito_048",
+          "pregunta": "¿Qué diferencias hay entre una política de acceso y las experiencias de quienes estudian?"
+        }
+      ],
+      "actividad": "Comparar dos fuentes disponibles, registrar su alcance y separar observación documental de interpretación. No se exige adhesión a ninguna posición.",
+      "criterio": "Identifica la fuente, distingue hechos de hipótesis y reconoce una limitación o perspectiva alternativa.",
+      "lecturasComplementarias": [
+        "lectura_financiacion_ley30.json"
+      ],
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": "ruta_marco_p",
+      "titulo": "Participación",
+      "conceptoId": "concepto_marco_p",
+      "pasos": [
+        {
+          "acontecimientoId": "hito_013",
+          "pregunta": "¿Qué mecanismos institucionales de participación describe la fuente?"
+        },
+        {
+          "acontecimientoId": "hito_027",
+          "pregunta": "¿Qué distingue la participación estudiantil de los mecanismos constitucionales?"
+        },
+        {
+          "acontecimientoId": "hito_034",
+          "pregunta": "¿Qué formas de deliberación y representación están documentadas?"
+        }
+      ],
+      "actividad": "Comparar dos fuentes disponibles, registrar su alcance y separar observación documental de interpretación. No se exige adhesión a ninguna posición.",
+      "criterio": "Identifica la fuente, distingue hechos de hipótesis y reconoce una limitación o perspectiva alternativa.",
+      "lecturasComplementarias": [],
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": "ruta_marco_z",
+      "titulo": "Problemáticas",
+      "conceptoId": "concepto_marco_z",
+      "pasos": [
+        {
+          "acontecimientoId": "hito_024",
+          "pregunta": "¿Qué fuentes permiten examinar la continuidad de una organización?"
+        },
+        {
+          "acontecimientoId": "hito_029",
+          "pregunta": "¿Qué problemas institucionales se documentan y cuáles requieren otras fuentes?"
+        },
+        {
+          "acontecimientoId": "hito_041",
+          "pregunta": "¿Cómo diferenciar un compromiso presupuestal de su cumplimiento?"
+        }
+      ],
+      "actividad": "Comparar dos fuentes disponibles, registrar su alcance y separar observación documental de interpretación. No se exige adhesión a ninguna posición.",
+      "criterio": "Identifica la fuente, distingue hechos de hipótesis y reconoce una limitación o perspectiva alternativa.",
+      "lecturasComplementarias": [
+        "lectura_financiacion_ley30.json"
+      ],
+      "estado": "PENDIENTE"
+    },
+    {
+      "id": "ruta_marco_n",
+      "titulo": "Narrativa",
+      "conceptoId": "concepto_marco_n",
+      "pasos": [
+        {
+          "acontecimientoId": "hito_022",
+          "pregunta": "¿Cómo distinguir conmemoración, fuente histórica e interpretación?"
+        },
+        {
+          "acontecimientoId": "hito_038",
+          "pregunta": "¿Qué diferencias existen entre memoria pública y evidencia documental?"
+        },
+        {
+          "acontecimientoId": "hito_047",
+          "pregunta": "¿Cómo contrastar relatos sobre una ciudad sin asumir que uno representa a todos?"
+        }
+      ],
+      "actividad": "Comparar dos fuentes disponibles, registrar su alcance y separar observación documental de interpretación. No se exige adhesión a ninguna posición.",
+      "criterio": "Identifica la fuente, distingue hechos de hipótesis y reconoce una limitación o perspectiva alternativa.",
+      "lecturasComplementarias": [],
+      "estado": "PENDIENTE"
+    }
+  ],
+  "resultadosEstudio": [
+    {
+      "id": "resultado_marco_e",
+      "tipo": "RESULTADO_ESTUDIO",
+      "conceptoId": "concepto_marco_e",
+      "texto": "El análisis presenta la universidad como un entorno de relaciones y significados que puede modificar la comprensión de experiencias sociales.",
+      "localizador": "Análisis: Espacio vital; Conclusiones",
+      "estado": "RETENIDO",
+      "limite": "Interpretación del manuscrito de cuatro entrevistas; no generalizable ni testimonio textual."
+    },
+    {
+      "id": "resultado_marco_i",
+      "tipo": "RESULTADO_ESTUDIO",
+      "conceptoId": "concepto_marco_i",
+      "texto": "El estudio interpreta vínculos comunitarios y experiencias universitarias como elementos de transformación de la identidad.",
+      "localizador": "Análisis: Identidad; Discusiones",
+      "estado": "RETENIDO",
+      "limite": "Interpretación del manuscrito de cuatro entrevistas; no generalizable ni testimonio textual."
+    },
+    {
+      "id": "resultado_marco_m",
+      "tipo": "RESULTADO_ESTUDIO",
+      "conceptoId": "concepto_marco_m",
+      "texto": "El análisis identifica motivaciones asociadas tanto a experiencias anteriores a la universidad como a experiencias universitarias.",
+      "localizador": "Análisis: Motivaciones; Discusiones",
+      "estado": "RETENIDO",
+      "limite": "Interpretación del manuscrito de cuatro entrevistas; no generalizable ni testimonio textual."
+    },
+    {
+      "id": "resultado_marco_p",
+      "tipo": "RESULTADO_ESTUDIO",
+      "conceptoId": "concepto_marco_p",
+      "texto": "El estudio distingue formas cotidianas y colectivas de participación y señala tensiones entre motivación y participación.",
+      "localizador": "Análisis: Participación; Discusiones",
+      "estado": "RETENIDO",
+      "limite": "Interpretación del manuscrito de cuatro entrevistas; no generalizable ni testimonio textual."
+    },
+    {
+      "id": "resultado_marco_z",
+      "tipo": "RESULTADO_ESTUDIO",
+      "conceptoId": "concepto_marco_z",
+      "texto": "El análisis señala dificultades de continuidad organizativa y posibles barreras de integración de perspectivas distintas.",
+      "localizador": "Análisis: Problemáticas; Conclusiones",
+      "estado": "RETENIDO",
+      "limite": "Interpretación del manuscrito de cuatro entrevistas; no generalizable ni testimonio textual."
+    }
+  ],
+  "metodologia": {
+    "tipo": "Cualitativa, exploratoria-descriptiva; análisis de contenido temático",
+    "muestra": 4,
+    "muestreo": "No probabilístico intencional",
+    "instrumento": "Entrevista semiestructurada",
+    "alcance": "Universidad del Valle, sedes Cali. No representa a toda la población estudiantil.",
+    "periodosMetodologia": [
+      2018,
+      2019,
+      2021
+    ],
+    "periodosEtica": [
+      2018,
+      2020,
+      2021
+    ],
+    "discrepancia": "Confirmar años con la persona autora; no resolver por inferencia."
+  },
+  "politicaTestimonios": {
+    "estado": "RETENIDO",
+    "autorizacionPublicacionApp": false,
+    "testimonios": [],
+    "motivo": "La autorización de entrevista descrita en el estudio no acredita autorización para redistribución en la aplicación. No se incluyen citas, seudónimos, códigos, audios, detalles personales ni extractos identificables."
+  },
+  "distinciones": {
+    "HECHO": "Afirmación histórica del catálogo; conservar estado y evidencia originales.",
+    "INTERPRETACION": "Lectura conceptual propuesta; requiere revisión y respaldo específico.",
+    "RESULTADO_ESTUDIO": "Síntesis del análisis de la muestra del manuscrito; no generalizable."
+  },
+  "alteractivista": {
+    "descripcion": "El manuscrito usa esta noción para interpretar la relación entre experiencias, valores, pertenencia y prácticas del sujeto movilizado. No es una etiqueta para todos los estudiantes.",
+    "localizador": "Bases teóricas: Alteractivista y sus dimensiones",
+    "estado": "PENDIENTE"
+  },
+  "ampliacionProblematicas": {
+    "conceptoId": "concepto_marco_z",
+    "estado": "RETENIDO",
+    "publicable": false,
+    "alcance": "Lectura crítica complementaria: diferencia hallazgos del manuscrito de hipótesis aportadas en la ampliación. No describe a todas las organizaciones ni atribuye conductas a personas determinadas.",
+    "ejes": [
+      {
+        "id": "z_fragmentacion",
+        "titulo": "Fragmentación y falta de organización",
+        "tipo": "SINTESIS_MANUSCRITO",
+        "localizador": "Análisis: Problemáticas; Discusiones: Identidad Colectiva; planteamiento del problema",
+        "texto": "El manuscrito describe dificultades de coordinación entre colectivos, una articulación que se intensifica durante las coyunturas y pierde continuidad al terminar estas. La existencia de diferencias no implica por sí sola desorganización: el problema analizado es la dificultad para sostener acuerdos y objetivos comunes sin eliminar la diversidad.",
+        "riesgo": "Pérdida de continuidad, duplicación de esfuerzos y distancia entre objetivos declarados y procesos sostenidos.",
+        "contraste": "Comparar acuerdos, actas y registros de seguimiento de distintos periodos; distinguir diversidad de posiciones de incumplimiento de acuerdos.",
+        "pregunta": "¿Qué distingue una articulación temporal de una organización capaz de sostener objetivos compartidos?",
+        "estado": "RETENIDO"
+      },
+      {
+        "id": "z_caudillismo",
+        "titulo": "Caudillismo y personalización del liderazgo",
+        "tipo": "HIPOTESIS_AMPLIACION",
+        "localizador": "Propuesta de ampliación del usuario; vínculo conceptual con Identidad, Motivaciones y Participación. No es un hallazgo explícito del manuscrito.",
+        "texto": "La elección formal o informal de referentes puede derivar en personalismo si la legitimidad del movimiento depende de la figura de un dirigente y no de motivaciones, objetivos y acuerdos colectivos. El reconocimiento de liderazgos no equivale a caudillismo; la hipótesis se refiere a la dependencia de una persona y a la concentración de decisiones. Una dimensión adicional es la búsqueda de protagonismo y reconocimiento personal: cuando estas motivaciones llegan a anteponerse a los objetivos comunes, puede privilegiarse la participación en espacios con exposición pública, cámaras o visibilidad, mientras se desatienden las tareas menos visibles. Esta participación selectiva es una hipótesis de análisis, no un diagnóstico de personalidad ni una atribución de motivos a dirigentes identificados.",
+        "riesgo": "Que la salida o pérdida de legitimidad de un dirigente debilite el proyecto colectivo y que la lealtad personal desplace la deliberación sobre sus objetivos. El trabajo de preparación, seguimiento, documentación y ejecución puede quedar sin responsables, concentrarse en pocas personas o interrumpirse, aunque las asambleas tengan alta asistencia.",
+        "contraste": "Examinar mecanismos de elección y rendición de cuentas, distribución de responsabilidades, continuidad después de cambios de liderazgo y explicaciones alternativas. Comparar asistencia y cumplimiento de compromisos en asambleas con reuniones de trabajo, comisiones y tareas sin exposición pública; considerar diferencias de horarios, accesibilidad, carga académica y recursos. La visibilidad no demuestra por sí sola una motivación egocéntrica.",
+        "pregunta": "¿Qué permanecería del proyecto colectivo si su principal referente dejara de participar y qué trabajo se sostendría si no hubiera cámaras ni reconocimiento público?",
+        "estado": "RETENIDO",
+        "reconocimiento": {
+          "titulo": "Protagonismo, reconocimiento personal y trabajo invisible",
+          "tipo": "HIPOTESIS_AMPLIACION",
+          "estado": "RETENIDO",
+          "publicable": false,
+          "origen": "Observación e hipótesis aportadas por el usuario; no verificadas por el estudio ni representativas de todas las organizaciones.",
+          "mecanismo": "La búsqueda de reconocimiento puede desplazar motivaciones colectivas si las responsabilidades se eligen por la exposición personal que ofrecen, en vez de por su contribución al proyecto compartido.",
+          "patronObservable": "Contrastar asambleas con alta asistencia y exposición pública frente a espacios de preparación, comisiones, seguimiento de acuerdos y ejecución sin cámaras en los que disminuye la participación. La observación no establece que todas las personas actúen así ni que las cámaras sean la causa.",
+          "consecuencias": "Sobrecarga del trabajo invisible, compromisos incumplidos, discontinuidad y dependencia de figuras visibles; posible distancia entre discurso y práctica.",
+          "criteriosContraste": [
+            "Comparar asistencia por tipo de actividad, horario y oportunidad real de participar.",
+            "Registrar tareas acordadas, responsables, plazos y cumplimiento sin identificar públicamente a participantes.",
+            "Distinguir exposición pública útil para comunicar demandas de búsqueda de reconocimiento como finalidad individual.",
+            "Considerar carga académica, empleo, cuidados, accesibilidad, recursos y distribución de responsabilidades como explicaciones alternativas."
+          ],
+          "preguntas": [
+            "¿Qué tareas se sostienen cuando no hay cámaras ni reconocimiento?",
+            "¿Se distribuye el reconocimiento de manera proporcional al trabajo realizado, incluso al trabajo invisible?",
+            "¿Qué diferencia existe entre comunicar una causa y utilizarla para el protagonismo personal?"
+          ]
+        }
+      },
+      {
+        "id": "z_relevo",
+        "titulo": "Falta de relevo generacional y memoria organizativa",
+        "tipo": "HIPOTESIS_AMPLIACION",
+        "localizador": "Propuesta de ampliación del usuario; vinculada a la discontinuidad descrita en Análisis: Problemáticas. El relevo no se demuestra directamente en el manuscrito.",
+        "texto": "La rotación de estudiantes por egreso u otras razones puede producir pérdida de aprendizajes, contactos y antecedentes si no existe transmisión de memoria organizativa. El relevo no es únicamente sustituir cargos: implica transferir conocimientos y permitir que nuevas generaciones cuestionen y transformen lo recibido, sin subordinarlas a quienes las precedieron.",
+        "riesgo": "Repetición de discusiones y errores, dependencia de integrantes antiguos y ruptura de procesos de largo plazo.",
+        "contraste": "Comparar archivos, cambios de responsabilidades y procesos de transferencia entre generaciones; verificar si la discontinuidad tiene otras causas.",
+        "pregunta": "¿Qué experiencias y conocimientos se conservan cuando cambia una generación de estudiantes?",
+        "estado": "RETENIDO"
+      },
+      {
+        "id": "z_despotismo",
+        "titulo": "Despotismo ilustrado como analogía del paternalismo",
+        "tipo": "HIPOTESIS_AMPLIACION",
+        "localizador": "Propuesta de ampliación del usuario; vínculo con Participación e Identidad. Analogía conceptual, no categoría histórica atribuida al movimiento ni hallazgo explícito del manuscrito.",
+        "texto": "Como analogía crítica, el despotismo ilustrado permite examinar situaciones en las que un grupo afirma actuar en beneficio del estudiantado mientras toma decisiones sin su participación efectiva. Se diferencia la representación legítima, delegada y revisable, de la sustitución paternalista de la voz de las personas representadas. La analogía no establece equivalencia con un régimen histórico.",
+        "riesgo": "Que la pretensión de conocer mejor los intereses de otros debilite la deliberación, la autonomía y la inclusión de perspectivas discrepantes.",
+        "contraste": "Examinar mandatos, mecanismos de consulta, posibilidad de disentir y rendición de cuentas; distinguir decisiones delegadas de exclusión sistemática.",
+        "pregunta": "¿Qué evidencia permite diferenciar actuar en representación de una comunidad de decidir unilateralmente por ella?",
+        "estado": "RETENIDO"
+      }
+    ],
+    "actividad": "Analizar un caso ficticio de una organización universitaria con diferencias internas, cambio de representantes y decisiones controvertidas. Distinguir observaciones, hipótesis y datos necesarios para contrastarlas; reconocer explicaciones alternativas sin atribuir intenciones personales. En el caso ficticio, comparar una asamblea concurrida y una comisión de seguimiento con escasa asistencia; analizar qué compromisos se cumplieron y qué explicaciones alternativas existen, sin inferir motivos individuales a partir de la asistencia.",
+    "criterio": "Distingue liderazgo de personalismo, continuidad de inmovilidad, representación de paternalismo y diversidad de fragmentación; reconoce límites de evidencia y no generaliza los resultados de cuatro entrevistas. Distingue visibilidad pública de cumplimiento de tareas y motivaciones hipotéticas de conductas observables."
+  }
+}

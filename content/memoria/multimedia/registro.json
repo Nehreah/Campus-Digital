@@ -1,0 +1,77 @@
+{
+  "candidatos": [
+    {
+      "acontecimientos": [
+        "hito_004"
+      ],
+      "alternativo": "Estudiantes de Córdoba en 1918",
+      "apariciones": 3,
+      "credito": "Archivo General de la Nación (Argentina); autor no identificado.",
+      "derechos": "PENDIENTES",
+      "distribucionInternacional": false,
+      "estado": "RETENIDO",
+      "evidenciaDerechos": "https://commons.wikimedia.org/w/index.php?title=File:Reforma_Universitaria.jpg&oldid=1009706474",
+      "fuentes": [],
+      "id": "foto_cordoba_1918",
+      "licencia": null,
+      "nota": "Commons declara dominio público en Argentina; la ficha solicita etiqueta de dominio público de EE. UU. Falta alcance internacional y original local.",
+      "origenSha256": "6020a78530543d7cb48cd6658c1bce2e3452827ecdb5de4f21d1c17acbb81d44",
+      "revisionHumana": false,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Reforma_Universitaria.jpg"
+    },
+    {
+      "acontecimientos": [
+        "hito_004"
+      ],
+      "alternativo": "Retrato grupal de la delegación santafesina al congreso estudiantil",
+      "apariciones": 3,
+      "credito": "Colección Gabriel del Mazo (atribución del atlas, pendiente de verificación).",
+      "derechos": "PENDIENTES",
+      "distribucionInternacional": false,
+      "estado": "RETENIDO",
+      "evidenciaDerechos": "https://commons.wikimedia.org/wiki/File:Delegaci%C3%B3n_santafesina_al_1er_Congreso_N_de_Estudiantes_C%C3%B3rdoba_1918_-RU-GDM-I-96.jpg",
+      "fuentes": [],
+      "id": "foto_delegacion_santafe",
+      "licencia": null,
+      "nota": "Ficha Commons exacta inaccesible; falta verificar autoría, derechos y original.",
+      "origenSha256": "760449327d9db73c1acf6c3995a6425db0ebe876094501e96bd013b0c2c9e0e5",
+      "revisionHumana": false,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Delegaci%C3%B3n_santafesina_al_1er_Congreso_N_de_Estudiantes_C%C3%B3rdoba_1918_-RU-GDM-I-96.jpg"
+    },
+    {
+      "acontecimientos": [],
+      "alternativo": "Figura del manuscrito original, esquema interpretativo",
+      "apariciones": 1,
+      "credito": "Manuscrito aportado, crédito específico por confirmar.",
+      "derechos": "PENDIENTES",
+      "distribucionInternacional": false,
+      "estado": "RETENIDO",
+      "evidenciaDerechos": null,
+      "fuentes": [],
+      "id": "figura_manuscrito",
+      "licencia": null,
+      "nota": "No hay autorización específica de redistribución; no se extrae ni se empaqueta.",
+      "origenSha256": "fda60a38f2f0c9423ee873e6cc5c359fd7ea1b7053e5a3f8462582402024f1d5",
+      "revisionHumana": false,
+      "url": null
+    }
+  ],
+  "version": 1,
+  "zorrito": {
+    "fox_editorial_bust_amable": "Rostro amable del zorrito.",
+    "fox_editorial_bust_concentrado": "Rostro concentrado del zorrito.",
+    "fox_editorial_bust_curioso": "Rostro curioso del zorrito.",
+    "fox_editorial_bust_neutral": "Rostro neutral del zorrito.",
+    "fox_editorial_bust_satisfecho": "Rostro satisfecho del zorrito.",
+    "fox_editorial_celebration": "Zorrito celebrando.",
+    "fox_editorial_explorer": "Zorrito explorador.",
+    "fox_editorial_magnifier": "Zorrito con lupa.",
+    "fox_editorial_neutral": "Zorrito gris con pañuelo verde, de pie.",
+    "fox_editorial_reading": "Zorrito leyendo.",
+    "fox_editorial_thinking": "Zorrito pensativo.",
+    "fox_pixel_found": "Zorrito encuentra una pista.",
+    "fox_pixel_idle": "Zorrito en espera.",
+    "fox_pixel_reflect": "Zorrito reflexionando.",
+    "fox_pixel_search": "Zorrito investigando."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "contrato": "17.01-base-v1",
+  "sha256_archivos": {
+    "content/memoria/borradores/atlas_historico.html": "4f714c4b0ed1be77c3c7d4429ef51543267fb28661dc1a0ad949ed2181ca1565",
+    "app/src/main/kotlin/com/campusdigital/navegacion/Destino.kt": "d6c14f9c467ed418312ddd632e993bac5b776db2b1613b83c6067114f9cffe19",
+    "app/src/main/kotlin/com/campusdigital/navegacion/NavegacionPrincipal.kt": "77591e62b82f6c931f64c71ba051b9bb7ca87924052fc9ef4f1a9f5c2644587e",
+    "feature/historia/src/main/kotlin/com/campusdigital/feature/historia/PantallaHistoria.kt": "a733a1c133c68c1c4e7e650ac8ebf0c9a96c977f05c99ef78db3b1d929ddb7ec",
+    "feature/historia/build.gradle.kts": "ff75e46f49fcfa6caa1bb276ca9e0df134ff84b8c18ac7daa5393b8452b1edaf",
+    "settings.gradle.kts": "4e61aa75b8d20ea00a5e795b4e58070f84c3a130a5f08e7a6504125e67adb9d3",
+    "gradle/libs.versions.toml": "94eea4393123d3724279d713a45cbddffbffd8b579ad7123229d5af14d4610d4",
+    "gradle/wrapper/gradle-wrapper.properties": "2cb0f9ddf992a26fc4947c91019136bff5e1ccfbf93bd905402b1abf69d15bc5",
+    "app/build.gradle.kts": "6a59de7d2e6ab7ba0bf258c05fdcb9bb16f2eb89c7735a464d5e500ce4d1ef1a",
+    "app/src/main/AndroidManifest.xml": "cb10757d8c715de2fa2765b4da80b7cdb907be2f7440e3e6bfe24b76833959ae",
+    "SECURITY.md": "06090463b30c223f420870164431a486ef8b6715a3425c533d75f30ef02b8471"
+  },
+  "rutas": [
+    [
+      "PERFIL",
+      "perfil",
+      "Perfil"
+    ],
+    [
+      "CARRERA",
+      "carrera",
+      "Carrera"
+    ],
+    [
+      "CAMPUS",
+      "campus",
+      "Campus"
+    ],
+    [
+      "ASUNTOS",
+      "asuntos",
+      "Asuntos"
+    ],
+    [
+      "HISTORIA",
+      "historia",
+      "Historia"
+    ]
+  ],
+  "inventario_borrador": {
+    "registros": 50,
+    "territorios": {
+      "América Latina": 22,
+      "Cali / Univalle": 13,
+      "Colombia": 15
+    },
+    "anio_min": 1906,
+    "anio_max": 2026,
+    "referencias_distintas": 41
+  },
+  "recursos_locales": {
+    "campus/campus.db": false,
+    "mapa-campus/campus.pmtiles": false,
+    "mapa-campus/campus.sha256": false,
+    "mapa-campus/senderos.geojson": false,
+    "mapa-campus/accesos.tsv": false
+  },
+  "fuentes_campus_presentes": false,
+  "apk_historicos": [
+    {
+      "ruta": "docs/CampusDigital-foss-debug.apk",
+      "bytes": 43408491,
+      "sha256": "90702e9bacb0a63869815cf34548211de5f1400a74d0f840f3aa28c848f52f47",
+      "zip_legible": true,
+      "nota": "Binario histórico; no acredita release actual."
+    }
+  ],
+  "errores_estaticos": [],
+  "nota": "No valida hechos históricos, permisos fusionados, compilación ni rendimiento. Un resultado sin errores no autoriza publicación."
+}

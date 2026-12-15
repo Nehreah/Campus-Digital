@@ -18,6 +18,7 @@ fun main(argumentos: Array<String>) {
 
 internal fun ejecutarCli(argumentos: Array<String>): Int =
     when (argumentos[0]) {
+        "objetos" -> ejecutarObjetos(argumentos)
         "claves" -> ejecutarClaves(argumentos)
         "validar" -> ejecutarValidar(argumentos)
         "subir-version" -> ejecutarSubirVersion(argumentos)
@@ -151,6 +152,6 @@ private fun ejecutarRevisarSecretos(args: Array<String>): Int {
 private fun imprimirUso() {
     println(
         "Comandos: claves | validar | subir-version | firmar | verificar | " +
-            "optimizar-imagen | rotar-clave | revisar-secretos",
+            "optimizar-imagen | rotar-clave | revisar-secretos | objetos",
     )
 }

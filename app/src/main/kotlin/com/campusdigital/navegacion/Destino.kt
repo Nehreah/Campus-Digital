@@ -18,7 +18,7 @@ enum class Destino(
     CARRERA("carrera", "Carrera", Icons.Filled.School),
     CAMPUS("campus", "Campus", Icons.Filled.Map),
     ASUNTOS("asuntos", "Asuntos", Icons.Filled.Groups),
-    HISTORIA("historia", "Historia", Icons.Filled.History),
+    HISTORIA("historia", "Memoria", Icons.Filled.History),
 }
 
 /** Rutas adicionales que no están en la barra inferior. */

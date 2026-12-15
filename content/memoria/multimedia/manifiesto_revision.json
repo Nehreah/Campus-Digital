@@ -1,0 +1,305 @@
+{
+  "atlasSha256": "4f714c4b0ed1be77c3c7d4429ef51543267fb28661dc1a0ad949ed2181ca1565",
+  "bytesRecursos": 77544,
+  "bytesSprites": 7177,
+  "encoder": {
+    "libwebp": "1.6.0",
+    "pillow": "12.3.0"
+  },
+  "limites": {
+    "lecturaBytes": 614400,
+    "lecturaPx": 1440,
+    "maxFotos": 100,
+    "miniaturaBytes": 204800,
+    "miniaturaPx": 480,
+    "originalBytes": 20971520,
+    "originalPixels": 32000000,
+    "spritesBytes": 1000000,
+    "totalBytes": 8000000
+  },
+  "publicable": false,
+  "recursos": [
+    {
+      "alternativo": "Rostro amable del zorrito.",
+      "archivo": {
+        "bytes": 4774,
+        "ruta": "zorrito/vector/memoria_fox_editorial_bust_amable.xml",
+        "sha256": "5b28dc7ed59754e7c6cb9b4db2afd429b6b6db676ea4ec6e686a6a88f1b63d0d"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_bust_amable",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Rostro concentrado del zorrito.",
+      "archivo": {
+        "bytes": 4653,
+        "ruta": "zorrito/vector/memoria_fox_editorial_bust_concentrado.xml",
+        "sha256": "113675c5adb707499bf2840492995add561463f238e21c0bb2ead206a14ff44b"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_bust_concentrado",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Rostro curioso del zorrito.",
+      "archivo": {
+        "bytes": 4791,
+        "ruta": "zorrito/vector/memoria_fox_editorial_bust_curioso.xml",
+        "sha256": "f552dc301284f1a02004f2df7ea48c584c42b1365aa24dae53b7bab827138716"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_bust_curioso",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Rostro neutral del zorrito.",
+      "archivo": {
+        "bytes": 4652,
+        "ruta": "zorrito/vector/memoria_fox_editorial_bust_neutral.xml",
+        "sha256": "ca6ed43814a2eb625a7bed613428a205ed0c54b0b3357c66b6b11006f3b49852"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_bust_neutral",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Rostro satisfecho del zorrito.",
+      "archivo": {
+        "bytes": 4651,
+        "ruta": "zorrito/vector/memoria_fox_editorial_bust_satisfecho.xml",
+        "sha256": "e7324276e28e2a8e8650a6d422bc9cbcbc8b7eda231cc052d09f921d35225466"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_bust_satisfecho",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito celebrando.",
+      "archivo": {
+        "bytes": 7525,
+        "ruta": "zorrito/vector/memoria_fox_editorial_celebration.xml",
+        "sha256": "0bb08b094c6688cc97e7493ad4970afb54e930153149c32f0a143b169bc002a4"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_celebration",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito explorador.",
+      "archivo": {
+        "bytes": 7436,
+        "ruta": "zorrito/vector/memoria_fox_editorial_explorer.xml",
+        "sha256": "d5a8e416bed34b6b5400c8594a3787340194155a053696cdfe851e04273585e5"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_explorer",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito con lupa.",
+      "archivo": {
+        "bytes": 8378,
+        "ruta": "zorrito/vector/memoria_fox_editorial_magnifier.xml",
+        "sha256": "e05acb6cc1807981dfe4625e7faf5a3ca6f31c33c9846e38321561ebc10ce8f8"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_magnifier",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito gris con pañuelo verde, de pie.",
+      "archivo": {
+        "bytes": 7561,
+        "ruta": "zorrito/vector/memoria_fox_editorial_neutral.xml",
+        "sha256": "c80481b67bef449313c98dcd31ec950f3660284dd66370c1292ac205d1f5da97"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_neutral",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito leyendo.",
+      "archivo": {
+        "bytes": 8411,
+        "ruta": "zorrito/vector/memoria_fox_editorial_reading.xml",
+        "sha256": "7d5832f68ba891a503102e65bbd93ebcd090564852719045cb84aa3c9ac2b09c"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_reading",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito pensativo.",
+      "archivo": {
+        "bytes": 7535,
+        "ruta": "zorrito/vector/memoria_fox_editorial_thinking.xml",
+        "sha256": "8f6aaf7fe722146d45f910a276e481ea64ef6217a2f4e168e3964178a1841a61"
+      },
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "id": "fox_editorial_thinking",
+      "licencia": "GPL-3.0-or-later",
+      "tipo": "vector"
+    },
+    {
+      "alternativo": "Zorrito encuentra una pista.",
+      "archivo": {
+        "bytes": 2085,
+        "ruta": "zorrito/sprites/memoria_fox_pixel_found.png",
+        "sha256": "0c87bfc4e2381aa805d5ce627f51e5aea8a6d9ce4a3c31fbeb7ddb04771011cc"
+      },
+      "celda": [
+        48,
+        48
+      ],
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "duracionesMs": [
+        120,
+        120,
+        140,
+        160,
+        180,
+        250
+      ],
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "frameEstable": 5,
+      "id": "fox_pixel_found",
+      "licencia": "GPL-3.0-or-later",
+      "loop": false,
+      "pivote": [
+        26,
+        43
+      ],
+      "tipo": "sprite"
+    },
+    {
+      "alternativo": "Zorrito en espera.",
+      "archivo": {
+        "bytes": 1466,
+        "ruta": "zorrito/sprites/memoria_fox_pixel_idle.png",
+        "sha256": "7a119ce403e2b57fc6284bc438882763a7eebb631519237569bf250631085952"
+      },
+      "celda": [
+        48,
+        48
+      ],
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "duracionesMs": [
+        200,
+        200,
+        180,
+        200
+      ],
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "frameEstable": 0,
+      "id": "fox_pixel_idle",
+      "licencia": "GPL-3.0-or-later",
+      "loop": true,
+      "pivote": [
+        26,
+        43
+      ],
+      "tipo": "sprite"
+    },
+    {
+      "alternativo": "Zorrito reflexionando.",
+      "archivo": {
+        "bytes": 1559,
+        "ruta": "zorrito/sprites/memoria_fox_pixel_reflect.png",
+        "sha256": "ea7108c131295e0a4d8c76c9b9013e2bdfd41609f700ebae5620d342f9a57783"
+      },
+      "celda": [
+        48,
+        48
+      ],
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "duracionesMs": [
+        300,
+        350,
+        180,
+        350
+      ],
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "frameEstable": 0,
+      "id": "fox_pixel_reflect",
+      "licencia": "GPL-3.0-or-later",
+      "loop": true,
+      "pivote": [
+        26,
+        43
+      ],
+      "tipo": "sprite"
+    },
+    {
+      "alternativo": "Zorrito investigando.",
+      "archivo": {
+        "bytes": 2067,
+        "ruta": "zorrito/sprites/memoria_fox_pixel_search.png",
+        "sha256": "594366cc30ee16a42837baaa120451bb480a3156a610247c6dc85b53976f72f3"
+      },
+      "celda": [
+        48,
+        48
+      ],
+      "credito": "Ilustración original del proyecto CampusDigital",
+      "duracionesMs": [
+        180,
+        180,
+        200,
+        180,
+        180,
+        240
+      ],
+      "estado": "APROBACION_ARTISTICA_PENDIENTE",
+      "frameEstable": 0,
+      "id": "fox_pixel_search",
+      "licencia": "GPL-3.0-or-later",
+      "loop": true,
+      "pivote": [
+        26,
+        43
+      ],
+      "tipo": "sprite"
+    }
+  ],
+  "retenidos": [
+    {
+      "apariciones": 1,
+      "id": "figura_manuscrito",
+      "nota": "No hay autorización específica de redistribución; no se extrae ni se empaqueta."
+    },
+    {
+      "apariciones": 3,
+      "id": "foto_cordoba_1918",
+      "nota": "Commons declara dominio público en Argentina; la ficha solicita etiqueta de dominio público de EE. UU. Falta alcance internacional y original local."
+    },
+    {
+      "apariciones": 3,
+      "id": "foto_delegacion_santafe",
+      "nota": "Ficha Commons exacta inaccesible; falta verificar autoría, derechos y original."
+    }
+  ],
+  "versionEsquema": 1,
+  "versionPaquete": 1
+}

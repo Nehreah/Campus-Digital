@@ -1,0 +1,109 @@
+package com.campusdigital.feature.historia
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.campusdigital.core.data.memoria.*
+import com.campusdigital.core.designsystem.memoria.*
+import com.campusdigital.core.domain.memoria.*
+import com.campusdigital.core.model.memoria.IdMemoria
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+
+@Composable
+fun PantallaPasaporteMemoria(progresoLocal: RepositorioProgresoMemoria, alVolver: () -> Unit,
+    alAbrirDetalle: (IdMemoria) -> Unit, alAbrirLecturas: () -> Unit) {
+    val contexto = LocalContext.current.applicationContext
+    val repo = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val estado by repo.estado.collectAsState()
+    val catalogo = (estado as? EstadoCatalogoMemoria.Disponible)?.catalogo
+    val disponibles = remember(catalogo) { piezasDisponiblesArchivo(catalogo) }
+    val scope = rememberCoroutineScope()
+    var progreso by remember(progresoLocal) { mutableStateOf<ProgresoMemoria?>(null) }
+    var ocupado by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf(false) }
+    var confirmar by remember { mutableStateOf(false) }
+    var aviso by remember { mutableStateOf<String?>(null) }
+    fun actualizar(accion: suspend () -> Unit = {}) {
+        if (ocupado) return
+        ocupado = true; aviso = null
+        scope.launch {
+            try { accion(); progreso = progresoLocal.obtener(); error = false }
+            catch (e: CancellationException) { throw e }
+            catch (_: Exception) { progreso = null; error = true }
+            finally { ocupado = false }
+        }
+    }
+    LaunchedEffect(repo) { repo.cargar() }
+    LaunchedEffect(progresoLocal) { actualizar() }
+    TemaMemoria {
+        val archivo = progreso?.let { construirArchivoVivo(disponibles, it) }
+        LazyColumn(modifier = Modifier.fillMaxSize().testTag("memoria_pasaporte_lista"),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item(key = "inicio") {
+                VolverMemoria(alVolver)
+                EncabezadoMemoria("Pasaporte", "Archivo vivo · Progreso privado")
+                Text("Los hallazgos se registran únicamente al marcar un acontecimiento como explorado o un capítulo como leído. Los favoritos no cuentan como hallazgos. Todo el contenido sigue libre, sin sellos ni requisitos.")
+                Text("No se guardan respuestas ni se comparan resultados. El respaldo cifrado de Perfil incluye este progreso.")
+                if (estado is EstadoCatalogoMemoria.Cargando) Text("Consultando el catálogo local…")
+                if (estado is EstadoCatalogoMemoria.Error) {
+                    Text("El catálogo no está disponible. Las piezas históricas no se muestran; puedes consultar las lecturas y borrar tu progreso.")
+                    TextButton(onClick = { scope.launch { repo.cargar() } }) { Text("Reintentar catálogo") }
+                }
+                if (error) {
+                    Text("No se pudo acceder al progreso local.")
+                    TextButton(onClick = { actualizar() }, enabled = !ocupado) { Text("Reintentar progreso") }
+                } else if (ocupado) CircularProgressIndicator()
+                aviso?.let { Text(it) }
+                AccionMemoria("Ir a Lecturas", alAbrirLecturas, Modifier.fillMaxWidth())
+            }
+            if (archivo != null) {
+                for (tipo in TipoContenidoMemoria.entries) {
+                    val piezas = archivo.piezas.filter { it.pieza.clave.tipo == tipo }
+                    item(key = "grupo_${tipo.name}") {
+                        Text(if (tipo == TipoContenidoMemoria.ACONTECIMIENTO) "Acontecimientos" else "Lecturas", style = MaterialTheme.typography.titleLarge)
+                        if (piezas.isEmpty()) Text("Todavía no hay piezas registradas de este tipo.")
+                    }
+                    items(piezas, key = { "pieza_${tipo.name}_${it.pieza.clave.id.valor}" }) { pieza -> TarjetaMemoria {
+                        Text(pieza.pieza.titulo, style = MaterialTheme.typography.titleMedium)
+                        Text(pieza.pieza.contexto)
+                        if (pieza.hallazgo) Text(if (tipo == TipoContenidoMemoria.LECTURA) "Lectura registrada" else "Hallazgo registrado")
+                        if (pieza.favorita) Text("Favorito")
+                        AccionMemoria(if (tipo == TipoContenidoMemoria.LECTURA) "Consultar lecturas" else "Consultar acontecimiento", {
+                            if (tipo == TipoContenidoMemoria.LECTURA) alAbrirLecturas() else alAbrirDetalle(pieza.pieza.clave.id)
+                        }, Modifier.fillMaxWidth())
+                    } }
+                }
+                item(key = "sellos") {
+                    Text("Sellos opcionales", style = MaterialTheme.typography.titleLarge)
+                    Text("Recuerdos privados de acciones de consulta, no calificaciones. No desbloquean contenido.")
+                }
+                items(archivo.sellos, key = { it.criterio.id.valor }) { sello -> TarjetaMemoria {
+                    Text(sello.criterio.titulo, style = MaterialTheme.typography.titleMedium)
+                    Text(sello.criterio.descripcion)
+                    Text(when { sello.obtenido -> "Registrado"; sello.elegible -> "Disponible para registrar"; else -> "Sin registrar" })
+                    if (sello.elegible) AccionMemoria("Registrar sello", {
+                        actualizar {
+                            aviso = if (reclamarSelloArchivo(progresoLocal, disponibles, sello.criterio.id, System.currentTimeMillis())) "Sello registrado." else "No hay un sello nuevo disponible."
+                        }
+                    }, Modifier.fillMaxWidth().testTag("memoria_sello_${sello.criterio.id.valor}"), !ocupado)
+                } }
+            }
+            item(key = "borrar") {
+                TextButton(onClick = { confirmar = true }, enabled = !ocupado && progreso != null,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("memoria_pasaporte_borrar")) { Text("Borrar progreso de Memoria") }
+            }
+        }
+        if (confirmar) AlertDialog(onDismissRequest = { confirmar = false },
+            title = { Text("Borrar progreso local") },
+            text = { Text("Se eliminarán exploraciones, lecturas, favoritos, intentos y sellos. No se borrarán tus datos académicos ni las copias ya exportadas.") },
+            confirmButton = { TextButton(onClick = { confirmar = false; actualizar { progresoLocal.borrar(); aviso = "Progreso eliminado." } }, enabled = !ocupado) { Text("Borrar") } },
+            dismissButton = { TextButton(onClick = { confirmar = false }) { Text("Cancelar") } })
+    }
+}

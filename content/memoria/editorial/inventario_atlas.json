@@ -1,0 +1,1249 @@
+{
+  "contrato": "atlas-editorial-v1",
+  "origen": "content/memoria/borradores/atlas_historico.html",
+  "sha256Origen": "4f714c4b0ed1be77c3c7d4429ef51543267fb28661dc1a0ad949ed2181ca1565",
+  "publicable": false,
+  "conteos": {
+    "acontecimientos": 50,
+    "territorios": {
+      "América Latina": 22,
+      "Colombia": 15,
+      "Cali / Univalle": 13
+    },
+    "fichas": 14,
+    "fuentes": 45,
+    "fuentesVinculadas": 41,
+    "afirmaciones": 100,
+    "asociacionesPendientes": 86
+  },
+  "trazas": [
+    {
+      "id": "hito_001",
+      "alias": "atlas_v1_allEvents_001",
+      "categoriaOriginal": "Organización",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1906,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A17"
+      ]
+    },
+    {
+      "id": "hito_002",
+      "alias": "atlas_v1_allEvents_002",
+      "categoriaOriginal": "Organización",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1908,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A2",
+        "A16"
+      ]
+    },
+    {
+      "id": "hito_003",
+      "alias": "atlas_v1_allEvents_003",
+      "categoriaOriginal": "Organización",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1909,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "hito_004",
+      "alias": "atlas_v1_allEvents_004",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1918,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "hito_005",
+      "alias": "atlas_v1_allEvents_005",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1919,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A2",
+        "A16"
+      ]
+    },
+    {
+      "id": "hito_006",
+      "alias": "atlas_v1_allEvents_006",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1929,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A7"
+      ]
+    },
+    {
+      "id": "hito_007",
+      "alias": "atlas_v1_allEvents_007",
+      "categoriaOriginal": "Memoria",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1929,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C4",
+        "C2"
+      ]
+    },
+    {
+      "id": "hito_008",
+      "alias": "atlas_v1_allEvents_008",
+      "categoriaOriginal": "Organización",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1937,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A8"
+      ]
+    },
+    {
+      "id": "hito_009",
+      "alias": "atlas_v1_allEvents_009",
+      "categoriaOriginal": "Institución",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1945,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V1",
+        "V2"
+      ]
+    },
+    {
+      "id": "hito_010",
+      "alias": "atlas_v1_allEvents_010",
+      "categoriaOriginal": "Memoria",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1954,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "hito_011",
+      "alias": "atlas_v1_allEvents_011",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1957,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "hito_012",
+      "alias": "atlas_v1_allEvents_012",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1957,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V1"
+      ]
+    },
+    {
+      "id": "hito_013",
+      "alias": "atlas_v1_allEvents_013",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1958,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A9"
+      ]
+    },
+    {
+      "id": "hito_014",
+      "alias": "atlas_v1_allEvents_014",
+      "categoriaOriginal": "Organización",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1963,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "hito_015",
+      "alias": "atlas_v1_allEvents_015",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1966,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A1",
+        "A5"
+      ]
+    },
+    {
+      "id": "hito_016",
+      "alias": "atlas_v1_allEvents_016",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1967,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A11"
+      ]
+    },
+    {
+      "id": "hito_017",
+      "alias": "atlas_v1_allEvents_017",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1968,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A10",
+        "A7"
+      ]
+    },
+    {
+      "id": "hito_018",
+      "alias": "atlas_v1_allEvents_018",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1968,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A8",
+        "A3"
+      ]
+    },
+    {
+      "id": "hito_019",
+      "alias": "atlas_v1_allEvents_019",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1968,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A9"
+      ]
+    },
+    {
+      "id": "hito_020",
+      "alias": "atlas_v1_allEvents_020",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1968,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V2",
+        "V3",
+        "V4"
+      ]
+    },
+    {
+      "id": "hito_021",
+      "alias": "atlas_v1_allEvents_021",
+      "categoriaOriginal": "Autonomía",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1971,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "hito_022",
+      "alias": "atlas_v1_allEvents_022",
+      "categoriaOriginal": "Memoria",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1971,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V3",
+        "V4",
+        "C6"
+      ]
+    },
+    {
+      "id": "hito_023",
+      "alias": "atlas_v1_allEvents_023",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1973,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A5",
+        "A11"
+      ]
+    },
+    {
+      "id": "hito_024",
+      "alias": "atlas_v1_allEvents_024",
+      "categoriaOriginal": "Organización",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1979,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A8"
+      ]
+    },
+    {
+      "id": "hito_025",
+      "alias": "atlas_v1_allEvents_025",
+      "categoriaOriginal": "Bienestar",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1980,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V5"
+      ]
+    },
+    {
+      "id": "hito_026",
+      "alias": "atlas_v1_allEvents_026",
+      "categoriaOriginal": "Bienestar",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1986,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V5"
+      ]
+    },
+    {
+      "id": "hito_027",
+      "alias": "atlas_v1_allEvents_027",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1989,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "hito_028",
+      "alias": "atlas_v1_allEvents_028",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 1992,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C11"
+      ]
+    },
+    {
+      "id": "hito_029",
+      "alias": "atlas_v1_allEvents_029",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 1998,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V2",
+        "V6"
+      ]
+    },
+    {
+      "id": "hito_030",
+      "alias": "atlas_v1_allEvents_030",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 1999,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A12",
+        "A18"
+      ]
+    },
+    {
+      "id": "hito_031",
+      "alias": "atlas_v1_allEvents_031",
+      "categoriaOriginal": "Memoria",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 2005,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V1",
+        "V3"
+      ]
+    },
+    {
+      "id": "hito_032",
+      "alias": "atlas_v1_allEvents_032",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2006,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A13",
+        "A15"
+      ]
+    },
+    {
+      "id": "hito_033",
+      "alias": "atlas_v1_allEvents_033",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 2007,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V3"
+      ]
+    },
+    {
+      "id": "hito_034",
+      "alias": "atlas_v1_allEvents_034",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2011,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C7",
+        "C1"
+      ]
+    },
+    {
+      "id": "hito_035",
+      "alias": "atlas_v1_allEvents_035",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 2011,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V1",
+        "V3"
+      ]
+    },
+    {
+      "id": "hito_036",
+      "alias": "atlas_v1_allEvents_036",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2011,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A3",
+        "A5"
+      ]
+    },
+    {
+      "id": "hito_037",
+      "alias": "atlas_v1_allEvents_037",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2012,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A18",
+        "A7"
+      ]
+    },
+    {
+      "id": "hito_038",
+      "alias": "atlas_v1_allEvents_038",
+      "categoriaOriginal": "Memoria",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2014,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A18"
+      ]
+    },
+    {
+      "id": "hito_039",
+      "alias": "atlas_v1_allEvents_039",
+      "categoriaOriginal": "Género",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2018,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A13"
+      ]
+    },
+    {
+      "id": "hito_040",
+      "alias": "atlas_v1_allEvents_040",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2018,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "id": "hito_041",
+      "alias": "atlas_v1_allEvents_041",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2018,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C9",
+        "C10"
+      ]
+    },
+    {
+      "id": "hito_042",
+      "alias": "atlas_v1_allEvents_042",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 2018,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V10",
+        "C8"
+      ]
+    },
+    {
+      "id": "hito_043",
+      "alias": "atlas_v1_allEvents_043",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2019,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C8",
+        "C15"
+      ]
+    },
+    {
+      "id": "hito_044",
+      "alias": "atlas_v1_allEvents_044",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2019,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A13",
+        "A5"
+      ]
+    },
+    {
+      "id": "hito_045",
+      "alias": "atlas_v1_allEvents_045",
+      "categoriaOriginal": "Bienestar",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 2020,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V7"
+      ]
+    },
+    {
+      "id": "hito_046",
+      "alias": "atlas_v1_allEvents_046",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2021,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C15",
+        "C16"
+      ]
+    },
+    {
+      "id": "hito_047",
+      "alias": "atlas_v1_allEvents_047",
+      "categoriaOriginal": "Democracia",
+      "territorioOriginal": "Cali / Univalle",
+      "anioOrdenOriginal": 2021,
+      "capituloOriginal": "doc-19",
+      "referenciasOriginales": [
+        "V7",
+        "V8",
+        "C15"
+      ]
+    },
+    {
+      "id": "hito_048",
+      "alias": "atlas_v1_allEvents_048",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2023,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C12"
+      ]
+    },
+    {
+      "id": "hito_049",
+      "alias": "atlas_v1_allEvents_049",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "América Latina",
+      "anioOrdenOriginal": 2024,
+      "capituloOriginal": "doc-17",
+      "referenciasOriginales": [
+        "A14"
+      ]
+    },
+    {
+      "id": "hito_050",
+      "alias": "atlas_v1_allEvents_050",
+      "categoriaOriginal": "Financiación",
+      "territorioOriginal": "Colombia",
+      "anioOrdenOriginal": 2026,
+      "capituloOriginal": "doc-18",
+      "referenciasOriginales": [
+        "C13",
+        "C14"
+      ]
+    }
+  ],
+  "fuentesOriginales": [
+    {
+      "idOriginal": "A1",
+      "id": "fuente_a1",
+      "referenciaOriginal": "Universidad Nacional de Córdoba. Cronología de la gesta estudiantil.",
+      "urlOriginal": "https://www.unc.edu.ar/sobre-la-unc/cronolog%C3%ADa-de-la-gesta-estudiantil",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A10",
+      "id": "fuente_a10",
+      "referenciaOriginal": "Archivo General de la Nación de México. Memoria del movimiento estudiantil de 1968.",
+      "urlOriginal": "https://www.gob.mx/agn/es/articulos/agnrecuerda-el-movimiento-estudiantil-de-1968-a-50-anos-del-2-de-octubre",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A11",
+      "id": "fuente_a11",
+      "referenciaOriginal": "Memoria Chilena. La reforma universitaria y el movimiento estudiantil.",
+      "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-705.html",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A12",
+      "id": "fuente_a12",
+      "referenciaOriginal": "UNAM. Fuentes para el estudio del activismo estudiantil.",
+      "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/fuentes-para-el-estudio/",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A13",
+      "id": "fuente_a13",
+      "referenciaOriginal": "Pavez-Soto, I. Reivindicaciones feministas en los movimientos sociales de Chile (2006–2019).",
+      "urlOriginal": "https://revistafiguras.acatlan.unam.mx/index.php/figuras/article/view/545",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A14",
+      "id": "fuente_a14",
+      "referenciaOriginal": "Universidad de Buenos Aires. Convocatoria a la marcha federal universitaria (19 de abril de 2024).",
+      "urlOriginal": "https://www.uba.ar/ubanoticias/noticias/315",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A15",
+      "id": "fuente_a15",
+      "referenciaOriginal": "Memoria Chilena. Cronología: 2000–actualidad.",
+      "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-propertyvalue-158840.html",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A16",
+      "id": "fuente_a16",
+      "referenciaOriginal": "Reseña de Dip, N. Movimientos estudiantiles en América Latina (2024).",
+      "urlOriginal": "https://www.scielo.org.pe/scielo.php?pid=S2415-09592024000200018&script=sci_arttext",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A17",
+      "id": "fuente_a17",
+      "referenciaOriginal": "Universidad de Chile. Rasgos comunes de los movimientos estudiantiles de la región (2020).",
+      "urlOriginal": "https://uchile.cl/noticias/163917/estudio-analizo-los-rasgos-de-movimientos-estudiantiles-de-la-region",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A18",
+      "id": "fuente_a18",
+      "referenciaOriginal": "Reseña de Movimientos estudiantiles en América Latina (2025).",
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S2448-65312025000400989&script=sci_arttext",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A2",
+      "id": "fuente_a2",
+      "referenciaOriginal": "UNCiencia. Una Hora Americana: centenario de la Reforma Universitaria (2018).",
+      "urlOriginal": "https://difusion.pci.unc.edu.ar/unciencia/2018/hora-americana/uha.html",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A3",
+      "id": "fuente_a3",
+      "referenciaOriginal": "Movimientos estudiantiles en América Latina (1918–2011): aproximación historiográfica a sus rasgos compartidos (2020).",
+      "urlOriginal": "https://www.scielo.br/j/rbh/a/ksczD4mkmrjck74bzgVdHyp/?lang=es",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A4",
+      "id": "fuente_a4",
+      "referenciaOriginal": "Movimientos estudiantiles en América Latina: bases para una aproximación sociohistórica (2022).",
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S0188-76532022000200014&script=sci_arttext",
+      "enCronologia": false
+    },
+    {
+      "idOriginal": "A5",
+      "id": "fuente_a5",
+      "referenciaOriginal": "Donoso, S. (2023). Student Movements in Latin America: Pushing the Education Agenda and Beyond.",
+      "urlOriginal": "https://doi.org/10.1093/oxfordhb/9780190870362.013.19",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A6",
+      "id": "fuente_a6",
+      "referenciaOriginal": "Un balance de los movimientos estudiantiles en América Latina: ensayo de aproximación sociohistórica (2024).",
+      "urlOriginal": "https://doi.org/10.22370/syt.2024.10.4168",
+      "enCronologia": false
+    },
+    {
+      "idOriginal": "A7",
+      "id": "fuente_a7",
+      "referenciaOriginal": "UNAM. Resonancias históricas del activismo estudiantil.",
+      "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/resonancias-historicas/",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A8",
+      "id": "fuente_a8",
+      "referenciaOriginal": "UNE Brasil. História (memoria institucional de la organización).",
+      "urlOriginal": "https://www.une.org.br/memoria/historia/",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "A9",
+      "id": "fuente_a9",
+      "referenciaOriginal": "Markarian, V. (2011). Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968.",
+      "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S0186-03482011000300004&script=sci_arttext",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C1",
+      "id": "fuente_c1",
+      "referenciaOriginal": "Archila, M. (2012). El movimiento estudiantil en Colombia, una mirada histórica. OSAL, 31.",
+      "urlOriginal": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=72",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C10",
+      "id": "fuente_c10",
+      "referenciaOriginal": "Ministerio de Educación. Ruta y acta del acuerdo de 2018.",
+      "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379952.html",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C11",
+      "id": "fuente_c11",
+      "referenciaOriginal": "Colombia. Ley 30 de 1992 (texto consolidado, incluye modificaciones posteriores).",
+      "urlOriginal": "https://cancilleria.gov.co/normograma/compilacion/docs/ley_0030_1992.htm",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C12",
+      "id": "fuente_c12",
+      "referenciaOriginal": "Colombia. Ley 2307 de 2023, gratuidad de matrícula.",
+      "urlOriginal": "https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=215190",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C13",
+      "id": "fuente_c13",
+      "referenciaOriginal": "Colombia. Ley 2568 de 2026, financiación de instituciones públicas.",
+      "urlOriginal": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=272156",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C14",
+      "id": "fuente_c14",
+      "referenciaOriginal": "Cámara de Representantes. Trámite legislativo y Ley 2568, 19 de febrero de 2026.",
+      "urlOriginal": "https://www.camara.gov.co/financiacion-de-universidades-e-instituciones-publicas/",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C15",
+      "id": "fuente_c15",
+      "referenciaOriginal": "ONU Derechos Humanos. El Paro Nacional 2021: lecciones aprendidas.",
+      "urlOriginal": "https://www.hchr.org.co/documentos/el-paro-nacional-2021-lecciones-aprendidas-para-el-ejercicio-del-derecho-de-reunion-pacifica-en-colombia/",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C16",
+      "id": "fuente_c16",
+      "referenciaOriginal": "CIDH. Observaciones y recomendaciones tras su visita de trabajo a Colombia (2021).",
+      "urlOriginal": "https://www.oas.org/es/CIDH/jsForm/?File=%2Fes%2Fcidh%2Fprensa%2Fcomunicados%2F2021%2F167.asp",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C17",
+      "id": "fuente_c17",
+      "referenciaOriginal": "Ministerio de Educación. Reforma integral 2026 (presentación oficial; distinguir propuesta y norma).",
+      "urlOriginal": "https://www.mineducacion.gov.co/portal/micrositios-superior/Reforma-a-la-ley-30/Reforma-Integral-2026/",
+      "enCronologia": false
+    },
+    {
+      "idOriginal": "C2",
+      "id": "fuente_c2",
+      "referenciaOriginal": "Jiménez Becerra, A. Una mirada al movimiento estudiantil colombiano. 1954–1978.",
+      "urlOriginal": "https://publicaciones.banrepcultural.org/index.php/boletin_cultural/article/view/9523",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C3",
+      "id": "fuente_c3",
+      "referenciaOriginal": "Historización del movimiento estudiantil colombiano: las seis generaciones de lucha desde 1900 hasta 2014 (2022).",
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/100346",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C4",
+      "id": "fuente_c4",
+      "referenciaOriginal": "Universidad de los Andes. Libros sí, botas no.",
+      "urlOriginal": "https://www.uniandes.edu.co/es/noticias/comunidad/libros-si-botas-no",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C5",
+      "id": "fuente_c5",
+      "referenciaOriginal": "Hernández Arteaga, I. El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país.",
+      "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/1039",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C6",
+      "id": "fuente_c6",
+      "referenciaOriginal": "Acevedo Tarazona, A., y González Rey, D. C. (2011). Movilización y protesta estudiantil en Colombia (1971).",
+      "urlOriginal": "https://revistas.uis.edu.co/index.php/anuariohistoria/article/view/2492",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C7",
+      "id": "fuente_c7",
+      "referenciaOriginal": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia.",
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C8",
+      "id": "fuente_c8",
+      "referenciaOriginal": "Torres Benítez, S. G. (2021). Movimiento estudiantil 2018–2019 en el marco de la Colombia contemporánea.",
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/gol/article/view/94848",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "C9",
+      "id": "fuente_c9",
+      "referenciaOriginal": "Ministerio de Educación. Acuerdo de financiación del 14 de diciembre de 2018.",
+      "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379966.html",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V1",
+      "id": "fuente_v1",
+      "referenciaOriginal": "Universidad del Valle. Universidad del Valle 1945–2025 (historia institucional).",
+      "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025/",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V10",
+      "id": "fuente_v10",
+      "referenciaOriginal": "Universidad del Valle. Memoria institucional de las movilizaciones de 2018.",
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V2",
+      "id": "fuente_v2",
+      "referenciaOriginal": "Universidad del Valle. 75 años de la Universidad del Valle (2020).",
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V3",
+      "id": "fuente_v3",
+      "referenciaOriginal": "La protesta estudiantil en la Universidad del Valle entre 1968–1971 y 2007–2011. Una lectura comparada.",
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/forum/article/view/69625",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V4",
+      "id": "fuente_v4",
+      "referenciaOriginal": "El movimiento estudiantil de 1971 desde la División de Ciencias Sociales y Económicas de la Universidad del Valle (2024).",
+      "urlOriginal": "https://sociedadyeconomia.univalle.edu.co/index.php/sociedad_y_economia/article/view/12961/18379",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V5",
+      "id": "fuente_v5",
+      "referenciaOriginal": "Forero Medina, J. R. (2026). Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986.",
+      "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/10370",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V6",
+      "id": "fuente_v6",
+      "referenciaOriginal": "Universidad del Valle. Síntesis de una historia brillante (2020).",
+      "urlOriginal": "https://www.univalle.edu.co/resena-historica-75-aniversario/sintesis-de-una-historia-brillante",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V7",
+      "id": "fuente_v7",
+      "referenciaOriginal": "Universidad del Valle. Pistas para entender el estallido social en Cali (6 de agosto de 2021).",
+      "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/pistas-para-entender-el-estallido-social-en-cali",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V8",
+      "id": "fuente_v8",
+      "referenciaOriginal": "Facultad de Ciencias Sociales y Económicas. Las reflexiones de nuestra comunidad académica en torno al paro nacional.",
+      "urlOriginal": "https://socioeconomia.univalle.edu.co/noticias-y-eventos/1261-las-reflexiones-de-nuestra-comunidad-academica",
+      "enCronologia": true
+    },
+    {
+      "idOriginal": "V9",
+      "id": "fuente_v9",
+      "referenciaOriginal": "Universidad del Valle. Pensar la resistencia: mayo del 2021 en Cali y Colombia (registro RedCol).",
+      "urlOriginal": "https://redcol.minciencias.gov.co/Record/UNIVALLE2_70f9865e921f7284a18093a260538f2d/Details",
+      "enCronologia": false
+    }
+  ],
+  "fichas": [
+    {
+      "id": "lectura_01",
+      "idOriginal": "doc-1",
+      "titulo": "Revolución y cultura en América Latina: el movimiento estudiantil como objeto de estudio en la historiografía colombiana y continental",
+      "autoriaOriginal": "Álvaro Acevedo Tarazona y Gabriel Samacá Alonso",
+      "bibliografiaOriginal": "2011 · Memoria y Sociedad, 15(31), 104–119 · Identificada",
+      "nivelFuenteOriginal": "Resumen editorial consultado",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesEl número de la revista corresponde a 2011, aunque la ficha automática indica 2014. Mantener esa discrepancia explícita hasta revisar la edición impresa.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.javeriana.edu.co/index.php/memoysociedad/article/view/8286"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_02",
+      "idOriginal": "doc-2",
+      "titulo": "Movilización y protesta estudiantil en Colombia (1971). Una lectura desde la organización gremial por el cogobierno universitario y la memoria de protagonistas y testigos",
+      "autoriaOriginal": "Álvaro Acevedo Tarazona y Diana Crucelly González Rey",
+      "bibliografiaOriginal": "2011 · Anuario de Historia Regional y de las Fronteras · Identificada (cita con nombre incompleto)",
+      "nivelFuenteOriginal": "Resumen institucional y pasajes indexados",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesLa cita «Acevedo y Crucelly» debe cotejarse con la autoría registrada: Acevedo Tarazona y González Rey. No se reconstruyen testimonios individuales no consultados.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.uis.edu.co/index.php/anuariohistoria/article/view/2492"
+        },
+        {
+          "etiqueta": "Registro UIS alternativo ↗",
+          "url": "https://noesis.uis.edu.co/entities/publication/90abcd40-63cb-4e65-af68-3020ecccec8a/full"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_03",
+      "idOriginal": "doc-3",
+      "titulo": "La MANE y el paro nacional universitario de 2011 en Colombia",
+      "autoriaOriginal": "Edwin Cruz Rodríguez",
+      "bibliografiaOriginal": "2012 · Ciencia Política, 7(14), 140–193 · Identificada",
+      "nivelFuenteOriginal": "Resumen editorial consultado",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesLa ficha de Ciencia Política registra 2012, no 2013. Puede existir otra publicación de Cruz de 2013; no se ha demostrado que sea la citada.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_04",
+      "idOriginal": "doc-4",
+      "titulo": "Hacia la historia del movimiento estudiantil en Colombia: elementos teórico-metodológicos fundamentales",
+      "autoriaOriginal": "Daniel Yepes Grisales y Víctor Santiago Calle León",
+      "bibliografiaOriginal": "2014 · Trans-pasando Fronteras, núm. 6 · Identificada",
+      "nivelFuenteOriginal": "Resumen institucional ampliado consultado",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesEl DOI identifica el artículo de 2014. Las categorías adicionales no se atribuyen al ensayo sin verificar su enumeración íntegra.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://doi.org/10.18046/retf.i6.1869"
+        },
+        {
+          "etiqueta": "Ficha RedCol ↗",
+          "url": "https://redcol.minciencias.gov.co/Record/ICESI2_5979ce621ec29063364200af86adb304/Description"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_05",
+      "idOriginal": "doc-5",
+      "titulo": "La movilización estudiantil chilena en 2011: una cronología",
+      "autoriaOriginal": "Juan Urra Rossi",
+      "bibliografiaOriginal": "2012 · OSAL, año XIII, núm. 31, 23–38 · Identificada",
+      "nivelFuenteOriginal": "Resumen y pasajes indexados; contexto complementario",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesNo se reproduce la cronología completa ni se atribuyen fechas adicionales sin cotejo. Fuente contextual UNICEF diferenciada.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=24"
+        },
+        {
+          "etiqueta": "UNICEF: La voz del movimiento estudiantil 2011 ↗",
+          "url": "https://www.unicef.org/chile/informes/la-voz-del-movimiento-estudiantil-2011"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_06",
+      "idOriginal": "doc-6",
+      "titulo": "El movimiento estudiantil en la actualidad argentina: una aproximación sociohistórica",
+      "autoriaOriginal": "Pablo Bonavena y Mariano Millán",
+      "bibliografiaOriginal": "2012 · OSAL, año XIII, núm. 31, 105–122 · Identificada",
+      "nivelFuenteOriginal": "Resumen institucional y fragmento indexado",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesEl registro CONICET indica páginas 105–122. Su resumen permite reconstruir preguntas y perspectiva, no todas las conclusiones particulares.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://hdl.handle.net/11336/195449"
+        },
+        {
+          "etiqueta": "Registro nacional argentino ↗",
+          "url": "https://repositoriosdigitales.sicyt.gob.ar/vufind/Record/CONICETDig_67222d85c0ce094edce870cb4038b303"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_07",
+      "idOriginal": "doc-7",
+      "titulo": "La defensa de la Universidad Autónoma de la Ciudad de México frente a la contrarreforma neoliberal",
+      "autoriaOriginal": "Ricardo Vega Ruiz",
+      "bibliografiaOriginal": "2012 · OSAL, año XIII, núm. 31, desde p. 123 · Identificada",
+      "nivelFuenteOriginal": "Resumen y fragmentos indexados",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesLa fuente es una lectura crítica del conflicto. No se atribuyen intenciones verificadas a los actores más allá de la interpretación declarada por Vega.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=124"
+        },
+        {
+          "etiqueta": "Sumario CLACSO ↗",
+          "url": "https://libreria.clacso.org/publicacion.php?c=11&p=683"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_08",
+      "idOriginal": "doc-8",
+      "titulo": "Participación política del movimiento estudiantil en Medellín: imaginarios sobre la educación superior y posturas contra hegemónicas",
+      "autoriaOriginal": "Luis Alberto Serrano Rojas",
+      "bibliografiaOriginal": "2019 · Universidad de Antioquia · Identificada",
+      "nivelFuenteOriginal": "Resumen ampliado en RedCol",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesEs un trabajo de grado de 2019, no un artículo de revista. No se verificó el número de entrevistas ni el listado completo de subcategorías.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://redcol.minciencias.gov.co/Record/UDEA2_804835f3b16d4767649f0bcccc199d23/Description"
+        },
+        {
+          "etiqueta": "Repositorio UdeA ↗",
+          "url": "https://hdl.handle.net/10495/14953"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_09",
+      "idOriginal": "doc-9",
+      "titulo": "El movimiento estudiantil en Colombia, una mirada histórica",
+      "autoriaOriginal": "Mauricio Archila",
+      "bibliografiaOriginal": "2012 · OSAL, año XIII, núm. 31, 71–103 · Complementaria",
+      "nivelFuenteOriginal": "Periodización y pasajes indexados",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesPublicado en OSAL 31, pp. 71–103. No está citado directamente en el archivo original; se mantiene como complemento.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://biblioteca-repositorio.clacso.edu.ar/bitstream/CLACSO/13889/1/OSAL31.pdf#page=72"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_10",
+      "idOriginal": "doc-10",
+      "titulo": "Juventud y revolución. Mayo del 68 en el sistema mundo",
+      "autoriaOriginal": "Álvaro Acevedo Tarazona",
+      "bibliografiaOriginal": "Revista UIS Humanidades · vol. 39, núm. 1 · Alternativa",
+      "nivelFuenteOriginal": "Resumen indexado",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesFuente alternativa a Acevedo (2015), no identificación exacta. El acceso consultado fue un resumen indexado, por lo que no se presentan resultados específicos como comprobados.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.uis.edu.co/index.php/revistahumanidades/article/view/2636"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_11",
+      "idOriginal": "doc-11",
+      "titulo": "La reforma universitaria, el movimiento de Córdoba y sus repercusiones en Colombia",
+      "autoriaOriginal": "Eduardo Pastrana Rodríguez",
+      "bibliografiaOriginal": "2008 · Educere, 12(41) · Complementaria (no es Carli)",
+      "nivelFuenteOriginal": "Texto HTML consultado (secciones accesibles)",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesEsta publicación de Eduardo Pastrana no es la cita de Sandra Carli (2008); es una fuente complementaria verificable sobre el mismo tema.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://ve.scielo.org/scielo.php?pid=S1316-49102008000200011&script=sci_arttext"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_12",
+      "idOriginal": "doc-12",
+      "titulo": "Movimiento estudiantil 2018-2019 en el marco de la Colombia contemporánea",
+      "autoriaOriginal": "Sara Gabriela Torres Benítez",
+      "bibliografiaOriginal": "2021 · Goliardos, XXV, 82–87 · Alternativa",
+      "nivelFuenteOriginal": "Resumen y referencias editoriales consultados",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesLa autora es Sara Gabriela Torres Benítez y la publicación es de 2021. No corresponde a González (2020); esa referencia continúa sin identificar.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://revistas.unal.edu.co/index.php/gol/article/view/94848"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_13",
+      "idOriginal": "doc-13",
+      "titulo": "Sin cuarentena: necropolítica y acción colectiva juvenil en Colombia (2020)",
+      "autoriaOriginal": "Nicolás Aguilar-Forero",
+      "bibliografiaOriginal": "2020 en línea / 2021 número · Revista Latinoamericana de Ciencias Sociales, Niñez y Juventud, 19(1) · Coincidencia probable",
+      "nivelFuenteOriginal": "Resumen editorial consultado",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesPublicado en línea el 16 de diciembre de 2020; pertenece al volumen de 2021. La ficha indica DOI 10.11600/rlcsnj.19.1.4539. Coincidencia probable de autor y año, pero no se confirmó la cita exacta.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://doi.org/10.11600/rlcsnj.19.1.4539"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    },
+    {
+      "id": "lectura_14",
+      "idOriginal": "doc-14",
+      "titulo": "Presentación del Manifiesto Liminar de la Reforma Universitaria",
+      "autoriaOriginal": "Sandra Carli",
+      "bibliografiaOriginal": "2008 (atribución probable; edición exacta por comprobar)",
+      "nivelFuenteOriginal": "Fragmentos indexados; identificación probable",
+      "notaVerificacionOriginal": "Verificación bibliográfica y límitesEs una candidata para Carli (2008), apoyada en registros indexados. No se comprobó la ficha bibliográfica completa ni que sea exactamente el texto utilizado en la tesis.",
+      "enlaces": [
+        {
+          "etiqueta": "Publicación original ↗",
+          "url": "https://www.uepc.org.ar/conectate/wp-content/uploads/2018/06/ManifiestoLiminarDeLaReformaUniversitaria-Carli.pdf"
+        }
+      ],
+      "revision": {
+        "numero": 1,
+        "estado": "PENDIENTE",
+        "nota": "Importación del atlas; requiere revisión editorial."
+      }
+    }
+  ],
+  "incidencias": [
+    {
+      "registro": "hito_005",
+      "codigo": "fecha_parcial",
+      "detalle": "Final expresado por década: no se asigna año de cierre exacto."
+    },
+    {
+      "registro": "hito_023",
+      "codigo": "fecha_parcial",
+      "detalle": "Final expresado por década: no se asigna año de cierre exacto."
+    }
+  ],
+  "notas": [
+    "Ningún registro está aprobado.",
+    "No se consultaron fuentes externas.",
+    "Las referencias no usadas en cronología se conservan.",
+    "Las 14 fichas se inventarían, no se importan sus textos completos.",
+    "Los alias de posición son nuevos anclajes de migración; los IDs DOM del atlas son dinámicos."
+  ]
+}

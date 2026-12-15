@@ -1,0 +1,685 @@
+{
+  "version": 1,
+  "microfase": "17.10",
+  "fechaConsulta": "2026-12-15",
+  "sha256Base": "00992c892d838392462c7ad9eea9c977017ed54be81bf01382ca48189a7f3bb6",
+  "sha256CapaAnterior": "8f1bfb5c3235023f6bed7674b6dd71c2fcb9f59a2fb68e482bc2bd7b97bdbfe6",
+  "publicable": false,
+  "alcance": [
+    "hito_028",
+    "hito_034",
+    "hito_040",
+    "hito_041",
+    "hito_043",
+    "hito_046",
+    "hito_048",
+    "hito_050"
+  ],
+  "acontecimientos": [
+    {
+      "id": "hito_028",
+      "fecha": {
+        "etiqueta": "1992",
+        "inicio": {
+          "anio": 1992,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Ley 30 de educación superior",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Texto consolidado: no proyectar las modificaciones de 2026 hacia 1992."
+      }
+    },
+    {
+      "id": "hito_034",
+      "fecha": {
+        "etiqueta": "2011",
+        "inicio": {
+          "anio": 2011,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "MANE y oposición a la reforma",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Se acota a la movilización y oposición: falta cotejar directamente el acta de retiro del proyecto."
+      }
+    },
+    {
+      "id": "hito_040",
+      "fecha": {
+        "etiqueta": "2018",
+        "inicio": {
+          "anio": 2018,
+          "mes": null,
+          "dia": null
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "UNEES y movilización universitaria",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "No se atribuye representación exclusiva a una organización."
+      }
+    },
+    {
+      "id": "hito_041",
+      "fecha": {
+        "etiqueta": "14 de diciembre de 2018",
+        "inicio": {
+          "anio": 2018,
+          "mes": 12,
+          "dia": 14
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Acuerdo con el Gobierno",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Monto anunciado por el Gobierno; CUT presenta 5,85 billones incluyendo investigación. No equivalen a ejecución ni se suman."
+      }
+    },
+    {
+      "id": "hito_043",
+      "fecha": {
+        "etiqueta": "21 de noviembre de 2019",
+        "inicio": {
+          "anio": 2019,
+          "mes": 11,
+          "dia": 21
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Paro Nacional de 2019",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Se distingue participación estudiantil de movilización ciudadana más amplia."
+      }
+    },
+    {
+      "id": "hito_046",
+      "fecha": {
+        "etiqueta": "28 de abril de 2021",
+        "inicio": {
+          "anio": 2021,
+          "mes": 4,
+          "dia": 28
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Paro Nacional de 2021",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Se acota a fecha y hallazgos generales, sin cifras ni detalles de violencia. No se atribuye identidad universitaria a todos los participantes."
+      }
+    },
+    {
+      "id": "hito_048",
+      "fecha": {
+        "etiqueta": "31 de julio de 2023",
+        "inicio": {
+          "anio": 2023,
+          "mes": 7,
+          "dia": 31
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Ley 2307: gratuidad de matrícula",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "La obligación normativa no equivale a cobertura o sostenimiento universal ejecutado."
+      }
+    },
+    {
+      "id": "hito_050",
+      "fecha": {
+        "etiqueta": "19 de febrero de 2026",
+        "inicio": {
+          "anio": 2026,
+          "mes": 2,
+          "dia": 19
+        },
+        "fin": null,
+        "aproximada": false
+      },
+      "territorio": "COLOMBIA",
+      "titulo": "Ley 2568: financiación de la educación superior",
+      "pais": null,
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "No se confunde la ley con proyectos de reforma integral ni con recursos ejecutados."
+      }
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "hito_028_fact",
+      "acontecimientoId": "hito_028",
+      "tipo": "HECHO",
+      "texto": "En 1992 se expidió la Ley 30, que organizó el servicio público de educación superior y estableció un marco de financiación de las universidades estatales.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Texto consolidado: no proyectar las modificaciones de 2026 hacia 1992."
+      }
+    },
+    {
+      "id": "hito_028_reading",
+      "acontecimientoId": "hito_028",
+      "tipo": "INTERPRETACION",
+      "texto": "La discusión financiera se vuelve parte de la memoria organizativa.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_034_fact",
+      "acontecimientoId": "hito_034",
+      "tipo": "HECHO",
+      "texto": "En 2011 la Mesa Amplia Nacional Estudiantil coordinó la movilización contra la propuesta de reforma de la educación superior.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Se acota a la movilización y oposición: falta cotejar directamente el acta de retiro del proyecto."
+      }
+    },
+    {
+      "id": "hito_034_reading",
+      "acontecimientoId": "hito_034",
+      "tipo": "INTERPRETACION",
+      "texto": "El éxito coyuntural no resuelve por sí mismo el problema de la continuidad organizativa.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_040_fact",
+      "acontecimientoId": "hito_040",
+      "tipo": "HECHO",
+      "texto": "En 2018 participaron varias organizaciones estudiantiles, entre ellas UNEES, ACREES y FENARES, junto con sindicatos universitarios, en movilizaciones y negociaciones sobre financiación de la educación superior pública.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "No se atribuye representación exclusiva a una organización."
+      }
+    },
+    {
+      "id": "hito_040_reading",
+      "acontecimientoId": "hito_040",
+      "tipo": "INTERPRETACION",
+      "texto": "La experiencia organizativa no se reduce a una sola organización.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_041_fact",
+      "acontecimientoId": "hito_041",
+      "tipo": "HECHO",
+      "texto": "El 14 de diciembre de 2018, el Ministerio de Educación anunció un acuerdo que preveía más de 4,5 billones de pesos adicionales para fortalecer la educación superior pública durante el cuatrienio.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Monto anunciado por el Gobierno; CUT presenta 5,85 billones incluyendo investigación. No equivalen a ejecución ni se suman."
+      }
+    },
+    {
+      "id": "hito_041_reading",
+      "acontecimientoId": "hito_041",
+      "tipo": "INTERPRETACION",
+      "texto": "Conviene separar compromisos, ejecución presupuestal y satisfacción de las demandas.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_043_fact",
+      "acontecimientoId": "hito_043",
+      "tipo": "HECHO",
+      "texto": "El 21 de noviembre de 2019 comenzó una movilización nacional en la que participaron estudiantes, sindicatos, pensionados y otros sectores, con demandas que excedían la educación.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Se distingue participación estudiantil de movilización ciudadana más amplia."
+      }
+    },
+    {
+      "id": "hito_043_reading",
+      "acontecimientoId": "hito_043",
+      "tipo": "INTERPRETACION",
+      "texto": "El paso de identidad sectorial a coalición social no es automático.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_046_fact",
+      "acontecimientoId": "hito_046",
+      "tipo": "HECHO",
+      "texto": "Desde el 28 de abril de 2021 se desarrollaron protestas sociales en Colombia. La CIDH realizó una visita de trabajo y documentó graves vulneraciones de derechos humanos en ese contexto.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Se acota a fecha y hallazgos generales, sin cifras ni detalles de violencia. No se atribuye identidad universitaria a todos los participantes."
+      }
+    },
+    {
+      "id": "hito_046_reading",
+      "acontecimientoId": "hito_046",
+      "tipo": "INTERPRETACION",
+      "texto": "Distinguir estudiantes organizados, juventud no universitaria y coalición nacional.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_048_fact",
+      "acontecimientoId": "hito_048",
+      "tipo": "HECHO",
+      "texto": "La Ley 2307 de 2023 dispuso que el Gobierno garantizara los recursos para la gratuidad de matrícula de pregrado en instituciones públicas de educación superior.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "La obligación normativa no equivale a cobertura o sostenimiento universal ejecutado."
+      }
+    },
+    {
+      "id": "hito_048_reading",
+      "acontecimientoId": "hito_048",
+      "tipo": "INTERPRETACION",
+      "texto": "Matrícula gratuita no equivale a permanencia material plenamente garantizada.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    },
+    {
+      "id": "hito_050_fact",
+      "acontecimientoId": "hito_050",
+      "tipo": "HECHO",
+      "texto": "El 19 de febrero de 2026 se expidió la Ley 2568, que modificó parcialmente el régimen de financiación de las instituciones estatales u oficiales de educación superior, incluidos los artículos 86 y 87 de la Ley 30.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "No se confunde la ley con proyectos de reforma integral ni con recursos ejecutados."
+      }
+    },
+    {
+      "id": "hito_050_reading",
+      "acontecimientoId": "hito_050",
+      "tipo": "INTERPRETACION",
+      "texto": "Un resultado legislativo permite estudiar continuidades de la reivindicación presupuestal, no atribuir causalidad a una sola protesta.",
+      "revision": {
+        "numero": 5,
+        "estado": "RETENIDO",
+        "nota": "Interpretación original retenida hasta revisión teórica y humana."
+      }
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente_c11",
+      "titulo": "Ley 30 de 1992",
+      "autores": [
+        "Congreso de Colombia"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Congreso de Colombia. (1992). Ley 30 de 1992. Diario Oficial 40.700.",
+      "anio": 1992,
+      "publicacion": "Diario Oficial 40.700",
+      "doi": null,
+      "urlOriginal": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/ley_0030_1992.htm",
+      "notaAcceso": "Consulta 2026-12-15. Texto consolidado en Jurinfo; distinguir legislación anterior y vigente.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_c9",
+      "titulo": "Comunicado sobre el acuerdo de financiación del 14 de diciembre de 2018",
+      "autores": [
+        "Ministerio de Educación Nacional"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Ministerio de Educación Nacional. (2018). Comunicado sobre el acuerdo de financiación del 14 de diciembre de 2018. Ministerio de Educación Nacional.",
+      "anio": 2018,
+      "publicacion": "Ministerio de Educación Nacional",
+      "doi": null,
+      "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379966.html",
+      "notaAcceso": "Consulta 2026-12-15. Anuncio oficial, no ejecución presupuestal.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_c10",
+      "titulo": "Como resultado del diálogo logramos un acuerdo que fortalece y define una ruta para la educación superior pública",
+      "autores": [
+        "Ministerio de Educación Nacional"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Ministerio de Educación Nacional. (2018). Como resultado del diálogo logramos un acuerdo que fortalece y define una ruta para la educación superior pública. Ministerio de Educación Nacional.",
+      "anio": 2018,
+      "publicacion": "Ministerio de Educación Nacional",
+      "doi": null,
+      "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379952.html",
+      "notaAcceso": "Consulta 2026-12-15. Texto HTML; acta enlazada no consultada.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_co_cut2018",
+      "titulo": "Triunfó la educación superior pública",
+      "autores": [
+        "Central Unitaria de Trabajadores"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Central Unitaria de Trabajadores. (2018). Triunfó la educación superior pública. CUT.",
+      "anio": 2018,
+      "publicacion": "CUT",
+      "doi": null,
+      "urlOriginal": "https://cut.org.co/triunfo-la-educacion-superior-publica/",
+      "notaAcceso": "Consulta 2026-12-15. Comunicado del 14 de diciembre; perspectiva sindical, no auditoría.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_co_cider21n",
+      "titulo": "Colombia en movimiento: reflexiones sobre las movilizaciones en torno al 21N",
+      "autores": [
+        "Diana Gómez Correal"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Gómez Correal, D. (s. f.). Colombia en movimiento: reflexiones sobre las movilizaciones en torno al 21N. Cider.",
+      "anio": null,
+      "publicacion": "Cider, Universidad de los Andes",
+      "doi": null,
+      "urlOriginal": "https://cider.uniandes.edu.co/colombia-en-movimiento-reflexiones-sobre-las-movilizaciones-en-torno-al-21n/",
+      "notaAcceso": "Consulta 2026-12-15. Párrafos iniciales; comentario académico.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_co_aguilar2020",
+      "titulo": "Las cuatro co de la acción colectiva juvenil: el caso del paro nacional de Colombia (noviembre 2019-enero 2020)",
+      "autores": [
+        "N. Aguilar-Forero"
+      ],
+      "tipo": "ARTICULO",
+      "referenciaApa": "Aguilar-Forero, N. (2020). Las cuatro co de la acción colectiva juvenil: el caso del paro nacional de Colombia (noviembre 2019-enero 2020). Análisis Político, 33(98), 26–43.",
+      "anio": 2020,
+      "publicacion": "Análisis Político",
+      "doi": "10.15446/anpol.v33n98.89408",
+      "urlOriginal": "https://revistas.unal.edu.co/index.php/anpol/article/view/89408",
+      "notaAcceso": "Consulta 2026-12-15. Ficha y resumen, no artículo íntegro.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_co_cidh_seguimiento",
+      "titulo": "Mecanismo Conjunto de Seguimiento para Colombia: Antecedentes",
+      "autores": [
+        "Comisión Interamericana de Derechos Humanos"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Comisión Interamericana de Derechos Humanos. (s. f.). Mecanismo Conjunto de Seguimiento para Colombia: Antecedentes.",
+      "anio": null,
+      "publicacion": "CIDH",
+      "doi": null,
+      "urlOriginal": "https://www.oas.org/es/cidh/jsForm/?File=/es/cidh/ssri/colombia/meseg/antecedentes.asp",
+      "notaAcceso": "Consulta 2026-12-15. Antecedentes, fecha y hallazgos generales.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_c12",
+      "titulo": "Ley 2307 de 2023",
+      "autores": [
+        "Congreso de Colombia"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Congreso de Colombia. (2023). Ley 2307 de 2023. Diario Oficial 52.473.",
+      "anio": 2023,
+      "publicacion": "Diario Oficial 52.473",
+      "doi": null,
+      "urlOriginal": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/ley_2307_2023.htm",
+      "notaAcceso": "Consulta 2026-12-15. Texto normativo, artículos 1 y 2; no implementación.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    },
+    {
+      "id": "fuente_c13",
+      "titulo": "Ley 2568 de 2026",
+      "autores": [
+        "Congreso de Colombia"
+      ],
+      "tipo": "INSTITUCIONAL",
+      "referenciaApa": "Congreso de Colombia. (2026). Ley 2568 de 2026. Diario Oficial 53.403.",
+      "anio": 2026,
+      "publicacion": "Diario Oficial 53.403",
+      "doi": null,
+      "urlOriginal": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/ley_2568_2026.htm",
+      "notaAcceso": "Consulta 2026-12-15. Texto normativo, objeto y financiación; no seguimiento de reglamentación.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Identidad y alcance documental revisados; no certifica ejecución ni interpretaciones."
+      }
+    }
+  ],
+  "evidencias": [
+    {
+      "afirmacionId": "hito_028_fact",
+      "fuenteId": "fuente_c11",
+      "papel": "RESPALDA",
+      "localizador": "Encabezado, título I y capítulo V del título III",
+      "nota": "Texto normativo y notas de vigencia.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_034_fact",
+      "fuenteId": "fuente_c7",
+      "papel": "RESPALDA",
+      "localizador": "Ficha editorial, resumen; periodo de movilización de 2011",
+      "nota": "Respalda articulación nacional, no acredita por sí solo el trámite legislativo.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_040_fact",
+      "fuenteId": "fuente_co_cut2018",
+      "papel": "RESPALDA",
+      "localizador": "Párrafos iniciales, 14 de diciembre de 2018",
+      "nota": "Identifica organizaciones.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_040_fact",
+      "fuenteId": "fuente_c10",
+      "papel": "RESPALDA",
+      "localizador": "Un acuerdo responsable y Una visión a futuro",
+      "nota": "Corrobora diálogo y agenda financiera.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_041_fact",
+      "fuenteId": "fuente_c9",
+      "papel": "RESPALDA",
+      "localizador": "Fecha y anuncio presidencial",
+      "nota": "Monto anunciado.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_041_fact",
+      "fuenteId": "fuente_c10",
+      "papel": "RESPALDA",
+      "localizador": "Un acuerdo responsable",
+      "nota": "Distribución anunciada.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_043_fact",
+      "fuenteId": "fuente_co_cider21n",
+      "papel": "RESPALDA",
+      "localizador": "Párrafos iniciales, convocantes y demandas",
+      "nota": "Participación multisectorial.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_046_fact",
+      "fuenteId": "fuente_co_cidh_seguimiento",
+      "papel": "RESPALDA",
+      "localizador": "Antecedentes, párrafos 1–3",
+      "nota": "Fecha de inicio, visita y hallazgos generales.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_048_fact",
+      "fuenteId": "fuente_c12",
+      "papel": "RESPALDA",
+      "localizador": "Encabezado y artículos 1–2",
+      "nota": "Objeto y garantía normativa.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_050_fact",
+      "fuenteId": "fuente_c13",
+      "papel": "RESPALDA",
+      "localizador": "Encabezado, artículos 1–4 y 8",
+      "nota": "Objeto, modificaciones y vigencia.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Respaldo delimitado al hecho revisado."
+      }
+    },
+    {
+      "afirmacionId": "hito_041_fact",
+      "fuenteId": "fuente_co_cut2018",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Párrafos sobre total y desglose",
+      "nota": "Total sindical incluye investigación; distinto alcance, no prueba de ejecución.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Contexto delimitado."
+      }
+    },
+    {
+      "afirmacionId": "hito_043_fact",
+      "fuenteId": "fuente_co_aguilar2020",
+      "papel": "CONTEXTUALIZA",
+      "localizador": "Resumen",
+      "nota": "Contexto académico de acción colectiva juvenil, no prueba independiente de cada sector.",
+      "revision": {
+        "numero": 5,
+        "estado": "APROBADO",
+        "nota": "Contexto delimitado."
+      }
+    }
+  ]
+}
