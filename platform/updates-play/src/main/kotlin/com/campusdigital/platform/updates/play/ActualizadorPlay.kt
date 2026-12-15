@@ -9,7 +9,6 @@ import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
-import com.google.android.play.core.install.InstallStateUpdatedListener
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
@@ -67,15 +66,6 @@ class ActualizadorPlay(
                 codigoSolicitud,
             )
         }
-    }
-
-    fun registrarEscucha(alCambiar: (Boolean) -> Unit): AutoCloseable {
-        val listener =
-            InstallStateUpdatedListener { estado ->
-                alCambiar(estado.installStatus() == InstallStatus.DOWNLOADED)
-            }
-        administrador.registerListener(listener)
-        return AutoCloseable { administrador.unregisterListener(listener) }
     }
 
     private suspend fun consultarPlay(): AppUpdateInfo? =

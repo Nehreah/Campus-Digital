@@ -71,10 +71,3 @@ data class EdificioCampus(
     val ubicacion: UbicacionCampus? = null,
     val fuentes: List<String> = emptyList(),
 )
-
-/** Contenedor versionado de `edificios.json` generado en build (plan 11.1). */
-data class CatalogoEdificiosCampus(
-    val schema: Int = 1,
-    val totalRegistros: Int,
-    val edificios: List<EdificioCampus>,
-)

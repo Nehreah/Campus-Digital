@@ -12,9 +12,6 @@ object FechaHoraIso {
     /** Patrón que debe cumplir una fecha de tarea. */
     const val PATRON = """\d{4}-\d{2}-\d{2}T\d{2}:\d{2}"""
 
-    /** Hora que se asume cuando el estudiante no escribe una. */
-    const val HORA_POR_DEFECTO = "23:59"
-
     private val FORMATO = Regex("^$PATRON$")
     private val DIAS_POR_MES = intArrayOf(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 

@@ -17,8 +17,8 @@ PANTALLA = 'feature/historia/src/main/kotlin/com/campusdigital/feature/historia/
 ARCHIVOS = [ATLAS, DESTINO, NAVEGACION, PANTALLA, 'feature/historia/build.gradle.kts',
             'settings.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties',
             'app/build.gradle.kts', 'app/src/main/AndroidManifest.xml', 'SECURITY.md']
-RECURSOS = ['campus/campus.db', 'mapa-campus/campus.pmtiles', 'mapa-campus/campus.sha256',
-            'mapa-campus/senderos.geojson', 'mapa-campus/accesos.tsv']
+RECURSOS = ['campus/campus.db', 'mapa-campus/campus.vector.json', 'mapa-campus/campus.vector.sha256',
+            'mapa-campus/senderos.geojson', 'mapa-campus/rutas.manifiesto.json', 'mapa-campus/accesos.tsv']
 
 def hash_archivo(path):
     h = sha256()

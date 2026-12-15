@@ -106,9 +106,6 @@ class SincronizadorDeHorario(
         } else base?.let { "Horario incluido en la aplicación · versión ${it.version}" }
     }
 
-    suspend fun estadoLocal(periodo: PeriodoAcademico): EstadoCacheHorario? =
-        withContext(Dispatchers.IO) { claves?.let { cache.leerUltimoValido(periodo,it) } }
-
     private suspend fun procesarRespuesta(
         periodo: PeriodoAcademico,
         origen: OrigenDeHorario,

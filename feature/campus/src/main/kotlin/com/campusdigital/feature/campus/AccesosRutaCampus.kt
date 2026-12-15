@@ -8,7 +8,7 @@ import kotlin.math.*
 data class AccesoRutaCampus(val id: String, val codigo: String?, val nombre: String, val nodo: NodoPeatonal, val fuente: String)
 
 fun leerAccesosRutaCampus(texto: String, shaGrafo: String, grafo: GrafoPeatonal,
-                          limites: ArchivoMapaCampus.Cabecera): List<AccesoRutaCampus> {
+                          limites: LimitesCampus): List<AccesoRutaCampus> {
     require(shaGrafo.matches(Regex("[a-f0-9]{64}")))
     val lineas = texto.lineSequence().filter { it.isNotBlank() }.toList()
     require(lineas.firstOrNull() == "grafo_sha256\t$shaGrafo")
@@ -27,18 +27,7 @@ fun leerAccesosRutaCampus(texto: String, shaGrafo: String, grafo: GrafoPeatonal,
     }
 }
 
-/** Sugiere una entrada revisada por distancia geodésica, no una ruta desde fuera. */
-fun entradaCercanaCampus(accesos: List<AccesoRutaCampus>, lat: Double, lon: Double): AccesoRutaCampus? {
-    if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return null
-    fun distancia(n: NodoPeatonal): Double {
-        val r = PI / 180
-        val h = sin((n.latitud-lat)*r/2).pow(2) + cos(lat*r)*cos(n.latitud*r)*sin((n.longitud-lon)*r/2).pow(2)
-        return asin(sqrt(h.coerceIn(0.0,1.0)))
-    }
-    return accesos.filter { it.codigo == null }.minWithOrNull(compareBy({ distancia(it.nodo) }, { it.id }))
-}
-
-fun rutaDentroMapa(nodos: List<NodoPeatonal>, limites: ArchivoMapaCampus.Cabecera): Boolean =
+fun rutaDentroMapa(nodos: List<NodoPeatonal>, limites: LimitesCampus): Boolean =
     nodos.isNotEmpty() && nodos.all { it.latitud in limites.sur..limites.norte && it.longitud in limites.oeste..limites.este }
 
 data class AccesoCercanoCampus(val acceso: AccesoRutaCampus, val metros: Double)

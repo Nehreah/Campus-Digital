@@ -1,7 +1,6 @@
 package com.campusdigital.platform.files
 
 import android.content.ContentResolver
-import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -13,14 +12,6 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import kotlin.coroutines.coroutineContext
-
-/** Selección SAF de un PDF o imagen sin solicitar acceso general al almacenamiento. */
-fun crearSelectorDeAnexo(): Intent =
-    Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-        addCategory(Intent.CATEGORY_OPENABLE)
-        type = "*/*"
-        putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/pdf", "image/*"))
-    }
 
 /** Contenido copiado del proveedor seleccionado; la plataforma detecta el tipo a partir de los bytes. */
 class AnexoSeleccionado(

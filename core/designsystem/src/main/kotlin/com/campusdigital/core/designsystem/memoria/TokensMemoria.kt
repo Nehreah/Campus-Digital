@@ -61,9 +61,6 @@ internal val MemoriaOscura = PaletaMemoria(
     sobreError = 0xFF690005,
 )
 
-/** Verde hoja del mockup: solo ilustración/acento, no texto sobre marfil. */
-internal const val VerdeHojaMemoria = 0xFF83A94EL
-
 object MedidasMemoria {
     const val TACTIL_MINIMA = 48
     const val MARGEN = 16

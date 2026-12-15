@@ -16,7 +16,6 @@ internal val Carbon = Color(0xFF1F1E1D)
 internal val Gris = Color(0xFF5E5D59)
 internal val Salvia = Color(0xFF3F6B57)
 internal val Ambar = Color(0xFF8A5A00)
-internal val Azul = Color(0xFF2F5D8A)
 internal val RojoAlerta = Color(0xFF9B1C1C)
 
 /** Esquema claro: fondo cálido y texto de alto contraste. */
@@ -84,10 +83,3 @@ internal val EsquemaOscuro =
         inversePrimary = Vino,
         scrim = Color.Black,
     )
-
-/** Colores semánticos que no existen en Material 3. */
-object ColoresCampus {
-    val informativo = Azul
-    val importante = Ambar
-    val critico = RojoAlerta
-}

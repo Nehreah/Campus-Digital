@@ -11,9 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.domain.campus.GrafoPeatonal
 import com.campusdigital.core.domain.campus.LectorGrafoPeatonal
-import com.campusdigital.core.domain.campus.ResultadoRutaPeatonal
 import java.security.MessageDigest
-import org.json.JSONArray
 import org.json.JSONObject
 
 internal data class DatosRutasCampus(val grafo: GrafoPeatonal, val accesos: List<AccesoRutaCampus>)
@@ -44,17 +42,6 @@ internal fun cargarRutasCampus(contexto: Context, mapa: MapaLocal): DatosRutasCa
         leerAccesosRutaCampus(leer("accesos.tsv", 2*1024*1024).decodeToString(throwOnInvalidSequence = true), sha, grafo, mapa.limites)
     } else emptyList()
     return DatosRutasCampus(grafo, accesos)
-}
-
-internal fun geoJsonRutaCampus(ruta: ResultadoRutaPeatonal.Encontrada?): String {
-    val features = JSONArray()
-    if (ruta != null && ruta.nodos.size >= 2) {
-        val coords = JSONArray()
-        ruta.nodos.forEach { coords.put(JSONArray().put(it.longitud).put(it.latitud)) }
-        features.put(JSONObject().put("type", "Feature").put("properties", JSONObject())
-            .put("geometry", JSONObject().put("type", "LineString").put("coordinates", coords)))
-    }
-    return JSONObject().put("type", "FeatureCollection").put("features", features).toString()
 }
 
 @Composable

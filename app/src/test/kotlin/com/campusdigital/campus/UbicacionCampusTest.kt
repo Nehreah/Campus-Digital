@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 class UbicacionCampusTest {
-    private val limites = ArchivoMapaCampus.Cabecera(-76.55, 3.35, -76.50, 3.40, 14, 20, 0, 1, 1)
+    private val limites = LimitesCampus(-76.55, 3.35, -76.50, 3.40)
     private val ahora = 100_000_000_000L
     private val base = PosicionCampusLocal(3.374, -76.531, 15f, ahora - 1_000_000_000L)
     private fun evaluar(p: PosicionCampusLocal) = evaluarPosicionCampus(p, ahora, limites)

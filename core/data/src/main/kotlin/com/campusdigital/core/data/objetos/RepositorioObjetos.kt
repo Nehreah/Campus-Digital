@@ -77,7 +77,7 @@ class RepositorioObjetos(
         val versionPrevia = previo?.let { verificar(it.json, it.firma, Long.MIN_VALUE)?.version }
         if (versionPrevia != null && catalogo.version <= versionPrevia) {
             // Permite reparar una caché de imágenes dañada solo con el mismo JSON auténtico.
-            if (catalogo.version != versionPrevia || previo?.json?.contentEquals(respuesta.bytesJson) != true) {
+            if (catalogo.version != versionPrevia || !previo.json.contentEquals(respuesta.bytesJson)) {
                 return respaldo("objetos_version")
             }
             if (previoVigente != null) return Resultado.Exito(previoVigente)

@@ -10,7 +10,6 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.common.resultado.map
 import com.campusdigital.core.database.AlmacenDeAnexosSql
 import com.campusdigital.core.domain.academico.tareas.ValidadorDeTarea
-import com.campusdigital.core.domain.perfil.ValidadorDeUrl
 import com.campusdigital.core.model.academico.tareas.Anexo
 import com.campusdigital.platform.files.leerAnexoSaf
 import kotlinx.coroutines.Dispatchers
@@ -104,21 +103,7 @@ class AccesoAAnexos(
         }
         return Resultado.Exito(Unit)
     }
-
-    /** Valida el enlace y entrega su dominio para que la interfaz lo muestre antes de abrirlo. */
-    fun prepararEnlace(url: String): Resultado<EnlaceParaAbrir> {
-        if (url.isBlank()) return Resultado.Fallo(ErrorDeOperacion("enlace_vacio", "El enlace no tiene dirección."))
-        ValidadorDeUrl.validar(url)?.let { return Resultado.Fallo(it) }
-        val uri = Uri.parse(url).normalizeScheme()
-        return Resultado.Exito(EnlaceParaAbrir(requireNotNull(uri.host), Intent(Intent.ACTION_VIEW, uri)))
-    }
 }
 
 private fun falloDeExportacion() =
     Resultado.Fallo(ErrorDeOperacion("exportacion_pdf_fallida", "No se pudo guardar el PDF en el destino elegido."))
-
-/** Dominio visible para la confirmación y acción de apertura en el navegador externo. */
-data class EnlaceParaAbrir(
-    val dominio: String,
-    val intencion: Intent,
-)

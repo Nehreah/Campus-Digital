@@ -17,7 +17,4 @@ data class MatriculaSemestre(
     val promedioSemestral: Double? = null,
     val promedioAcumulado: Double? = null,
     val estimuloPuesto: Int? = null,
-) {
-    val asignaturasCalificadas: List<AsignaturaCursada>
-        get() = asignaturas.filter { it.estaCalificada }
-}
+)

@@ -25,14 +25,6 @@ data class FotoCampus(
     val esPanoramica: Boolean = false,
 )
 
-/** Referencia externa documentada en `fuentes.html` cuando no existe archivo local. */
-data class FuenteFotografiaExterna(
-    val titulo: String,
-    val url: String,
-    val fuente: String,
-    val esPanoramica: Boolean,
-)
-
 /**
  * Formato ThumbHash interoperable (https://evanw.github.io/thumbhash/).
  * La entrada se reduce a <= 100 px por lado en el generador de recursos.

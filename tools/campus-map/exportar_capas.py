@@ -7,7 +7,7 @@ import json
 import math
 from pathlib import Path
 from grafo_senderos import leer, limites
-from preparar import publicar
+from publicar import publicar
 
 
 def exportar(osm, bbox):

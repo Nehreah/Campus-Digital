@@ -1,7 +1,6 @@
 package com.campusdigital.feature.feed
 
 import com.campusdigital.core.common.resultado.Resultado
-import com.campusdigital.core.domain.feed.EntradaFeed
 import com.campusdigital.core.domain.feed.ImagenFeed
 import com.campusdigital.core.model.feed.AjustesDelFeed
 import com.campusdigital.core.model.feed.RepositorioAjustesFeed

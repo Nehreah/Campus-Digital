@@ -13,7 +13,7 @@ enum class EvaluacionPosicionCampus { INVALIDA, ANTIGUA, IMPRECISA, FUERA, DENTR
 fun evaluarPosicionCampus(
     posicion: PosicionCampusLocal,
     ahoraNanos: Long,
-    limites: ArchivoMapaCampus.Cabecera,
+    limites: LimitesCampus,
 ): EvaluacionPosicionCampus {
     if (!posicion.latitud.isFinite() || posicion.latitud !in -90.0..90.0 ||
         !posicion.longitud.isFinite() || posicion.longitud !in -180.0..180.0 ||

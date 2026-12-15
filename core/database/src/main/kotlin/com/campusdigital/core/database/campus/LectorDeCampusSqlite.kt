@@ -54,20 +54,6 @@ class LectorDeCampusSqlite(
             }
         }
 
-    suspend fun obtenerPorCodigo(codigo: String): EdificioCampus? =
-        withContext(Dispatchers.IO) {
-            val dbFile = asegurarCopiaLocal() ?: return@withContext null
-            val sql =
-                "SELECT codigo, zona, nombre_zona, numero, nomenclatura_previa, nombre_completo, " +
-                    "edificio_principal, nombre_propio, estado, estado_carpetas, categorias, " +
-                    "dependencias, dependencias_leyenda, descripcion, latitud, longitud, " +
-                    "precision_geo, metodo_geo, fuentes FROM edificios WHERE codigo = ? LIMIT 1"
-            SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { db ->
-                val cursor = db.rawQuery(sql, arrayOf(codigo.trim().uppercase()))
-                cursor.use { if (it.moveToFirst()) leerFila(it) else null }
-            }
-        }
-
     /** Fotografías locales, en el orden estable del catálogo. No accede a la red. */
     suspend fun fotografiasPorCodigo(codigo: String): List<FotoCampus> = withContext(Dispatchers.IO) {
         val dbFile = asegurarCopiaLocal() ?: return@withContext emptyList()

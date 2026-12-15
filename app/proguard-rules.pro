@@ -14,6 +14,5 @@
 # --- Compose ---
 # Compose publica sus propias reglas de consumidor; no se duplican aquí.
 
-# --- MapLibre y PdfBox (se añaden en sus fases) ---
-# -keep class org.maplibre.android.** { *; }
+# --- PdfBox (se añade en su fase) ---
 # -keep class com.tom_roush.pdfbox.** { *; }

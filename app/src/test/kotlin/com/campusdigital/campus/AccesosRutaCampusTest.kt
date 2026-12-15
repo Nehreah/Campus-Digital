@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 import kotlin.test.*
 
 class AccesosRutaCampusTest {
-    private val b = ArchivoMapaCampus.Cabecera(-76.55,3.35,-76.50,3.40,14,20,0,1,1)
+    private val b = LimitesCampus(-76.55,3.35,-76.50,3.40)
     private val a = NodoPeatonal("1",-76.54,3.37)
     private val z = NodoPeatonal("2",-76.53,3.38)
     private val fuera = NodoPeatonal("3",-76.56,3.37)
@@ -30,12 +30,6 @@ class AccesosRutaCampusTest {
         assertFails { leer(entrada.replace("\t1\t","\t3\t")) }
         assertFails { leer(entrada.substringBeforeLast('\t')+"\t") }
         assertFails { leer(edificio.replace("\tD1\t","\t\t")) }
-    }
-    @Test fun entradaCercanaNuncaEsEdificio() {
-        val r = leer(entrada,edificio)
-        assertEquals("e1",entradaCercanaCampus(r,z.latitud,z.longitud)?.id)
-        assertNull(entradaCercanaCampus(r,Double.NaN,z.longitud))
-        assertNull(entradaCercanaCampus(listOf(r[1]),a.latitud,a.longitud))
     }
     @Test fun sugerenciaSenderoExigeNodoConTramoYLecturaCercana() {
         val conTramo = GrafoPeatonal(listOf(a,z,fuera), listOf(TramoPeatonal("t",a.id,z.id,1500000,DireccionPeatonal.AMBOS)))

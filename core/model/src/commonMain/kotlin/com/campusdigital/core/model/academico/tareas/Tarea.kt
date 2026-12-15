@@ -36,13 +36,6 @@ data class Tarea(
     val archivada: Boolean = false,
     val fechaRecordatorio: String? = null,
 ) {
-    /** La tarea pertenece a la asignatura indicada de la matrícula. */
-    fun perteneceA(
-        periodo: PeriodoAcademico,
-        codigo: String,
-        grupo: String,
-    ): Boolean = this.periodo == periodo && this.codigo == codigo && this.grupo == grupo
-
     /** Ya no cuenta como activa, aunque no esté archivada. */
     val estaEntregada: Boolean
         get() = estado == EstadoDeTarea.ENTREGADA

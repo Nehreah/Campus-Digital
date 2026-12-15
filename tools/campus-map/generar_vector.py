@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from exportar_capas import exportar
 from grafo_senderos import limites
-from preparar import publicar
+from publicar import publicar
 
 MAX_RAW = 32 * 1024 * 1024
 MAX_MAPA = 4 * 1024 * 1024

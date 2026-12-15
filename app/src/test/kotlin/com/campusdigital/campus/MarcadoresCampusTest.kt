@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 import kotlin.test.*
 
 class MarcadoresCampusTest {
-    private val limites = ArchivoMapaCampus.Cabecera(-76.55, 3.35, -76.50, 3.40, 14, 20, 0, 1, 1)
+    private val limites = LimitesCampus(-76.55, 3.35, -76.50, 3.40)
     private fun edificio(codigo: String, lat: Double = 3.374, lon: Double = -76.531, futuro: Boolean = false) =
         EdificioCampus(codigo, ZonaCampus.D, "D", 1, null, codigo, codigo, null,
             EstadoEdificio.EXISTENTE, if (futuro) EstadoEdificio.PROYECTADO else EstadoEdificio.EXISTENTE,
@@ -27,19 +27,6 @@ class MarcadoresCampusTest {
         val p = puntosCampus(listOf(edificio("D1")), limites, FiltrosCampus(categoria = CategoriaCampus.INVESTIGACION)).single()
         assertEquals("investigacion", p.icono)
         assertTrue(puntosCampus(listOf(edificio("D1")), limites, FiltrosCampus(categoria = CategoriaCampus.SALUD)).isEmpty())
-    }
-    @Test fun agrupacionDeterministaYZoom() {
-        val ps = puntosCampus(listOf(edificio("D1"), edificio("D2", lon = -76.53099)), limites)
-        val lejos = agruparCampus(ps, 10.0)
-        assertEquals(1, lejos.size)
-        assertEquals("grupo-2", lejos.single().icono)
-        assertEquals(lejos, agruparCampus(ps.reversed(), 10.0))
-        assertEquals(2, agruparCampus(ps, 22.0).size)
-    }
-    @Test fun coincidenciasNoDesaparecen() {
-        val ps = puntosCampus(listOf(edificio("D1"), edificio("D2")), limites)
-        assertEquals(listOf("D1", "D2"), agruparCampus(ps, 22.0).single().puntos.map { it.edificio.codigo })
-        assertTrue(agruparCampus(emptyList(), 14.0).isEmpty())
     }
     @Test fun coberturaDePlanoUsaSoloCoordenadasValidasYExistentes() {
         val e1 = edificio("D1")

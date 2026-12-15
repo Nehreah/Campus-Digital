@@ -88,7 +88,13 @@ val generarCampus by tasks.registering(TareaGenerarCampus::class) {
 
 // Recuperación explícita de los assets originales del APK si no existen fuentes editoriales.
 if (dirFuentesCampus == null) {
-    android.sourceSets.getByName("main").assets.srcDir(rootProject.file("content/campus/precargado"))
+    android {
+        sourceSets {
+            getByName("main") {
+                assets.directories.add(rootProject.file("content/campus/precargado").path)
+            }
+        }
+    }
 }
 
 androidComponents {

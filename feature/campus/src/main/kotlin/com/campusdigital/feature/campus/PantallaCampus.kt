@@ -142,10 +142,11 @@ private fun ListaCampus(
     }
     var errorBusqueda by remember(consulta, filtros, buscarCatalogo, edificios, reintentoBusqueda) { mutableStateOf(false) }
     LaunchedEffect(consulta, filtros, buscarCatalogo, edificios, reintentoBusqueda) {
-        if (buscarTexto && buscarCatalogo != null) {
+        val fnBuscar = buscarCatalogo
+        if (consulta.isNotBlank() && fnBuscar != null) {
             delay(250)
             try {
-                resultado = buscarCatalogo(consulta, filtros)
+                resultado = fnBuscar(consulta, filtros)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

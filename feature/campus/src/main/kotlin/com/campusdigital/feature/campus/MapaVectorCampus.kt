@@ -11,7 +11,7 @@ internal data class CoordenadaCampus(val lon: Double, val lat: Double)
 internal data class FiguraCampus(val capa: String, val puntos: List<CoordenadaCampus>, val estilo: String = "")
 internal data class MapaLocal(
     val figuras: List<FiguraCampus>,
-    val limites: ArchivoMapaCampus.Cabecera,
+    val limites: LimitesCampus,
     val capas: Set<String>,
     val hashOsmNormalizado: String? = null,
     val perimetro: List<CoordenadaCampus> = emptyList(),
@@ -74,7 +74,7 @@ internal fun decodificarMapaVector(texto: String): MapaLocal {
     val o = entero(bbox, 0) / 1e6; val s = entero(bbox, 1) / 1e6
     val e = entero(bbox, 2) / 1e6; val n = entero(bbox, 3) / 1e6
     require(o in -76.7..-76.4 && e in -76.7..-76.4 && s in 3.2..3.6 && n in 3.2..3.6 && e > o && n > s && e-o <= .08 && n-s <= .08)
-    val b = ArchivoMapaCampus.Cabecera(o, s, e, n, 14, 20, 0L, 0, 1)
+    val b = LimitesCampus(o, s, e, n)
     val elementos = json.getJSONArray("elementos")
     require(elementos.length() in 1..20_000)
     var total = 0
@@ -114,7 +114,7 @@ internal fun decodificarMapaVector(texto: String): MapaLocal {
 }
 
 /** Proyección local métrica equirectangular, adecuada únicamente a esta cobertura pequeña. */
-internal class ProyeccionCampus(private val b: ArchivoMapaCampus.Cabecera) {
+internal class ProyeccionCampus(private val b: LimitesCampus) {
     private val k = 111_195.0
     private val kx = k * cos((b.sur+b.norte)/2 * PI/180)
     val ancho = (b.este-b.oeste)*kx

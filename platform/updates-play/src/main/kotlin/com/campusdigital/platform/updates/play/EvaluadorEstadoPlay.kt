@@ -16,18 +16,6 @@ data class ResumenActualizacionPlay(
     val critica: Boolean = false,
 )
 
-/** Contrato para consultar e iniciar el flujo de actualización de Play. */
-interface ClienteActualizacionPlay {
-    suspend fun consultar(): ResumenActualizacionPlay
-
-    suspend fun recordarMasTarde(
-        versionCodigo: Int,
-        ahoraEpochMs: Long,
-    )
-
-    fun leerRecordatorio(): RecordatorioActualizacion
-}
-
 /**
  * Traduce el estado de Play App Update y el recordatorio temporal al contrato
  * común [EstadoActualizacion] (plan 8.11 y 10.2).

@@ -10,7 +10,6 @@ sealed interface ProgresoRutaPeatonal {
     data class Fuera(val distanciaMetros: Double) : ProgresoRutaPeatonal
     data class EnRuta(
         val restantesMetros: Double,
-        val distanciaLateralMetros: Double,
         val proximoGiro: GiroRutaPeatonal?,
         val hastaGiroMetros: Double?,
         val cercaDestino: Boolean,
@@ -37,7 +36,7 @@ fun estimarProgresoRuta(
     val limite = max(12.0, precisionMetros + 6)
     if (ruta.pasos.isEmpty()) {
         return if (distanciaFinal > limite) ProgresoRutaPeatonal.Fuera(distanciaFinal)
-        else ProgresoRutaPeatonal.EnRuta(0.0,distanciaFinal,null,null,distanciaFinal<=8 && precisionMetros<=10)
+        else ProgresoRutaPeatonal.EnRuta(0.0,null,null,distanciaFinal<=8 && precisionMetros<=10)
     }
     if (ruta.pasos.size != pts.lastIndex) return ProgresoRutaPeatonal.SinPrecision
     data class Candidato(val indice: Int, val distancia: Double, val recorrido: Double)
@@ -76,6 +75,6 @@ fun estimarProgresoRuta(
         hasta=distancia
         break
     }
-    return ProgresoRutaPeatonal.EnRuta(restante,mejor.distancia,giro,hasta,
+    return ProgresoRutaPeatonal.EnRuta(restante,giro,hasta,
         restante<=10 && distanciaFinal<=8 && precisionMetros<=10)
 }

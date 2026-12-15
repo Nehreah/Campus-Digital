@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from preparar import publicar
+from publicar import publicar
 
 PEATONAL = {'footway', 'pedestrian', 'path', 'steps', 'living_street', 'track'}
 CALZADA = {'residential', 'service', 'unclassified', 'tertiary', 'secondary', 'primary', 'cycleway', 'bridleway'}
