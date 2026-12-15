@@ -15,7 +15,8 @@ class AplicacionCampusDigital :
     override fun onCreate() {
         super.onCreate()
         componente.notificadorFeed.crearCanales()
-        componente.programadorFeed.programar()
+        if (componente.sincronizadorFeed.actualizacionDisponible) componente.programadorFeed.programar()
+        else componente.programadorFeed.cancelar()
     }
 
     override suspend fun ejecutarSincronizacionFeed(): Boolean =

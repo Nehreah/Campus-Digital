@@ -17,7 +17,9 @@ class MapaHistoricoTest(unittest.TestCase):
         for s in ('hashesVisualesDistribuibles: Set<String> = emptySet()','paresVisualesPublicados: List<ParVisualRevisado> = emptyList()','m.sha256 in hashes','DerechosMedio.AUTORIZADO'): self.assertIn(s,self.modelo)
         for s in ('600 * 1024 + 1','require(hash == m.sha256)','inJustDecodeBounds','outMimeType == "image/webp"','contexto.assets.open(m.rutaLocal)'): self.assertIn(s,self.ui)
     def test_mapa_local(self):
-        for s in ('cargarMapa(contexto.applicationContext)','estiloLocal(datos)','GeoJsonSource','it.latitud in b.sur..b.norte','it.longitud in b.oeste..b.este','vista.onDestroy()','queryRenderedFeatures','© OpenStreetMap contributors · ODbL'): self.assertIn(s,self.mapa)
+        for s in ('cargarMapa(contexto.applicationContext)','VistaPlanoCampus(contexto, datos)','vista.marcadores','it.latitud in b.sur..b.norte','it.longitud in b.oeste..b.este','vista.alSeleccionar','onDispose','© OpenStreetMap contributors · ODbL'): self.assertIn(s,self.mapa)
+        self.assertNotIn('org.maplibre', self.mapa)
+        self.assertNotIn('implementation(libs.maplibre.android)', (ROOT/'feature/campus/build.gradle.kts').read_text())
     def test_sin_ubicacion(self):
         for s in ('requestPermissions','rememberLauncherForActivityResult','obtenerUbicacionCampus','http://','https://','SharedPreferences','DataStore','Log.'): self.assertNotIn(s,self.ui+self.mapa)
     def test_indice(self):

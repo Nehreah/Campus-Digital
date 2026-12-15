@@ -25,3 +25,6 @@ Búsqueda por términos normalizados, título, país, etiqueta temporal y hechos
 - Dependencia Kotlin Serialization ya presente en el proyecto; declarada directamente en core:data. No se introduce una biblioteca externa nueva.
 
 No se incrementa el contador de microfases acreditadas. Siguiente: 17.16 — progreso privado y migración SQLCipher, integración con respaldo 16.1. M16 restante diferido al cierre.
+
+### Acumulado 02
+El exportador añade conceptos y vínculos si el evento, el hecho respaldado, la fuente, el concepto y el vínculo cumplen los estados editoriales aprobados. El SHA-256 de un candidato incluye ahora también estos registros; los candidatos anteriores deberán revisarse de nuevo. El lote de revisión se obtiene con paquete_revision.py. No es una autorización y no se empaqueta.

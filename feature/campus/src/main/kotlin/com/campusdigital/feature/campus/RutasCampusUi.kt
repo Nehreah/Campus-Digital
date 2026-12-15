@@ -18,7 +18,7 @@ import org.json.JSONObject
 
 internal data class DatosRutasCampus(val grafo: GrafoPeatonal, val accesos: List<AccesoRutaCampus>)
 
-internal fun cargarRutasCampus(contexto: Context, limites: ArchivoMapaCampus.Cabecera): DatosRutasCampus {
+internal fun cargarRutasCampus(contexto: Context, mapa: MapaLocal): DatosRutasCampus {
     fun leer(nombre: String, max: Int): ByteArray = contexto.assets.open("mapa-campus/$nombre").use { entrada ->
         val salida = java.io.ByteArrayOutputStream()
         val buffer = ByteArray(8192)
@@ -30,11 +30,19 @@ internal fun cargarRutasCampus(contexto: Context, limites: ArchivoMapaCampus.Cab
     }
     val bytes = leer("senderos.geojson", 8*1024*1024)
     val sha = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 255) }
+    val manifiesto = JSONObject(leer("rutas.manifiesto.json",4096).decodeToString(throwOnInvalidSequence = true))
+    require(manifiesto.getInt("version")==1 && manifiesto.getString("modo")=="seleccion_manual" && manifiesto.getString("grafo_sha256")==sha)
     val grafo = when (val r = LectorGrafoPeatonal.leer(bytes)) {
         is Resultado.Exito -> r.valor
         is Resultado.Fallo -> error(r.error.codigo)
     }
-    val accesos = leerAccesosRutaCampus(leer("accesos.tsv", 2*1024*1024).decodeToString(throwOnInvalidSequence = true), sha, grafo, limites)
+    require(grafo.procedencia?.osmSha256 == mapa.hashOsmNormalizado) { "El mapa y el grafo no proceden del mismo extracto normalizado" }
+    // Un plano peatonal verificado admite marcar puntos de sendero sin fingir accesos a edificios.
+    // Los accesos nominados siguen siendo opcionales y se validan si están presentes.
+    require(grafo.nodosDisponibles().all { mapa.contiene(it.longitud,it.latitud) }) { "Grafo fuera del perímetro" }
+    val accesos = if (manifiesto.getBoolean("accesos_revisados")) {
+        leerAccesosRutaCampus(leer("accesos.tsv", 2*1024*1024).decodeToString(throwOnInvalidSequence = true), sha, grafo, mapa.limites)
+    } else emptyList()
     return DatosRutasCampus(grafo, accesos)
 }
 

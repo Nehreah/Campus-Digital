@@ -38,7 +38,7 @@ object LectorGrafoPeatonal {
         require(raiz.texto("type") == "FeatureCollection")
         val meta = raiz.campo("campus_graph").jsonObject
         require(entero(meta, "version") == 1)
-        require(meta.campo("conexo_dirigido").jsonPrimitive.let { !it.isString && it.boolean })
+        val conexoDeclarado = meta.campo("conexo_dirigido").jsonPrimitive.let { require(!it.isString); it.boolean }
         require(meta.texto("licencia") == "ODbL 1.0" && meta.texto("fuente").isNotBlank() && meta.texto("atribucion").isNotBlank())
         require(Regex("[a-f0-9]{64}").matches(meta.texto("osm_sha256")))
         meta.opcional("correcciones_sha256")?.let { require(Regex("[a-f0-9]{64}").matches(it)) }
@@ -85,7 +85,7 @@ object LectorGrafoPeatonal {
                 p.campo("escaleras").jsonPrimitive.let { require(!it.isString); it.boolean }, p.opcional("superficie"), p.texto("silla_ruedas"))
         }
         // No confiar solo en la declaración de conectividad del archivo.
-        fun verificar(inverso: Boolean) {
+        fun verificar(inverso: Boolean): Boolean {
             val ady = nodos.keys.associateWith { mutableListOf<String>() }
             fun arco(a: String, b: String) { if (inverso) ady.getValue(b).add(a) else ady.getValue(a).add(b) }
             for (t in tramos) {
@@ -94,9 +94,10 @@ object LectorGrafoPeatonal {
             }
             val vistos = mutableSetOf(nodos.keys.first()); val cola = vistos.toMutableList()
             while (cola.isNotEmpty()) for (id in ady.getValue(cola.removeAt(cola.lastIndex))) if (vistos.add(id)) cola.add(id)
-            require(vistos.size == nodos.size)
+            return vistos.size == nodos.size
         }
-        verificar(false); verificar(true)
+        val conexoReal = verificar(false) && verificar(true)
+        require(conexoDeclarado == conexoReal)
         return GrafoPeatonal(nodos.values.toList(), tramos, ProcedenciaGrafo(
             meta.texto("fuente"), meta.texto("licencia"), meta.texto("atribucion"),
             meta.texto("osm_sha256"), meta.opcional("correcciones_sha256"),

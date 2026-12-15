@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bluetooth
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -51,6 +46,7 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.TipoBoton
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.designsystem.tema.TemaCampusDigital
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.RepositorioDePerfil
@@ -384,14 +380,14 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         FilaDeCompartir(
-            izquierdo = compartir.alCompartirImagen?.let { Triple("Compartir imagen", Icons.Outlined.Share, it) },
-            derecho = compartir.alCompartirTexto?.let { Triple("Compartir texto", Icons.Outlined.Share, it) },
+            izquierdo = compartir.alCompartirImagen?.let { Triple("Compartir imagen", IconosCampus.Share, it) },
+            derecho = compartir.alCompartirTexto?.let { Triple("Compartir texto", IconosCampus.Share, it) },
             compartiendo = compartir.compartiendo,
             cargaIzquierda = compartir.compartiendo,
         )
         FilaDeCompartir(
-            izquierdo = compartir.alCompartirContacto?.let { Triple("Contacto (.vcf)", Icons.Outlined.Person, it) },
-            derecho = compartir.alMostrarQr?.let { Triple("Código QR", Icons.Outlined.QrCode2, it) },
+            izquierdo = compartir.alCompartirContacto?.let { Triple("Contacto (.vcf)", IconosCampus.Person, it) },
+            derecho = compartir.alMostrarQr?.let { Triple("Código QR", IconosCampus.QrCode2, it) },
             compartiendo = compartir.compartiendo,
         )
         compartir.alCompartirBluetooth?.let { accion ->
@@ -400,7 +396,7 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
                 onClick = accion,
                 modifier = Modifier.fillMaxWidth(),
                 tipo = TipoBoton.SECUNDARIO,
-                icono = Icons.Outlined.Bluetooth,
+                icono = IconosCampus.Bluetooth,
                 habilitado = !compartir.compartiendo,
             )
         }

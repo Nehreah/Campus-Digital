@@ -41,4 +41,12 @@ class MarcadoresCampusTest {
         assertEquals(listOf("D1", "D2"), agruparCampus(ps, 22.0).single().puntos.map { it.edificio.codigo })
         assertTrue(agruparCampus(emptyList(), 14.0).isEmpty())
     }
+    @Test fun coberturaDePlanoUsaSoloCoordenadasValidasYExistentes() {
+        val e1 = edificio("D1")
+        val e2 = edificio("D2", lat = 3.375, lon = -76.532)
+        val b = assertNotNull(limitesPlanoCampus(listOf(e1, e2, edificio("P1", 3.39, futuro = true), edificio("X1", 0.0))))
+        assertTrue(b.sur < 3.374 && b.norte > 3.375 && b.norte < 3.39)
+        assertTrue(b.oeste < -76.532 && b.este > -76.531)
+        assertNull(limitesPlanoCampus(listOf(e1)))
+    }
 }

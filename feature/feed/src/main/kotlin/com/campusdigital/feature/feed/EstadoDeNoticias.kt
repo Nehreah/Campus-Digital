@@ -7,6 +7,10 @@ import com.campusdigital.core.model.feed.AjustesDelFeed
 data class CargaDeNoticias(
     val entradas: List<EntradaFeed>,
     val desdeCache: Boolean,
+    val archivadas: List<EntradaFeed> = emptyList(),
+    val expiraEpochSeg: Long? = null,
+    val recuperado: Boolean = false,
+    val actualizadoEpochSeg: Long? = null,
 )
 
 /** Estado inmutable del módulo desplegable «Noticias de la U» (plan 9.6). */
@@ -19,4 +23,10 @@ data class EstadoNoticiasFeed(
     val mensajeAviso: String? = null,
     val ajustes: AjustesDelFeed = AjustesDelFeed(),
     val mostrandoAjustes: Boolean = false,
+    val archivadas: List<EntradaFeed> = emptyList(),
+    val expiraEpochSeg: Long? = null,
+    val recuperado: Boolean = false,
+    val actualizadoEpochSeg: Long? = null,
+    val copiaDisponible: Boolean = false,
+    val actualizacionDisponible: Boolean = true,
 )

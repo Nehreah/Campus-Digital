@@ -10,6 +10,17 @@ class RutasPeatonalesTest {
         TramoPeatonal(id, a, b, mm, d)
     private fun ruta(g: GrafoPeatonal, a: String, b: String) = assertIs<ResultadoRutaPeatonal.Encontrada>(g.calcular(a, b))
 
+    @Test fun conjuntosAlcanzablesRespetanSentidoYEscaleras() {
+        val g = GrafoPeatonal(ns, listOf(t("ab", "A", "B", 1000, DireccionPeatonal.IDA),
+            t("bc", "B", "C", 1000).copy(escaleras = true)))
+        assertEquals(setOf("A","B","C"), g.nodosAlcanzables("A"))
+        assertEquals(setOf("A","B"), g.nodosAlcanzables("A", evitarEscaleras = true))
+        assertEquals(setOf("A","B","C"), g.nodosAlcanzables("C", hacia = true))
+        assertEquals(setOf("C"), g.nodosAlcanzables("C", hacia = true, evitarEscaleras = true))
+        assertEquals(setOf("D"), g.nodosAlcanzables("D"))
+        assertEquals(emptySet(), g.nodosAlcanzables("X"))
+    }
+
     @Test fun paresDeEdificiosSinteticos() {
         val g = GrafoPeatonal(ns, listOf(t("ab", "A", "B", 111000), t("bc", "B", "C", 111000),
             t("ac", "A", "C", 350000), t("ad", "A", "D", 111000)))

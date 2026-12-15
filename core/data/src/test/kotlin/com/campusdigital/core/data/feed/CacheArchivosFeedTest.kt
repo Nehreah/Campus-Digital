@@ -19,7 +19,7 @@ class CacheArchivosFeedTest {
     private val ahora = 1_797_163_200L
 
     @Test
-    fun `guarda, revalida y descarta si el archivo en disco fue alterado`(
+    fun `guarda, revalida, recupera y descarta si ambas copias fueron alteradas`(
         @TempDir carpeta: File,
     ) {
         val gen = KeyPairGenerator.getInstance("Ed25519").apply { initialize(NamedParameterSpec.ED25519) }
@@ -45,7 +45,12 @@ class CacheArchivosFeedTest {
         assertEquals("\"e1\"", leido.etag)
         assertEquals(1L, leido.feed.version)
 
-        File(carpeta, "ultimo-feed.json").writeText("{}")
+        File(carpeta, "feed.activo").writeText("{}")
+        val recuperado = assertNotNull(CacheArchivosFeed(carpeta).leerUltimoValido(claves, ahora))
+        assertTrue(recuperado.recuperado)
+        assertEquals(1L, recuperado.feed.version)
+        assertNull(recuperado.etag)
+        File(carpeta, "feed.respaldo").writeText("{}")
         assertNull(cache.leerUltimoValido(claves, ahora))
     }
 

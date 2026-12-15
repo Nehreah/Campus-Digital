@@ -11,6 +11,11 @@ import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.network.feed.DecodificadorFirmaBase64
 import com.campusdigital.core.network.feed.FuenteRemotaFeed
 import com.campusdigital.core.network.feed.RespuestaRemotaFeed
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /** Origen HTTPS que aloja los paquetes firmados de horario por periodo. */
 data class OrigenDeHorario(
@@ -33,28 +38,35 @@ data class OrigenDeHorario(
 class SincronizadorDeHorario(
     private val fuente: FuenteRemotaFeed,
     private val cache: CacheHorarioFirmado,
-    private val claves: ClavesPublicasFeed,
+    private val claves: ClavesPublicasFeed?,
     private val origenes: List<OrigenDeHorario>,
     private val leerRespaldoApk: suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>,
+    private val leerPaqueteApk: (suspend (PeriodoAcademico) -> Resultado<PaqueteDeHorario>)? = null,
 ) {
-    init {
-        require(origenes.isNotEmpty()) { "Debe configurarse al menos un origen para los horarios." }
-    }
+    val actualizacionDisponible: Boolean get() = claves != null && origenes.isNotEmpty()
+    private val mutex = Mutex()
 
-    suspend fun sincronizar(periodo: PeriodoAcademico): Resultado<PaqueteDeHorario> {
-        val previo = cache.leerUltimoValido(periodo, claves)
+    suspend fun sincronizar(periodo: PeriodoAcademico): Resultado<PaqueteDeHorario> =
+        withContext(Dispatchers.IO) { mutex.withLock { sincronizarInterno(periodo) } }
+
+    private suspend fun sincronizarInterno(periodo: PeriodoAcademico): Resultado<PaqueteDeHorario> {
+        val clavesLocales = claves
+        if (clavesLocales == null || origenes.isEmpty()) return Resultado.Fallo(errorHorario("horario_sin_origen", "La actualización remota de horarios todavía no está configurada."))
+        val previo = cache.leerUltimoValido(periodo, clavesLocales)
+        val baseApk = leerPaqueteApk?.invoke(periodo)?.let { (it as? Resultado.Exito)?.valor }
+        val previoVigente = previo?.takeIf { baseApk == null || it.paquete.version > baseApk.version || (it.paquete.version == baseApk.version && it.paquete.sha256 == baseApk.sha256) }
         var ultimoError: ErrorDeOperacion? = null
         for (origen in origenes) {
             val consulta =
                 fuente.consultarFeed(
                     origen.urlManifiesto(periodo),
                     origen.urlFirma(periodo),
-                    previo?.etag,
+                    previoVigente?.takeIf { it.origen == origen.urlBase }?.etag,
                 )
             when (consulta) {
                 is Resultado.Fallo -> ultimoError = consulta.error
                 is Resultado.Exito -> {
-                    val res = procesarRespuesta(periodo, origen, consulta.valor, previo)
+                    val res = procesarRespuesta(periodo, origen, consulta.valor, previoVigente, baseApk)
                     if (res is Resultado.Exito) return res
                     ultimoError = (res as Resultado.Fallo).error
                 }
@@ -75,24 +87,43 @@ class SincronizadorDeHorario(
             val remoto = sincronizar(periodo)
             if (remoto is Resultado.Exito) return Resultado.Exito(remoto.valor.bloques)
         }
-        cache.leerUltimoValido(periodo, claves)?.let { return Resultado.Exito(it.paquete.bloques) }
-        return leerRespaldoApk(periodo)
+        return withContext(Dispatchers.IO) {
+            val local = claves?.let { cache.leerUltimoValido(periodo,it) }
+            val base = leerPaqueteApk?.invoke(periodo)?.let { (it as? Resultado.Exito)?.valor }
+            if (local != null && (base == null || local.paquete.version > base.version ||
+                    (local.paquete.version == base.version && local.paquete.sha256 == base.sha256))) Resultado.Exito(local.paquete.bloques)
+            else if (base != null) Resultado.Exito(base.bloques) else leerRespaldoApk(periodo)
+        }
     }
+
+    suspend fun descripcionLocal(periodo: PeriodoAcademico): String? = withContext(Dispatchers.IO) {
+        val local = claves?.let { cache.leerUltimoValido(periodo,it) }
+        val base = leerPaqueteApk?.invoke(periodo)?.let { (it as? Resultado.Exito)?.valor }
+        if (local != null && (base == null || local.paquete.version > base.version ||
+                (local.paquete.version == base.version && local.paquete.sha256 == base.sha256))) {
+            if (local.recuperado) "Copia de respaldo recuperada · versión ${local.paquete.version}. Comprueba si hay una actualización."
+            else "Horario guardado · versión ${local.paquete.version}"
+        } else base?.let { "Horario incluido en la aplicación · versión ${it.version}" }
+    }
+
+    suspend fun estadoLocal(periodo: PeriodoAcademico): EstadoCacheHorario? =
+        withContext(Dispatchers.IO) { claves?.let { cache.leerUltimoValido(periodo,it) } }
 
     private suspend fun procesarRespuesta(
         periodo: PeriodoAcademico,
         origen: OrigenDeHorario,
         respuesta: RespuestaRemotaFeed,
         previo: EstadoCacheHorario?,
+        baseApk: PaqueteDeHorario?,
     ): Resultado<PaqueteDeHorario> =
         when (respuesta) {
             is RespuestaRemotaFeed.SinCambios ->
-                if (previo != null) {
+                if (previo != null && previo.origen == origen.urlBase && previo.etag != null) {
                     Resultado.Exito(previo.paquete)
                 } else {
                     Resultado.Fallo(errorHorario("horario_sin_cache", "Respuesta 304 sin paquete previo."))
                 }
-            is RespuestaRemotaFeed.Contenido -> descargarYValidar(periodo, origen, respuesta, previo)
+            is RespuestaRemotaFeed.Contenido -> descargarYValidar(periodo, origen, respuesta, previo, baseApk)
         }
 
     private suspend fun descargarYValidar(
@@ -100,13 +131,14 @@ class SincronizadorDeHorario(
         origen: OrigenDeHorario,
         contenido: RespuestaRemotaFeed.Contenido,
         previo: EstadoCacheHorario?,
+        baseApk: PaqueteDeHorario?,
     ): Resultado<PaqueteDeHorario> {
         val firmaError = verificarFirmaManifiesto(contenido.bytesJson, contenido.firmaBase64)
         if (firmaError != null) return firmaError
         val descargaTabla = fuente.descargarArchivo(origen.urlTabla(periodo), TAMANO_MAXIMO_TABLA_BYTES)
         return when (descargaTabla) {
             is Resultado.Fallo -> descargaTabla
-            is Resultado.Exito -> validarYGuardarPaquete(periodo, contenido, descargaTabla.valor, previo)
+            is Resultado.Exito -> validarYGuardarPaquete(periodo, contenido, descargaTabla.valor, previo, origen.urlBase, baseApk)
         }
     }
 
@@ -117,7 +149,7 @@ class SincronizadorDeHorario(
         val dec = DecodificadorFirmaBase64.decodificar(firmaBase64)
         if (dec is Resultado.Fallo) return dec
         val firma = (dec as Resultado.Exito).valor
-        return if (claves.verificarSobreBytes(bytesManifiesto, firma) == null) {
+        return if (claves?.verificarSobreBytes(bytesManifiesto, firma) == null) {
             Resultado.Fallo(errorHorario("horario_firma_invalida", "La firma del paquete de horario es inválida."))
         } else {
             null
@@ -129,6 +161,8 @@ class SincronizadorDeHorario(
         contenido: RespuestaRemotaFeed.Contenido,
         bytesTabla: ByteArray,
         previo: EstadoCacheHorario?,
+        origen: String,
+        baseApk: PaqueteDeHorario?,
     ): Resultado<PaqueteDeHorario> {
         val lectura =
             LectorDePaqueteHorario.leer(
@@ -144,12 +178,25 @@ class SincronizadorDeHorario(
                     errorHorario("horario_otro_periodo", "El paquete pertenece a otro periodo.")
                 shaDeclarado == null || CacheArchivosFeed.sha256Hex(bytesTabla) != shaDeclarado ->
                     errorHorario("horario_hash_invalido", "La tabla bloques.json fue alterada.")
+                baseApk != null && (paquete.version < baseApk.version ||
+                    (paquete.version == baseApk.version && paquete.sha256 != baseApk.sha256)) ->
+                    errorHorario("horario_version_apk", "El paquete no supera o no coincide con la versión incluida.")
                 previo != null && paquete.version < previo.paquete.version ->
                     errorHorario("horario_version_obsoleta", "No se admite retroceder de versión.")
+                previo != null && paquete.version == previo.paquete.version && paquete.sha256 != previo.paquete.sha256 ->
+                    errorHorario("horario_version_conflictiva", "La misma versión contiene bloques distintos.")
                 else -> null
             }
         if (errorRegla != null) return Resultado.Fallo(errorRegla)
-        cache.guardarValido(periodo, contenido.bytesJson, contenido.firmaBase64, bytesTabla, contenido.etag)
+        try {
+            cache.guardarValido(periodo, contenido.bytesJson, contenido.firmaBase64, bytesTabla, contenido.etag, origen)
+        } catch (_: IOException) {
+            return Resultado.Fallo(errorHorario("horario_almacenamiento", "No se pudo instalar; se conserva la versión anterior."))
+        } catch (_: SecurityException) {
+            return Resultado.Fallo(errorHorario("horario_almacenamiento", "No se pudo instalar; se conserva la versión anterior."))
+        } catch (_: IllegalArgumentException) {
+            return Resultado.Fallo(errorHorario("horario_metadatos_invalidos", "Metadatos del paquete demasiado grandes."))
+        }
         return Resultado.Exito(paquete)
     }
 

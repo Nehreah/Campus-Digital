@@ -125,3 +125,6 @@ data class CatalogoMemoria(
     val relaciones: List<RelacionMemoria> = emptyList(),
     val alias: List<AliasAcontecimiento> = emptyList(),
 )
+
+/** Identificador reservado del catálogo de prueba; no se publica ni se reutiliza en producción. */
+const val REVISION_TEMPORAL_MEMORIA = 900000001

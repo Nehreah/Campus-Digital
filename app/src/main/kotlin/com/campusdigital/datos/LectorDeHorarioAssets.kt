@@ -5,6 +5,7 @@ import com.campusdigital.core.common.resultado.ErrorDeOperacion
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.data.feed.CacheArchivosFeed
 import com.campusdigital.core.domain.academico.horario.LectorDePaqueteHorario
+import com.campusdigital.core.domain.academico.horario.PaqueteDeHorario
 import com.campusdigital.core.model.academico.BloqueHorario
 import com.campusdigital.core.model.academico.PeriodoAcademico
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +22,12 @@ class LectorDeHorarioAssets(
     private val assets: AssetManager,
 ) {
     suspend fun leer(periodo: PeriodoAcademico): Resultado<List<BloqueHorario>> =
+        when (val p = leerPaquete(periodo)) {
+            is Resultado.Exito -> Resultado.Exito(p.valor.bloques)
+            is Resultado.Fallo -> p
+        }
+
+    suspend fun leerPaquete(periodo: PeriodoAcademico): Resultado<PaqueteDeHorario> =
         withContext(Dispatchers.IO) {
             val carpeta = "horarios/${periodo.clave}"
             try {
@@ -41,10 +48,10 @@ class LectorDeHorarioAssets(
         }
 
     private fun validarPaquete(
-        paquete: com.campusdigital.core.domain.academico.horario.PaqueteDeHorario,
+        paquete: PaqueteDeHorario,
         bytesTabla: ByteArray,
         periodo: PeriodoAcademico,
-    ): Resultado<List<BloqueHorario>> {
+    ): Resultado<PaqueteDeHorario> {
         val shaEsperado = paquete.sha256
         return when {
             paquete.periodo != periodo ->
@@ -61,9 +68,19 @@ class LectorDeHorarioAssets(
                         "La copia incluida del horario está alterada.",
                     ),
                 )
-            else -> Resultado.Exito(paquete.bloques)
+            else -> Resultado.Exito(paquete)
         }
     }
 
-    private fun leerBytes(ruta: String): ByteArray = assets.open(ruta).use { it.readBytes() }
+    private fun leerBytes(ruta: String): ByteArray = assets.open(ruta).use { entrada ->
+        val salida=java.io.ByteArrayOutputStream()
+        val buffer=ByteArray(8192)
+        while(true) {
+            val n=entrada.read(buffer)
+            if(n<0) break
+            if(salida.size()+n>2*1024*1024) throw IOException("Horario demasiado grande")
+            salida.write(buffer,0,n)
+        }
+        salida.toByteArray()
+    }
 }

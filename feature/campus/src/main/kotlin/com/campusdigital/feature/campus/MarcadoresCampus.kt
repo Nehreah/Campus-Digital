@@ -45,3 +45,20 @@ fun agruparCampus(puntos: List<PuntoCampus>, zoom: Double): List<GrupoCampus> {
         GrupoCampus("${c.first}:${c.second}", ps.sortedBy { it.edificio.codigo })
     }
 }
+
+/** Cobertura del plano de puntos: envolvente de coordenadas catalogadas, no perímetro oficial.
+ * No se dibujan vías, rutas ni edificios inferidos.
+ */
+fun limitesPlanoCampus(edificios: List<EdificioCampus>): ArchivoMapaCampus.Cabecera? {
+    val ubicaciones = edificios.groupBy { it.codigo }.values.mapNotNull { it.singleOrNull() }
+        .filterNot { it.esProyectadoOPendiente() }.mapNotNull { it.ubicacion }
+        .filter { it.latitud in 3.2..3.6 && it.longitud in -76.7..-76.4 }
+    if (ubicaciones.size < 2) return null
+    val margen = 0.0015 // margen de visualización, no límite de propiedad
+    val oeste = ubicaciones.minOf { it.longitud } - margen
+    val sur = ubicaciones.minOf { it.latitud } - margen
+    val este = ubicaciones.maxOf { it.longitud } + margen
+    val norte = ubicaciones.maxOf { it.latitud } + margen
+    if (este - oeste > 0.08 || norte - sur > 0.08) return null
+    return ArchivoMapaCampus.Cabecera(oeste, sur, este, norte, 14, 20, 0L, 0, 1)
+}

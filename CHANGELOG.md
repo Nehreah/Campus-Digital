@@ -14,6 +14,48 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
 
+## Acumulado 10 — Campus y Memoria: revisión temporal
+
+- Incorporación de 8 tramos OSM con permiso peatonal explícito, selección de senderos alcanzables y control de extremos desconectados.
+- Catálogo de revisión exclusivamente debug (48 candidatos), ocultación/restauración local y cuatro bancos históricos provisionales; catálogo público sin cambios.
+- 22 pruebas cartográficas y 267 de Memoria aprobadas; dos incidencias multimedia previas. Sin compilación Android. Véase [ACUMULADO_10](docs/campus/ACUMULADO_10.md).
+
+## Acumulado 09 — Local-first y recuperación
+
+- Archivo de noticias vencidas sin alertas, copias verificadas redundantes, identificación de origen del horario, preferencias manuales sin reinicio destructivo y configuración de red independiente sin claves de ejemplo.
+- 374 pruebas Python aprobadas (incluidas auditorías y Memoria), dos incidencias multimedia previas del entorno. Sin ejecución Kotlin ni APK. Véase [ACUMULADO_09](docs/campus/ACUMULADO_09.md).
+
+## Acumulado 08 — Prácticas locales de Memoria
+
+- Acceso directo a Retos; nueve prácticas metodológicas (18 ejercicios) separadas de los modos históricos. Registro voluntario en el Pasaporte y auditoría del catálogo pendiente de publicación.
+- 84 pruebas de auditoría y 264 de Memoria aprobadas; dos bloqueos multimedia del entorno; sin prueba Kotlin ni APK. Véase [ACUMULADO_08](docs/campus/ACUMULADO_08.md).
+
+## Acumulado 07 — Navegación peatonal vectorial local
+
+- Progreso estimado, indicaciones geométricas, aviso de desvío, recálculo confirmado, destino aproximado en sendero y opción de evitar escaleras registradas. Nombres al ampliar. Auditoría de cobertura: 14 componentes.
+- 84 pruebas Python aprobadas; sin prueba Kotlin ni APK. Véase [ACUMULADO_07](docs/campus/ACUMULADO_07.md).
+
+## Acumulado 06 — Horarios y noticias independientes
+
+- Paquetes locales separados, activación atómica, ETag por origen, rechazo de versiones de horario inferiores al APK y modo manual disponible sin paquete. Configuración editorial de horario separada, deshabilitada sin datos reales.
+- 84 pruebas Python aprobadas; sin ejecución Kotlin ni APK. Véase [ACUMULADO_06](docs/campus/ACUMULADO_06.md).
+
+## Acumulado 05 — Iconos locales, auditoría offline y APK de prueba
+
+- Sustitución del catálogo Material Icons Extended por 24 glifos locales. Verificación de horario, base Campus y dependencias pesadas. Flujo manual de compilación y auditoría de APK FOSS debug por ABI.
+- 80 pruebas Python aprobadas. Sin compilación Android por Gradle inaccesible; locks pendientes. Véase [ACUMULADO_05](docs/campus/ACUMULADO_05.md).
+
+## Acumulado 04 — Ajustes del mapa vectorial y GPS
+
+- Distinción de vías/senderos/escaleras, descarte de figuras fuera de cámara, controles plegables, pausa del centrado GPS durante la exploración y sugerencia manual de un nodo cercano. Vista previa derivada del OSM real.
+- 21 pruebas cartográficas y 26 de auditoría superadas. Gradle 9.5.0 inaccesible; no se compiló Android. Véase [ACUMULADO_04](docs/campus/ACUMULADO_04.md).
+
+## Acumulado 03 — Mapa real de Meléndez (15-12-2026)
+
+- Datos vectoriales locales basados en el extracto recibido, reconstrucción de perímetro OSM, grafo peatonal real y rutas manuales con 389 nodos y 386 tramos. GPS voluntario dentro del perímetro y vista completa inicial.
+- 293.813 bytes de recursos nuevos sin comprimir; 21 controles cartográficos y 26 de release aprobados. Sin APK compilada, accesos nominados ni autorización editorial de Memoria.
+- Véase [ACUMULADO_03](docs/campus/ACUMULADO_03.md).
+
 ## 16.6 — Cierre de intervención global (avance parcial)
 
 - Preflight de integración, comparación binaria de dos APK, inventario SHA-256, notas de versión internas y acta con bloqueos y matriz local-first. Doce pruebas nuevas aprobadas. Regresión Memoria JVM 16/16, Python 257/266; seguridad 0/9 por manifiesto ausente. Release 20/20, rendimiento 12/12, calidad 12/12, grafo 10/10 y editor JS 1/1 ejecutor. Once archivos base ausentes según preflight. Se retira enlace de APK inexistente del README. 121/121 intervenidas, 59/121 acreditadas históricamente; no release certificado. Horario actualizable, doble compilación y demás requisitos pendientes. Véase `docs/release/CIERRE_GLOBAL_16_6.md`.
@@ -1819,3 +1861,13 @@ al final, después de M16; sigue la 8.3.
 - Decidir los puntos abiertos del plan (orden del nombre importado, espejos del
   feed, fuente de verdad de estados del campus, D11, Bluetooth, noticias,
   licencia de fotos, reglas académicas y cuenta de Play).
+
+## Continuación Campus — intervención pendiente de compilación
+- Plano de puntos con catálogo recuperado del APK; seguimiento de GPS en primer plano y restablecimiento de vista completa.
+- Exportador de capas OSM y compilación opcional por ABI. Datos cartográficos reales, accesos revisados y validación Android pendientes.
+
+## Acumulado 02 — motor vectorial y cierre de bloqueos (pendiente de Android)
+- Motor Canvas acotado a Meléndez, sin MapLibre; mapa base y mapa editorial compartidos, GPS y ruta A* preservados.
+- Generación vectorial desde OSM XML/JSON, hash de extracto compartido, candidatos de accesos documentales, discontinuidades explícitas sin enlaces ficticios.
+- Auditoría release semántica y preparación de 48 candidaturas de Memoria sin publicar contenido no autorizado.
+- Pendientes extracto real, revisión de accesos y contenido, regeneración de locks, compilación y pruebas de campo.

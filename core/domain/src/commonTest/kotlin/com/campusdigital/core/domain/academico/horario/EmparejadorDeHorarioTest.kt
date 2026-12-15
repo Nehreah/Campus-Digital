@@ -210,6 +210,13 @@ class EmparejadorDeHorarioTest {
         assertTrue(horario.sinEspacio.isEmpty())
     }
 
+    @Test
+    fun modoManualSinPaquetePermiteAsignaturasSinBloques() {
+        val m = matricula(asignatura("402181M","01"))
+        val r = assertIs<Resultado.Exito<HorarioEmparejado>>(EmparejadorDeHorario.emparejar(m,emptyList(),permitirSinBloques=true))
+        assertEquals(1,r.valor.sinHorarioEnLaFuente.size)
+    }
+
     private fun emparejar(
         matricula: MatriculaSemestre,
         vararg bloques: BloqueHorario,

@@ -22,6 +22,15 @@ class LectorGrafoPeatonalTest {
         assertIs<Resultado.Fallo>(leer(fixture.replace("\"direccion\":\"ambos\"", "\"direccion\":\"ida\"")))
     }
 
+    @Test fun aceptaSentidoRealDeclaradoSinInventarRetorno() {
+        val texto = fixture.replace("\"direccion\":\"ambos\"", "\"direccion\":\"ida\"")
+            .replace("\"conexo_dirigido\":true", "\"conexo_dirigido\":false")
+        val g = assertIs<Resultado.Exito<GrafoPeatonal>>(leer(texto)).valor
+        assertIs<ResultadoRutaPeatonal.Encontrada>(g.calcular("1", "2"))
+        assertIs<ResultadoRutaPeatonal.SinRuta>(g.calcular("2", "1"))
+        assertIs<Resultado.Fallo>(leer(fixture.replace("\"conexo_dirigido\":true", "\"conexo_dirigido\":false")))
+    }
+
     @Test fun rechazaMetadatosGeometriaYPesos() {
         assertIs<Resultado.Fallo>(leer(fixture.replace("\"version\":1", "\"version\":2")))
         assertIs<Resultado.Fallo>(leer(fixture.replace("\"hasta\":\"2\"", "\"hasta\":\"1\"")))

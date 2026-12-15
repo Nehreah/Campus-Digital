@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -40,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.carrera.SemestreActual
 import com.campusdigital.core.domain.academico.horario.EmparejadorDeHorario
 import com.campusdigital.core.domain.academico.horario.HorarioEmparejado
@@ -96,7 +94,7 @@ fun PantallaTareas(
                 },
             accion = {
                 IconButton(onClick = alVolver) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver a Carrera")
+                    Icon(IconosCampus.ArrowBack, contentDescription = "Volver a Carrera")
                 }
             },
         )
@@ -359,7 +357,7 @@ private fun TarjetaDeAsignatura(
                     )
                 }
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    IconosCampus.KeyboardArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

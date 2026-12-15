@@ -1,10 +1,12 @@
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
 import zipfile
 from unittest.mock import patch
 from auditar_apk import auditar, medir, REQUERIDOS
+from auditar_debug import auditar_debug
 
 
 class AuditoriaTest(unittest.TestCase):
@@ -19,10 +21,27 @@ class AuditoriaTest(unittest.TestCase):
         self.escribir()
         self.metadata()
 
-    def escribir(self, omitir='', extra=(), abi='arm64-v8a'):
+    def escribir(self, omitir='', extra=(), abi='arm64-v8a', revisados=False):
         with zipfile.ZipFile(self.apk, 'w') as z:
+            hash_osm = "a"*64
+            mapa = json.dumps({"version":1,"osm_normalizado_sha256":hash_osm,"elementos":[{"capa":"campus_edificios"},{"capa":"campus_vias"}]}).encode()
+            grafo = json.dumps({"campus_graph":{"nodos":1,"osm_sha256":hash_osm},"features":[{}]}).encode()
+            contenido = {
+                'assets/campus/campus.db': b'SQLite format 3\0fixture',
+                'assets/campus/campus.db.sha256': hashlib.sha256(b'SQLite format 3\0fixture').hexdigest().encode(),
+                'assets/mapa-campus/campus.vector.json': mapa,
+                'assets/mapa-campus/campus.vector.sha256': (hashlib.sha256(mapa).hexdigest()+"\n").encode(),
+                'assets/mapa-campus/senderos.geojson': grafo,
+                'assets/mapa-campus/rutas.manifiesto.json': json.dumps(dict(version=1,modo='seleccion_manual',grafo_sha256=hashlib.sha256(grafo).hexdigest(),accesos_revisados=revisados)).encode(),
+                'assets/memoria/catalogo_publico.json': json.dumps({k:[{}] for k in ('acontecimientos','afirmaciones','fuentes','evidencias')}).encode()
+            }
             for n in sorted(REQUERIDOS - {omitir}):
-                z.writestr(n, b'fixture')
+                z.writestr(n, contenido.get(n,b'fixture'))
+            tabla=b'[{}]'
+            if omitir!='assets/horarios/II-2026/bloques.json':
+                z.writestr('assets/horarios/II-2026/bloques.json',tabla)
+            if omitir!='assets/horarios/II-2026/manifiesto.json':
+                z.writestr('assets/horarios/II-2026/manifiesto.json',json.dumps(dict(periodo='II-2026',tabla='bloques.json',esquema=1,filas=1,sha256=hashlib.sha256(tabla).hexdigest())))
             if abi:
                 z.writestr(f'lib/{abi}/libfixture.so', b'fixture')
             for n in extra:
@@ -38,6 +57,47 @@ class AuditoriaTest(unittest.TestCase):
         self.assertFalse(r['acreditacion_release'])
         self.assertEqual(r['apk'][0]['nativos_comprimidos_por_abi'], {'arm64-v8a': 7})
 
+    def test_acceso_no_revisado_rechazado(self):
+        self.escribir(extra=['assets/mapa-campus/accesos.tsv'])
+        self.assertFalse(medir(self.apk)['errores'] == [])
+
+    def test_acceso_revisado_ausente_rechazado(self):
+        self.escribir(revisados=True)
+        self.assertTrue(medir(self.apk)['errores'])
+
+    def test_manifiesto_ausente(self):
+        self.escribir(omitir='assets/mapa-campus/rutas.manifiesto.json')
+        self.assertTrue(medir(self.apk)['errores'])
+
+    def test_debug_abi_correcta(self):
+        self.metadata(variante='fossDebug')
+        r=auditar_debug(self.meta,'arm64-v8a')
+        self.assertTrue(r['aprobado_debug_empaquetado'])
+        self.assertFalse(r['acreditacion_release'])
+        self.assertFalse(auditar_debug(self.meta,'x86_64')['aprobado_debug_empaquetado'])
+
+    def test_debug_rechaza_metadata_release(self):
+        with self.assertRaises(ValueError): auditar_debug(self.meta,'arm64-v8a')
+
+    def test_horario_faltante_rechazado(self):
+        self.escribir(omitir='assets/horarios/II-2026/bloques.json')
+        self.assertTrue(medir(self.apk)['errores'])
+        self.escribir(omitir='assets/horarios/II-2026/manifiesto.json')
+        self.assertTrue(medir(self.apk)['errores'])
+
+    def test_db_corrupta_rechazada(self):
+        self.escribir(omitir='assets/campus/campus.db')
+        with zipfile.ZipFile(self.apk,'a') as z:
+            z.writestr('assets/campus/campus.db','no sqlite')
+        self.assertTrue(medir(self.apk)['errores'])
+
+    def test_debug_separa_estado_editorial_de_release(self):
+        self.escribir(omitir='assets/memoria/catalogo_publico.json')
+        with zipfile.ZipFile(self.apk,'a') as z:
+            z.writestr('assets/memoria/catalogo_publico.json',json.dumps({k:[] for k in ('acontecimientos','afirmaciones','evidencias','fuentes')}))
+        self.assertFalse(medir(self.apk,modo_debug=True)['errores'])
+        self.assertTrue(medir(self.apk)['errores'])
+
     def test_limite_incluyente(self):
         with patch('auditar_apk.LIMITE', self.apk.stat().st_size):
             self.assertFalse(medir(self.apk)['errores'])
@@ -45,8 +105,24 @@ class AuditoriaTest(unittest.TestCase):
             self.assertTrue(medir(self.apk)['errores'])
 
     def test_recurso_offline_ausente(self):
-        self.escribir(omitir='assets/mapa-campus/campus.pmtiles')
+        self.escribir(omitir='assets/mapa-campus/campus.vector.json')
         self.assertFalse(auditar(self.meta, self.mapping)['aprobado_empaquetado'])
+
+    def test_catalogo_publico_vacio(self):
+        self.escribir(omitir='assets/memoria/catalogo_publico.json')
+        with zipfile.ZipFile(self.apk,'a') as z:
+            z.writestr('assets/memoria/catalogo_publico.json', '{"acontecimientos":[]}')
+        self.assertFalse(auditar(self.meta,self.mapping)['aprobado_empaquetado'])
+
+    def test_maplibre_residual_rechazado(self):
+        self.escribir(extra=['lib/arm64-v8a/libmaplibre.so'])
+        self.assertFalse(auditar(self.meta,self.mapping)['aprobado_empaquetado'])
+
+    def test_hash_vector_distinto(self):
+        self.escribir(omitir='assets/mapa-campus/campus.vector.sha256')
+        with zipfile.ZipFile(self.apk,'a') as z:
+            z.writestr('assets/mapa-campus/campus.vector.sha256','0'*64)
+        self.assertFalse(auditar(self.meta,self.mapping)['aprobado_empaquetado'])
 
     def test_horario_adicional(self):
         self.assertFalse(auditar(self.meta, self.mapping, ['assets/horario.json'])['aprobado_empaquetado'])

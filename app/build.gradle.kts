@@ -14,6 +14,13 @@ android {
         applicationId = "com.campusdigital"
         versionCode = 1
         versionName = "0.1.0"
+        // Distribución opcional por arquitectura. Sin propiedad se mantiene el APK universal.
+        providers.gradleProperty("campusAbi").orNull?.let { abi ->
+            require(abi in setOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")) {
+                "campusAbi no es una ABI Android admitida: $abi"
+            }
+            ndk { abiFilters.add(abi) }
+        }
     }
 
     flavorDimensions += "distribucion"
@@ -79,10 +86,15 @@ val generarCampus by tasks.registering(TareaGenerarCampus::class) {
     assets.set(layout.buildDirectory.dir("generated/assets/campus"))
 }
 
+// Recuperación explícita de los assets originales del APK si no existen fuentes editoriales.
+if (dirFuentesCampus == null) {
+    android.sourceSets.getByName("main").assets.srcDir(rootProject.file("content/campus/precargado"))
+}
+
 androidComponents {
     onVariants { variante ->
         variante.sources.assets?.addGeneratedSourceDirectory(generarHorario, TareaGenerarHorario::assets)
-        variante.sources.assets?.addGeneratedSourceDirectory(generarCampus, TareaGenerarCampus::assets)
+        if (dirFuentesCampus != null) variante.sources.assets?.addGeneratedSourceDirectory(generarCampus, TareaGenerarCampus::assets)
     }
 }
 
@@ -119,7 +131,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.androidx.compose.material.icons.extended)
+
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

@@ -37,9 +37,24 @@ class AccesosRutaCampusTest {
         assertNull(entradaCercanaCampus(r,Double.NaN,z.longitud))
         assertNull(entradaCercanaCampus(listOf(r[1]),a.latitud,a.longitud))
     }
+    @Test fun sugerenciaSenderoExigeNodoConTramoYLecturaCercana() {
+        val conTramo = GrafoPeatonal(listOf(a,z,fuera), listOf(TramoPeatonal("t",a.id,z.id,1500000,DireccionPeatonal.AMBOS)))
+        val p = PosicionCampusLocal(a.latitud,a.longitud,8f,1L)
+        assertEquals(a, puntoSenderoCercanoCampus(conTramo,p)?.acceso?.nodo)
+        assertNull(puntoSenderoCercanoCampus(conTramo,p.copy(precisionMetros=26f)))
+        assertNull(puntoSenderoCercanoCampus(conTramo,p.copy(latitud=fuera.latitud,longitud=fuera.longitud)))
+        assertNull(puntoSenderoCercanoCampus(grafo,p))
+    }
     @Test fun coberturaDelRecorrido() {
         assertTrue(rutaDentroMapa(listOf(a,z),b))
         assertFalse(rutaDentroMapa(listOf(a,fuera,z),b))
         assertFalse(rutaDentroMapa(emptyList(),b))
+    }
+    @Test fun sugerenciaGpsSoloAccesosDocumentadosYPrecisos() {
+        val accesos = leer(entrada, edificio)
+        val p = PosicionCampusLocal(z.latitud, z.longitud, 8f, 1L)
+        assertEquals("b1", accesoCercanoCampus(accesos, p)?.acceso?.id)
+        assertNull(accesoCercanoCampus(accesos, p.copy(precisionMetros = 60f)))
+        assertNull(accesoCercanoCampus(accesos, p.copy(latitud = 3.39)))
     }
 }

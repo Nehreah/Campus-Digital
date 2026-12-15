@@ -10,6 +10,6 @@ private val paralelasPublicas: List<FichaJuegoI.Paralela> = emptyList()
 fun iniciarJuegoAdicionalMemoria(c: CatalogoMemoria, modo: JuegoMemoriaI, semilla: Long): SesionJuegoI =
     MotorJuegosAdicionalesMemoria.iniciar(c, modo, 1, when (modo) {
         JuegoMemoriaI.FRAGMENTOS -> fragmentosPublicos
-        JuegoMemoriaI.EPOCA -> epocasPublicas
+        JuegoMemoriaI.EPOCA -> epocasPublicas + BancoTemporalMemoria.epocas(c)
         JuegoMemoriaI.PARALELAS -> paralelasPublicas
     }, semilla)

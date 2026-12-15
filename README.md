@@ -10,14 +10,14 @@ estudiantiles y Memoria (intervención parcial completada, acreditación pendien
 
 La interfaz debe leer del almacenamiento persistente local. Noticias y horario deben conservar la última versión válida incluso al cerrar la aplicación o reiniciar el dispositivo. La conexión se utiliza para actualizar datos públicos en segundo plano, sin bloquear consultas, y para operaciones inherentemente remotas. Una descarga fallida o inválida no elimina ni sustituye datos locales. Las modificaciones privadas permanecen en el dispositivo. Véase [ADR 0005](docs/ADR/0005-local-first.md) para el contrato y las pruebas de aceptación pendientes.
 
-El horario incluido se seguirá generando durante la compilación como paquete inicial; se añade el requisito de actualización de paquetes por periodo sin reinstalar el APK. Su implementación en ejecución aún debe integrarse y verificarse sobre el proyecto base.
+El horario incluido se seguirá generando durante la compilación como paquete inicial; se añade el requisito de actualización de paquetes por periodo sin reinstalar el APK. La consulta local, la instalación atómica y la actualización manual independiente están implementadas en el acumulado 06; falta configurar el origen editorial real y verificar Android.
 
 ## Descargar e instalar
 
 - **Página del proyecto:** [nehreah.github.io/Campus-Digital](https://nehreah.github.io/Campus-Digital/)
-- **Descarga directa del APK:** [CampusDigital-foss-debug.apk](docs/CampusDigital-foss-debug.apk)
+- **Estado de Campus y compilación:** [Acumulado 09: local-first y recuperación](docs/campus/ACUMULADO_09.md) · [Acumulado 08: prácticas locales de Memoria](docs/campus/ACUMULADO_08.md) · [Acumulado 07: navegación peatonal vectorial local](docs/campus/ACUMULADO_07.md) · [Acumulado 06: noticias y horarios independientes](docs/campus/ACUMULADO_06.md). No hay nueva APK verificada.
 
-El APK en `docs/` corresponde a la variante libre (`foss`) con firma de depuración (`:app:assembleFossDebug`, ~89 MB) y se puede instalar en Android 8.0 o posterior. Es una compilación de prueba para instalación directa; el presupuesto de release FOSS (25 MiB) y la compilación release firmada siguen pendientes según el [acta 16.6](docs/release/CIERRE_GLOBAL_16_6.md).
+El APK histórico (excluido de los acumulados de código) correspondía a la variante libre (`foss`) con firma de depuración (`:app:assembleFossDebug`, ~89 MB) y se puede instalar en Android 8.0 o posterior. Es una compilación de prueba para instalación directa; el presupuesto de release FOSS (25 MiB) y la compilación release firmada siguen pendientes según el [acta 16.6](docs/release/CIERRE_GLOBAL_16_6.md).
 
 ## Estado
 

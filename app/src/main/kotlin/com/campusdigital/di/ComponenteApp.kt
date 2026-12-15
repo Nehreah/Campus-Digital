@@ -77,7 +77,7 @@ abstract class ComponenteApp(
     val accesoObjetos by lazy { crearAccesoObjetos(contexto, ajustesFeed) }
     val sincronizadorFeed: SincronizadorDeFeed by lazy { FeedApp.crearSincronizador(contexto) }
     val sincronizadorHorario: SincronizadorDeHorario by lazy {
-        FeedApp.crearSincronizadorHorario(contexto, lectorDeHorario::leer)
+        FeedApp.crearSincronizadorHorario(contexto, lectorDeHorario)
     }
     val notificadorFeed: NotificadorDeFeed by lazy { NotificadorDeFeed(contexto) }
     val programadorFeed: ProgramadorDeFeed by lazy { ProgramadorDeFeed(contexto) }
@@ -85,6 +85,14 @@ abstract class ComponenteApp(
 
     suspend fun cargarHorarioConRespaldo(periodo: PeriodoAcademico): Resultado<List<BloqueHorario>> =
         sincronizadorHorario.obtenerConRespaldo(periodo, intentarRed = false)
+
+    suspend fun descripcionHorario(periodo: PeriodoAcademico): String? = sincronizadorHorario.descripcionLocal(periodo)
+
+    suspend fun actualizarHorario(periodo: PeriodoAcademico): Resultado<List<BloqueHorario>> =
+        when (val r=sincronizadorHorario.sincronizar(periodo)) {
+            is Resultado.Exito -> Resultado.Exito(r.valor.bloques)
+            is Resultado.Fallo -> r
+        }
 
     @AppScope
     @Provides

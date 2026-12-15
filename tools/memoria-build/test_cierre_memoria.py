@@ -45,11 +45,12 @@ class CierreMemoriaTest(unittest.TestCase):
         self.assertIn('tablasProgresoMemoria.asReversed()', s)
         self.assertIn('tablasRespaldoOriginales.size + i', s)
 
-    def test_catalogo_vacio_sin_borradores(self):
+    def test_catalogo_publico_sin_borradores(self):
         asset = MAIN/'assets/memoria/catalogo_publico.json'
         self.assertEqual([asset], sorted(p for p in (MAIN/'assets').rglob('*') if p.is_file()))
         data = json.loads(asset.read_text())
-        self.assertTrue(all(not v for v in data.values() if isinstance(v, list)))
+        acta = json.loads((ROOT/"content/memoria/editorial/autorizaciones_publicas.json").read_text())
+        self.assertEqual({e["id"] for e in data["acontecimientos"]}, {a["acontecimientoId"] for a in acta["autorizaciones"]})
 
     def test_recursos_runtime_con_licencia(self):
         fox = ROOT/'content/memoria/fox'

@@ -137,6 +137,28 @@ class SincronizadorDeFeedTest {
         assertContentEquals(imgBytes, descargada)
     }
 
+    @Test
+    fun `archivo conserva feed expirado y suelo de version sin avisos vigentes`(@TempDir carpeta: File) = runTest {
+        val fuente = FuenteFalsa()
+        val cache = CacheArchivosFeed(carpeta)
+        val origen = OrigenDeFeed("https://ejemplo.org")
+        val sync = SincronizadorDeFeed(fuente,cache,claves,listOf(origen))
+        val viejo = feedJson(5,"k1","e5").replace("\"kid\": \"k1\"", "\"expira\": \"2026-12-13T11:00:00Z\", \"kid\": \"k1\"").encodeToByteArray()
+        cache.guardarValido(viejo,firmarBase64(viejo,k1),"\"v5\"",origen.urlBase)
+        val archivado = sync.leerSoloCache(ahora)!!
+        assertEquals(5L,archivado.feed.version)
+        assertTrue(archivado.vigentes.isEmpty())
+        fuente.respuestaFeed = { _, etag ->
+            assertEquals(null,etag)
+            val v4=feedJson(4,"k1","e4").encodeToByteArray()
+            Resultado.Exito(RespuestaRemotaFeed.Contenido(v4,firmarBase64(v4,k1),null))
+        }
+        assertEquals("feed_version_no_monotona",assertIs<Resultado.Fallo>(sync.sincronizar(ahora)).error.codigo)
+        val offline = SincronizadorDeFeed(fuente,cache,claves,emptyList())
+        assertFalse(offline.actualizacionDisponible)
+        assertEquals(5L,offline.leerSoloCache(ahora)?.feed?.version)
+    }
+
     private fun generarPar(): KeyPair =
         KeyPairGenerator.getInstance("Ed25519").apply { initialize(NamedParameterSpec.ED25519) }.generateKeyPair()
 

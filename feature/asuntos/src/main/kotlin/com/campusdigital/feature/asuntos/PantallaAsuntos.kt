@@ -9,11 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +25,7 @@ import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TextoTarjeta
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 
 /** M14.1: portada y navegación. Las herramientas posteriores conservan sus propias microfases. */
 @Composable
@@ -53,7 +49,7 @@ fun PantallaAsuntos(
                     onClick = { alAbrir(padre) },
                     modifier = Modifier.padding(horizontal = 12.dp).testTag("asuntos_volver"),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Icon(IconosCampus.ArrowBack, contentDescription = null)
                     Text("Volver", modifier = Modifier.padding(start = 8.dp))
                 }
             }
@@ -72,7 +68,7 @@ fun PantallaAsuntos(
                 EstadoVacio(
                     titulo = "En construcción",
                     mensaje = seccion.descripcion,
-                    icono = Icons.Filled.Info,
+                    icono = IconosCampus.Info,
                 )
                 if (seccion == SeccionAsuntos.CONSEJERIA || seccion == SeccionAsuntos.DENUNCIAS) {
                     Text(
@@ -110,7 +106,7 @@ private fun TarjetaAsuntos(seccion: SeccionAsuntos, alAbrir: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(
-                imageVector = if (seccion.enConstruccion) Icons.Filled.Info else Icons.Filled.Groups,
+                imageVector = if (seccion.enConstruccion) IconosCampus.Info else IconosCampus.Groups,
                 contentDescription = null,
                 modifier = Modifier.size(28.dp),
                 tint = MaterialTheme.colorScheme.primary,
@@ -120,7 +116,7 @@ private fun TarjetaAsuntos(seccion: SeccionAsuntos, alAbrir: () -> Unit) {
                 detalle = if (seccion.enConstruccion) "En construcción" else "Explorar herramientas y espacios",
                 modifier = Modifier.weight(1f),
             )
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            Icon(IconosCampus.KeyboardArrowRight, contentDescription = null)
         }
     }
 }

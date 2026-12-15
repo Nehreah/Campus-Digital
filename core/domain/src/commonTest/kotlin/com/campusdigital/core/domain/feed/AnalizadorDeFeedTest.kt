@@ -65,6 +65,10 @@ class AnalizadorDeFeedTest {
             "feed_expirado",
             assertIs<Resultado.Fallo>(AnalizadorDeFeed.analizarTexto(expirado, ahora)).error.codigo,
         )
+        val archivado = assertIs<Resultado.Exito<FeedFirmado>>(
+            AnalizadorDeFeed.analizarTexto(expirado, ahora, permitirExpiradoGuardado = true)).valor
+        assertEquals(1,archivado.entradas.size)
+        assertEquals(0,ValidadorDeFeed.filtrarVigentes(archivado,ahora).size)
     }
 
     @Test

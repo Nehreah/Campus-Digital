@@ -3,7 +3,6 @@ package com.campusdigital.core.security.preferencias
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.campusdigital.core.common.resultado.ErrorDeOperacion
 import com.campusdigital.core.common.resultado.Resultado
@@ -13,7 +12,6 @@ import com.campusdigital.core.model.academico.MesAcademico
 import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.TipoDeBloqueHorario
 import com.campusdigital.core.model.academico.horario.RepositorioDeHorarioManual
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import java.io.IOException
 
@@ -30,15 +28,15 @@ class AlmacenDeHorarioManualDataStore(
     private val cifrador: CifradorDePreferencias,
 ) : RepositorioDeHorarioManual {
     override suspend fun bloques(periodo: PeriodoAcademico): List<BloqueHorario> {
-        val preferencias =
-            datos.data
-                .catch { error ->
-                    if (error is IOException) emit(emptyPreferences()) else throw error
-                }.first()
+        // Un fallo de lectura no equivale a una lista vacía.
+        val preferencias = datos.data.first()
+        val prefijoPeriodo = listOf(PREFIJO, periodo.anioInicio, periodo.mesInicio.numero,
+            periodo.anioFin, periodo.mesFin.numero).joinToString(SEPARADOR_DE_CLAVE) + SEPARADOR_DE_CLAVE
         return preferencias
             .asMap()
             .keys
-            .mapNotNull { clave -> leerBloque(clave.name, preferencias) }
+            .filter { clave -> clave.name.startsWith(prefijoPeriodo) }
+            .map { clave -> leerBloque(clave.name, preferencias) ?: throw IOException("Bloque manual no legible") }
             .filter { it.periodo == periodo }
             .sortedWith(compareBy({ it.dia }, { it.inicio }, { it.fin }, { it.codigo }, { it.grupo }))
     }

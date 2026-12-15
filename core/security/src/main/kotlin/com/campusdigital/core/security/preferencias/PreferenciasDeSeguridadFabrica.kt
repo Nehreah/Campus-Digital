@@ -1,9 +1,7 @@
 package com.campusdigital.core.security.preferencias
 
 import android.content.Context
-import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.datastore.preferences.core.emptyPreferences
 import com.google.crypto.tink.Aead
 import com.google.crypto.tink.KeyTemplates
 import com.google.crypto.tink.RegistryConfiguration
@@ -40,7 +38,8 @@ object PreferenciasDeSeguridadFabrica {
         val cifrador = CifradorDePreferencias(crearAead(contexto))
         val datos =
             PreferenceDataStoreFactory.create(
-                corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+                // No sustituir por vacío: también contiene los horarios manuales.
+                // Se conserva el archivo dañado para su diagnóstico.
                 produceFile = { File(contexto.filesDir, NOMBRE_ARCHIVO) },
             )
         return Instancias(

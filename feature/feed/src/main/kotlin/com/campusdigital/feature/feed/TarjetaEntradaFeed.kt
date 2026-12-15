@@ -40,12 +40,13 @@ internal fun TarjetaEntradaFeed(
     entrada: EntradaFeed,
     imagenBytes: ByteArray?,
     modifier: Modifier = Modifier,
+    archivada: Boolean = false,
 ) {
     var expandida by remember(entrada.id) { mutableStateOf(false) }
     var enlacePendiente by remember { mutableStateOf<String?>(null) }
     val manejador = LocalUriHandler.current
 
-    enlacePendiente?.let { url ->
+    enlacePendiente?.takeUnless { archivada }?.let { url ->
         DialogoConfirmarEnlace(
             url = url,
             alCancelar = { enlacePendiente = null },
@@ -57,7 +58,8 @@ internal fun TarjetaEntradaFeed(
     }
 
     TarjetaCampus(modifier = modifier.fillMaxWidth()) {
-        EtiquetaDeEntrada(entrada.tipo, entrada.nivel)
+        if (archivada) Text("Aviso archivado · no vigente", style = MaterialTheme.typography.labelMedium)
+        else EtiquetaDeEntrada(entrada.tipo, entrada.nivel)
         Spacer(modifier = Modifier.height(6.dp))
         Text(text = entrada.titulo, style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(4.dp))
@@ -79,7 +81,7 @@ internal fun TarjetaEntradaFeed(
             tieneCuerpo = !entrada.cuerpo.isNullOrBlank(),
             expandida = expandida,
             alAlternarCuerpo = { expandida = !expandida },
-            enlace = entrada.enlace,
+            enlace = entrada.enlace.takeUnless { archivada },
             alAbrirEnlace = { enlacePendiente = it },
         )
     }
@@ -116,7 +118,15 @@ private fun ImagenDeEntrada(
     imagen: ImagenFeed,
     bytes: ByteArray,
 ) {
-    val bitmap = remember(bytes) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }
+    val bitmap = remember(bytes) {
+        val info = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes,0,bytes.size,info)
+        if (info.outWidth !in 1..4096 || info.outHeight !in 1..4096) null else {
+            var muestra = 1
+            while (maxOf(info.outWidth,info.outHeight)/muestra > 768) muestra *= 2
+            BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply { inSampleSize = muestra })?.asImageBitmap()
+        }
+    }
     if (bitmap != null) {
         val relacion = (imagen.ancho.toFloat() / imagen.alto.toFloat()).coerceIn(0.5f, 3f)
         Column {

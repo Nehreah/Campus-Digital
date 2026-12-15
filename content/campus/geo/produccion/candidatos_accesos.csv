@@ -1,0 +1,8 @@
+nodo,codigo_candidato,nombre_osm,tipo_osm,latitud,longitud,estado,fuente
+14409748752,,,main,3.3762778,-76.5306154,PENDIENTE,https://www.openstreetmap.org/node/14409748752
+14409748762,,,main,3.3757398,-76.5298394,PENDIENTE,https://www.openstreetmap.org/node/14409748762
+14409748768,,,yes,3.375542,-76.5298549,PENDIENTE,https://www.openstreetmap.org/node/14409748768
+14409748770,,,yes,3.375663,-76.5295067,PENDIENTE,https://www.openstreetmap.org/node/14409748770
+14409748772,,,yes,3.3755795,-76.5295113,PENDIENTE,https://www.openstreetmap.org/node/14409748772
+5458115480,,AccesoPeatonal Calle 13 - Av. Paso Ancho,gate,3.3726471,-76.53703,PENDIENTE,https://www.openstreetmap.org/node/5458115480
+5694857679,,Acceso Peatonal Calle 13 - Av. Paso Ancho,gate,3.3750802,-76.5371158,PENDIENTE,https://www.openstreetmap.org/node/5694857679

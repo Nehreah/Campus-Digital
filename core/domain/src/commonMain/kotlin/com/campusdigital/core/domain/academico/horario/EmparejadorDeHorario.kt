@@ -91,12 +91,13 @@ object EmparejadorDeHorario {
     fun emparejar(
         matricula: MatriculaSemestre,
         bloques: List<BloqueHorario>,
+        permitirSinBloques: Boolean = false,
     ): Resultado<HorarioEmparejado> {
-        if (bloques.isEmpty()) {
+        if (bloques.isEmpty() && !permitirSinBloques) {
             return fallo("horario_vacio", "El horario no tiene bloques para emparejar.")
         }
-        val periodoDelHorario = bloques.first().periodo
-        if (periodoDelHorario != matricula.periodo) {
+        val periodoDelHorario = bloques.firstOrNull { it.periodo != matricula.periodo }?.periodo
+        if (periodoDelHorario != null) {
             return fallo(
                 "horario_otro_periodo",
                 "El horario es de ${periodoDelHorario.clave} y la matrícula de ${matricula.periodo.clave}.",

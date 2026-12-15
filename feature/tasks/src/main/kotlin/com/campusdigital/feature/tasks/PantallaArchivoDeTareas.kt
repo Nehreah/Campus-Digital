@@ -15,8 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -39,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.model.academico.tareas.Anexo
 import com.campusdigital.core.model.academico.tareas.EstadoDeTarea
 import com.campusdigital.core.model.academico.tareas.Tarea
@@ -292,7 +291,7 @@ private fun EncabezadoDeArchivo(
         subtitulo = subtitulo,
         accion = {
             IconButton(onClick = alVolver) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                Icon(IconosCampus.ArrowBack, contentDescription = "Volver")
             }
         },
     )

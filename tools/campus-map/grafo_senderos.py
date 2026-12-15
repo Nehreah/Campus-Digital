@@ -9,7 +9,7 @@ from pathlib import Path
 from preparar import publicar
 
 PEATONAL = {'footway', 'pedestrian', 'path', 'steps', 'living_street', 'track'}
-CALZADA = {'residential', 'service', 'unclassified', 'tertiary', 'secondary', 'primary', 'cycleway'}
+CALZADA = {'residential', 'service', 'unclassified', 'tertiary', 'secondary', 'primary', 'cycleway', 'bridleway'}
 PERMITIDO = {'yes', 'designated', 'permissive'}
 MAX_ENTRADA = 32 * 1024 * 1024
 MAX_SALIDA = 8 * 1024 * 1024
@@ -39,6 +39,7 @@ def dentro(p, b):
 def acceso(t):
     if any(k.endswith(':conditional') and k.split(':')[0] in {'access', 'foot', 'oneway'} for k in t):
         return False
+    if t.get('access') in ('private','no','customers') or t.get('locked') == 'yes': return False
     if t.get('foot') is not None:
         return t['foot'] in PERMITIDO
     return t.get('access', 'yes') in PERMITIDO
@@ -75,7 +76,7 @@ def distancia(a, b):
     return 6371008.8 * 2 * math.asin(min(1, math.sqrt(h)))
 
 
-def conectar(nodos, aristas):
+def conectar(nodos, aristas, permitir_discontinuidades=False):
     """Requiere conectividad dirigida en ambos sentidos desde un nodo raíz."""
     ida = {n: set() for n in nodos}
     vuelta = {n: set() for n in nodos}
@@ -91,11 +92,13 @@ def conectar(nodos, aristas):
                 vistos.add(n); pendientes.extend(g[n] - vistos)
         return len(vistos)
     alcanzados = visitar(ida), visitar(vuelta)
-    if min(alcanzados) != len(nodos):
+    conexo = min(alcanzados) == len(nodos)
+    if not conexo and not permitir_discontinuidades:
         raise ValueError(f'Grafo no fuertemente conexo: {len(nodos)} nodos, alcanzables ida/vuelta {alcanzados}; revisar fuente, no inventar enlaces')
+    return conexo
 
 
-def construir(osm, bbox, correcciones=None):
+def construir(osm, bbox, correcciones=None, permitir_discontinuidades=False, relacion=None):
     limites(bbox)
     if not isinstance(osm.get('elements'), list):
         raise ValueError('Se requiere OSM JSON con elements y referencias de nodos')
@@ -113,6 +116,10 @@ def construir(osm, bbox, correcciones=None):
                 raise ValueError('Coordenada inválida')
             destino[ident] = (p, el.get('tags', {}))
         else: destino[ident] = el
+    perimetro = None
+    if relacion is not None:
+        from perimetro_campus import anillo_campus, segmento_dentro
+        perimetro = anillo_campus(osm,relacion)
     aristas = {}
     for wid, via in sorted(vias.items()):
         t = via.get('tags', {})
@@ -125,6 +132,7 @@ def construir(osm, bbox, correcciones=None):
             a, ta = nodos[u]; b, tb = nodos[v]
             if not (dentro(a, bbox) and dentro(b, bbox) and nodo_permitido(ta) and nodo_permitido(tb)): continue
             if u == v or a == b: continue
+            if perimetro is not None and not segmento_dentro(a,b,perimetro): continue
             clave = f'osm:{wid}:{i}'
             aristas[clave] = {'desde': str(u), 'hasta': str(v), 'direccion': d,
                              'metros': round(distancia(a, b), 3), 'osm_way': wid,
@@ -144,7 +152,7 @@ def construir(osm, bbox, correcciones=None):
             del aristas[c['id']]
     usados = {a[k] for a in aristas.values() for k in ('desde', 'hasta')}
     if not usados: raise ValueError('No hay tramos peatonales admitidos en la cobertura')
-    conectar(usados, aristas.values())
+    conexo = conectar(usados, aristas.values(), permitir_discontinuidades)
     features = [{'type': 'Feature', 'id': 'n:'+n,
                  'geometry': {'type': 'Point', 'coordinates': nodos[int(n)][0]},
                  'properties': {'clase': 'nodo', 'id': n}} for n in sorted(usados)]
@@ -153,7 +161,7 @@ def construir(osm, bbox, correcciones=None):
                          'geometry': {'type': 'LineString', 'coordinates': [nodos[int(a[k])][0] for k in ('desde', 'hasta')]},
                          'properties': dict(a, clase='tramo')})
     return {'type': 'FeatureCollection', 'bbox': bbox, 'features': features,
-            'campus_graph': {'version': 1, 'nodos': len(usados), 'tramos': len(aristas), 'conexo_dirigido': True}}
+            'campus_graph': {'version': 1, 'nodos': len(usados), 'tramos': len(aristas), 'conexo_dirigido': conexo}}
 
 
 def main():
@@ -162,13 +170,16 @@ def main():
     p.add_argument('--bbox', nargs=4, type=float, required=True, metavar=('O', 'S', 'E', 'N'))
     p.add_argument('--fuente', required=True, help='URL, fecha y procedencia del extracto revisado')
     p.add_argument('--correcciones', type=Path)
+    p.add_argument('--relacion-campus',type=int,help='Limitar todos los segmentos a la relación OSM revisada')
+    p.add_argument('--permitir-discontinuidades', action='store_true', help='Solo tras revisar la fuente: conserva los componentes y direcciones reales sin unirlos')
     p.add_argument('--salida', type=Path, default=Path(__file__).resolve().parents[2] / 'content/campus/geo/senderos.geojson')
     args = p.parse_args()
     try:
         if not args.fuente.strip(): raise ValueError('Falta procedencia')
         osm, sha = leer(args.osm)
         corr, corr_sha = leer(args.correcciones) if args.correcciones else (None, None)
-        grafo = construir(osm, args.bbox, corr)
+        grafo = construir(osm, args.bbox, corr, args.permitir_discontinuidades, args.relacion_campus)
+        if args.relacion_campus is not None: grafo["campus_graph"]["relacion_osm"] = args.relacion_campus
         grafo['campus_graph'].update(fuente=args.fuente, osm_sha256=sha, correcciones_sha256=corr_sha,
                                     licencia='ODbL 1.0', atribucion='© OpenStreetMap contributors')
         raw = (json.dumps(grafo, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)+'\n').encode()

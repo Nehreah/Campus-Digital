@@ -57,3 +57,6 @@ El contrato GeoJSON, la herramienta de generación local, las correcciones docum
 La ficha de un edificio y el resumen de sus marcadores pueden abrir el selector de destino. El mapa permite elegir origen y destino documentados, calcular o quitar el recorrido, visualizar la distancia de A* y distinguir rutas con escaleras. Los filtros del mapa no impiden escoger otros accesos existentes en el selector. Para archivos, contrato y validación véase [grafo y accesos](../../content/campus/geo/README.md#m136--empaquetado-y-accesos-revisados). El cálculo funciona localmente y no crea rutas externas ni tramos GPS ficticios. Sin los dos archivos reales, las rutas no se habilitan.
 
 Validación pendiente: regenerar locks con Gradle y comprobar `:app:assembleFossDebug`, pruebas de unidad, navegación desde ficha y marcador, cancelación, modo avión, ajuste de cámara, TalkBack, distancias contrastadas con recorridos de campo y comportamiento fuera de cobertura. Los cinco casos aislados de `AccesosRutaCampusTest` no sustituyen estas pruebas.
+
+## Continuación — vista campus completo y GPS continuo
+La implementación anterior de ubicación puntual queda sustituida en la pantalla por seguimiento explícito de GPS en primer plano. Ver [continuación y validación pendiente](CONTINUACION_CAMPUS.md). No se han incorporado datos geográficos reales nuevos ni se acredita compilación.

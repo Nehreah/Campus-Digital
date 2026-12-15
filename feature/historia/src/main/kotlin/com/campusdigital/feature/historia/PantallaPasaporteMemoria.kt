@@ -50,7 +50,7 @@ fun PantallaPasaporteMemoria(progresoLocal: RepositorioProgresoMemoria, alVolver
                 VolverMemoria(alVolver)
                 EncabezadoMemoria("Pasaporte", "Archivo vivo · Progreso privado")
                 Text("Los hallazgos se registran únicamente al marcar un acontecimiento como explorado o un capítulo como leído. Los favoritos no cuentan como hallazgos. Todo el contenido sigue libre, sin sellos ni requisitos.")
-                Text("No se guardan respuestas ni se comparan resultados. El respaldo cifrado de Perfil incluye este progreso.")
+                Text("No se guardan respuestas ni se comparan resultados. También puedes registrar voluntariamente la finalización de prácticas. El respaldo cifrado de Perfil incluye este progreso.")
                 if (estado is EstadoCatalogoMemoria.Cargando) Text("Consultando el catálogo local…")
                 if (estado is EstadoCatalogoMemoria.Error) {
                     Text("El catálogo no está disponible. Las piezas históricas no se muestran; puedes consultar las lecturas y borrar tu progreso.")
@@ -62,6 +62,15 @@ fun PantallaPasaporteMemoria(progresoLocal: RepositorioProgresoMemoria, alVolver
                 } else if (ocupado) CircularProgressIndicator()
                 aviso?.let { Text(it) }
                 AccionMemoria("Ir a Lecturas", alAbrirLecturas, Modifier.fillMaxWidth())
+            }
+            if (progreso != null) item(key = "practicas") {
+                val practicas = practicasTerminadas(progreso)
+                TarjetaMemoria {
+                    Text("Prácticas metodológicas", style = MaterialTheme.typography.titleLarge)
+                    Text("${practicas.size} de 9 finalizaciones registradas")
+                    practicas.forEach { Text(it.titulo) }
+                    Text("No representan hallazgos históricos ni calificaciones.")
+                }
             }
             if (archivo != null) {
                 for (tipo in TipoContenidoMemoria.entries) {

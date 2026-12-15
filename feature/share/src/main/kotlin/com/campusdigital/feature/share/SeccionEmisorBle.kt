@@ -6,9 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.BluetoothSearching
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +18,7 @@ import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TextoTarjeta
 import com.campusdigital.core.designsystem.componentes.TipoBoton
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.platform.bluetooth.DispositivoBleEncontrado
 import com.campusdigital.platform.bluetooth.EstadoConexionEmisorBle
 
@@ -83,7 +81,7 @@ private fun ListaDeDispositivosBle(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(Icons.AutoMirrored.Outlined.BluetoothSearching, contentDescription = null)
+                Icon(IconosCampus.BluetoothSearching, contentDescription = null)
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Buscando receptores cercanos", style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -140,7 +138,7 @@ private fun TarjetaEnvioCompletado(alFinalizar: () -> Unit) {
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(
-                Icons.Outlined.CheckCircle,
+                IconosCampus.CheckCircle,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )

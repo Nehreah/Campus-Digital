@@ -19,6 +19,7 @@ object AnalizadorDeFeed {
         bytes: ByteArray,
         ahoraEpochSeg: Long,
         versionGuardada: Long? = null,
+        permitirExpiradoGuardado: Boolean = false,
     ): Resultado<FeedFirmado> {
         if (bytes.isEmpty()) return falloFeed("feed_vacio", "El feed está vacío.")
         if (bytes.size > TAMANO_MAXIMO_FEED_BYTES) {
@@ -30,13 +31,14 @@ object AnalizadorDeFeed {
             } catch (_: CharacterCodingException) {
                 return falloFeed("feed_utf8_invalido", "El feed no está codificado en UTF-8.")
             }
-        return analizarTexto(texto, ahoraEpochSeg, versionGuardada)
+        return analizarTexto(texto, ahoraEpochSeg, versionGuardada, permitirExpiradoGuardado)
     }
 
     fun analizarTexto(
         texto: String,
         ahoraEpochSeg: Long,
         versionGuardada: Long? = null,
+        permitirExpiradoGuardado: Boolean = false,
     ): Resultado<FeedFirmado> {
         if (texto.encodeToByteArray().size > TAMANO_MAXIMO_FEED_BYTES) {
             return falloFeed("feed_demasiado_grande", "El feed supera el límite de 256 KB.")
@@ -47,7 +49,7 @@ object AnalizadorDeFeed {
             } catch (error: FeedJsonInvalido) {
                 return falloFeed(error.codigo, error.message)
             }
-        return ValidadorDeFeed.validar(feed, versionGuardada, ahoraEpochSeg)
+        return ValidadorDeFeed.validar(feed, versionGuardada, ahoraEpochSeg, permitirExpiradoGuardado)
     }
 
     private fun leerFeed(raiz: JsonObject): FeedFirmado {

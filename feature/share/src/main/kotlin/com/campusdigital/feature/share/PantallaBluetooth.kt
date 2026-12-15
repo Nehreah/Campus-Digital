@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bluetooth
-import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +29,7 @@ import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TipoBoton
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.compartir.DatosDeTarjeta
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.platform.bluetooth.CanalBluetoothTarjeta
@@ -166,7 +164,7 @@ private fun SelectorDeModoBle(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(12.dp))
-        BotonCampus(texto = "Enviar por Bluetooth", onClick = alElegirEnviar, icono = Icons.Outlined.Bluetooth)
+        BotonCampus(texto = "Enviar por Bluetooth", onClick = alElegirEnviar, icono = IconosCampus.Bluetooth)
     }
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
         Text("Recibir una tarjeta", style = MaterialTheme.typography.titleMedium)
@@ -181,7 +179,7 @@ private fun SelectorDeModoBle(
             texto = "Recibir por Bluetooth",
             onClick = alElegirRecibir,
             tipo = TipoBoton.SECUNDARIO,
-            icono = Icons.Outlined.Download,
+            icono = IconosCampus.Download,
         )
     }
 }

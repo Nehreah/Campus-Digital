@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.common.resultado.ErrorDeOperacion
 import com.campusdigital.core.designsystem.componentes.CapsulaHorario
 import com.campusdigital.core.domain.academico.horario.AsignaturaEnHorario
 import com.campusdigital.core.domain.academico.horario.EmparejadorDeHorario
@@ -53,6 +54,7 @@ import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.TipoDeBloqueHorario
 import com.campusdigital.core.model.academico.horario.RepositorioDeHorarioManual
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 
 /**
  * Módulo desplegable con el horario del periodo (plan 6.4, 6.5 y 8.6).
@@ -70,6 +72,8 @@ fun ModuloDeHorario(
     repositorioManual: RepositorioDeHorarioManual,
     alIrAlEdificio: (String) -> Unit,
     modifier: Modifier = Modifier,
+    actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)? = null,
+    descripcionHorario: (suspend (PeriodoAcademico) -> String?)? = null,
 ) {
     val periodo = matricula.periodo
     var desplegado by rememberSaveable(periodo.clave) { mutableStateOf(false) }
@@ -79,19 +83,32 @@ fun ModuloDeHorario(
     var resultado by remember(periodo.clave, intento) {
         mutableStateOf<Resultado<List<BloqueHorario>>?>(null)
     }
-    var manuales by remember(periodo.clave, recargaManual) { mutableStateOf<List<BloqueHorario>>(emptyList()) }
+    var manuales by remember(periodo.clave) { mutableStateOf<List<BloqueHorario>>(emptyList()) }
     var manualPara by remember(periodo.clave) { mutableStateOf<AsignaturaEnHorario?>(null) }
+    var errorLecturaManual by remember(periodo.clave) { mutableStateOf(false) }
     var errorManual by remember(periodo.clave) { mutableStateOf<String?>(null) }
     val alcance = rememberCoroutineScope()
+    var actualizando by remember(periodo.clave) { mutableStateOf(false) }
+    var descripcionLocal by remember(periodo.clave) { mutableStateOf<String?>(null) }
+    var mensajeActualizacion by remember(periodo.clave) { mutableStateOf<String?>(null) }
 
     LaunchedEffect(desplegado, intento, periodo.clave) {
         if (!desplegado || resultado != null) return@LaunchedEffect
         cargando = true
-        resultado = cargarHorario(periodo)
-        cargando = false
+        try {
+            resultado = cargarHorario(periodo)
+            descripcionLocal = descripcionHorario?.invoke(periodo)
+        } catch (e: CancellationException) { throw e }
+        catch (_: Exception) {
+            if (resultado == null) resultado = Resultado.Fallo(ErrorDeOperacion("horario_local_lectura","No se pudo leer el horario local."))
+        } finally { cargando = false }
     }
     LaunchedEffect(desplegado, periodo.clave, recargaManual) {
-        if (desplegado) manuales = repositorioManual.bloques(periodo)
+        if (desplegado) {
+            try { manuales = repositorioManual.bloques(periodo); errorLecturaManual = false }
+            catch (e: CancellationException) { throw e }
+            catch (_: Exception) { errorLecturaManual = true }
+        }
     }
 
     Column(modifier = modifier) {
@@ -99,17 +116,48 @@ fun ModuloDeHorario(
             Text(if (desplegado) "Ocultar horario" else "Ver horario")
         }
         if (desplegado) {
+            descripcionLocal?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            if (actualizarHorario != null) {
+                TextButton(enabled = !actualizando && !cargando, onClick = {
+                    alcance.launch {
+                        actualizando = true
+                        mensajeActualizacion = null
+                        try {
+                            when (val nuevo = actualizarHorario(periodo)) {
+                                is Resultado.Exito -> {
+                                    resultado = nuevo
+                                    descripcionLocal = descripcionHorario?.invoke(periodo)
+                                    mensajeActualizacion = "Horario local verificado."
+                                }
+                                is Resultado.Fallo -> mensajeActualizacion = nuevo.error.mensaje
+                            }
+                        } catch (e: CancellationException) { throw e }
+                        catch (_: Exception) { mensajeActualizacion = "No se pudo actualizar; se conserva el horario disponible." }
+                        finally { actualizando = false }
+                    }
+                }) { Text(if (actualizando) "Actualizando…" else "Actualizar horario") }
+            } else {
+                Text("Consulta local · actualización remota no configurada", style = MaterialTheme.typography.labelSmall)
+            }
+            mensajeActualizacion?.let { Text(it,style = MaterialTheme.typography.bodySmall) }
+            if (errorLecturaManual) {
+                Text("No se pudieron leer los bloques manuales; no se han borrado. Se conserva lo ya cargado.")
+                TextButton(onClick = { recargaManual++ }) { Text("Reintentar bloques manuales") }
+            }
             CuerpoDelHorario(
                 cargando = cargando,
                 resultado = resultado,
                 matricula = matricula,
                 manuales = manuales,
                 alReintentar = { intento++ },
-                alAgregarManual = { asignatura -> manualPara = asignatura },
+                alAgregarManual = { asignatura -> if (!errorLecturaManual) manualPara = asignatura },
                 alQuitarManual = { bloque ->
                     alcance.launch {
-                        repositorioManual.borrar(bloque)
-                        recargaManual++
+                        if (!errorLecturaManual) {
+                            try { repositorioManual.borrar(bloque); recargaManual++ }
+                            catch (e: CancellationException) { throw e }
+                            catch (_: Exception) { errorLecturaManual = true }
+                        }
                     }
                 },
                 alIrAlEdificio = alIrAlEdificio,
@@ -124,7 +172,7 @@ fun ModuloDeHorario(
             error = errorManual,
             alGuardar = { bloque ->
                 alcance.launch {
-                    when (val guardado = repositorioManual.guardar(bloque)) {
+                    try { when (val guardado = repositorioManual.guardar(bloque)) {
                         is Resultado.Exito -> {
                             errorManual = null
                             manualPara = null
@@ -132,7 +180,8 @@ fun ModuloDeHorario(
                         }
 
                         is Resultado.Fallo -> errorManual = guardado.error.mensaje
-                    }
+                    } } catch (e: CancellationException) { throw e }
+                    catch (_: Exception) { errorManual = "No se pudo guardar el bloque manual." }
                 }
             },
             alCerrar = {
@@ -168,8 +217,13 @@ private fun CuerpoDelHorario(
             } else {
                 Column {
                     Text(resultado.error.mensaje)
-                    TextButton(onClick = alReintentar) { Text("Reintentar") }
+                    TextButton(onClick = alReintentar) { Text("Reintentar consulta local") }
                 }
+            }
+            when (val manual = EmparejadorDeHorario.emparejar(matricula, manuales, permitirSinBloques = true)) {
+                is Resultado.Exito -> ContenidoDelHorario(manual.valor, manuales = manuales,
+                    alAgregarManual = alAgregarManual, alQuitarManual = alQuitarManual, alIrAlEdificio = alIrAlEdificio)
+                is Resultado.Fallo -> Text(manual.error.mensaje)
             }
         }
 

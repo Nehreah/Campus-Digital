@@ -12,10 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -41,6 +37,7 @@ import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.TipoBoton
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.horario.EmparejadorDeHorario
 import com.campusdigital.core.domain.academico.horario.ProximaClase
 import com.campusdigital.core.domain.academico.tareas.ResumenDeTareas
@@ -98,7 +95,7 @@ fun PantallaAsignatura(
             subtitulo = "${asignatura.codigo} · Grupo ${asignatura.grupo}",
             accion = {
                 IconButton(onClick = alVolver) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver a Tareas")
+                    Icon(IconosCampus.ArrowBack, contentDescription = "Volver a Tareas")
                 }
             },
         )
@@ -182,7 +179,7 @@ internal fun ContenidoDeLaAsignatura(
                     texto = "Nueva tarea",
                     onClick = alCrearTarea,
                     tipo = TipoBoton.SECUNDARIO,
-                    icono = Icons.Filled.Add,
+                    icono = IconosCampus.Add,
                 )
             }
             item { TituloDeSeccion("Activas · ${activas.size}") }
@@ -390,7 +387,7 @@ private fun FilaDeTarea(
                 }
                 if (tarea.anexos.isNotEmpty()) {
                     Icon(
-                        Icons.Default.AttachFile,
+                        IconosCampus.AttachFile,
                         contentDescription = "Con anexos",
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,

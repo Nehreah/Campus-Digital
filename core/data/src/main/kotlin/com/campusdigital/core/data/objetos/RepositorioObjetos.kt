@@ -15,11 +15,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.DataInputStream
-import java.io.DataOutputStream
 import java.io.File
 import java.io.IOException
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
+import com.campusdigital.core.data.local.escribirAtomicoLocal
 
 class LecturaObjetos internal constructor(
     val catalogo: CatalogoObjetos,
@@ -141,15 +139,11 @@ class RepositorioObjetos(
                 require(entrada.read() == -1)
                 PaqueteObjetos(json, firma, imagenes, etag, origen)
             }
-    } catch (_: IOException) { null } catch (_: IllegalArgumentException) { null }
+    } catch (_: IOException) { null } catch (_: IllegalArgumentException) { null } catch (_: SecurityException) { null }
 
     private fun guardar(paquete: PaqueteObjetos): Boolean {
-        var temp: File? = null
         return try {
-            archivo.parentFile?.mkdirs()
-            val temporal = File.createTempFile("objetos-", ".tmp", archivo.parentFile)
-            temp = temporal
-            DataOutputStream(temporal.outputStream().buffered()).use { salida ->
+            escribirAtomicoLocal(archivo) { salida ->
                 fun bytes(valor: ByteArray) { salida.writeInt(valor.size); salida.write(valor) }
                 salida.writeInt(1); bytes(paquete.json); bytes(paquete.firma.encodeToByteArray())
                 bytes(paquete.origen.encodeToByteArray())
@@ -158,8 +152,7 @@ class RepositorioObjetos(
                 salida.writeInt(paquete.imagenes.size)
                 paquete.imagenes.forEach { (hash, imagen) -> bytes(hash.encodeToByteArray()); bytes(imagen) }
             }
-            Files.move(temporal.toPath(), archivo.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
             true
-        } catch (_: IOException) { false } finally { temp?.delete() }
+        } catch (_: IOException) { false } catch (_: SecurityException) { false }
     }
 }

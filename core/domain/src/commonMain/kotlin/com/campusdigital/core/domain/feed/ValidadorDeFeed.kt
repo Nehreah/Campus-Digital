@@ -33,9 +33,10 @@ object ValidadorDeFeed {
         feed: FeedFirmado,
         versionGuardada: Long? = null,
         ahoraEpochSeg: Long,
+        permitirExpiradoGuardado: Boolean = false,
     ): Resultado<FeedFirmado> {
         val error =
-            validarCabecera(feed, versionGuardada, ahoraEpochSeg)
+            validarCabecera(feed, versionGuardada, ahoraEpochSeg, permitirExpiradoGuardado)
                 ?: validarEntradas(feed.entradas)
         return if (error == null) Resultado.Exito(feed) else Resultado.Fallo(error)
     }
@@ -44,12 +45,15 @@ object ValidadorDeFeed {
     fun filtrarVigentes(
         feed: FeedFirmado,
         ahoraEpochSeg: Long,
-    ): List<EntradaFeed> = feed.entradas.filter { it.venceEpochSeg == null || ahoraEpochSeg < it.venceEpochSeg }
+    ): List<EntradaFeed> =
+        if (feed.expiraEpochSeg != null && ahoraEpochSeg >= feed.expiraEpochSeg) emptyList()
+        else feed.entradas.filter { it.venceEpochSeg == null || ahoraEpochSeg < it.venceEpochSeg }
 
     private fun validarCabecera(
         feed: FeedFirmado,
         versionGuardada: Long?,
         ahoraEpochSeg: Long,
+        permitirExpiradoGuardado: Boolean,
     ): ErrorDeOperacion? =
         when {
             feed.schema != SCHEMA_FEED_V1 -> error("feed_schema_no_soportado", "Versión de esquema no soportada.")
@@ -60,7 +64,7 @@ object ValidadorDeFeed {
                 error("feed_kid_invalido", "El identificador de clave del feed no es válido.")
             feed.expiraEpochSeg != null && feed.expiraEpochSeg <= feed.generadoEpochSeg ->
                 error("feed_caducidad_invalida", "La caducidad debe ser posterior a la generación.")
-            feed.expiraEpochSeg != null && ahoraEpochSeg >= feed.expiraEpochSeg ->
+            !permitirExpiradoGuardado && feed.expiraEpochSeg != null && ahoraEpochSeg >= feed.expiraEpochSeg ->
                 error("feed_expirado", "El feed recibido está vencido.")
             feed.entradas.size > MAXIMO_ENTRADAS_FEED ->
                 error("feed_demasiadas_entradas", "El feed supera el límite de $MAXIMO_ENTRADAS_FEED entradas.")

@@ -59,6 +59,9 @@ def make_bom(data, variant):
         g, n, v = (c.get(k) for k in ('group', 'name', 'version'))
         if not all(isinstance(x, str) and re.fullmatch(r'[A-Za-z0-9_.+~-]+', x) for x in (g,n,v)):
             raise ValueError('Coordenadas Maven inválidas')
+        if (g.startswith('org.maplibre') or
+                (g=='androidx.compose.material' and n.startswith('material-icons-extended'))):
+            raise ValueError(f'Dependencia pesada eliminada todavía resuelta: {g}:{n}')
         purl = f'pkg:maven/{quote(g, safe="")}/{quote(n, safe="")}@{quote(v, safe="")}'
         items[purl] = {'type': 'library', 'group': g, 'name': n, 'version': v,
                        'purl': purl, 'bom-ref': purl}

@@ -1,0 +1,2 @@
+# Catálogo de respaldo recuperado del APK adjunto
+Copia exacta de assets/campus/ del APK docs/CampusDigital-foss-debug.apk del ZIP original. SHA-256 de campus.db comprobado e integrity_check SQLite correcto. No son las fuentes editoriales originales. Se utiliza solamente si faltan las fuentes de regeneración; si están disponibles, Gradle genera el catálogo desde ellas. Conservar inventario y referencias originales. No se inventan geometrías ni accesos.

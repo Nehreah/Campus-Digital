@@ -1,0 +1,78 @@
+name: APK de pruebas local-first (FOSS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: Arquitectura del dispositivo
+        type: choice
+        required: true
+        default: arm64-v8a
+        options:
+          - arm64-v8a
+          - armeabi-v7a
+          - x86_64
+          - x86
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ABI: ${{ inputs.abi }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-37 build-tools;36.0.0 platform-tools'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Pruebas de empaquetado y cartografía
+        run: |
+          python3 -B -m unittest discover -s tools/campus-map -v
+          python3 -B -m unittest discover -s tools/release-audit -v
+          python3 -B tools/integration-audit/verificar.py preflight
+      - name: Resolver y escribir locks de la variante de prueba
+        run: |
+          set -euo pipefail
+          ./gradlew :app:assembleFossDebug "-PcampusAbi=$ABI" --write-locks --no-daemon --console=plain
+      - name: Verificar compilación con locks generados
+        run: ./gradlew :app:assembleFossDebug "-PcampusAbi=$ABI" --no-daemon --console=plain
+      - name: Auditoría de la APK de prueba
+        run: |
+          set -euo pipefail
+          mkdir -p build/apk-pruebas
+          python3 tools/release-audit/auditar_debug.py --metadata app/build/outputs/apk/foss/debug/output-metadata.json --abi "$ABI" | tee build/apk-pruebas/informe-debug.json
+          APK="$(python3 -c 'import json; print(json.load(open("build/apk-pruebas/informe-debug.json"))["apk"]["archivo"])')"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "app/build/outputs/apk/foss/debug/$APK"
+          cp "app/build/outputs/apk/foss/debug/$APK" "build/apk-pruebas/CampusDigital-foss-debug-$ABI.apk"
+      - name: Guardar cambios de lockfiles para revisión
+        if: always()
+        run: |
+          mkdir -p build/apk-pruebas
+          git diff -- '*gradle.lockfile' > build/apk-pruebas/lockfiles.patch
+          git status --short > build/apk-pruebas/estado-git.txt
+      - name: Guardar diagnóstico
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-debug-${{ inputs.abi }}
+          path: |
+            build/apk-pruebas/*.json
+            build/apk-pruebas/*.patch
+            build/apk-pruebas/*.txt
+      - name: Guardar APK de prueba no publicable
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CampusDigital-foss-debug-${{ inputs.abi }}
+          path: build/apk-pruebas/*.apk
+          if-no-files-found: error

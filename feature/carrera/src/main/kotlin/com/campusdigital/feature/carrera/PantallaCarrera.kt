@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
@@ -28,6 +26,7 @@ import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.TipoBoton
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.model.academico.BloqueHorario
 import com.campusdigital.core.model.academico.MatriculaSemestre
 import com.campusdigital.core.model.academico.PeriodoAcademico
@@ -43,6 +42,8 @@ fun PantallaCarrera(
     alIrAlEdificio: (String) -> Unit,
     alAbrirTareas: () -> Unit,
     modifier: Modifier = Modifier,
+    actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)? = null,
+    descripcionHorario: (suspend (PeriodoAcademico) -> String?)? = null,
 ) {
     var intento by remember { mutableIntStateOf(0) }
     var historial by remember(cargarHistorial, hayImportacion, intento) {
@@ -61,7 +62,7 @@ fun PantallaCarrera(
                     texto = "Tareas",
                     onClick = alAbrirTareas,
                     tipo = TipoBoton.SECUNDARIO,
-                    icono = Icons.AutoMirrored.Filled.Assignment,
+                    icono = IconosCampus.Assignment,
                 )
             },
         )
@@ -94,6 +95,8 @@ fun PantallaCarrera(
                         cargarHorario = cargarHorario,
                         repositorioHorarioManual = repositorioHorarioManual,
                         alIrAlEdificio = alIrAlEdificio,
+                        actualizarHorario = actualizarHorario,
+                        descripcionHorario = descripcionHorario,
                     )
                 }
             }
@@ -107,6 +110,8 @@ private fun SeccionesDeCarrera(
     cargarHorario: suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>,
     repositorioHorarioManual: RepositorioDeHorarioManual,
     alIrAlEdificio: (String) -> Unit,
+    actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)?,
+    descripcionHorario: (suspend (PeriodoAcademico) -> String?)?,
 ) {
     var mostrarMetricas by rememberSaveable { mutableStateOf(false) }
     val estadoDeSecciones = rememberSaveableStateHolder()
@@ -118,7 +123,7 @@ private fun SeccionesDeCarrera(
         if (mostrarMetricas) {
             PantallaDeMetricas(historial)
         } else {
-            CarruselDePensum(historial, cargarHorario, repositorioHorarioManual, alIrAlEdificio)
+            CarruselDePensum(historial, cargarHorario, repositorioHorarioManual, alIrAlEdificio, actualizarHorario, descripcionHorario)
         }
     }
 }

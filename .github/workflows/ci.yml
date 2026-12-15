@@ -47,6 +47,7 @@ jobs:
       - name: Verificar catálogo y regresión completa de Memoria
         run: |
           .venv-memoria/bin/python tools/memoria-build/catalogo_publico.py --verificar
+          .venv-memoria/bin/python tools/memoria-build/catalogo_revision_temporal.py --verificar
           .venv-memoria/bin/python -m unittest discover -s tools/memoria-build -v
 
       - name: JDK 21

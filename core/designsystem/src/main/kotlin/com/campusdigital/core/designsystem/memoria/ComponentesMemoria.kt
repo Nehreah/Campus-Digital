@@ -5,11 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -27,6 +25,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 
 @Composable
 fun EncabezadoMemoria(titulo: String, subtitulo: String, modifier: Modifier = Modifier) {
@@ -52,7 +51,7 @@ fun FiltroMemoria(texto: String, seleccionado: Boolean, onClick: () -> Unit, mod
         onClick = onClick,
         label = { Text(texto) },
         leadingIcon = if (seleccionado) {
-            { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
+            { Icon(IconosCampus.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
         } else {
             null
         },

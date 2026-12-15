@@ -11,9 +11,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.carrera.calcularMetricas
 import com.campusdigital.core.model.academico.AsignaturaCursada
 import com.campusdigital.core.model.academico.BloqueHorario
@@ -38,8 +36,8 @@ import com.campusdigital.core.model.academico.MatriculaSemestre
 import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.horario.RepositorioDeHorarioManual
 import com.campusdigital.feature.horario.ModuloDeHorario
-import kotlinx.coroutines.launch
 import java.text.NumberFormat
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun CarruselDePensum(
@@ -47,6 +45,8 @@ internal fun CarruselDePensum(
     cargarHorario: suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>,
     repositorioHorarioManual: RepositorioDeHorarioManual,
     alIrAlEdificio: (String) -> Unit,
+    actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)?,
+    descripcionHorario: (suspend (PeriodoAcademico) -> String?)?,
 ) {
     val paginas = rememberPagerState(initialPage = historial.lastIndex) { historial.size }
     val ambito = rememberCoroutineScope()
@@ -62,7 +62,7 @@ internal fun CarruselDePensum(
                     onClick = { ambito.launch { paginas.animateScrollToPage(paginas.currentPage - 1) } },
                     enabled = paginas.canScrollBackward,
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Periodo anterior")
+                    Icon(IconosCampus.KeyboardArrowLeft, contentDescription = "Periodo anterior")
                 }
                 Text(
                     "Periodo ${paginas.currentPage + 1} de ${historial.size}",
@@ -73,7 +73,7 @@ internal fun CarruselDePensum(
                     onClick = { ambito.launch { paginas.animateScrollToPage(paginas.currentPage + 1) } },
                     enabled = paginas.canScrollForward,
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Periodo siguiente")
+                    Icon(IconosCampus.KeyboardArrowRight, contentDescription = "Periodo siguiente")
                 }
             }
         }
@@ -82,7 +82,7 @@ internal fun CarruselDePensum(
             modifier = Modifier.weight(1f),
             key = { indice -> historial[indice].let { "${it.periodo.clave}:${it.programa.codigo}" } },
         ) { indice ->
-            PaginaDelPeriodo(historial[indice], cargarHorario, repositorioHorarioManual, alIrAlEdificio)
+            PaginaDelPeriodo(historial[indice], cargarHorario, repositorioHorarioManual, alIrAlEdificio, actualizarHorario, descripcionHorario)
         }
     }
 }
@@ -93,6 +93,8 @@ private fun PaginaDelPeriodo(
     cargarHorario: suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>,
     repositorioHorarioManual: RepositorioDeHorarioManual,
     alIrAlEdificio: (String) -> Unit,
+    actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)?,
+    descripcionHorario: (suspend (PeriodoAcademico) -> String?)?,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -103,7 +105,7 @@ private fun PaginaDelPeriodo(
         items(matricula.asignaturas, key = { "${it.codigo}:${it.grupo}" }) { asignatura ->
             TarjetaDeAsignatura(asignatura)
         }
-        item { ModuloDeHorario(matricula, cargarHorario, repositorioHorarioManual, alIrAlEdificio) }
+        item { ModuloDeHorario(matricula, cargarHorario, repositorioHorarioManual, alIrAlEdificio, actualizarHorario = actualizarHorario, descripcionHorario = descripcionHorario) }
     }
 }
 

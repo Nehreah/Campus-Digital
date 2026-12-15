@@ -1,0 +1,53 @@
+{
+  "normal": {
+    "nodos": 389,
+    "tramos": 386,
+    "escaleras_registradas": 6,
+    "componentes": [
+      225,
+      65,
+      26,
+      25,
+      15,
+      8,
+      7,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "pares_ordenados_alcanzables": 56152,
+    "pares_ordenados_totales": 150932
+  },
+  "sin_escaleras_registradas": {
+    "nodos": 389,
+    "tramos": 386,
+    "escaleras_registradas": 6,
+    "componentes": [
+      113,
+      112,
+      65,
+      25,
+      20,
+      14,
+      8,
+      7,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "pares_ordenados_alcanzables": 30548,
+    "pares_ordenados_totales": 150932
+  }
+}

@@ -106,7 +106,7 @@ internal fun NavGraphBuilder.grafoMemoria(controlador: NavHostController, progre
                     SeccionMemoria.RUTAS -> PantallaRutasMemoria(alVolver = volver, alAbrirDetalle = { id ->
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
                     })
-                    SeccionMemoria.RETOS -> PantallaRetosMemoria(alVolver = volver, alAbrirDetalle = { id ->
+                    SeccionMemoria.RETOS -> PantallaRetosMemoria(progresoLocal = progreso, alVolver = volver, alAbrirDetalle = { id ->
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
                     })
                     SeccionMemoria.ARCHIVO -> PantallaArchivoVisual(alVolver = volver, alAbrirDetalle = { id ->

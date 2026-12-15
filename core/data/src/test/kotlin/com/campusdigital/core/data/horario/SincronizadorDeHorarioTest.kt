@@ -78,10 +78,29 @@ class SincronizadorDeHorarioTest {
         assertTrue(rollback is Resultado.Fallo)
         assertEquals("horario_version_obsoleta", (rollback as Resultado.Fallo).error.codigo)
 
+        // La misma versión no puede cambiar de tabla incluso con firma válida.
+        val tablaConflictiva = tablaJson("SALA NUEVA")
+        val manifiestoConflictivo = manifiestoJson(2L,CacheArchivosFeed.sha256Hex(tablaConflictiva))
+        respuesta = RespuestaRemotaFeed.Contenido(manifiestoConflictivo,firmar(manifiestoConflictivo,par.privada),null)
+        tablaActual = tablaConflictiva
+        val conflicto = sinc.sincronizar(periodo)
+        assertTrue(conflicto is Resultado.Fallo)
+        assertEquals("horario_version_conflictiva",(conflicto as Resultado.Fallo).error.codigo)
+        // Recrear el almacén simula cerrar y volver a abrir el repositorio.
+        val reabierto = CacheArchivosHorario(carpeta).leerUltimoValido(periodo,claves)
+        assertEquals(2L,reabierto?.paquete?.version)
+        assertEquals("SALA 2",reabierto?.paquete?.bloques?.first()?.aula)
         // La caché intacta sigue entregando la versión 2 válida
         val desdeCache = sinc.obtenerConRespaldo(periodo, intentarRed = false)
         val bloquesCache = (desdeCache as Resultado.Exito).valor
         assertEquals("SALA 2", bloquesCache.first().aula)
+        File(carpeta, "${periodo.clave}/horario.activo").writeText("dañado")
+        val respaldo = CacheArchivosHorario(carpeta).leerUltimoValido(periodo, claves)
+        assertTrue(respaldo?.recuperado == true)
+        assertEquals(2L,respaldo?.paquete?.version)
+        assertEquals(null,respaldo?.etag)
+        File(carpeta, "${periodo.clave}/horario.respaldo").writeText("dañado")
+        assertEquals(null,CacheArchivosHorario(carpeta).leerUltimoValido(periodo, claves))
     }
 
     @Test
@@ -119,6 +138,17 @@ class SincronizadorDeHorarioTest {
         assertTrue(resultado is Resultado.Exito)
         val bloquesRespaldo = (resultado as Resultado.Exito).valor
         assertEquals("RESPALDO", bloquesRespaldo.first().aula)
+    }
+
+    @Test
+    fun origenDeshabilitadoNuncaConsultaInternet(@TempDir carpeta: File) = runTest {
+        val sinc=SincronizadorDeHorario(
+            FuenteFakeHorario({ _,_,_ -> error("No debe consultar") }, { _,_ -> error("No debe descargar") }),
+            CacheArchivosHorario(carpeta),null,emptyList(),{ Resultado.Exito(emptyList()) },
+        )
+        assertTrue(!sinc.actualizacionDisponible)
+        assertTrue(sinc.obtenerConRespaldo(periodo) is Resultado.Exito)
+        assertTrue(sinc.sincronizar(periodo) is Resultado.Fallo)
     }
 
     private fun tablaJson(aula: String): ByteArray =

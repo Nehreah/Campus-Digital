@@ -1,0 +1,5153 @@
+{
+  "estado": "BORRADOR EDITORIAL - NO DISTRIBUIR EN APK",
+  "candidatos": [
+    {
+      "acontecimientoId": "hito_001",
+      "sha256": "1b8a0e9b9b85ed4ada6cccf9138899ccfe56a6c047b7df14f3fcc6986c065168",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_001",
+            "fecha": {
+              "etiqueta": "1906",
+              "inicio": {
+                "anio": 1906,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Nace la FECh",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_fech",
+            "titulo": "La Federación de Estudiantes de la Universidad de Chile (1906-1984)",
+            "autores": [
+              "Biblioteca Nacional de Chile"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Biblioteca Nacional de Chile. (s. f.). La Federación de Estudiantes de la Universidad de Chile (1906-1984).",
+            "anio": null,
+            "publicacion": "Memoria Chilena",
+            "doi": null,
+            "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-547182.html",
+            "notaAcceso": "Consulta 2026-12-15. Reseña y cronología en Memoria Chilena; no se consultó acta original.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_001_fact",
+            "acontecimientoId": "hito_001",
+            "tipo": "HECHO",
+            "texto": "La Federación de Estudiantes de la Universidad de Chile (FECh) fue fundada en 1906.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_001_fact",
+            "fuenteId": "fuente_al_fech",
+            "papel": "RESPALDA",
+            "localizador": "Reseña, primer párrafo histórico y cronología 1906",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_001",
+            "destino": "hito_001"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_002",
+      "sha256": "72f457670a471f7da3acb2d3fe7384894488ea051d26d720ef57943b78d16806",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_002",
+            "fecha": {
+              "etiqueta": "1908",
+              "inicio": {
+                "anio": 1908,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Congreso de estudiantes en Montevideo",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a7",
+            "titulo": "Resonancias históricas del movimiento estudiantil",
+            "autores": [
+              "Universidad Nacional Autónoma de México"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad Nacional Autónoma de México. (s. f.). Resonancias históricas del movimiento estudiantil.",
+            "anio": null,
+            "publicacion": "PUEDJS",
+            "doi": null,
+            "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/resonancias-historicas/",
+            "notaAcceso": "Consulta 2026-12-15. Secciones 1908 y 1929 consultadas directamente; no se certifica el resto de la cronología.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_montevideo",
+            "titulo": "Evolución, año 3, números 21–24",
+            "autores": [
+              "Congreso Internacional de Estudiantes Americanos"
+            ],
+            "tipo": "ARCHIVO",
+            "referenciaApa": "Congreso Internacional de Estudiantes Americanos. (1908). Evolución, año 3, números 21–24.",
+            "anio": 1908,
+            "publicacion": "Evolución",
+            "doi": null,
+            "urlOriginal": "https://anaforas.fic.edu.uy/jspui/handle/123456789/75?mode=full",
+            "notaAcceso": "Consulta 2026-12-15. Ficha del repositorio Anáforas; no se leyó el facsímil de 375 páginas.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_002_fact",
+            "acontecimientoId": "hito_002",
+            "tipo": "HECHO",
+            "texto": "En 1908 se celebró en Montevideo el Primer Congreso Internacional de Estudiantes Americanos, antecedente de los intercambios estudiantiles regionales.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_002_fact",
+            "fuenteId": "fuente_al_montevideo",
+            "papel": "RESPALDA",
+            "localizador": "Campos dc.creator, dc.date.issued y dc.description.tableofcontents",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_002_fact",
+            "fuenteId": "fuente_a7",
+            "papel": "RESPALDA",
+            "localizador": "1908: Primer Congreso de Estudiantes Americanos",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_002",
+            "destino": "hito_002"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_003",
+      "sha256": "691ccdb7a7fdb0216d2fe2d55dd384860cb1d7dda97524f09ef4cba76222e7f6",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_003",
+            "fecha": {
+              "etiqueta": "1909–1929",
+              "inicio": {
+                "anio": 1909,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 1929,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Primeros ciclos de organización estudiantil",
+            "pais": null,
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_soto2018",
+            "titulo": "La generación del movimiento estudiantil en Colombia. 1910-1924",
+            "autores": [
+              "D. E. Soto Arango",
+              "J. A. Rivadeneira",
+              "J. E. Duarte Acero",
+              "S. L. Bernal Villate"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Soto Arango, D. E., Rivadeneira, J. A., Duarte Acero, J. E., y Bernal Villate, S. L. (2018). La generación del movimiento estudiantil en Colombia. 1910-1924. Revista Historia de la Educación Latinoamericana, 20(30), 217–241.",
+            "anio": 2018,
+            "publicacion": "Revista Historia de la Educación Latinoamericana",
+            "doi": "10.19053/01227238.8056",
+            "urlOriginal": "https://investiga.upo.es/documentos/61b997b98bc05f42e93864f3",
+            "notaAcceso": "Consulta 2026-12-15. Ficha y resumen UPO; portal original no accesible.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_003_fact",
+            "acontecimientoId": "hito_003",
+            "tipo": "HECHO",
+            "texto": "Los congresos estudiantiles colombianos de 1910 y 1924 reflejan la organización universitaria y los debates sobre reforma educativa de ese periodo.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_003_fact",
+            "fuenteId": "fuente_co_soto2018",
+            "papel": "RESPALDA",
+            "localizador": "Resumen, periodo 1910–1924",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_003",
+            "destino": "hito_003"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_004",
+      "sha256": "799276f75240bec125e4597e802ec388d831ffb203bc5226da737c91043e407e",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_004",
+            "fecha": {
+              "etiqueta": "1918",
+              "inicio": {
+                "anio": 1918,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Reforma de Córdoba",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a1",
+            "titulo": "Cronología de la gesta estudiantil",
+            "autores": [
+              "Universidad Nacional de Córdoba"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad Nacional de Córdoba. (s. f.). Cronología de la gesta estudiantil.",
+            "anio": null,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.unc.edu.ar/sobre-la-unc/cronolog%C3%ADa-de-la-gesta-estudiantil",
+            "notaAcceso": "Consulta 2026-12-15. Cronología institucional; no se consultaron actas originales.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_a2",
+            "titulo": "Una Hora Americana: centenario de la Reforma Universitaria 1918–2018",
+            "autores": [
+              "UNCiencia"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "UNCiencia. (2018). Una Hora Americana: centenario de la Reforma Universitaria 1918–2018.",
+            "anio": 2018,
+            "publicacion": "Universidad Nacional de Córdoba",
+            "doi": null,
+            "urlOriginal": "https://difusion.pci.unc.edu.ar/unciencia/2018/hora-americana/uha.html",
+            "notaAcceso": "Consulta 2026-12-15. Introducción del especial; no se verificó cada elemento interactivo.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_manifiesto",
+            "titulo": "Manifiesto Liminar",
+            "autores": [
+              "Federación Universitaria de Córdoba"
+            ],
+            "tipo": "ARCHIVO",
+            "referenciaApa": "Federación Universitaria de Córdoba. (1918). Manifiesto Liminar.",
+            "anio": 1918,
+            "publicacion": "Universidad Nacional de Córdoba",
+            "doi": null,
+            "urlOriginal": "https://www.unc.edu.ar/sobre-la-unc/manifiesto-liminar",
+            "notaAcceso": "Consulta 2026-12-15. Transcripción institucional fechada 21 de junio de 1918; no facsímil.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_004_fact",
+            "acontecimientoId": "hito_004",
+            "tipo": "HECHO",
+            "texto": "En 1918, la Federación Universitaria de Córdoba cuestionó el régimen docente y reclamó participación estudiantil en el gobierno universitario.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_004_fact",
+            "fuenteId": "fuente_a1",
+            "papel": "CONTEXTUALIZA",
+            "localizador": "Cronología de 1918",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_004_fact",
+            "fuenteId": "fuente_a2",
+            "papel": "RESPALDA",
+            "localizador": "Introducción: principios de democratización y cogobierno",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_004_fact",
+            "fuenteId": "fuente_al_manifiesto",
+            "papel": "RESPALDA",
+            "localizador": "Pasajes sobre gobierno universitario y método docente",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_004",
+            "destino": "hito_004"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_005",
+      "sha256": "7bce63b9be939f669832be7d8066e48c880bc5a8a490c6ba511464bdc4cf196b",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_005",
+            "fecha": {
+              "etiqueta": "1919–1920s",
+              "inicio": {
+                "anio": 1919,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": true
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Reformismo continental",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a2",
+            "titulo": "Una Hora Americana: centenario de la Reforma Universitaria 1918–2018",
+            "autores": [
+              "UNCiencia"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "UNCiencia. (2018). Una Hora Americana: centenario de la Reforma Universitaria 1918–2018.",
+            "anio": 2018,
+            "publicacion": "Universidad Nacional de Córdoba",
+            "doi": null,
+            "urlOriginal": "https://difusion.pci.unc.edu.ar/unciencia/2018/hora-americana/uha.html",
+            "notaAcceso": "Consulta 2026-12-15. Introducción del especial; no se verificó cada elemento interactivo.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_buchbinder",
+            "titulo": "Pensar la reforma universitaria cien años después",
+            "autores": [
+              "Buchbinder, P."
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Buchbinder, P. (2018). Pensar la reforma universitaria cien años después. Revista Iberoamericana de Educación Superior, 9(25). https://doi.org/10.22201/iisue.20072872e.2019.25.343",
+            "anio": 2018,
+            "publicacion": "Revista Iberoamericana de Educación Superior, 9(25)",
+            "doi": "10.22201/iisue.20072872e.2019.25.343",
+            "urlOriginal": "https://www.scielo.org.mx/scielo.php?pid=S2007-28722018000200086&script=sci_arttext",
+            "notaAcceso": "Consulta 2026-12-15. Texto HTML, sección de proyección regional; año según volumen y número, no según sufijo del DOI.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_005_fact",
+            "acontecimientoId": "hito_005",
+            "tipo": "HECHO",
+            "texto": "Desde 1919 se difundieron propuestas reformistas fuera de Argentina, con experiencias en Perú y conexiones con Cuba durante los primeros años de la década de 1920.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_005_fact",
+            "fuenteId": "fuente_a2",
+            "papel": "RESPALDA",
+            "localizador": "Introducción: resonancias continentales",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_005_fact",
+            "fuenteId": "fuente_al_buchbinder",
+            "papel": "RESPALDA",
+            "localizador": "Párrafos de proyección continental: movimiento peruano de 1919 e intercambios con Cuba",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_005",
+            "destino": "hito_005"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_006",
+      "sha256": "f701380727edc3a290d4e314ac1e55fc169aac2ddac485b14d39a50610f7e9e4",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_006",
+            "fecha": {
+              "etiqueta": "1929",
+              "inicio": {
+                "anio": 1929,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Autonomía universitaria en México",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a7",
+            "titulo": "Resonancias históricas del movimiento estudiantil",
+            "autores": [
+              "Universidad Nacional Autónoma de México"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad Nacional Autónoma de México. (s. f.). Resonancias históricas del movimiento estudiantil.",
+            "anio": null,
+            "publicacion": "PUEDJS",
+            "doi": null,
+            "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/resonancias-historicas/",
+            "notaAcceso": "Consulta 2026-12-15. Secciones 1908 y 1929 consultadas directamente; no se certifica el resto de la cronología.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_006_fact",
+            "acontecimientoId": "hito_006",
+            "tipo": "HECHO",
+            "texto": "En 1929, tras movilizaciones estudiantiles, la Universidad Nacional de México obtuvo autonomía mediante una nueva ley orgánica.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_006_fact",
+            "fuenteId": "fuente_a7",
+            "papel": "RESPALDA",
+            "localizador": "1929: Movilización estudiantil por la autonomía de la Universidad Nacional",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_006",
+            "destino": "hito_006"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_008",
+      "sha256": "8149bf49a441f60023e47d918fee20c7939ef43ab4240f142c76b391fe9bfb01",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_008",
+            "fecha": {
+              "etiqueta": "1937",
+              "inicio": {
+                "anio": 1937,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Unión Nacional de Estudiantes de Brasil",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a8",
+            "titulo": "História",
+            "autores": [
+              "União Nacional dos Estudantes"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "União Nacional dos Estudantes. (s. f.). História.",
+            "anio": null,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.une.org.br/memoria/historia/",
+            "notaAcceso": "Consulta 2026-12-15. Memoria institucional de la organización; sección de fundación. No es una fuente independiente.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_008_fact",
+            "acontecimientoId": "hito_008",
+            "tipo": "HECHO",
+            "texto": "La União Nacional dos Estudantes (UNE) fue fundada en Brasil en 1937 durante una reunión nacional estudiantil.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_008_fact",
+            "fuenteId": "fuente_a8",
+            "papel": "RESPALDA",
+            "localizador": "Fundação da UNE e primeiras lutas",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_008",
+            "destino": "hito_008"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_009",
+      "sha256": "b7150928540071ca45b76fc30467929073ca94a3749be82b69c8bb5633ec09c8",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_009",
+            "fecha": {
+              "etiqueta": "11 de junio de 1945",
+              "inicio": {
+                "anio": 1945,
+                "mes": 6,
+                "dia": 11
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Creación de la Universidad Industrial del Valle",
+            "pais": null,
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v2",
+            "titulo": "75 años de la Universidad del Valle",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). 75 años de la Universidad del Valle.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_v6",
+            "titulo": "Síntesis de una historia brillante",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). Síntesis de una historia brillante.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/resena-historica-75-aniversario/sintesis-de-una-historia-brillante",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_009_fact",
+            "acontecimientoId": "hito_009",
+            "tipo": "HECHO",
+            "texto": "La Asamblea Departamental creó la universidad mediante la Ordenanza 12 del 11 de junio de 1945. En 1954, la Ordenanza 10 adoptó la denominación Universidad del Valle.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_009_fact",
+            "fuenteId": "fuente_v2",
+            "papel": "RESPALDA",
+            "localizador": "Párrafo correspondiente a 1954",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_009_fact",
+            "fuenteId": "fuente_v6",
+            "papel": "RESPALDA",
+            "localizador": "Párrafo inicial de la reseña",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_009",
+            "destino": "hito_009"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_010",
+      "sha256": "3ab7cc9b42156c62d4aa8615d39e1936fff89caeb76beca21e28cd0aab0099cb",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_010",
+            "fecha": {
+              "etiqueta": "8–9 de junio de 1954",
+              "inicio": {
+                "anio": 1954,
+                "mes": 6,
+                "dia": 8
+              },
+              "fin": {
+                "anio": 1954,
+                "mes": 6,
+                "dia": 9
+              },
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Represión estudiantil y conmemoración",
+            "pais": null,
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_cruz2016",
+            "titulo": "La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta",
+            "autores": [
+              "E. Cruz Rodríguez"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Cruz Rodríguez, E. (2016). La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta. Izquierdas, (29).",
+            "anio": 2016,
+            "publicacion": "Izquierdas",
+            "doi": null,
+            "urlOriginal": "https://www.scielo.cl/scielo.php?pid=S0718-50492016000400008&script=sci_arttext",
+            "notaAcceso": "Consulta 2026-12-15. Secciones sobre 1954–1957 y estructuras organizativas; referencias primarias indirectas.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_co_senal",
+            "titulo": "Día del estudiante caído",
+            "autores": [
+              "Señal Memoria"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Señal Memoria. (s. f.). Día del estudiante caído.",
+            "anio": null,
+            "publicacion": "Señal Memoria",
+            "doi": null,
+            "urlOriginal": "https://www.senalmemoria.co/estudiante-caido-historia",
+            "notaAcceso": "Consulta 2026-12-15. Texto web; material audiovisual no visionado.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_010_fact",
+            "acontecimientoId": "hito_010",
+            "tipo": "HECHO",
+            "texto": "Las conmemoraciones estudiantiles del 8 y 9 de junio de 1954 estuvieron marcadas por la represión y se incorporaron a la memoria del movimiento.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_010_fact",
+            "fuenteId": "fuente_co_senal",
+            "papel": "RESPALDA",
+            "localizador": "El 8 de junio y Uriel Gutiérrez",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_010_fact",
+            "fuenteId": "fuente_co_cruz2016",
+            "papel": "RESPALDA",
+            "localizador": "1.1. La ruptura con las élites bipartidistas",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_010",
+            "destino": "hito_010"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_011",
+      "sha256": "cbb28072c71cbcad46e4c8d854cfdc200dcd2e81895fdb758a1cadb1d1d0a524",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_011",
+            "fecha": {
+              "etiqueta": "1957",
+              "inicio": {
+                "anio": 1957,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Participación estudiantil frente al gobierno militar",
+            "pais": null,
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_cruz2016",
+            "titulo": "La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta",
+            "autores": [
+              "E. Cruz Rodríguez"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Cruz Rodríguez, E. (2016). La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta. Izquierdas, (29).",
+            "anio": 2016,
+            "publicacion": "Izquierdas",
+            "doi": null,
+            "urlOriginal": "https://www.scielo.cl/scielo.php?pid=S0718-50492016000400008&script=sci_arttext",
+            "notaAcceso": "Consulta 2026-12-15. Secciones sobre 1954–1957 y estructuras organizativas; referencias primarias indirectas.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_011_fact",
+            "acontecimientoId": "hito_011",
+            "tipo": "HECHO",
+            "texto": "Sectores estudiantiles participaron en las movilizaciones cívicas de 1957 que precedieron al fin del gobierno militar de Rojas Pinilla.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_011_fact",
+            "fuenteId": "fuente_co_cruz2016",
+            "papel": "RESPALDA",
+            "localizador": "1.1. La ruptura con las élites bipartidistas",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_011",
+            "destino": "hito_011"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_012",
+      "sha256": "f91ed60c7ffe5865e807f092369789c0d9294c8b19d25c7a54df7e0bf2a9d365",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_012",
+            "fecha": {
+              "etiqueta": "1957",
+              "inicio": {
+                "anio": 1957,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Participación estudiantil en las protestas de 1957",
+            "pais": null,
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v1",
+            "titulo": "Universidad del Valle 1945–2025",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2025). Universidad del Valle 1945–2025.",
+            "anio": 2025,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025/",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_012_fact",
+            "acontecimientoId": "hito_012",
+            "tipo": "HECHO",
+            "texto": "En mayo de 1957, estudiantes de la Universidad del Valle participaron en el paro nacional contra el gobierno de Gustavo Rojas Pinilla, según la historia institucional de 2025.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_012_fact",
+            "fuenteId": "fuente_v1",
+            "papel": "RESPALDA",
+            "localizador": "Pasaje sobre mayo de 1957",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_012",
+            "destino": "hito_012"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_013",
+      "sha256": "18b57554575c2c5b0be890c9bcbed539706a446700004a6e04d4e30066a9d5ec",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_013",
+            "fecha": {
+              "etiqueta": "1958",
+              "inicio": {
+                "anio": 1958,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Cogobierno en Uruguay",
+            "pais": null,
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_ley12549",
+            "titulo": "Ley Orgánica de la Universidad de la República, Ley 12.549",
+            "autores": [
+              "República Oriental del Uruguay"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "República Oriental del Uruguay. (1958). Ley Orgánica de la Universidad de la República, Ley 12.549.",
+            "anio": 1958,
+            "publicacion": "IMPO",
+            "doi": null,
+            "urlOriginal": "https://www.impo.com.uy/bases/leyes/12549-1958",
+            "notaAcceso": "Consulta 2026-12-15. Texto normativo consolidado con notas de vigencia; artículos 1, 5, 6 y 8.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_013_fact",
+            "acontecimientoId": "hito_013",
+            "tipo": "HECHO",
+            "texto": "La Ley Orgánica de 1958 estableció el marco de autonomía y gobierno universitario con representación de los órdenes en la Universidad de la República de Uruguay.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_013_fact",
+            "fuenteId": "fuente_al_ley12549",
+            "papel": "RESPALDA",
+            "localizador": "Artículos 1, 5, 6, 8 y 14",
+            "nota": "",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_013",
+            "destino": "hito_013"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_014",
+      "sha256": "2a9eb0b875b95c85f07fafd3052ccc9bd65712dfe20eb6c6628856a2dd9fe2bb",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_014",
+            "fecha": {
+              "etiqueta": "1963",
+              "inicio": {
+                "anio": 1963,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Federación Universitaria Nacional (FUN)",
+            "pais": null,
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_cruz2016",
+            "titulo": "La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta",
+            "autores": [
+              "E. Cruz Rodríguez"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Cruz Rodríguez, E. (2016). La izquierda se toma la universidad: La protesta universitaria en Colombia durante los años sesenta. Izquierdas, (29).",
+            "anio": 2016,
+            "publicacion": "Izquierdas",
+            "doi": null,
+            "urlOriginal": "https://www.scielo.cl/scielo.php?pid=S0718-50492016000400008&script=sci_arttext",
+            "notaAcceso": "Consulta 2026-12-15. Secciones sobre 1954–1957 y estructuras organizativas; referencias primarias indirectas.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_014_fact",
+            "acontecimientoId": "hito_014",
+            "tipo": "HECHO",
+            "texto": "En 1963 se constituyó la Federación Universitaria Nacional, una instancia de coordinación estudiantil de alcance nacional.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_014_fact",
+            "fuenteId": "fuente_co_cruz2016",
+            "papel": "RESPALDA",
+            "localizador": "Párrafo sobre la creación de la FUN en 1963",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_014",
+            "destino": "hito_014"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_015",
+      "sha256": "3f870d81efcab9354d55a350eaf3ab43c31ae6aef0eaebee5ecd31f5f46b942f",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_015",
+            "fecha": {
+              "etiqueta": "1966",
+              "inicio": {
+                "anio": 1966,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Argentina: intervención universitaria",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_uba1966",
+            "titulo": "Recorrido histórico",
+            "autores": [
+              "Universidad de Buenos Aires"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de Buenos Aires. (s. f.). Recorrido histórico. Historia y Memoria. https://academica.rec.uba.ar/historiaymemoria/recorrido-historico/",
+            "anio": null,
+            "publicacion": "Historia y Memoria",
+            "doi": null,
+            "urlOriginal": "https://academica.rec.uba.ar/historiaymemoria/recorrido-historico/",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_015_fact",
+            "acontecimientoId": "hito_015",
+            "tipo": "HECHO",
+            "texto": "En 1966, el gobierno de facto de Juan Carlos Onganía intervino las universidades nacionales argentinas. En la UBA hubo rechazo institucional y renuncias docentes.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_015_fact",
+            "fuenteId": "fuente_al_uba1966",
+            "papel": "RESPALDA",
+            "localizador": "Recorrido histórico, apartado sobre intervención de 1966",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_015",
+            "destino": "hito_015"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_016",
+      "sha256": "c8004b19401e236559121944d4bfd22579ab7c574302ee203344ecdff9d36d8f",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_016",
+            "fecha": {
+              "etiqueta": "1967–1968",
+              "inicio": {
+                "anio": 1967,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 1968,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Reforma universitaria en Chile",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a11",
+            "titulo": "La reforma universitaria y el movimiento estudiantil",
+            "autores": [
+              "Biblioteca Nacional de Chile"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Biblioteca Nacional de Chile. (s. f.). La reforma universitaria y el movimiento estudiantil. Memoria Chilena. https://www.memoriachilena.gob.cl/602/w3-article-705.html",
+            "anio": null,
+            "publicacion": "Memoria Chilena",
+            "doi": null,
+            "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-705.html",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_016_fact",
+            "acontecimientoId": "hito_016",
+            "tipo": "HECHO",
+            "texto": "Desde 1967, la reforma universitaria chilena promovió cambios en las funciones académicas y la participación de la comunidad en el gobierno universitario.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_016_fact",
+            "fuenteId": "fuente_a11",
+            "papel": "RESPALDA",
+            "localizador": "Reseña histórica sobre origen y transformaciones de la reforma",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_016",
+            "destino": "hito_016"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_017",
+      "sha256": "982e202bf3115f81dc4516e2fd03722834de8ed583013acc50be79641f3966ac",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_017",
+            "fecha": {
+              "etiqueta": "1968",
+              "inicio": {
+                "anio": 1968,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "México: movimiento estudiantil",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a7",
+            "titulo": "Resonancias históricas del movimiento estudiantil",
+            "autores": [
+              "Universidad Nacional Autónoma de México"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad Nacional Autónoma de México. (s. f.). Resonancias históricas del movimiento estudiantil.",
+            "anio": null,
+            "publicacion": "PUEDJS",
+            "doi": null,
+            "urlOriginal": "https://puedjs.unam.mx/activismo_estudiantil/resonancias-historicas/",
+            "notaAcceso": "Consulta 2026-12-15. Secciones 1908 y 1929 consultadas directamente; no se certifica el resto de la cronología.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_017_fact",
+            "acontecimientoId": "hito_017",
+            "tipo": "HECHO",
+            "texto": "En 1968, el movimiento estudiantil mexicano reclamó libertades políticas y respeto por la autonomía universitaria, en un contexto de represión estatal.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_017_fact",
+            "fuenteId": "fuente_a7",
+            "papel": "RESPALDA",
+            "localizador": "Cronología del movimiento de 1968; pliego petitorio y defensa de la autonomía",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_017",
+            "destino": "hito_017"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_018",
+      "sha256": "2ac2608fc2dd961a0dc93fc3fcfb86757c426c3c967d4a8f782ddbc5d3461cf3",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_018",
+            "fecha": {
+              "etiqueta": "1968",
+              "inicio": {
+                "anio": 1968,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Brasil: oposición a la dictadura",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a8",
+            "titulo": "História",
+            "autores": [
+              "União Nacional dos Estudantes"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "União Nacional dos Estudantes. (s. f.). História.",
+            "anio": null,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.une.org.br/memoria/historia/",
+            "notaAcceso": "Consulta 2026-12-15. Memoria institucional de la organización; sección de fundación. No es una fuente independiente.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_018_fact",
+            "acontecimientoId": "hito_018",
+            "tipo": "HECHO",
+            "texto": "En 1968, estudiantes y sectores artísticos brasileños participaron en manifestaciones por las libertades democráticas frente a la dictadura militar.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_018_fact",
+            "fuenteId": "fuente_a8",
+            "papel": "RESPALDA",
+            "localizador": "Historia institucional, apartado sobre la dictadura y 1968",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_018",
+            "destino": "hito_018"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_019",
+      "sha256": "abc40aa6e75b0d60e031f3b21896b174573e5fba8e9dfe673162e9eb9b3eb8d2",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_019",
+            "fecha": {
+              "etiqueta": "1968",
+              "inicio": {
+                "anio": 1968,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Uruguay: estudiantes y trabajadores",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a9",
+            "titulo": "Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968",
+            "autores": [
+              "Vania Markarian"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Markarian, V. (2011). Sobre viejas y nuevas izquierdas. Los jóvenes comunistas uruguayos y el movimiento estudiantil de 1968. Secuencia, (81). https://doi.org/10.18234/secuencia.v0i81.1326",
+            "anio": 2011,
+            "publicacion": "Secuencia, 81",
+            "doi": "10.18234/secuencia.v0i81.1326",
+            "urlOriginal": "https://secuencia.mora.edu.mx/Secuencia/article/view/1326",
+            "notaAcceso": "Consulta 2026-12-15. Resumen y número editorial; la plataforma muestra fecha de publicación digital de 2015, no confundir con el número de 2011.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_udelar1968",
+            "titulo": "Día de las y los Mártires Estudiantiles: la llama continúa encendida",
+            "autores": [
+              "Universidad de la República"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de la República. (2023). Día de las y los Mártires Estudiantiles: la llama continúa encendida. Portal Udelar. https://udelar.edu.uy/noticias/dia-de-las-y-los-martires-estudiantiles-la-llama-continua-encendida",
+            "anio": 2023,
+            "publicacion": "Portal Udelar",
+            "doi": null,
+            "urlOriginal": "https://udelar.edu.uy/noticias/dia-de-las-y-los-martires-estudiantiles-la-llama-continua-encendida",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_019_fact",
+            "acontecimientoId": "hito_019",
+            "tipo": "HECHO",
+            "texto": "En 1968, estudiantes uruguayos se movilizaron por el costo del transporte y la autonomía universitaria en un contexto de restricciones políticas. Las organizaciones estudiantiles mantenían vínculos con el sindicalismo.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_019_fact",
+            "fuenteId": "fuente_a9",
+            "papel": "RESPALDA",
+            "localizador": "Resumen del artículo, participación juvenil en 1968",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_019_fact",
+            "fuenteId": "fuente_al_udelar1968",
+            "papel": "RESPALDA",
+            "localizador": "Entrevista histórica: demandas de 1968 y relaciones con sindicatos",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_019",
+            "destino": "hito_019"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_020",
+      "sha256": "21cc469030db2f1ec1aa178d40c96c836ce5f393516e675432dc08a334d5a6d5",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_020",
+            "fecha": {
+              "etiqueta": "1968–1970",
+              "inicio": {
+                "anio": 1968,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 1970,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Debates sobre modernización y autonomía",
+            "pais": null,
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_local_facultad_2020",
+            "titulo": "Historia de la Facultad de Ciencias Sociales y Económicas",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). Historia de la Facultad de Ciencias Sociales y Económicas.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/historia-de-la-facultad-de-ciencias-sociales-y-economicas",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_v2",
+            "titulo": "75 años de la Universidad del Valle",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). 75 años de la Universidad del Valle.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_020_fact",
+            "acontecimientoId": "hito_020",
+            "tipo": "HECHO",
+            "texto": "Entre 1968 y 1970, sectores universitarios cuestionaron programas vinculados a actores extranjeros y discutieron decisiones académicas y administrativas, en el marco de debates sobre autonomía.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_020_fact",
+            "fuenteId": "fuente_v2",
+            "papel": "RESPALDA",
+            "localizador": "Pasajes sobre finales de los sesenta",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_020_fact",
+            "fuenteId": "fuente_local_facultad_2020",
+            "papel": "RESPALDA",
+            "localizador": "Pasaje sobre la División a finales de los sesenta",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_020",
+            "destino": "hito_020"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_021",
+      "sha256": "d6df6f368d570b2313e549005900d8f99d025aa61c0b45f3b93d1e1e64d61910",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_021",
+            "fecha": {
+              "etiqueta": "1971",
+              "inicio": {
+                "anio": 1971,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Programa Mínimo de 1971",
+            "pais": null,
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c5",
+            "titulo": "El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país",
+            "autores": [
+              "I. Hernández Arteaga"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Hernández Arteaga, I. (2007). El programa mínimo de los estudiantes colombianos. Movimiento estudiantil universitario de 1971 por la universidad. Todo un país. Revista Historia de la Educación Colombiana, 10(10), 29–57.",
+            "anio": 2007,
+            "publicacion": "Revista Historia de la Educación Colombiana",
+            "doi": null,
+            "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/1039",
+            "notaAcceso": "Consulta 2026-12-15. Ficha y resumen, no texto íntegro.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_021_fact",
+            "acontecimientoId": "hito_021",
+            "tipo": "HECHO",
+            "texto": "El movimiento universitario de 1971 articuló reivindicaciones académicas y demandas de mayores recursos públicos para el funcionamiento universitario.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_021_fact",
+            "fuenteId": "fuente_c5",
+            "papel": "RESPALDA",
+            "localizador": "Resumen",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_021",
+            "destino": "hito_021"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_022",
+      "sha256": "277081c36b1c1e3e880a3b77f13c54eae63d5d2967894f78d2bd0b92adab9653",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_022",
+            "fecha": {
+              "etiqueta": "26 de febrero de 1971",
+              "inicio": {
+                "anio": 1971,
+                "mes": 2,
+                "dia": 26
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "26 de febrero de 1971: memoria en Cali",
+            "pais": null,
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_local_memoria_2026",
+            "titulo": "26 de febrero, el día que todo estuvo a punto de estallar",
+            "autores": [
+              "Agencia de Noticias Univalle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Agencia de Noticias Univalle. (2026, 2 de junio). 26 de febrero, el día que todo estuvo a punto de estallar.",
+            "anio": 2026,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/arte-y-cultura/26-de-febrero-el-dia-que-todo-estuvo-a-punto-de-estallar",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_v2",
+            "titulo": "75 años de la Universidad del Valle",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). 75 años de la Universidad del Valle.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_022_fact",
+            "acontecimientoId": "hito_022",
+            "tipo": "HECHO",
+            "texto": "El 26 de febrero de 1971, la represión de las protestas en Cali causó pérdidas humanas. El episodio ha sido objeto de reconstrucciones históricas y testimoniales en la Universidad del Valle.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_022_fact",
+            "fuenteId": "fuente_v2",
+            "papel": "RESPALDA",
+            "localizador": "Pasaje dedicado a las protestas de 1971",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_022_fact",
+            "fuenteId": "fuente_local_memoria_2026",
+            "papel": "RESPALDA",
+            "localizador": "Introducción y sección La historia de un movimiento",
+            "nota": "",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_022",
+            "destino": "hito_022"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_023",
+      "sha256": "e73c2fc4200c417cec83d2a33da458331e6e088d4e8d6d694259d789ebf5aba3",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_023",
+            "fecha": {
+              "etiqueta": "1973–1980s",
+              "inicio": {
+                "anio": 1973,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": true
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Dictaduras del Cono Sur",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_fech",
+            "titulo": "La Federación de Estudiantes de la Universidad de Chile (1906-1984)",
+            "autores": [
+              "Biblioteca Nacional de Chile"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Biblioteca Nacional de Chile. (s. f.). La Federación de Estudiantes de la Universidad de Chile (1906-1984).",
+            "anio": null,
+            "publicacion": "Memoria Chilena",
+            "doi": null,
+            "urlOriginal": "https://www.memoriachilena.gob.cl/602/w3-article-547182.html",
+            "notaAcceso": "Consulta 2026-12-15. Reseña y cronología en Memoria Chilena; no se consultó acta original.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_udelar1968",
+            "titulo": "Día de las y los Mártires Estudiantiles: la llama continúa encendida",
+            "autores": [
+              "Universidad de la República"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de la República. (2023). Día de las y los Mártires Estudiantiles: la llama continúa encendida. Portal Udelar. https://udelar.edu.uy/noticias/dia-de-las-y-los-martires-estudiantiles-la-llama-continua-encendida",
+            "anio": 2023,
+            "publicacion": "Portal Udelar",
+            "doi": null,
+            "urlOriginal": "https://udelar.edu.uy/noticias/dia-de-las-y-los-martires-estudiantiles-la-llama-continua-encendida",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_udelar1973",
+            "titulo": "Huelga General de 1973: resistencia y solidaridad",
+            "autores": [
+              "Universidad de la República"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de la República. (2022). Huelga General de 1973: resistencia y solidaridad. Portal Udelar. https://udelar.edu.uy/noticias/huelga-general-de-1973-resistencia-y-solidaridad",
+            "anio": 2022,
+            "publicacion": "Portal Udelar",
+            "doi": null,
+            "urlOriginal": "https://udelar.edu.uy/noticias/huelga-general-de-1973-resistencia-y-solidaridad",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_023_fact",
+            "acontecimientoId": "hito_023",
+            "tipo": "HECHO",
+            "texto": "Durante las dictaduras del Cono Sur, la organización estudiantil sufrió restricciones. En Chile se proscribió la FECh tras el golpe de 1973; en Uruguay hubo intervención y restricciones universitarias, sin desaparecer toda organización estudiantil.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_023_fact",
+            "fuenteId": "fuente_al_fech",
+            "papel": "RESPALDA",
+            "localizador": "Reseña de la FECh, etapa posterior a 1973",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_023_fact",
+            "fuenteId": "fuente_al_udelar1968",
+            "papel": "RESPALDA",
+            "localizador": "Testimonio histórico sobre restricciones durante la dictadura",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_023_fact",
+            "fuenteId": "fuente_al_udelar1973",
+            "papel": "RESPALDA",
+            "localizador": "Contexto histórico de 1973 y relaciones estudiantiles y sindicales",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_023",
+            "destino": "hito_023"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_024",
+      "sha256": "5e97b69e5afcd2566fd887a7a5826e26420aa7d1a7991b06ab8f3a04da77a4dc",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_024",
+            "fecha": {
+              "etiqueta": "1979",
+              "inicio": {
+                "anio": 1979,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Reconstrucción de la UNE brasileña",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a8",
+            "titulo": "História",
+            "autores": [
+              "União Nacional dos Estudantes"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "União Nacional dos Estudantes. (s. f.). História.",
+            "anio": null,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.une.org.br/memoria/historia/",
+            "notaAcceso": "Consulta 2026-12-15. Memoria institucional de la organización; sección de fundación. No es una fuente independiente.",
+            "revision": {
+              "numero": 6,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_une1979",
+            "titulo": "Reconstrução da UNE",
+            "autores": [
+              "Arquivo Nacional do Brasil"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Arquivo Nacional do Brasil. (s. f.). Reconstrução da UNE. Memórias Reveladas. https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/reconstrucao-da-une",
+            "anio": null,
+            "publicacion": "Memórias Reveladas",
+            "doi": null,
+            "urlOriginal": "https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/reconstrucao-da-une",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_024_fact",
+            "acontecimientoId": "hito_024",
+            "tipo": "HECHO",
+            "texto": "La UNE brasileña celebró su congreso de reconstrucción en Salvador en 1979, durante la apertura política del régimen militar.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_024_fact",
+            "fuenteId": "fuente_a8",
+            "papel": "RESPALDA",
+            "localizador": "Apartado de reconstrucción en 1979",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_024_fact",
+            "fuenteId": "fuente_al_une1979",
+            "papel": "RESPALDA",
+            "localizador": "Reseña archivística de la reconstrucción de la UNE",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_024",
+            "destino": "hito_024"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_026",
+      "sha256": "52ae842dd6d37450292b9241c6bff3260ebe1263ba9ea6b77286576c39b6006d",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_026",
+            "fecha": {
+              "etiqueta": "1986",
+              "inicio": {
+                "anio": 1986,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Reivindicación de las residencias estudiantiles",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v5",
+            "titulo": "Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986",
+            "autores": [
+              "J. R. Forero Medina"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Forero Medina, J. R. (2026). Lucha por la recuperación de las residencias estudiantiles: reivindicaciones del Movimiento Estudiantil de la Universidad del Valle 1986. Revista Historia de la Educación Colombiana, 37(37), 35–55. https://doi.org/10.22267/rhec.263737.142",
+            "anio": 2026,
+            "publicacion": "Revista Historia de la Educación Colombiana",
+            "doi": "10.22267/rhec.263737.142",
+            "urlOriginal": "https://revistas.udenar.edu.co/index.php/rhec/article/view/10370",
+            "notaAcceso": "Consulta 2026-12-15. Ficha editorial y resumen, publicado el 30-09-2026; no texto completo.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_026_fact",
+            "acontecimientoId": "hito_026",
+            "tipo": "HECHO",
+            "texto": "En 1986, el movimiento estudiantil de Univalle reclamó la recuperación del alojamiento universitario, según la investigación histórica de Forero Medina.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_026_fact",
+            "fuenteId": "fuente_v5",
+            "papel": "RESPALDA",
+            "localizador": "Título y resumen",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_026",
+            "destino": "hito_026"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_027",
+      "sha256": "15bce5262f941b3b6fda427a27774efd4de3cd4229322c6aeb1940cb8c5dbfee",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_027",
+            "fecha": {
+              "etiqueta": "1989–1991",
+              "inicio": {
+                "anio": 1989,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 1991,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Séptima Papeleta y proceso constituyente",
+            "pais": null,
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_cev",
+            "titulo": "La Constituyente",
+            "autores": [
+              "Comisión de la Verdad"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Comisión de la Verdad. (2022). La Constituyente. Informe final.",
+            "anio": 2022,
+            "publicacion": "Informe final",
+            "doi": null,
+            "urlOriginal": "https://www.comisiondelaverdad.co/la-constituyente",
+            "notaAcceso": "Consulta 2026-12-15. Capítulo web sobre iniciativa ciudadana y respuesta institucional.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_co_uniandes2020",
+            "titulo": "Séptima papeleta: 30 años del movimiento estudiantil",
+            "autores": [
+              "Universidad de los Andes"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de los Andes. (2020). Séptima papeleta: 30 años del movimiento estudiantil.",
+            "anio": 2020,
+            "publicacion": "Universidad de los Andes",
+            "doi": null,
+            "urlOriginal": "https://www.uniandes.edu.co/es/noticias/derecho/septima-papeleta-30-anos-del-movimiento-estudiantil",
+            "notaAcceso": "Consulta 2026-12-15. Texto web del conversatorio de marzo de 2020.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_027_fact",
+            "acontecimientoId": "hito_027",
+            "tipo": "HECHO",
+            "texto": "La iniciativa estudiantil de la Séptima Papeleta de 1990 contribuyó, junto con otros actores y decisiones institucionales, al proceso constituyente de 1991.",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_027_fact",
+            "fuenteId": "fuente_co_cev",
+            "papel": "RESPALDA",
+            "localizador": "Párrafos sobre la Séptima Papeleta y la Constituyente",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_027_fact",
+            "fuenteId": "fuente_co_uniandes2020",
+            "papel": "RESPALDA",
+            "localizador": "La séptima papeleta: un breve repaso de la historia",
+            "nota": "",
+            "revision": {
+              "numero": 4,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_027",
+            "destino": "hito_027"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_028",
+      "sha256": "84e2e4eccdf112e3c5d790b32683a459bc5c8cfa3aeb8b0da0d72a22b77b565a",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_028",
+            "fecha": {
+              "etiqueta": "1992",
+              "inicio": {
+                "anio": 1992,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Ley 30 de educación superior",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c11",
+            "titulo": "Ley 30 de 1992",
+            "autores": [
+              "Congreso de Colombia"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Congreso de Colombia. (1992). Ley 30 de 1992. Diario Oficial 40.700.",
+            "anio": 1992,
+            "publicacion": "Diario Oficial 40.700",
+            "doi": null,
+            "urlOriginal": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/ley_0030_1992.htm",
+            "notaAcceso": "Consulta 2026-12-15. Texto consolidado en Jurinfo; distinguir legislación anterior y vigente.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_028_fact",
+            "acontecimientoId": "hito_028",
+            "tipo": "HECHO",
+            "texto": "En 1992 se expidió la Ley 30, que organizó el servicio público de educación superior y estableció un marco de financiación de las universidades estatales.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_028_fact",
+            "fuenteId": "fuente_c11",
+            "papel": "RESPALDA",
+            "localizador": "Encabezado, título I y capítulo V del título III",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_028",
+            "destino": "hito_028"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_029",
+      "sha256": "ca8f22ac54313240205694213be85888e26f94a3aa6ff0559a7c6f3499057177",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_029",
+            "fecha": {
+              "etiqueta": "1998–2000",
+              "inicio": {
+                "anio": 1998,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 2000,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Crisis financiera e institucional y recuperación",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v2",
+            "titulo": "75 años de la Universidad del Valle",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). 75 años de la Universidad del Valle.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/75-anos-de-la-universidad-del-valle",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_v6",
+            "titulo": "Síntesis de una historia brillante",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2020). Síntesis de una historia brillante.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/resena-historica-75-aniversario/sintesis-de-una-historia-brillante",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_029_fact",
+            "acontecimientoId": "hito_029",
+            "tipo": "HECHO",
+            "texto": "En 1998 la Universidad del Valle afrontó una crisis financiera e institucional. Las reseñas de la universidad documentan esfuerzos posteriores de recuperación que se prolongaron más allá de 2000.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_029_fact",
+            "fuenteId": "fuente_v2",
+            "papel": "RESPALDA",
+            "localizador": "Pasaje de la crisis de 1998",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_029_fact",
+            "fuenteId": "fuente_v6",
+            "papel": "RESPALDA",
+            "localizador": "Pasaje sobre crisis de 1998 y Plan Estratégico 2005–2015",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_029",
+            "destino": "hito_029"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_030",
+      "sha256": "0d313a0665ccf3b411ea3527273617603686832297731f60c9ac7608d8988602",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_030",
+            "fecha": {
+              "etiqueta": "1999–2000",
+              "inicio": {
+                "anio": 1999,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 2000,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Huelga en la UNAM",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_unamcuotas",
+            "titulo": "¡Cuotas No! El movimiento estudiantil de 1999-2000 en la UNAM",
+            "autores": [
+              "Universidad Nacional Autónoma de México"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad Nacional Autónoma de México. (s. f.). ¡Cuotas No! El movimiento estudiantil de 1999-2000 en la UNAM. Repositorio de libros de acceso abierto. https://librosoa.unam.mx/handle/123456789/4269",
+            "anio": null,
+            "publicacion": "Repositorio de libros de acceso abierto",
+            "doi": null,
+            "urlOriginal": "https://librosoa.unam.mx/handle/123456789/4269",
+            "notaAcceso": "Consulta 2026-12-15. Ficha bibliográfica y sinopsis del libro, no lectura integral; autoría del libro pendiente de normalización, institución responsable del registro.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_030_fact",
+            "acontecimientoId": "hito_030",
+            "tipo": "HECHO",
+            "texto": "La reforma del reglamento de cuotas de la UNAM originó una huelga estudiantil que se extendió de 1999 a 2000.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_030_fact",
+            "fuenteId": "fuente_al_unamcuotas",
+            "papel": "RESPALDA",
+            "localizador": "Sinopsis del libro: reforma de cuotas y periodo de huelga",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_030",
+            "destino": "hito_030"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_031",
+      "sha256": "95fd0d8971c8755e20104079233187df059dacaff19c4bf6791daa839fa16317",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_031",
+            "fecha": {
+              "etiqueta": "2005–2007",
+              "inicio": {
+                "anio": 2005,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 2007,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Memoria universitaria de las pérdidas de 2005–2007",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v1",
+            "titulo": "Universidad del Valle 1945–2025",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2025). Universidad del Valle 1945–2025.",
+            "anio": 2025,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025/",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_031_fact",
+            "acontecimientoId": "hito_031",
+            "tipo": "HECHO",
+            "texto": "La reseña histórica de los 80 años recuerda las pérdidas humanas de estudiantes entre 2005 y 2007 como episodios dolorosos para la comunidad universitaria.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_031_fact",
+            "fuenteId": "fuente_v1",
+            "papel": "RESPALDA",
+            "localizador": "Párrafo posterior a la acreditación institucional de 2005",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_031",
+            "destino": "hito_031"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_032",
+      "sha256": "709a7ceaef5c0655431216a99995588f793eebd536d8bf70418418609805c210",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_032",
+            "fecha": {
+              "etiqueta": "2006",
+              "inicio": {
+                "anio": 2006,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Revolución pingüina en Chile",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_chile2006",
+            "titulo": "A 20 años de la Revolución Pingüina: el grito que remeció la educación chilena y dejó deudas abiertas",
+            "autores": [
+              "Universidad de Chile"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de Chile. (2026). A 20 años de la Revolución Pingüina: el grito que remeció la educación chilena y dejó deudas abiertas. Noticias Universidad de Chile. https://uchile.cl/noticias/241711/revolucion-pinguina-las-deudas-que-siguen-en-la-sala-de-clases",
+            "anio": 2026,
+            "publicacion": "Noticias Universidad de Chile",
+            "doi": null,
+            "urlOriginal": "https://uchile.cl/noticias/241711/revolucion-pinguina-las-deudas-que-siguen-en-la-sala-de-clases",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_032_fact",
+            "acontecimientoId": "hito_032",
+            "tipo": "HECHO",
+            "texto": "En 2006, estudiantes secundarios chilenos protagonizaron movilizaciones por cambios en el sistema educativo y cuestionaron desigualdades en el acceso y la calidad.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_032_fact",
+            "fuenteId": "fuente_al_chile2006",
+            "papel": "RESPALDA",
+            "localizador": "Balance de los veinte años y demandas educativas",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_032",
+            "destino": "hito_032"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_033",
+      "sha256": "41f32d87720bcd239f6d8fde5e695c3ff1ce95e7b1e313388c6597f1d801f154",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_033",
+            "fecha": {
+              "etiqueta": "2007–2011",
+              "inicio": {
+                "anio": 2007,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 2011,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Nuevo ciclo de movilizaciones universitarias",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v3",
+            "titulo": "La protesta estudiantil en la Universidad del Valle entre 1968-1971 y 2007-2011. Una lectura comparada",
+            "autores": [
+              "Y. H. Sosa Londoño"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Sosa Londoño, Y. H. (2018). La protesta estudiantil en la Universidad del Valle entre 1968-1971 y 2007-2011. Una lectura comparada. Forum. Revista Departamento de Ciencia Política, (13), 33–74. https://doi.org/10.15446/frdcp.n13.69625",
+            "anio": 2018,
+            "publicacion": "Forum. Revista Departamento de Ciencia Política",
+            "doi": "10.15446/frdcp.n13.69625",
+            "urlOriginal": "https://revistas.unal.edu.co/index.php/forum/article/view/69625",
+            "notaAcceso": "Consulta: 2026-12-15. Ficha editorial y resumen consultados; no se acredita revisión del texto completo.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_033_fact",
+            "acontecimientoId": "hito_033",
+            "tipo": "HECHO",
+            "texto": "Sosa Londoño (2018) estudia el resurgimiento de la protesta estudiantil entre 2007 y 2011 desde las particularidades del movimiento de la Universidad del Valle.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_033_fact",
+            "fuenteId": "fuente_v3",
+            "papel": "RESPALDA",
+            "localizador": "Resumen en español",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_033",
+            "destino": "hito_033"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_034",
+      "sha256": "90346a6c18a4bb0bca2ae587400cbff376b2c0a2ca39ba72a6101a5ace323a4f",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_034",
+            "fecha": {
+              "etiqueta": "2011",
+              "inicio": {
+                "anio": 2011,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "MANE y oposición a la reforma",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c7",
+            "titulo": "La MANE y el paro nacional universitario de 2011 en Colombia",
+            "autores": [
+              "E. Cruz Rodríguez"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia. Ciencia Política, (14).",
+            "anio": 2012,
+            "publicacion": "Ciencia Política",
+            "doi": null,
+            "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+            "notaAcceso": "Consulta 2026-12-15. Ficha editorial y tabla cronológica en copia indexada en Academia.edu; no lectura integral.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_034_fact",
+            "acontecimientoId": "hito_034",
+            "tipo": "HECHO",
+            "texto": "En 2011 la Mesa Amplia Nacional Estudiantil coordinó la movilización contra la propuesta de reforma de la educación superior.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_034_fact",
+            "fuenteId": "fuente_c7",
+            "papel": "RESPALDA",
+            "localizador": "Ficha editorial, resumen; periodo de movilización de 2011",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_034",
+            "destino": "hito_034"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_035",
+      "sha256": "7fd056335c474205754b268af8525f22197e2710bd80e64500fb4277fb0db2e7",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_035",
+            "fecha": {
+              "etiqueta": "2011",
+              "inicio": {
+                "anio": 2011,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Univalle en el ciclo de la MANE",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c7",
+            "titulo": "La MANE y el paro nacional universitario de 2011 en Colombia",
+            "autores": [
+              "E. Cruz Rodríguez"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Cruz Rodríguez, E. (2012). La MANE y el paro nacional universitario de 2011 en Colombia. Ciencia Política, (14).",
+            "anio": 2012,
+            "publicacion": "Ciencia Política",
+            "doi": null,
+            "urlOriginal": "https://revistas.unal.edu.co/index.php/cienciapol/article/view/41520",
+            "notaAcceso": "Consulta 2026-12-15. Ficha editorial y tabla cronológica en copia indexada en Academia.edu; no lectura integral.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_v1",
+            "titulo": "Universidad del Valle 1945–2025",
+            "autores": [
+              "Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad del Valle. (2025). Universidad del Valle 1945–2025.",
+            "anio": 2025,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://univalle.edu.co/lo-que-pasa-en-la-u/universidad-del-valle-1945-2025/",
+            "notaAcceso": "Consulta: 2026-12-15. Texto institucional consultado; fuente retrospectiva, no documento primario.",
+            "revision": {
+              "numero": 2,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_035_fact",
+            "acontecimientoId": "hito_035",
+            "tipo": "HECHO",
+            "texto": "En 2011 la Mesa Amplia Nacional Estudiantil articuló la oposición a la propuesta de reforma de la Ley 30. La cronología de Cruz Rodríguez registra una reunión de la MANE en la Universidad del Valle.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_035_fact",
+            "fuenteId": "fuente_v1",
+            "papel": "RESPALDA",
+            "localizador": "Párrafos sobre la creación de la MANE en 2011",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_035_fact",
+            "fuenteId": "fuente_c7",
+            "papel": "RESPALDA",
+            "localizador": "Tabla cronológica, fila del tercer comité operativo; copia indexada https://www.academia.edu/37119995/La_MANE_y_el_paro_nacional_universitario_de_2011_en_Colombia",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_035",
+            "destino": "hito_035"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_036",
+      "sha256": "e07a5797bbe1e8f03a8646f17531cee58a5f5caf9e6777f580b32aa6529bcb66",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_036",
+            "fecha": {
+              "etiqueta": "2011",
+              "inicio": {
+                "anio": 2011,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Movilización chilena por la educación",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_chile2011",
+            "titulo": "Cinco efectos del movimiento estudiantil que cuestionó el modelo de mercado en la educación",
+            "autores": [
+              "Universidad de Chile"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de Chile. (2021). Cinco efectos del movimiento estudiantil que cuestionó el modelo de mercado en la educación. Noticias Universidad de Chile. https://uchile.cl/noticias/178464/efectos-del-movimiento-estudiantil-que-cuestiono-el-modelo-educacional",
+            "anio": 2021,
+            "publicacion": "Noticias Universidad de Chile",
+            "doi": null,
+            "urlOriginal": "https://uchile.cl/noticias/178464/efectos-del-movimiento-estudiantil-que-cuestiono-el-modelo-educacional",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_036_fact",
+            "acontecimientoId": "hito_036",
+            "tipo": "HECHO",
+            "texto": "En 2011, estudiantes chilenos movilizaron demandas de educación pública, gratuidad y cuestionamiento de la lógica de mercado del sistema educativo.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_036_fact",
+            "fuenteId": "fuente_al_chile2011",
+            "papel": "RESPALDA",
+            "localizador": "Balance del movimiento de 2011 y del modelo educativo",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_036",
+            "destino": "hito_036"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_037",
+      "sha256": "bc25c8a841ee65cac23e98fecdc55600304d84a0825604b083e241d14e1640b0",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_037",
+            "fecha": {
+              "etiqueta": "2012",
+              "inicio": {
+                "anio": 2012,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "#YoSoy132 en México",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_yosoy132",
+            "titulo": "El movimiento #YoSoy132 y la democratización de los medios",
+            "autores": [
+              "Mario Ortega Olivares"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Ortega Olivares, M. (2013). El movimiento #YoSoy132 y la democratización de los medios. Veredas, (26). https://veredasojs.xoc.uam.mx/index.php/veredas/article/view/306",
+            "anio": 2013,
+            "publicacion": "Veredas, 26",
+            "doi": null,
+            "urlOriginal": "https://veredasojs.xoc.uam.mx/index.php/veredas/article/view/306",
+            "notaAcceso": "Consulta 2026-12-15. Ficha editorial y resumen; paginación no comprobada.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_037_fact",
+            "acontecimientoId": "hito_037",
+            "tipo": "HECHO",
+            "texto": "En el contexto electoral mexicano de 2012 surgió #YoSoy132, con participación estudiantil y demandas de democratización de los medios de comunicación.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_037_fact",
+            "fuenteId": "fuente_al_yosoy132",
+            "papel": "RESPALDA",
+            "localizador": "Resumen editorial, origen y demandas",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_037",
+            "destino": "hito_037"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_038",
+      "sha256": "3ac49af5c7ac138fc3d7b8223a00c19bde0b5e41ed4f6875a0a72150529a6262",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_038",
+            "fecha": {
+              "etiqueta": "2014",
+              "inicio": {
+                "anio": 2014,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Ayotzinapa",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_al_cidh_ayotzinapa",
+            "titulo": "A 11 años de Ayotzinapa, persisten las obligaciones de búsqueda, verdad y justicia: CIDH",
+            "autores": [
+              "Comisión Interamericana de Derechos Humanos"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Comisión Interamericana de Derechos Humanos. (2025). A 11 años de Ayotzinapa, persisten las obligaciones de búsqueda, verdad y justicia: CIDH. Comunicados de prensa. https://www.oas.org/es/CIDH/jsForm/?File=%2Fes%2Fcidh%2Fprensa%2Fcomunicados%2F2025%2F196.asp",
+            "anio": 2025,
+            "publicacion": "Comunicados de prensa",
+            "doi": null,
+            "urlOriginal": "https://www.oas.org/es/CIDH/jsForm/?File=%2Fes%2Fcidh%2Fprensa%2Fcomunicados%2F2025%2F196.asp",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_038_fact",
+            "acontecimientoId": "hito_038",
+            "tipo": "HECHO",
+            "texto": "La desaparición de estudiantes de la Escuela Normal Rural de Ayotzinapa en 2014 dio lugar a una demanda sostenida de búsqueda, verdad y justicia por sus familias y organizaciones acompañantes.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_038_fact",
+            "fuenteId": "fuente_al_cidh_ayotzinapa",
+            "papel": "RESPALDA",
+            "localizador": "Comunicado de 2025, antecedentes y obligaciones de búsqueda y justicia",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_038",
+            "destino": "hito_038"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_039",
+      "sha256": "d0b7842a636b287ec82dcc4e164dee06c8c32cf5969e4bd543347d6402285132",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_039",
+            "fecha": {
+              "etiqueta": "2018",
+              "inicio": {
+                "anio": 2018,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Mayo feminista en Chile",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a13",
+            "titulo": "Reivindicaciones feministas en los movimientos sociales de Chile (2006-2019). Documentar la participación no convencional de las mujeres",
+            "autores": [
+              "Iskra Pavez-Soto"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Pavez-Soto, I. (2026). Reivindicaciones feministas en los movimientos sociales de Chile (2006-2019). Documentar la participación no convencional de las mujeres. FIGURAS Revista Académica de Investigación. https://doi.org/10.22201/fesa.26832917e.2026.8.1.545",
+            "anio": 2026,
+            "publicacion": "FIGURAS Revista Académica de Investigación",
+            "doi": "10.22201/fesa.26832917e.2026.8.1.545",
+            "urlOriginal": "https://revistafiguras.acatlan.unam.mx/index.php/figuras/article/view/545",
+            "notaAcceso": "Consulta 2026-12-15. Ficha editorial, resumen y pasajes indexados; no revisión integral.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_039_fact",
+            "acontecimientoId": "hito_039",
+            "tipo": "HECHO",
+            "texto": "En 2018, estudiantes chilenas protagonizaron movilizaciones feministas contra el acoso y la violencia de género y por la igualdad.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_039_fact",
+            "fuenteId": "fuente_a13",
+            "papel": "RESPALDA",
+            "localizador": "Resumen, Mayo feminista de 2018",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_039",
+            "destino": "hito_039"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_040",
+      "sha256": "1b310f1ecd2d3dc010c73e3bfc46153f05951ed2a19dc1b4c72ab4e0ba09862f",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_040",
+            "fecha": {
+              "etiqueta": "2018",
+              "inicio": {
+                "anio": 2018,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "UNEES y movilización universitaria",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c10",
+            "titulo": "Como resultado del diálogo logramos un acuerdo que fortalece y define una ruta para la educación superior pública",
+            "autores": [
+              "Ministerio de Educación Nacional"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Ministerio de Educación Nacional. (2018). Como resultado del diálogo logramos un acuerdo que fortalece y define una ruta para la educación superior pública. Ministerio de Educación Nacional.",
+            "anio": 2018,
+            "publicacion": "Ministerio de Educación Nacional",
+            "doi": null,
+            "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379952.html",
+            "notaAcceso": "Consulta 2026-12-15. Texto HTML; acta enlazada no consultada.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_co_cut2018",
+            "titulo": "Triunfó la educación superior pública",
+            "autores": [
+              "Central Unitaria de Trabajadores"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Central Unitaria de Trabajadores. (2018). Triunfó la educación superior pública. CUT.",
+            "anio": 2018,
+            "publicacion": "CUT",
+            "doi": null,
+            "urlOriginal": "https://cut.org.co/triunfo-la-educacion-superior-publica/",
+            "notaAcceso": "Consulta 2026-12-15. Comunicado del 14 de diciembre; perspectiva sindical, no auditoría.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_040_fact",
+            "acontecimientoId": "hito_040",
+            "tipo": "HECHO",
+            "texto": "En 2018 participaron varias organizaciones estudiantiles, entre ellas UNEES, ACREES y FENARES, junto con sindicatos universitarios, en movilizaciones y negociaciones sobre financiación de la educación superior pública.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_040_fact",
+            "fuenteId": "fuente_co_cut2018",
+            "papel": "RESPALDA",
+            "localizador": "Párrafos iniciales, 14 de diciembre de 2018",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_040_fact",
+            "fuenteId": "fuente_c10",
+            "papel": "RESPALDA",
+            "localizador": "Un acuerdo responsable y Una visión a futuro",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_040",
+            "destino": "hito_040"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_041",
+      "sha256": "f95ab013d185e09b9de806d734ce0d9a039bdca5b662b5fa5b1fbdee4b8a2f71",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_041",
+            "fecha": {
+              "etiqueta": "14 de diciembre de 2018",
+              "inicio": {
+                "anio": 2018,
+                "mes": 12,
+                "dia": 14
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Acuerdo con el Gobierno",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c10",
+            "titulo": "Como resultado del diálogo logramos un acuerdo que fortalece y define una ruta para la educación superior pública",
+            "autores": [
+              "Ministerio de Educación Nacional"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Ministerio de Educación Nacional. (2018). Como resultado del diálogo logramos un acuerdo que fortalece y define una ruta para la educación superior pública. Ministerio de Educación Nacional.",
+            "anio": 2018,
+            "publicacion": "Ministerio de Educación Nacional",
+            "doi": null,
+            "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379952.html",
+            "notaAcceso": "Consulta 2026-12-15. Texto HTML; acta enlazada no consultada.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_c9",
+            "titulo": "Comunicado sobre el acuerdo de financiación del 14 de diciembre de 2018",
+            "autores": [
+              "Ministerio de Educación Nacional"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Ministerio de Educación Nacional. (2018). Comunicado sobre el acuerdo de financiación del 14 de diciembre de 2018. Ministerio de Educación Nacional.",
+            "anio": 2018,
+            "publicacion": "Ministerio de Educación Nacional",
+            "doi": null,
+            "urlOriginal": "https://www.mineducacion.gov.co/1759/w3-printer-379966.html",
+            "notaAcceso": "Consulta 2026-12-15. Anuncio oficial, no ejecución presupuestal.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_co_cut2018",
+            "titulo": "Triunfó la educación superior pública",
+            "autores": [
+              "Central Unitaria de Trabajadores"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Central Unitaria de Trabajadores. (2018). Triunfó la educación superior pública. CUT.",
+            "anio": 2018,
+            "publicacion": "CUT",
+            "doi": null,
+            "urlOriginal": "https://cut.org.co/triunfo-la-educacion-superior-publica/",
+            "notaAcceso": "Consulta 2026-12-15. Comunicado del 14 de diciembre; perspectiva sindical, no auditoría.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_041_fact",
+            "acontecimientoId": "hito_041",
+            "tipo": "HECHO",
+            "texto": "El 14 de diciembre de 2018, el Ministerio de Educación anunció un acuerdo que preveía más de 4,5 billones de pesos adicionales para fortalecer la educación superior pública durante el cuatrienio.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_041_fact",
+            "fuenteId": "fuente_c10",
+            "papel": "RESPALDA",
+            "localizador": "Un acuerdo responsable",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_041_fact",
+            "fuenteId": "fuente_c9",
+            "papel": "RESPALDA",
+            "localizador": "Fecha y anuncio presidencial",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_041_fact",
+            "fuenteId": "fuente_co_cut2018",
+            "papel": "CONTEXTUALIZA",
+            "localizador": "Párrafos sobre total y desglose",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_041",
+            "destino": "hito_041"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_042",
+      "sha256": "1d1bf50b2776554f36aef23e49c91c89de655f500b4ec328ea22dd29ab69ae91",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_042",
+            "fecha": {
+              "etiqueta": "2018–2019",
+              "inicio": {
+                "anio": 2018,
+                "mes": null,
+                "dia": null
+              },
+              "fin": {
+                "anio": 2019,
+                "mes": null,
+                "dia": null
+              },
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Movilización universitaria y garantías académicas",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_local_consejo_2019",
+            "titulo": "Univalle vuelve a clase con garantías académicas",
+            "autores": [
+              "Consejo Académico de la Universidad del Valle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Consejo Académico de la Universidad del Valle. (2019, 24 de enero). Univalle vuelve a clase con garantías académicas.",
+            "anio": 2019,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/comunicado-del-consejo-academico-sobre-el-reinicio-de-clases",
+            "notaAcceso": "Consulta 2026-12-15. Texto institucional consultado.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_042_fact",
+            "acontecimientoId": "hito_042",
+            "tipo": "HECHO",
+            "texto": "El Consejo Académico reconoció las movilizaciones de estudiantes y docentes iniciadas en octubre de 2018. En enero de 2019 dispuso el reinicio del semestre con garantías académicas y de bienestar.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_042_fact",
+            "fuenteId": "fuente_local_consejo_2019",
+            "papel": "RESPALDA",
+            "localizador": "Considerandos y decisiones 1–19 del comunicado de 24-01-2019",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_042",
+            "destino": "hito_042"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_043",
+      "sha256": "dc45543c745735cae6e6a4b3608855aefe12cd1c7a9ad6dcd1ea590e69e4311a",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_043",
+            "fecha": {
+              "etiqueta": "21 de noviembre de 2019",
+              "inicio": {
+                "anio": 2019,
+                "mes": 11,
+                "dia": 21
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Paro Nacional de 2019",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_aguilar2020",
+            "titulo": "Las cuatro co de la acción colectiva juvenil: el caso del paro nacional de Colombia (noviembre 2019-enero 2020)",
+            "autores": [
+              "N. Aguilar-Forero"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Aguilar-Forero, N. (2020). Las cuatro co de la acción colectiva juvenil: el caso del paro nacional de Colombia (noviembre 2019-enero 2020). Análisis Político, 33(98), 26–43.",
+            "anio": 2020,
+            "publicacion": "Análisis Político",
+            "doi": "10.15446/anpol.v33n98.89408",
+            "urlOriginal": "https://revistas.unal.edu.co/index.php/anpol/article/view/89408",
+            "notaAcceso": "Consulta 2026-12-15. Ficha y resumen, no artículo íntegro.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_co_cider21n",
+            "titulo": "Colombia en movimiento: reflexiones sobre las movilizaciones en torno al 21N",
+            "autores": [
+              "Diana Gómez Correal"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Gómez Correal, D. (s. f.). Colombia en movimiento: reflexiones sobre las movilizaciones en torno al 21N. Cider.",
+            "anio": null,
+            "publicacion": "Cider, Universidad de los Andes",
+            "doi": null,
+            "urlOriginal": "https://cider.uniandes.edu.co/colombia-en-movimiento-reflexiones-sobre-las-movilizaciones-en-torno-al-21n/",
+            "notaAcceso": "Consulta 2026-12-15. Párrafos iniciales; comentario académico.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_043_fact",
+            "acontecimientoId": "hito_043",
+            "tipo": "HECHO",
+            "texto": "El 21 de noviembre de 2019 comenzó una movilización nacional en la que participaron estudiantes, sindicatos, pensionados y otros sectores, con demandas que excedían la educación.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_043_fact",
+            "fuenteId": "fuente_co_cider21n",
+            "papel": "RESPALDA",
+            "localizador": "Párrafos iniciales, convocantes y demandas",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_043_fact",
+            "fuenteId": "fuente_co_aguilar2020",
+            "papel": "CONTEXTUALIZA",
+            "localizador": "Resumen",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_043",
+            "destino": "hito_043"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_044",
+      "sha256": "012a27ea9feb541945e978cc7308664229fe954c59a6684dcb81b0d8282e12b3",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_044",
+            "fecha": {
+              "etiqueta": "2019",
+              "inicio": {
+                "anio": 2019,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Chile: estallido social",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a13",
+            "titulo": "Reivindicaciones feministas en los movimientos sociales de Chile (2006-2019). Documentar la participación no convencional de las mujeres",
+            "autores": [
+              "Iskra Pavez-Soto"
+            ],
+            "tipo": "ARTICULO",
+            "referenciaApa": "Pavez-Soto, I. (2026). Reivindicaciones feministas en los movimientos sociales de Chile (2006-2019). Documentar la participación no convencional de las mujeres. FIGURAS Revista Académica de Investigación. https://doi.org/10.22201/fesa.26832917e.2026.8.1.545",
+            "anio": 2026,
+            "publicacion": "FIGURAS Revista Académica de Investigación",
+            "doi": "10.22201/fesa.26832917e.2026.8.1.545",
+            "urlOriginal": "https://revistafiguras.acatlan.unam.mx/index.php/figuras/article/view/545",
+            "notaAcceso": "Consulta 2026-12-15. Ficha editorial, resumen y pasajes indexados; no revisión integral.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_chile2011",
+            "titulo": "Cinco efectos del movimiento estudiantil que cuestionó el modelo de mercado en la educación",
+            "autores": [
+              "Universidad de Chile"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de Chile. (2021). Cinco efectos del movimiento estudiantil que cuestionó el modelo de mercado en la educación. Noticias Universidad de Chile. https://uchile.cl/noticias/178464/efectos-del-movimiento-estudiantil-que-cuestiono-el-modelo-educacional",
+            "anio": 2021,
+            "publicacion": "Noticias Universidad de Chile",
+            "doi": null,
+            "urlOriginal": "https://uchile.cl/noticias/178464/efectos-del-movimiento-estudiantil-que-cuestiono-el-modelo-educacional",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_044_fact",
+            "acontecimientoId": "hito_044",
+            "tipo": "HECHO",
+            "texto": "Las movilizaciones estudiantiles y feministas previas integran los antecedentes del estallido social chileno de 2019, junto con otros movimientos. No se establece una causa única.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_044_fact",
+            "fuenteId": "fuente_a13",
+            "papel": "RESPALDA",
+            "localizador": "Resumen, continuidad de reivindicaciones hacia 2019",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_044_fact",
+            "fuenteId": "fuente_al_chile2011",
+            "papel": "RESPALDA",
+            "localizador": "Balance retrospectivo, pregunta sobre estallido de 2019",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_044",
+            "destino": "hito_044"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_045",
+      "sha256": "6e008bb2d471545e8f76699420f81138bbcac2a1d67ba64833aae0718661db3d",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_045",
+            "fecha": {
+              "etiqueta": "2020",
+              "inicio": {
+                "anio": 2020,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Pandemia y virtualización académica",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_local_evaluacion_2020",
+            "titulo": "Definida evaluación de cursos durante la contingencia",
+            "autores": [
+              "Agencia de Noticias Univalle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Agencia de Noticias Univalle. (2020, 8 de abril). Definida evaluación de cursos durante la contingencia.",
+            "anio": 2020,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/definida-evaluacion-de-cursos-durante-la-contingencia",
+            "notaAcceso": "Consulta 2026-12-15. Texto institucional consultado.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_045_fact",
+            "acontecimientoId": "hito_045",
+            "tipo": "HECHO",
+            "texto": "En abril de 2020, Univalle informó que parte de los cursos se desarrollaban en modalidad virtual y anunció ajustes de evaluación para estudiantes con dificultades de conexión.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_045_fact",
+            "fuenteId": "fuente_local_evaluacion_2020",
+            "papel": "RESPALDA",
+            "localizador": "Primeros párrafos y balance de conectividad",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_045",
+            "destino": "hito_045"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_046",
+      "sha256": "a390d3e99f89755806dd99aacb544c1209e8c5a8f63f3c379ac17a4ab31b0d08",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_046",
+            "fecha": {
+              "etiqueta": "28 de abril de 2021",
+              "inicio": {
+                "anio": 2021,
+                "mes": 4,
+                "dia": 28
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Paro Nacional de 2021",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_co_cidh_seguimiento",
+            "titulo": "Mecanismo Conjunto de Seguimiento para Colombia: Antecedentes",
+            "autores": [
+              "Comisión Interamericana de Derechos Humanos"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Comisión Interamericana de Derechos Humanos. (s. f.). Mecanismo Conjunto de Seguimiento para Colombia: Antecedentes.",
+            "anio": null,
+            "publicacion": "CIDH",
+            "doi": null,
+            "urlOriginal": "https://www.oas.org/es/cidh/jsForm/?File=/es/cidh/ssri/colombia/meseg/antecedentes.asp",
+            "notaAcceso": "Consulta 2026-12-15. Antecedentes, fecha y hallazgos generales.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_046_fact",
+            "acontecimientoId": "hito_046",
+            "tipo": "HECHO",
+            "texto": "Desde el 28 de abril de 2021 se desarrollaron protestas sociales en Colombia. La CIDH realizó una visita de trabajo y documentó graves vulneraciones de derechos humanos en ese contexto.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_046_fact",
+            "fuenteId": "fuente_co_cidh_seguimiento",
+            "papel": "RESPALDA",
+            "localizador": "Antecedentes, párrafos 1–3",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_046",
+            "destino": "hito_046"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_047",
+      "sha256": "c3a1c85200b6ad70b799dd08a017d1fbaa3eafeee1687c52e274e452f31017e2",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_047",
+            "fecha": {
+              "etiqueta": "2021",
+              "inicio": {
+                "anio": 2021,
+                "mes": null,
+                "dia": null
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "CALI_UNIVALLE",
+            "titulo": "Cali y el Paro Nacional de 2021",
+            "pais": null,
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_v7",
+            "titulo": "Pistas para entender el estallido social en Cali",
+            "autores": [
+              "Agencia de Noticias Univalle"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Agencia de Noticias Univalle. (2021, 6 de agosto). Pistas para entender el estallido social en Cali.",
+            "anio": 2021,
+            "publicacion": null,
+            "doi": null,
+            "urlOriginal": "https://www.univalle.edu.co/lo-que-pasa-en-la-u/pistas-para-entender-el-estallido-social-en-cali",
+            "notaAcceso": "Consulta 2026-12-15. Nota institucional sobre hipótesis de investigación, no prueba de causalidad.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_047_fact",
+            "acontecimientoId": "hito_047",
+            "tipo": "HECHO",
+            "texto": "En agosto de 2021, la Agencia de Noticias Univalle divulgó un análisis académico sobre Cali como centro de las movilizaciones del Paro Nacional y sobre problemas de exclusión social y nuevas formas de organización.",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_047_fact",
+            "fuenteId": "fuente_v7",
+            "papel": "RESPALDA",
+            "localizador": "Introducción y apartado sobre exclusión durante la pandemia",
+            "nota": "",
+            "revision": {
+              "numero": 3,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_047",
+            "destino": "hito_047"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_048",
+      "sha256": "25183df079493ae970148708da9c2f1ba059ddd44d7f82e78fb6267d706e11df",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_048",
+            "fecha": {
+              "etiqueta": "31 de julio de 2023",
+              "inicio": {
+                "anio": 2023,
+                "mes": 7,
+                "dia": 31
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Ley 2307: gratuidad de matrícula",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c12",
+            "titulo": "Ley 2307 de 2023",
+            "autores": [
+              "Congreso de Colombia"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Congreso de Colombia. (2023). Ley 2307 de 2023. Diario Oficial 52.473.",
+            "anio": 2023,
+            "publicacion": "Diario Oficial 52.473",
+            "doi": null,
+            "urlOriginal": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/ley_2307_2023.htm",
+            "notaAcceso": "Consulta 2026-12-15. Texto normativo, artículos 1 y 2; no implementación.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_048_fact",
+            "acontecimientoId": "hito_048",
+            "tipo": "HECHO",
+            "texto": "La Ley 2307 de 2023 dispuso que el Gobierno garantizara los recursos para la gratuidad de matrícula de pregrado en instituciones públicas de educación superior.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_048_fact",
+            "fuenteId": "fuente_c12",
+            "papel": "RESPALDA",
+            "localizador": "Encabezado y artículos 1–2",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_048",
+            "destino": "hito_048"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_049",
+      "sha256": "1c5da773ca0096eb1fc4a4be2cf3800e10a4ebefaf084ba48760f712a619e3ed",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_049",
+            "fecha": {
+              "etiqueta": "23 de abril de 2024",
+              "inicio": {
+                "anio": 2024,
+                "mes": 4,
+                "dia": 23
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "AMERICA_LATINA",
+            "titulo": "Marcha federal universitaria argentina",
+            "pais": null,
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_a14",
+            "titulo": "Convocatoria a la marcha federal universitaria",
+            "autores": [
+              "Universidad de Buenos Aires"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de Buenos Aires. (2024, 19 de abril). Convocatoria a la marcha federal universitaria. https://www.uba.ar/ubanoticias/noticias/315",
+            "anio": 2024,
+            "publicacion": "UBA Noticias",
+            "doi": null,
+            "urlOriginal": "https://www.uba.ar/ubanoticias/noticias/315",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "id": "fuente_al_uba2025",
+            "titulo": "A un año de la Marcha Federal Universitaria",
+            "autores": [
+              "Universidad de Buenos Aires"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Universidad de Buenos Aires. (2025). A un año de la Marcha Federal Universitaria. UBA Noticias. https://www.uba.ar/ubanoticias/noticias/676",
+            "anio": 2025,
+            "publicacion": "UBA Noticias",
+            "doi": null,
+            "urlOriginal": "https://www.uba.ar/ubanoticias/noticias/676",
+            "notaAcceso": "Consulta 2026-12-15. Reseña o ficha editorial localizada; no se acredita consulta de documentos primarios.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_049_fact",
+            "acontecimientoId": "hito_049",
+            "tipo": "HECHO",
+            "texto": "La UBA y otros actores universitarios convocaron una marcha federal para el 23 de abril de 2024 por la financiación de la educación pública argentina. La UBA conmemoró su realización al año siguiente.",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_049_fact",
+            "fuenteId": "fuente_a14",
+            "papel": "RESPALDA",
+            "localizador": "Convocatoria del 19 de abril de 2024",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          },
+          {
+            "afirmacionId": "hito_049_fact",
+            "fuenteId": "fuente_al_uba2025",
+            "papel": "RESPALDA",
+            "localizador": "Balance de aniversario de la marcha",
+            "nota": "",
+            "revision": {
+              "numero": 7,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_049",
+            "destino": "hito_049"
+          }
+        ]
+      }
+    },
+    {
+      "acontecimientoId": "hito_050",
+      "sha256": "ca9eeba28ad5b79c5bcdfafb54d431bc2abc811a32e40d1fac390b9903a70754",
+      "decision": "PENDIENTE",
+      "actaRevision": "",
+      "contenido": {
+        "acontecimientos": [
+          {
+            "id": "hito_050",
+            "fecha": {
+              "etiqueta": "19 de febrero de 2026",
+              "inicio": {
+                "anio": 2026,
+                "mes": 2,
+                "dia": 19
+              },
+              "fin": null,
+              "aproximada": false
+            },
+            "territorio": "COLOMBIA",
+            "titulo": "Ley 2568: financiación de la educación superior",
+            "pais": null,
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "fuente_c13",
+            "titulo": "Ley 2568 de 2026",
+            "autores": [
+              "Congreso de Colombia"
+            ],
+            "tipo": "INSTITUCIONAL",
+            "referenciaApa": "Congreso de Colombia. (2026). Ley 2568 de 2026. Diario Oficial 53.403.",
+            "anio": 2026,
+            "publicacion": "Diario Oficial 53.403",
+            "doi": null,
+            "urlOriginal": "https://jurinfo.jep.gov.co/Normograma/Compilacion/docs/ley_2568_2026.htm",
+            "notaAcceso": "Consulta 2026-12-15. Texto normativo, objeto y financiación; no seguimiento de reglamentación.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "afirmaciones": [
+          {
+            "id": "hito_050_fact",
+            "acontecimientoId": "hito_050",
+            "tipo": "HECHO",
+            "texto": "El 19 de febrero de 2026 se expidió la Ley 2568, que modificó parcialmente el régimen de financiación de las instituciones estatales u oficiales de educación superior, incluidos los artículos 86 y 87 de la Ley 30.",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "evidencias": [
+          {
+            "afirmacionId": "hito_050_fact",
+            "fuenteId": "fuente_c13",
+            "papel": "RESPALDA",
+            "localizador": "Encabezado, artículos 1–4 y 8",
+            "nota": "",
+            "revision": {
+              "numero": 5,
+              "estado": "APROBADO",
+              "nota": ""
+            }
+          }
+        ],
+        "conceptos": [],
+        "vinculosConceptos": [],
+        "alias": [
+          {
+            "original": "atlas_v1_allEvents_050",
+            "destino": "hito_050"
+          }
+        ]
+      }
+    }
+  ],
+  "excluidos": [
+    {
+      "acontecimientoId": "hito_007",
+      "motivo": "Acontecimiento no elegible: hito_007"
+    },
+    {
+      "acontecimientoId": "hito_025",
+      "motivo": "Acontecimiento no elegible: hito_025"
+    }
+  ],
+  "conceptos_pendientes": [
+    {
+      "id": "concepto_marco_e",
+      "titulo": "Espacio vital",
+      "definicion": "El entorno universitario comprende condiciones materiales, relaciones, experiencias y significados que cambian con el tiempo y posibilitan distintas formas de actuación.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_i",
+      "titulo": "Identidad",
+      "definicion": "La manera en que una persona se reconoce y se relaciona con otros y con el entorno se modifica mediante experiencias compartidas; pertenecer no supone una identidad fija ni uniforme.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_m",
+      "titulo": "Motivaciones",
+      "definicion": "Emociones, valores, experiencias previas y percepción de necesidades comunes pueden dar sentido a las decisiones de participar o no participar.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_p",
+      "titulo": "Participación",
+      "definicion": "La acción colectiva incluye deliberación, organización, actividades cotidianas y otras formas de relación con asuntos comunes; no se reduce a la protesta pública.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_z",
+      "titulo": "Problemáticas",
+      "definicion": "El estudio considera tensiones en la continuidad organizativa, la pertenencia y la motivación como una categoría surgida durante el análisis, no como diagnóstico general de estudiantes.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "id": "concepto_marco_n",
+      "titulo": "Narrativa",
+      "definicion": "Los relatos organizan experiencias, transmiten memoria y permiten contrastar perspectivas; atraviesan el espacio vital, la identidad, las motivaciones y la participación.",
+      "fuenteId": "fuente_manuscrito_marco",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    }
+  ],
+  "vinculos_pendientes": [
+    {
+      "acontecimientoId": "hito_009",
+      "conceptoId": "concepto_marco_e",
+      "afirmacionId": "hito_009_reading",
+      "explicacion": "¿Qué condiciones institucionales cambiaron al crearse la universidad?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_025",
+      "conceptoId": "concepto_marco_e",
+      "afirmacionId": "hito_025_reading",
+      "explicacion": "¿Qué evidencia permitiría relacionar alojamiento y acceso?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_045",
+      "conceptoId": "concepto_marco_e",
+      "afirmacionId": "hito_045_reading",
+      "explicacion": "¿Cómo distinguir el campus físico de las relaciones mediadas por tecnología?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_004",
+      "conceptoId": "concepto_marco_i",
+      "afirmacionId": "hito_004_reading",
+      "explicacion": "¿Qué identidades colectivas se expresan en los documentos reformistas?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_014",
+      "conceptoId": "concepto_marco_i",
+      "afirmacionId": "hito_014_reading",
+      "explicacion": "¿Qué diferencias hay entre pertenencia a una federación y pertenencia universitaria?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_039",
+      "conceptoId": "concepto_marco_i",
+      "afirmacionId": "hito_039_reading",
+      "explicacion": "¿Qué perspectivas sobre pertenencia aparecen en fuentes del movimiento chileno?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_028",
+      "conceptoId": "concepto_marco_m",
+      "afirmacionId": "hito_028_reading",
+      "explicacion": "¿Cómo distinguir una condición económica de las motivaciones individuales?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_040",
+      "conceptoId": "concepto_marco_m",
+      "afirmacionId": "hito_040_reading",
+      "explicacion": "¿Qué demandas están documentadas y qué motivaciones no pueden inferirse?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_048",
+      "conceptoId": "concepto_marco_m",
+      "afirmacionId": "hito_048_reading",
+      "explicacion": "¿Qué diferencias hay entre una política de acceso y las experiencias de quienes estudian?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_013",
+      "conceptoId": "concepto_marco_p",
+      "afirmacionId": "hito_013_reading",
+      "explicacion": "¿Qué mecanismos institucionales de participación describe la fuente?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_027",
+      "conceptoId": "concepto_marco_p",
+      "afirmacionId": "hito_027_reading",
+      "explicacion": "¿Qué distingue la participación estudiantil de los mecanismos constitucionales?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_034",
+      "conceptoId": "concepto_marco_p",
+      "afirmacionId": "hito_034_reading",
+      "explicacion": "¿Qué formas de deliberación y representación están documentadas?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_024",
+      "conceptoId": "concepto_marco_z",
+      "afirmacionId": "hito_024_reading",
+      "explicacion": "¿Qué fuentes permiten examinar la continuidad de una organización?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_029",
+      "conceptoId": "concepto_marco_z",
+      "afirmacionId": "hito_029_reading",
+      "explicacion": "¿Qué problemas institucionales se documentan y cuáles requieren otras fuentes?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_041",
+      "conceptoId": "concepto_marco_z",
+      "afirmacionId": "hito_041_reading",
+      "explicacion": "¿Cómo diferenciar un compromiso presupuestal de su cumplimiento?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_022",
+      "conceptoId": "concepto_marco_n",
+      "afirmacionId": "hito_022_reading",
+      "explicacion": "¿Cómo distinguir conmemoración, fuente histórica e interpretación?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_038",
+      "conceptoId": "concepto_marco_n",
+      "afirmacionId": "hito_038_reading",
+      "explicacion": "¿Qué diferencias existen entre memoria pública y evidencia documental?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    },
+    {
+      "acontecimientoId": "hito_047",
+      "conceptoId": "concepto_marco_n",
+      "afirmacionId": "hito_047_reading",
+      "explicacion": "¿Cómo contrastar relatos sobre una ciudad sin asumir que uno representa a todos?",
+      "revision": {
+        "numero": 8,
+        "estado": "PENDIENTE",
+        "nota": "Propuesta didáctica derivada del manuscrito; autorización editorial y contraste teórico pendientes."
+      }
+    }
+  ]
+}

@@ -42,11 +42,24 @@ class GrafoTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no fuertemente conexo'):
             grafo(nodo(1, 0), nodo(2, 1), nodo(3, 1), nodo(4, 2), via(10, [1, 2]), via(11, [3, 4]))
 
+    def test_discontinuidades_explicitas_preservan_componentes(self):
+        g=construir({'elements':[nodo(1,0),nodo(2,1),nodo(3,3),nodo(4,4),via(10,[1,2]),via(11,[3,4])]}, B, permitir_discontinuidades=True)
+        self.assertFalse(g['campus_graph']['conexo_dirigido'])
+        self.assertEqual({(t['properties']['desde'], t['properties']['hasta']) for t in tramos(g)}, {('1','2'),('3','4')})
+
     def test_restricciones(self):
         g = grafo(nodo(1, 0), nodo(2, 1), nodo(3, 2, barrier='gate'), nodo(4, 3),
                   via(10, [1, 2]), via(11, [2, 3]), via(12, [2, 4], foot='no'),
                   via(13, [2, 4], access='private'), via(14, [2, 4], **{'foot:conditional': 'yes @ (Mo-Fr)'}),
                   via(15, [2, 4], highway='service'), via(16, [2, 4], area='yes'))
+        self.assertEqual([f['id'] for f in tramos(g)], ['osm:10:0'])
+
+    def test_bruleway_requiere_permiso_peatonal_explicito(self):
+        g = grafo(nodo(1,0), nodo(2,1), nodo(3,2), nodo(4,3), nodo(5,4),
+                  via(10,[1,2],highway='bridleway',foot='yes'),
+                  via(11,[2,3],highway='bridleway'),
+                  via(12,[2,4],highway='bridleway',foot='no'),
+                  via(13,[2,5],highway='bridleway',foot='yes',access='private'))
         self.assertEqual([f['id'] for f in tramos(g)], ['osm:10:0'])
 
     def test_sentidos(self):

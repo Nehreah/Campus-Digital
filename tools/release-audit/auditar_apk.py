@@ -15,8 +15,8 @@ REQUERIDOS = {
     'assets/memoria/catalogo_publico.json', 'assets/objetos/config.properties',
     'assets/relatoria/relatoria_blanco.docx', 'assets/relatoria/relatoria_marcadores.docx',
     'assets/campus/campus.db', 'assets/campus/campus.db.sha256',
-    'assets/mapa-campus/campus.pmtiles', 'assets/mapa-campus/campus.sha256',
-    'assets/mapa-campus/senderos.geojson', 'assets/mapa-campus/accesos.tsv',
+    'assets/mapa-campus/campus.vector.json', 'assets/mapa-campus/campus.vector.sha256',
+    'assets/mapa-campus/senderos.geojson', 'assets/mapa-campus/rutas.manifiesto.json',
 }
 
 
@@ -25,11 +25,79 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
-def medir(apk, requeridos=REQUERIDOS):
+def verificar_contenido(z, nombres, errores, *, modo_debug=False):
+    """Control semántico mínimo; CI conserva la verificación editorial independiente."""
+    def leer(nombre, maximo):
+        if z.getinfo(nombre).file_size > maximo:
+            raise ValueError(f'{nombre}: supera el límite')
+        return z.read(nombre)
+    try:
+        prefijo = 'assets/mapa-campus/'
+        vector, firma = prefijo+'campus.vector.json', prefijo+'campus.vector.sha256'
+        grafo, accesos = prefijo+'senderos.geojson', prefijo+'accesos.tsv'
+        manifiesto = prefijo+'rutas.manifiesto.json'
+        if {vector, firma} <= nombres:
+            raw = leer(vector, 4*1024*1024)
+            if hashlib.sha256(raw).hexdigest() != leer(firma,65).decode().strip():
+                errores.append('Hash del plano vectorial no coincide')
+            mapa = json.loads(raw)
+            if mapa.get('version') != 1 or not {'campus_edificios','campus_vias'} <= {e.get('capa') for e in mapa.get('elementos',[])}:
+                errores.append('Plano sin geometrías requeridas')
+            if {grafo,manifiesto} <= nombres:
+                geo = leer(grafo,8*1024*1024)
+                g = json.loads(geo)
+                if not g.get('features') or not g.get('campus_graph',{}).get('nodos'):
+                    errores.append('Grafo peatonal vacío')
+                if not mapa.get('osm_normalizado_sha256') or mapa.get('osm_normalizado_sha256') != g.get('campus_graph',{}).get('osm_sha256'):
+                    errores.append('Plano y grafo provienen de extractos distintos')
+                m = json.loads(leer(manifiesto, 4096))
+                huella = hashlib.sha256(geo).hexdigest()
+                if m.get('version') != 1 or m.get('modo') != 'seleccion_manual' or m.get('grafo_sha256') != huella or type(m.get('accesos_revisados')) is not bool:
+                    errores.append('Manifiesto de rutas inválido')
+                if m.get('accesos_revisados') is True:
+                    if accesos not in nombres:
+                        errores.append('Faltan accesos revisados')
+                    else:
+                        tsv = leer(accesos,2*1024*1024).decode().splitlines()
+                        if len(tsv)<3 or tsv[0] != 'grafo_sha256\t'+huella:
+                            errores.append('Accesos vacíos o de otro grafo')
+                elif accesos in nombres:
+                    errores.append('Accesos no revisados incluidos en el APK')
+        memoria='assets/memoria/catalogo_publico.json'
+        if memoria in nombres:
+            m = json.loads(leer(memoria,2*1024*1024))
+            if any(not isinstance(m.get(k),list) for k in ('acontecimientos','afirmaciones','evidencias','fuentes')):
+                errores.append('Catálogo público de Memoria inválido')
+            elif not modo_debug and any(not m[k] for k in ('acontecimientos','afirmaciones','evidencias','fuentes')):
+                errores.append('Catálogo público de Memoria sin hechos respaldados')
+        campus='assets/campus/campus.db'
+        if {campus,campus+'.sha256'} <= nombres:
+            db=leer(campus,32*1024*1024)
+            if not db.startswith(b'SQLite format 3\0') or hashlib.sha256(db).hexdigest() != leer(campus+'.sha256',65).decode().strip():
+                errores.append('Base inicial de Campus inválida o hash distinto')
+        manifiestos=sorted(n for n in nombres if re.fullmatch(r'assets/horarios/[^/]+/manifiesto\.json', n))
+        if not manifiestos:
+            errores.append('No existe paquete inicial de horarios offline')
+        for ruta in manifiestos:
+            m=json.loads(leer(ruta,8192))
+            periodo=ruta.split('/')[-2]
+            tabla=ruta.rsplit('/',1)[0]+'/bloques.json'
+            if tabla not in nombres or m.get('periodo') != periodo or m.get('tabla') != 'bloques.json' or m.get('esquema') != 1:
+                errores.append(f'Paquete horario incompleto o inválido: {periodo}')
+                continue
+            raw=leer(tabla,32*1024*1024)
+            bloques=json.loads(raw)
+            if not isinstance(bloques,list) or not bloques or m.get('filas') != len(bloques) or m.get('sha256') != hashlib.sha256(raw).hexdigest():
+                errores.append(f'Tabla horario vacía o hash distinto: {periodo}')
+    except (ValueError,TypeError,KeyError,AttributeError,UnicodeError) as e:
+        errores.append(f'Contenido de assets inválido: {e}')
+
+
+def medir(apk, requeridos=REQUERIDOS, *, modo_debug=False):
     tam = apk.stat().st_size
     errores = []
     grupos, abis = Counter(), Counter()
-    if tam > LIMITE:
+    if tam > LIMITE and not modo_debug:
         errores.append(f'APK supera {LIMITE} bytes')
     with zipfile.ZipFile(apk) as z:
         infos = z.infolist()
@@ -46,11 +114,15 @@ def medir(apk, requeridos=REQUERIDOS):
             grupo = 'otros'
             if n.startswith('assets/'):
                 grupo = '/'.join(p.parts[:2])
+                if n in {'assets/mapa-campus/campus.pmtiles','assets/mapa-campus/campus.sha256'}:
+                    errores.append('Formato cartográfico legado que ocupa espacio innecesario: '+n)
                 if n.startswith(('assets/memoria/editorial/', 'assets/memoria/borradores/', 'assets/memoria/fox/master/')) or p.name in {'catalogo_borrador.json', 'atlas_historico.html', 'autorizaciones_publicas.json'}:
                     errores.append(f'Material editorial no distribuible: {n}')
             elif n.startswith('lib/') and len(p.parts) >= 3:
                 grupo = 'lib'
                 abis[p.parts[1]] += i.compress_size
+                if p.name == 'libmaplibre.so':
+                    errores.append('MapLibre residual en el APK ligero: '+n)
             elif n.startswith('res/') or n == 'resources.arsc':
                 grupo = 'recursos'
             elif re.fullmatch(r'classes(?:[0-9]+)?\.dex', n):
@@ -61,8 +133,9 @@ def medir(apk, requeridos=REQUERIDOS):
         for n in sorted(set(requeridos) & nombres):
             if not z.getinfo(n).file_size:
                 errores.append(f'Recurso obligatorio vacío: {n}')
+        verificar_contenido(z, nombres, errores, modo_debug=modo_debug)
         if not abis:
-            errores.append('No hay bibliotecas nativas; revisar MapLibre y SQLCipher')
+            errores.append('No hay bibliotecas nativas; revisar SQLCipher')
         # Limita el trabajo de CRC sobre archivos anómalamente expandidos.
         if sum(i.file_size for i in infos) > 512 * 1024 * 1024:
             errores.append('Contenido expandido supera límite de auditoría de 512 MiB')

@@ -18,7 +18,7 @@ class CatalogoPublicoTest(unittest.TestCase):
     def test_acta_real_vacia(self):
         c = generar(self.base, json.loads(AUTORIZACIONES.read_text()))
         self.assertEqual(canonico(c)+b'\n', ASSET.read_bytes())
-        self.assertTrue(all(not v for k,v in c.items() if isinstance(v,list)))
+        self.assertEqual(len(c['acontecimientos']),len(json.loads(AUTORIZACIONES.read_text())['autorizaciones']))
     def test_autorizacion_no_es_aprobacion_provisional(self):
         self.assertFalse(generar(self.base, self.acta())['acontecimientos'])
     def test_autorizacion_exacta(self):
@@ -28,6 +28,26 @@ class CatalogoPublicoTest(unittest.TestCase):
         self.assertTrue(all(a['tipo']=='HECHO' for a in c['afirmaciones']))
         self.assertTrue(all(not c[k] for k in ('conceptos','medios','lugares','vinculosConceptos','relaciones')))
         self.assertTrue(all(not r['revision']['nota'] for k in ('acontecimientos','afirmaciones','fuentes','evidencias') for r in c[k]))
+    def test_concepto_y_vinculo_entran_solo_si_aprobados(self):
+        base=copy.deepcopy(self.base)
+        eid=self.elegible
+        c=candidato(base,eid)
+        afirmacion=c['afirmaciones'][0]['id']
+        fuente=c['fuentes'][0]['id']
+        base['conceptos']=[{'id':'concepto_prueba','titulo':'Concepto sintético','definicion':'Definición de prueba',
+                           'fuenteId':fuente,'revision':{'estado':'APROBADO','nota':''}}]
+        base['vinculosConceptos']=[{'acontecimientoId':eid,'conceptoId':'concepto_prueba','afirmacionId':afirmacion,
+                                  'explicacion':'Explicación de prueba','revision':{'estado':'APROBADO','nota':''}}]
+        nuevo=candidato(base,eid)
+        self.assertTrue(nuevo['conceptos'] and nuevo['vinculosConceptos'])
+        with self.assertRaises(ValueError): generar(base,self.acta(eid))
+        a=self.acta(eid);a['autorizaciones'][0]['sha256']=digest(nuevo)
+        publico=generar(base,a)
+        self.assertEqual(len(publico['conceptos']),1)
+        self.assertEqual(len(publico['vinculosConceptos']),1)
+        base['vinculosConceptos'][0]['revision']['estado']='PENDIENTE'
+        self.assertFalse(candidato(base,eid)['conceptos'])
+
     def test_retenido_rechazado(self):
         with self.assertRaises(ValueError): candidato(self.base, self.retenido)
     def test_cambio_invalida_digest(self):

@@ -40,3 +40,44 @@ fun entradaCercanaCampus(accesos: List<AccesoRutaCampus>, lat: Double, lon: Doub
 
 fun rutaDentroMapa(nodos: List<NodoPeatonal>, limites: ArchivoMapaCampus.Cabecera): Boolean =
     nodos.isNotEmpty() && nodos.all { it.latitud in limites.sur..limites.norte && it.longitud in limites.oeste..limites.este }
+
+data class AccesoCercanoCampus(val acceso: AccesoRutaCampus, val metros: Double)
+
+/** Candidato por distancia directa; no une GPS con el grafo ni certifica transitabilidad. */
+fun accesoCercanoCampus(accesos: List<AccesoRutaCampus>, posicion: PosicionCampusLocal): AccesoCercanoCampus? {
+    if (posicion.latitud !in -90.0..90.0 || posicion.longitud !in -180.0..180.0 ||
+        !posicion.precisionMetros.isFinite() || posicion.precisionMetros !in 0.01f..50f) return null
+    return accesoPorCoordenadas(accesos, posicion.longitud, posicion.latitud)
+}
+
+private fun accesoPorCoordenadas(accesos: List<AccesoRutaCampus>, longitud: Double, latitud: Double): AccesoCercanoCampus? {
+    val r = PI / 180
+    return accesos.map { acceso ->
+        val n = acceso.nodo
+        val h = sin((n.latitud-latitud)*r/2).pow(2) +
+            cos(latitud*r)*cos(n.latitud*r)*sin((n.longitud-longitud)*r/2).pow(2)
+        AccesoCercanoCampus(acceso, 6371008.8 * 2 * asin(sqrt(h.coerceIn(0.0,1.0))))
+    }.minWithOrNull(compareBy({ it.metros }, { it.acceso.id }))?.takeIf { it.metros <= 100.0 }
+}
+
+/** Punto del grafo próximo a una lectura fiable; sigue requiriendo confirmación del usuario.
+ * No se construye un tramo desde la posición GPS ni se infiere una entrada a un edificio.
+ */
+fun puntoSenderoCercanoCampus(grafo: GrafoPeatonal, posicion: PosicionCampusLocal, permitidos: Set<String>? = null): AccesoCercanoCampus? {
+    if (posicion.precisionMetros !in 0.01f..25f) return null
+    val conectados = grafo.tramosDisponibles().flatMap { listOf(it.desde,it.hasta) }.toSet()
+    val puntos = grafo.nodosDisponibles().filter { it.id in conectados && (permitidos == null || it.id in permitidos) }.map { n ->
+        AccesoRutaCampus("sendero-${n.id}", null, "Punto de partida", n, "Nodo OSM de la red peatonal; no es una entrada")
+    }
+    return accesoCercanoCampus(puntos, posicion)?.takeIf { it.metros <= 25.0 }
+}
+
+/** Selección aproximada a un edificio catalogado, nunca un acceso autorizado. */
+fun puntoSenderoCercaEdificioCampus(grafo: GrafoPeatonal, longitud: Double, latitud: Double, permitidos: Set<String>? = null): AccesoCercanoCampus? {
+    if (longitud !in -180.0..180.0 || latitud !in -90.0..90.0) return null
+    val conectados = grafo.tramosDisponibles().flatMap { listOf(it.desde,it.hasta) }.toSet()
+    val puntos = grafo.nodosDisponibles().filter { it.id in conectados && (permitidos == null || it.id in permitidos) }.map { n ->
+        AccesoRutaCampus("sendero-${n.id}", null, "Sendero próximo al edificio", n, "Cercanía geométrica; no es una entrada")
+    }
+    return accesoPorCoordenadas(puntos,longitud,latitud)?.takeIf { it.metros <= 35.0 }
+}

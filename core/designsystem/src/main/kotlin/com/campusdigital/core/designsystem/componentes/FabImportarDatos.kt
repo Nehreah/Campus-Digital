@@ -5,8 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -16,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 
 /** Etiqueta única del botón: la leen el usuario, TalkBack y las pruebas. */
 const val ETIQUETA_FAB_IMPORTAR: String = "Importar datos"
@@ -37,7 +36,7 @@ fun FabImportarDatos(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contraido: Boolean = false,
-    icono: ImageVector = Icons.Filled.FileDownload,
+    icono: ImageVector = IconosCampus.Download,
 ) {
     AnimatedVisibility(
         visible = visible,

@@ -5,7 +5,8 @@ import android.content.Context
 import com.campusdigital.BuildConfig
 import com.campusdigital.core.domain.actualizaciones.GestorActualizacionesApp
 import com.campusdigital.core.network.feed.ClienteHttpFeed
-import com.campusdigital.datos.FeedApp
+import com.campusdigital.datos.ConfiguracionRemotaLocal
+import com.campusdigital.core.domain.actualizaciones.EstadoActualizacion
 import com.campusdigital.platform.updates.foss.ActualizadorFoss
 import com.campusdigital.platform.updates.foss.OrigenVersionFoss
 import com.campusdigital.platform.updates.foss.SharedPreferencesRecordatorioActualizacion
@@ -14,15 +15,19 @@ import com.campusdigital.platform.updates.foss.SharedPreferencesRecordatorioActu
 internal object FabricaActualizador {
     fun crear(contexto: Context): CoordinadorActualizacion =
         object : CoordinadorActualizacion {
+            private val config = ConfiguracionRemotaLocal.leer(contexto, "actualizaciones/configuracion_remota.json")
             override val gestor: GestorActualizacionesApp =
-                ActualizadorFoss(
+                config.claves?.takeIf { config.origenes.isNotEmpty() }?.let { claves -> ActualizadorFoss(
                     versionActualNombre = BuildConfig.VERSION_NAME,
                     versionActualCodigo = BuildConfig.VERSION_CODE,
                     fuente = ClienteHttpFeed(),
-                    claves = FeedApp.clavesPublicas(),
-                    origenes = FeedApp.origenesBase().map(::OrigenVersionFoss),
+                    claves = claves,
+                    origenes = config.origenes.map(::OrigenVersionFoss),
                     recordatorioRepo = SharedPreferencesRecordatorioActualizacion(contexto),
-                )
+                ) } ?: object : GestorActualizacionesApp {
+                    override suspend fun comprobar(ahoraEpochMs: Long) = EstadoActualizacion.SinComprobar
+                    override suspend fun recordarMasTarde(versionCodigo: Int, ahoraEpochMs: Long) = Unit
+                }
 
             override fun iniciarActualizacion(actividad: Activity) = Unit
         }

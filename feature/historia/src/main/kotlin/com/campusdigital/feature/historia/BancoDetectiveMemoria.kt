@@ -8,4 +8,4 @@ import com.campusdigital.core.model.memoria.CatalogoMemoria
 /** No publicar expedientes sintéticos ni textos retenidos. */
 private val expedientesPublicos: List<ExpedienteDetective> = emptyList()
 fun iniciarDetectiveMemoria(catalogo: CatalogoMemoria, semilla: Long): SesionEducativa =
-    MotorDetectiveDeArchivo.iniciar(catalogo, 1, expedientesPublicos, semilla)
+    MotorDetectiveDeArchivo.iniciar(catalogo, 1, expedientesPublicos + BancoTemporalMemoria.detective(catalogo), semilla)

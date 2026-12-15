@@ -22,6 +22,8 @@ sealed interface EstadoCatalogoMemoria {
 }
 
 interface AlmacenCatalogoMemoria {
+    fun catalogoTemporal(): CatalogoMemoria? = null
+    fun excluidosTemporales(): Set<String> = emptySet()
     fun leerEmpaquetado(): ByteArray
     fun leerCache(): ByteArray?
     fun guardarCache(bytes: ByteArray)
@@ -40,6 +42,24 @@ class RepositorioMemoria(
 
     suspend fun cargar() = withContext(io) {
         mutex.withLock {
+            val temporal = intentar { almacen.catalogoTemporal() }
+            if (temporal != null) {
+                val ocultos = almacen.excluidosTemporales()
+                val ids = temporal.acontecimientos.filterNot { it.id.valor in ocultos }.map { it.id }.toSet()
+                val hechos = temporal.afirmaciones.filter { it.acontecimientoId in ids }
+                val hechosIds = hechos.map { it.id }.toSet()
+                val evidencias = temporal.evidencias.filter { it.afirmacionId in hechosIds }
+                val vinculos = temporal.vinculosConceptos.filter { it.acontecimientoId in ids && it.afirmacionId in hechosIds }
+                val conceptos = temporal.conceptos.filter { c -> vinculos.any { it.conceptoId == c.id } }
+                val fuentes = evidencias.map { it.fuenteId }.toSet() + conceptos.map { it.fuenteId }
+                val filtrado = temporal.copy(acontecimientos = temporal.acontecimientos.filter { it.id in ids },
+                    afirmaciones = hechos, evidencias = evidencias, fuentes = temporal.fuentes.filter { it.id in fuentes },
+                    conceptos = conceptos, vinculosConceptos = vinculos, alias = temporal.alias.filter { it.destino in ids },
+                    medios = emptyList(), lugares = emptyList(), vinculosLugares = emptyList(), relaciones = emptyList())
+                mutable.value = EstadoCatalogoMemoria.Disponible(filtrado, false,
+                    "Versión temporal de revisión editorial; no es una publicación definitiva.")
+                return@withLock
+            }
             val anterior = mutable.value as? EstadoCatalogoMemoria.Disponible
             val cache = leer(almacen::leerCache)
             val asset = leer(almacen::leerEmpaquetado)

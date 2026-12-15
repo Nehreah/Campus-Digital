@@ -40,7 +40,7 @@ class ControladorDeFeedTest {
             val estado = controlador.estado.value
             assertTrue(estado.desdeCache)
             assertEquals(1, estado.entradas.size)
-            assertEquals("Sin conexión: mostrando noticias guardadas.", estado.mensajeAviso)
+            assertEquals("No se pudo actualizar: mostrando noticias guardadas.", estado.mensajeAviso)
             assertTrue(estado.imagenesPorHash.containsKey("hash1"))
         }
 
@@ -116,6 +116,25 @@ class ControladorDeFeedTest {
             assertEquals(listOf("n2"), actual.entradas.map { it.id })
         }
 
+    @Test
+    fun archivoOfflineDesactivadoConservaEntradasSinConsultarRed() = runTest {
+        var ahora = 10L
+        val entrada = crearEntrada("n",false).copy(venceEpochSeg = 20L)
+        val controlador = ControladorDeFeed(this,{ CargaDeNoticias(listOf(entrada),true,expiraEpochSeg=30L) },
+            { error("No debe consultar la red") }, { _, _ -> null }, { false }, RepositorioAjustesMemoria(),
+            actualizacionDisponible = false, ahoraEpochSeg = { ahora })
+        controlador.iniciar()
+        advanceUntilIdle()
+        assertEquals(listOf(entrada),controlador.estado.value.entradas)
+        ahora = 21L
+        controlador.refrescarVigenciaLocal()
+        assertTrue(controlador.estado.value.entradas.isEmpty())
+        assertEquals(listOf(entrada),controlador.estado.value.archivadas)
+        controlador.actualizar()
+        advanceUntilIdle()
+        assertEquals(listOf(entrada),controlador.estado.value.archivadas)
+    }
+
     private fun crearControlador(
         ambito: TestScope,
         cacheInicial: CargaDeNoticias?,
@@ -126,7 +145,7 @@ class ControladorDeFeedTest {
             ambito = ambito,
             leerCache = { cacheInicial },
             sincronizarRed = { respuestaRed },
-            cargarImagen = { _, permitir -> if (permitir) byteArrayOf(7, 8) else null },
+            cargarImagen = { _, _ -> byteArrayOf(7, 8) }, // Imagen previamente guardada.
             esWifiActivo = { wifiActivo },
             ajustesRepo = RepositorioAjustesMemoria(),
         )

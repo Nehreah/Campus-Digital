@@ -37,6 +37,12 @@ class CalidadTest(unittest.TestCase):
         self.assertEqual(len(bom['components']), 1)
         self.assertEqual(bom['components'][0]['purl'], 'pkg:maven/org.example/demo@1.2.3')
 
+    def test_dependencias_pesadas_rechazadas(self):
+        for grupo,nombre in [('androidx.compose.material','material-icons-extended-android'),('org.maplibre.gl','android-sdk')]:
+            with self.subTest(nombre=nombre):
+                datos={'variant':'fossRelease','components':[{'group':grupo,'name':nombre,'version':'1.0'}]}
+                with self.assertRaises(ValueError): make_bom(datos,'fossRelease')
+
     def test_variante(self):
         with self.assertRaises(ValueError): make_bom(self.data, 'playRelease')
 

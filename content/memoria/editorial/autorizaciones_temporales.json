@@ -1,0 +1,247 @@
+{
+  "uso": "REVISION_LOCAL_DEBUG",
+  "versionEsquema": 1,
+  "revisionContenido": 900000001,
+  "autorizaciones": [
+    {
+      "acontecimientoId": "hito_001",
+      "sha256": "1b8a0e9b9b85ed4ada6cccf9138899ccfe56a6c047b7df14f3fcc6986c065168",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_002",
+      "sha256": "72f457670a471f7da3acb2d3fe7384894488ea051d26d720ef57943b78d16806",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_003",
+      "sha256": "691ccdb7a7fdb0216d2fe2d55dd384860cb1d7dda97524f09ef4cba76222e7f6",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_004",
+      "sha256": "799276f75240bec125e4597e802ec388d831ffb203bc5226da737c91043e407e",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_005",
+      "sha256": "7bce63b9be939f669832be7d8066e48c880bc5a8a490c6ba511464bdc4cf196b",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_006",
+      "sha256": "f701380727edc3a290d4e314ac1e55fc169aac2ddac485b14d39a50610f7e9e4",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_008",
+      "sha256": "8149bf49a441f60023e47d918fee20c7939ef43ab4240f142c76b391fe9bfb01",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_009",
+      "sha256": "b7150928540071ca45b76fc30467929073ca94a3749be82b69c8bb5633ec09c8",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_010",
+      "sha256": "3ab7cc9b42156c62d4aa8615d39e1936fff89caeb76beca21e28cd0aab0099cb",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_011",
+      "sha256": "cbb28072c71cbcad46e4c8d854cfdc200dcd2e81895fdb758a1cadb1d1d0a524",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_012",
+      "sha256": "f91ed60c7ffe5865e807f092369789c0d9294c8b19d25c7a54df7e0bf2a9d365",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_013",
+      "sha256": "18b57554575c2c5b0be890c9bcbed539706a446700004a6e04d4e30066a9d5ec",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_014",
+      "sha256": "2a9eb0b875b95c85f07fafd3052ccc9bd65712dfe20eb6c6628856a2dd9fe2bb",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_015",
+      "sha256": "3f870d81efcab9354d55a350eaf3ab43c31ae6aef0eaebee5ecd31f5f46b942f",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_016",
+      "sha256": "c8004b19401e236559121944d4bfd22579ab7c574302ee203344ecdff9d36d8f",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_017",
+      "sha256": "982e202bf3115f81dc4516e2fd03722834de8ed583013acc50be79641f3966ac",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_018",
+      "sha256": "2ac2608fc2dd961a0dc93fc3fcfb86757c426c3c967d4a8f782ddbc5d3461cf3",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_019",
+      "sha256": "abc40aa6e75b0d60e031f3b21896b174573e5fba8e9dfe673162e9eb9b3eb8d2",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_020",
+      "sha256": "21cc469030db2f1ec1aa178d40c96c836ce5f393516e675432dc08a334d5a6d5",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_021",
+      "sha256": "d6df6f368d570b2313e549005900d8f99d025aa61c0b45f3b93d1e1e64d61910",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_022",
+      "sha256": "277081c36b1c1e3e880a3b77f13c54eae63d5d2967894f78d2bd0b92adab9653",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_023",
+      "sha256": "e73c2fc4200c417cec83d2a33da458331e6e088d4e8d6d694259d789ebf5aba3",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_024",
+      "sha256": "5e97b69e5afcd2566fd887a7a5826e26420aa7d1a7991b06ab8f3a04da77a4dc",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_026",
+      "sha256": "52ae842dd6d37450292b9241c6bff3260ebe1263ba9ea6b77286576c39b6006d",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_027",
+      "sha256": "15bce5262f941b3b6fda427a27774efd4de3cd4229322c6aeb1940cb8c5dbfee",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_028",
+      "sha256": "84e2e4eccdf112e3c5d790b32683a459bc5c8cfa3aeb8b0da0d72a22b77b565a",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_029",
+      "sha256": "ca8f22ac54313240205694213be85888e26f94a3aa6ff0559a7c6f3499057177",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_030",
+      "sha256": "0d313a0665ccf3b411ea3527273617603686832297731f60c9ac7608d8988602",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_031",
+      "sha256": "95fd0d8971c8755e20104079233187df059dacaff19c4bf6791daa839fa16317",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_032",
+      "sha256": "709a7ceaef5c0655431216a99995588f793eebd536d8bf70418418609805c210",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_033",
+      "sha256": "41f32d87720bcd239f6d8fde5e695c3ff1ce95e7b1e313388c6597f1d801f154",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_034",
+      "sha256": "90346a6c18a4bb0bca2ae587400cbff376b2c0a2ca39ba72a6101a5ace323a4f",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_035",
+      "sha256": "7fd056335c474205754b268af8525f22197e2710bd80e64500fb4277fb0db2e7",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_036",
+      "sha256": "e07a5797bbe1e8f03a8646f17531cee58a5f5caf9e6777f580b32aa6529bcb66",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_037",
+      "sha256": "bc25c8a841ee65cac23e98fecdc55600304d84a0825604b083e241d14e1640b0",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_038",
+      "sha256": "3ac49af5c7ac138fc3d7b8223a00c19bde0b5e41ed4f6875a0a72150529a6262",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_039",
+      "sha256": "d0b7842a636b287ec82dcc4e164dee06c8c32cf5969e4bd543347d6402285132",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_040",
+      "sha256": "1b310f1ecd2d3dc010c73e3bfc46153f05951ed2a19dc1b4c72ab4e0ba09862f",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_041",
+      "sha256": "f95ab013d185e09b9de806d734ce0d9a039bdca5b662b5fa5b1fbdee4b8a2f71",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_042",
+      "sha256": "1d1bf50b2776554f36aef23e49c91c89de655f500b4ec328ea22dd29ab69ae91",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_043",
+      "sha256": "dc45543c745735cae6e6a4b3608855aefe12cd1c7a9ad6dcd1ea590e69e4311a",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_044",
+      "sha256": "012a27ea9feb541945e978cc7308664229fe954c59a6684dcb81b0d8282e12b3",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_045",
+      "sha256": "6e008bb2d471545e8f76699420f81138bbcac2a1d67ba64833aae0718661db3d",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_046",
+      "sha256": "a390d3e99f89755806dd99aacb544c1209e8c5a8f63f3c379ac17a4ab31b0d08",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_047",
+      "sha256": "c3a1c85200b6ad70b799dd08a017d1fbaa3eafeee1687c52e274e452f31017e2",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_048",
+      "sha256": "25183df079493ae970148708da9c2f1ba059ddd44d7f82e78fb6267d706e11df",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_049",
+      "sha256": "1c5da773ca0096eb1fc4a4be2cf3800e10a4ebefaf084ba48760f712a619e3ed",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    },
+    {
+      "acontecimientoId": "hito_050",
+      "sha256": "ca9eeba28ad5b79c5bcdfafb54d431bc2abc811a32e40d1fac390b9903a70754",
+      "actaRevision": "Autorización temporal del solicitante, 2026-12-15; revisión posterior en la aplicación; no es aprobación editorial definitiva."
+    }
+  ]
+}

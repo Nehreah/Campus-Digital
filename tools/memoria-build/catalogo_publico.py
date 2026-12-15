@@ -30,7 +30,7 @@ def limpiar(registro):
 
 
 def candidato(base, eid):
-    """Solo hechos respaldados; excluye todas las familias no habilitadas y fuentes no usadas."""
+    """Hechos respaldados y conceptos con vínculo aprobado; el hash abarca toda la proyección."""
     evento = next((e for e in base['acontecimientos'] if e['id'] == eid and aprobado(e)), None)
     if evento is None:
         raise ValueError('Acontecimiento no elegible: ' + eid)
@@ -44,8 +44,15 @@ def candidato(base, eid):
     ids = {a['id'] for a in hechos}
     evidencias = [e for e in evidencias if e['afirmacionId'] in ids]
     fuentes_usadas = {e['fuenteId'] for e in evidencias}
+    conceptos = {c['id']: c for c in base['conceptos'] if aprobado(c) and c['fuenteId'] in fuentes}
+    vinculos = [v for v in base['vinculosConceptos'] if v['acontecimientoId'] == eid and aprobado(v)
+                and v['afirmacionId'] in ids and v['conceptoId'] in conceptos and v['explicacion'].strip()]
+    conceptos_usados = {v['conceptoId'] for v in vinculos}
+    fuentes_usadas.update(conceptos[c]['fuenteId'] for c in conceptos_usados)
     return {'acontecimientos': [limpiar(evento)], 'fuentes': [limpiar(fuentes[i]) for i in sorted(fuentes_usadas)],
             'afirmaciones': [limpiar(a) for a in hechos], 'evidencias': [limpiar(e) for e in evidencias],
+            'conceptos': [limpiar(conceptos[i]) for i in sorted(conceptos_usados)],
+            'vinculosConceptos': [limpiar(v) for v in vinculos],
             'alias': [copy.deepcopy(a) for a in base['alias'] if a['destino'] == eid]}
 
 
@@ -59,6 +66,7 @@ def generar(base, acta):
     salida = {'versionEsquema': 1, 'revisionContenido': acta['revisionContenido'], **{k: [] for k in FAMILIAS}}
     vistos = set()
     por_fuente = {}
+    por_concepto = {}
     for a in acta['autorizaciones']:
         if set(a) != {'acontecimientoId', 'sha256', 'actaRevision'} or not isinstance(a['actaRevision'], str) or not a['actaRevision'].strip():
             raise ValueError('Falta acta de revisión humana')
@@ -69,11 +77,14 @@ def generar(base, acta):
         c = candidato(base, eid)
         if digest(c) != a['sha256']:
             raise ValueError('La autorización no corresponde al contenido exacto: ' + eid)
-        for k in ('acontecimientos', 'afirmaciones', 'evidencias', 'alias'):
+        for k in ('acontecimientos', 'afirmaciones', 'evidencias', 'alias', 'vinculosConceptos'):
             salida[k].extend(c[k])
         for f in c['fuentes']:
             por_fuente[f['id']] = f
+        for x in c['conceptos']:
+            por_concepto[x['id']] = x
     salida['fuentes'] = [por_fuente[i] for i in sorted(por_fuente)]
+    salida['conceptos'] = [por_concepto[i] for i in sorted(por_concepto)]
     return salida
 
 

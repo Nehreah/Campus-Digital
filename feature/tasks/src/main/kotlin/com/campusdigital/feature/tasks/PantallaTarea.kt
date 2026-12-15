@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +38,7 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.carrera.SemestreActual
 import com.campusdigital.core.domain.academico.tareas.TransicionesDeTarea
 import com.campusdigital.core.domain.academico.tareas.ValidadorDeTarea
@@ -57,8 +56,8 @@ import com.campusdigital.core.model.academico.tareas.TipoDeAnexo
 import com.campusdigital.core.model.academico.tareas.TipoDeTarea
 import com.campusdigital.core.model.tiempo.MomentoLocal
 import com.campusdigital.platform.contacts.rememberSelectorDeContacto
-import kotlinx.coroutines.launch
 import java.util.UUID
+import kotlinx.coroutines.launch
 
 /**
  * Detalle y edición de una tarea (plan 6.11).
@@ -155,7 +154,7 @@ private fun EditorDeTarea(
             subtitulo = asignatura.nombre,
             accion = {
                 IconButton(onClick = alVolver, enabled = puedeGuardar) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver a la asignatura")
+                    Icon(IconosCampus.ArrowBack, contentDescription = "Volver a la asignatura")
                 }
             },
         )
@@ -200,7 +199,7 @@ private fun DetalleSinEdicion(
             subtitulo = tarea.periodo.clave,
             accion = {
                 IconButton(onClick = alVolver) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver a la asignatura")
+                    Icon(IconosCampus.ArrowBack, contentDescription = "Volver a la asignatura")
                 }
             },
         )

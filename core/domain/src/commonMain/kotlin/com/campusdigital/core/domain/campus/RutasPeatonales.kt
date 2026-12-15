@@ -50,9 +50,29 @@ class GrafoPeatonal(
     }
 
     fun nodo(id: String): NodoPeatonal? = porId[id]
+    fun nodosDisponibles(): List<NodoPeatonal> = porId.values.toList()
+    fun tramosDisponibles(): List<TramoPeatonal> = salidas.values.flatten().map { it.tramo }.distinctBy { it.id }
+
+    /** Nodos alcanzables desde un origen o que pueden llegar al destino, incluyendo restricciones. */
+    fun nodosAlcanzables(id: String, hacia: Boolean = false, evitarEscaleras: Boolean = false): Set<String> {
+        if (id !in porId) return emptySet()
+        val pasos = if (hacia) salidas.values.flatten().groupBy { it.hasta } else salidas
+        val vistos = mutableSetOf(id)
+        val cola = ArrayDeque<String>()
+        cola.addLast(id)
+        while (cola.isNotEmpty()) {
+            val actual = cola.removeFirst()
+            for (paso in pasos[actual].orEmpty()) {
+                if (evitarEscaleras && paso.tramo.escaleras) continue
+                val otro = if (hacia) paso.desde else paso.hasta
+                if (vistos.add(otro)) cola.addLast(otro)
+            }
+        }
+        return vistos
+    }
 
     /** Ruta de menor longitud por tramos admitidos, no una certificación de accesibilidad. */
-    fun calcular(origen: String, destino: String, cancelar: () -> Boolean = { false }): ResultadoRutaPeatonal {
+    fun calcular(origen: String, destino: String, evitarEscaleras: Boolean = false, cancelar: () -> Boolean = { false }): ResultadoRutaPeatonal {
         val inicio = porId[origen] ?: return ResultadoRutaPeatonal.ExtremoDesconocido
         val meta = porId[destino] ?: return ResultadoRutaPeatonal.ExtremoDesconocido
         if (cancelar()) return ResultadoRutaPeatonal.Cancelada
@@ -77,6 +97,7 @@ class GrafoPeatonal(
                 return ResultadoRutaPeatonal.Encontrada(listOf(inicio) + pasos.map { porId.getValue(it.hasta) }, pasos.toList(), actual.g)
             }
             for (paso in salidas.getValue(actual.id)) {
+                if (evitarEscaleras && paso.tramo.escaleras) continue
                 if (cancelar()) return ResultadoRutaPeatonal.Cancelada
                 val nuevo = actual.g + paso.tramo.milimetros
                 if (nuevo >= (costos[paso.hasta] ?: Long.MAX_VALUE)) continue

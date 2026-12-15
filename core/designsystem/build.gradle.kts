@@ -16,7 +16,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     // Animación breve del botón flotante e iconos del sistema de diseño.
     implementation(libs.androidx.compose.animation)
-    implementation(libs.androidx.compose.material.icons.extended)
+
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

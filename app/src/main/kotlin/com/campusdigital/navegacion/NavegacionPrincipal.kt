@@ -386,6 +386,8 @@ private fun RutaDeCarrera(
         hayImportacion = importacion.hayImportacion,
         cargarHorario = componente::cargarHorarioConRespaldo,
         repositorioHorarioManual = componente.repositorioDeHorarioManual,
+        actualizarHorario = if (componente.sincronizadorHorario.actualizacionDisponible) componente::actualizarHorario else null,
+        descripcionHorario = componente::descripcionHorario,
         alIrAlEdificio = alIrAlEdificio,
         alAbrirTareas = { controlador.navigate(RutasExtra.TAREAS) { launchSingleTop = true } },
     )
