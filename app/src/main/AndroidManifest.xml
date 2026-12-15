@@ -9,6 +9,7 @@
         android:name=".AplicacionCampusDigital"
         android:allowBackup="false"
         android:label="CampusDigital"
+        android:networkSecurityConfig="@xml/seguridad_red"
         android:supportsRtl="true">
 
         <provider

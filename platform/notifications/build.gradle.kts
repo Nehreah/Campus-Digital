@@ -7,7 +7,10 @@ android {
 }
 
 dependencies {
+    api(project(":core:common"))
+    api(project(":core:domain"))
     implementation(project(":core:model"))
+    implementation(libs.androidx.work.runtime.ktx)
 
     testImplementation(libs.kotlin.test.junit5)
     testImplementation(libs.junit.jupiter)

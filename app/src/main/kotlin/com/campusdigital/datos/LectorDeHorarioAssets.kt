@@ -3,6 +3,7 @@ package com.campusdigital.datos
 import android.content.res.AssetManager
 import com.campusdigital.core.common.resultado.ErrorDeOperacion
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.data.feed.CacheArchivosFeed
 import com.campusdigital.core.domain.academico.horario.LectorDePaqueteHorario
 import com.campusdigital.core.model.academico.BloqueHorario
 import com.campusdigital.core.model.academico.PeriodoAcademico
@@ -11,11 +12,10 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 
 /**
- * Lee el paquete de horario incluido en el APK (plan 6.2 y 6.4).
+ * Lee el paquete de horario incluido en el APK como copia de respaldo (plan 6.2 y 9.7).
  *
- * La ruta sigue el periodo (`assets/horarios/<clave>/`). Si el periodo no tiene
- * paquete se devuelve un fallo estable para que la pantalla muestre el enlace
- * al SIRA en lugar de inventar bloques.
+ * Verifica la correspondencia del periodo y el SHA-256 de `bloques.json`
+ * declarado en `manifiesto.json`.
  */
 class LectorDeHorarioAssets(
     private val assets: AssetManager,
@@ -24,21 +24,11 @@ class LectorDeHorarioAssets(
         withContext(Dispatchers.IO) {
             val carpeta = "horarios/${periodo.clave}"
             try {
-                val manifiesto = leerTexto("$carpeta/manifiesto.json")
-                val tabla = leerTexto("$carpeta/bloques.json")
-                when (val paquete = LectorDePaqueteHorario.leer(manifiesto, tabla)) {
+                val manifiesto = leerBytes("$carpeta/manifiesto.json").decodeToString()
+                val bytesTabla = leerBytes("$carpeta/bloques.json")
+                when (val paquete = LectorDePaqueteHorario.leer(manifiesto, bytesTabla.decodeToString())) {
                     is Resultado.Fallo -> paquete
-                    is Resultado.Exito ->
-                        if (paquete.valor.periodo == periodo) {
-                            Resultado.Exito(paquete.valor.bloques)
-                        } else {
-                            Resultado.Fallo(
-                                ErrorDeOperacion(
-                                    "horario_otro_periodo",
-                                    "El paquete incluido no pertenece a ${periodo.clave}.",
-                                ),
-                            )
-                        }
+                    is Resultado.Exito -> validarPaquete(paquete.valor, bytesTabla, periodo)
                 }
             } catch (_: IOException) {
                 Resultado.Fallo(
@@ -50,5 +40,30 @@ class LectorDeHorarioAssets(
             }
         }
 
-    private fun leerTexto(ruta: String): String = assets.open(ruta).bufferedReader(Charsets.UTF_8).use { it.readText() }
+    private fun validarPaquete(
+        paquete: com.campusdigital.core.domain.academico.horario.PaqueteDeHorario,
+        bytesTabla: ByteArray,
+        periodo: PeriodoAcademico,
+    ): Resultado<List<BloqueHorario>> {
+        val shaEsperado = paquete.sha256
+        return when {
+            paquete.periodo != periodo ->
+                Resultado.Fallo(
+                    ErrorDeOperacion(
+                        "horario_otro_periodo",
+                        "El paquete incluido no pertenece a ${periodo.clave}.",
+                    ),
+                )
+            shaEsperado == null || CacheArchivosFeed.sha256Hex(bytesTabla) != shaEsperado ->
+                Resultado.Fallo(
+                    ErrorDeOperacion(
+                        "horario_hash_invalido",
+                        "La copia incluida del horario está alterada.",
+                    ),
+                )
+            else -> Resultado.Exito(paquete.bloques)
+        }
+    }
+
+    private fun leerBytes(ruta: String): ByteArray = assets.open(ruta).use { it.readBytes() }
 }

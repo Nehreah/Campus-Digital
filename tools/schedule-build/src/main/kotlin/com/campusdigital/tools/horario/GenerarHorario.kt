@@ -17,6 +17,7 @@ import kotlin.io.path.writeBytes
 import kotlin.io.path.writeText
 
 private const val VERSION_DEL_ESQUEMA = 1
+private const val VERSION_POR_DEFECTO = 1L
 private const val TABLA = "bloques.json"
 private const val MANIFIESTO = "manifiesto.json"
 private val CODIGO = Regex("[0-9]+[MC]")
@@ -24,8 +25,26 @@ private val GRUPO = Regex("[0-9]+")
 private val ORDEN = compareBy<BloqueHorario>({ it.codigo }, { it.grupo }, { it.dia }, { it.inicio })
 
 fun main(argumentos: Array<String>) {
-    require(argumentos.size == 2) { "Uso: generarHorario <json del SIRA> <directorio de salida>" }
-    val informe = generarHorario(Path.of(argumentos[0]).readText(), Path.of(argumentos[1]))
+    when {
+        argumentos.size == 2 -> ejecutarGenerar(argumentos[0], argumentos[1], VERSION_POR_DEFECTO)
+        argumentos.size == 3 && argumentos[0] == "firmar" ->
+            FirmadorDeHorario.firmarCarpeta(Path.of(argumentos[1]), argumentos[2])
+        argumentos.size == 4 && argumentos[2] == "--version" ->
+            ejecutarGenerar(argumentos[0], argumentos[1], argumentos[3].toLong())
+        else ->
+            throw IllegalArgumentException(
+                "Uso: generarHorario <json del SIRA> <directorio de salida> [--version N] | " +
+                    "firmar <carpeta horarios/periodo> <clave_privada>",
+            )
+    }
+}
+
+private fun ejecutarGenerar(
+    origen: String,
+    destino: String,
+    version: Long,
+) {
+    val informe = generarHorario(Path.of(origen).readText(), Path.of(destino), version)
     println(
         "Horario ${informe.periodo}: ${informe.filas} filas, ${informe.asignaturas} asignaturas, " +
             "${informe.grupos} grupos y ${informe.edificios} edificios.",
@@ -43,7 +62,9 @@ internal data class InformeDeHorario(
 internal fun generarHorario(
     entrada: String,
     destino: Path,
+    version: Long = VERSION_POR_DEFECTO,
 ): InformeDeHorario {
+    require(version >= 1L) { "La versión del paquete debe ser positiva." }
     val bloques =
         when (val resultado = AnalizadorDeHorario.analizar(entrada)) {
             is Resultado.Exito -> resultado.valor
@@ -60,7 +81,7 @@ internal fun generarHorario(
     val sha256 = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
     val carpeta = destino.resolve("horarios").resolve(periodo.clave).createDirectories()
     carpeta.resolve(TABLA).writeBytes(bytes)
-    carpeta.resolve(MANIFIESTO).writeText("${manifiesto(periodo, informe, sha256)}\n")
+    carpeta.resolve(MANIFIESTO).writeText("${manifiesto(periodo, informe, sha256, version)}\n")
     return informe
 }
 
@@ -103,9 +124,11 @@ private fun manifiesto(
     periodo: PeriodoAcademico,
     informe: InformeDeHorario,
     sha256: String,
+    version: Long,
 ): JsonObject =
     buildJsonObject {
         put("esquema", VERSION_DEL_ESQUEMA)
+        put("version", version)
         put("periodo", periodo.clave)
         put("anioInicio", periodo.anioInicio)
         put("mesInicio", periodo.mesInicio.numero)

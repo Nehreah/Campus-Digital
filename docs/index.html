@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusDigital — app comunitaria para Univalle</title>
+  <meta name="description" content="CampusDigital: aplicación comunitaria para la Universidad del Valle. Perfil, historial académico, horario y tareas, sin conexión y sin rastreo.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fondo: #fdfcff;
+      --texto: #1b1b1f;
+      --suave: #44464f;
+      --borde: #c6c6d0;
+      --acento: #3f5f90;
+      --panel: #f1f0f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fondo: #121318;
+        --texto: #e4e1e9;
+        --suave: #c4c6d0;
+        --borde: #44464f;
+        --acento: #adc6ff;
+        --panel: #1e1f25;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; margin: 0 0 .5rem; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.2rem 0 .7rem; }
+    p, li { color: var(--texto); }
+    .entradilla { color: var(--suave); font-size: 1.15rem; margin: 0 0 1.5rem; }
+    a { color: var(--acento); }
+    .acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0; }
+    .boton {
+      display: inline-block;
+      padding: .8rem 1.25rem;
+      border-radius: .6rem;
+      background: var(--acento);
+      color: var(--fondo);
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--acento);
+    }
+    .boton.secundario { background: transparent; color: var(--acento); }
+    .resumen {
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: .8rem;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .resumen ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .tarjeta { border: 1px solid var(--borde); border-radius: .8rem; padding: 1rem 1.1rem; }
+    .tarjeta h3 { margin: .1rem 0 .4rem; font-size: 1.05rem; }
+    .tarjeta p { margin: 0; color: var(--suave); font-size: .97rem; }
+    .aviso { border-left: .3rem solid var(--acento); padding: .2rem 0 .2rem 1rem; color: var(--suave); }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--borde); color: var(--suave); font-size: .95rem; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CampusDigital</h1>
+  <p class="entradilla">
+    Aplicación móvil comunitaria para la Universidad del Valle (sede Meléndez):
+    perfil, historial académico, horario y tareas. Funciona sin conexión y no
+    envía tus datos a servidores centrales.
+  </p>
+
+  <div class="acciones">
+    <a class="boton" href="CampusDigital-foss-debug.apk">Descargar APK para Android</a>
+    <a class="boton secundario" href="https://github.com/Nehreah/Campus-Digital">Código fuente</a>
+  </div>
+
+  <p class="aviso">
+    Proyecto independiente. <strong>No es una aplicación oficial de la
+    Universidad del Valle.</strong> La descarga actual es una compilación de
+    prueba con firma de depuración, para Android 8.0 o posterior.
+  </p>
+
+  <div class="resumen">
+    <strong>Privacidad por diseño:</strong> la información se guarda cifrada en tu
+    dispositivo.
+    <ul>
+      <li>Sin cuentas, sin publicidad y sin analítica.</li>
+      <li>Sin permiso de Internet y sin servidores propios.</li>
+      <li>El PDF del SIRA se lee en memoria y no se conserva.</li>
+      <li>Tú decides qué datos muestra tu tarjeta estudiantil.</li>
+    </ul>
+  </div>
+
+  <h2>Qué incluye esta versión</h2>
+  <div class="rejilla">
+    <div class="tarjeta">
+      <h3>Perfil y tarjeta</h3>
+      <p>Nombre, carrera, código y enlaces. Correo y teléfono ocultos por defecto.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Importación del SIRA</h3>
+      <p>Lee el tabulado de notas en PDF y llena tu historial sin guardar el archivo.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Pensum y métricas</h3>
+      <p>Semestres, créditos, promedio ponderado, estímulos y evolución académica.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Horario</h3>
+      <p>Bloques por día, choques de hora, prácticas especiales y horario manual.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Tareas</h3>
+      <p>Fechas, prioridad, compañeros, anexos cifrados y recordatorios locales.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Archivo</h3>
+      <p>Los semestres anteriores quedan en solo lectura y fuera del conteo activo.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Compartir</h3>
+      <p>Tarjeta como imagen PNG, texto, contacto .vcf o código QR, sin guardarla en la galería.</p>
+    </div>
+  </div>
+
+  <h2>Estado del proyecto</h2>
+  <p>
+    La primera versión publicable cubre las fases 0 a 6 del plan. Las fases 8.1 y
+    8.2 (compartir la tarjeta y generar el contacto y el QR) están implementadas;
+    falta comprobarlas en un dispositivo. Siguen el campus con mapa, asuntos
+    estudiantiles, historia y el respaldo cifrado. El avance y las decisiones se
+    documentan en el
+    <a href="https://github.com/Nehreah/Campus-Digital/blob/main/CHANGELOG.md">manual de cambios</a>.
+  </p>
+
+  <h2>Documentos</h2>
+  <ul>
+    <li><a href="privacidad.html">Política de privacidad</a></li>
+    <li><a href="eula.html">Términos de uso (EULA)</a></li>
+    <li><a href="https://github.com/Nehreah/Campus-Digital/blob/main/README.md">Guía de uso y estado del proyecto</a></li>
+    <li><a href="https://github.com/Nehreah/Campus-Digital/issues">Incidencias y contacto</a></li>
+  </ul>
+
+  <h2>Instalación</h2>
+  <ol>
+    <li>Descarga el APK desde esta página.</li>
+    <li>Si Android lo pide, permite instalar aplicaciones de esta fuente para tu navegador o gestor de archivos.</li>
+    <li>Abre el archivo y confirma la instalación. La app no pide permisos de almacenamiento, contactos ni Internet.</li>
+  </ol>
+
+  <footer>
+    CampusDigital es software libre con licencia
+    <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>.
+    «Universidad del Valle» y sus marcas pertenecen a sus titulares; esta página
+    solo describe un proyecto comunitario independiente.
+  </footer>
+</main>
+</body>
+</html>

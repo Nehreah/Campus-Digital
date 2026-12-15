@@ -63,32 +63,3 @@ private fun DatoDeTarjeta(
         )
     }
 }
-
-private fun nombreVisible(perfil: Perfil): String =
-    listOf(perfil.nombre, if (perfil.tarjeta.mostrarApellido) perfil.apellido else "")
-        .filter { it.isNotBlank() }
-        .joinToString(" ")
-
-private fun datosVisibles(perfil: Perfil): List<Pair<String, String>> =
-    buildList {
-        val tarjeta = perfil.tarjeta
-        if (tarjeta.mostrarCodigo && perfil.codigo.isNotBlank()) {
-            add("Código" to perfil.codigo)
-        }
-        if (tarjeta.mostrarCorreo && perfil.correo.isNotBlank()) {
-            add("Correo" to perfil.correo)
-        }
-        if (tarjeta.mostrarTelefono && perfil.telefono.isNotBlank()) {
-            add("Teléfono" to perfil.telefono)
-        }
-        if (tarjeta.mostrarYoutube && perfil.youtube.isNotBlank()) {
-            add("YouTube" to perfil.youtube)
-        }
-        if (tarjeta.mostrarGithub && perfil.github.isNotBlank()) {
-            add("GitHub" to perfil.github)
-        }
-        if (tarjeta.mostrarPaginaWeb && perfil.paginaWeb.isNotBlank()) {
-            add("Página web" to perfil.paginaWeb)
-        }
-        add("Semestre" to perfil.semestre.toString())
-    }

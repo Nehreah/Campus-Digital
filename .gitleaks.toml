@@ -1,0 +1,16 @@
+title = "Configuración de gitleaks para CampusDigital"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "campusdigital-ed25519-private-seed"
+description = "Semilla privada Ed25519 del feed o de actualizaciones"
+regex = '''(?i)(?:privad[ao]|signing|feedctl)[^\n]{0,30}[:=]\s*["']?[0-9a-f]{64}["']?'''
+tags = ["key", "ed25519", "feedctl"]
+
+[[rules]]
+id = "campusdigital-private-key-file"
+description = "Archivo de clave privada no permitido en el repositorio"
+path = '''(?i)(?:^|/).*(?:privad[ao].*|.*\.key|.*\.pem|.*\.p12|.*\.jks|.*\.keystore|.*\.age)$'''
+tags = ["key", "file"]

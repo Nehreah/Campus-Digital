@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Gancho pre-commit de CampusDigital (plan 9.3): impide subir claves privadas
+# o feeds inválidos al repositorio público.
+
+archivos_preparados=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -z "${archivos_preparados}" ]; then
+    exit 0
+fi
+
+bloquear_por_secreto() {
+    echo "ERROR [pre-commit]: $1" >&2
+    exit 1
+}
+
+while IFS= read -r archivo; do
+    [ -z "$archivo" ] && continue
+    case "$archivo" in
+        *.key|*.pem|*.p12|*.pfx|*.jks|*.keystore|*.age)
+            bloquear_por_secreto "Archivo de clave privada prohibido en el repositorio: $archivo"
+            ;;
+        *privada*|*privado*)
+            case "$archivo" in
+                *.md|*.html|*.kt|*.kts|*.xml|*.toml) ;;
+                *) bloquear_por_secreto "Archivo sospechoso de clave privada: $archivo" ;;
+            esac
+            ;;
+    esac
+
+    if git show ":$archivo" 2>/dev/null | grep -qE "-----BEGIN [A-Z ]*PRIVATE KEY-----"; then
+        bloquear_por_secreto "Cabecera de clave privada PEM detectada en: $archivo"
+    fi
+done <<< "${archivos_preparados}"
+
+if command -v gitleaks >/dev/null 2>&1; then
+    if [ -f .gitleaks.toml ]; then
+        gitleaks protect --staged --no-banner --config .gitleaks.toml
+    else
+        gitleaks protect --staged --no-banner
+    fi
+fi

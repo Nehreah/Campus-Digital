@@ -1,6 +1,11 @@
 package com.campusdigital.di
 
 import android.content.Context
+import com.campusdigital.actualizaciones.CoordinadorActualizacion
+import com.campusdigital.actualizaciones.FabricaActualizador
+import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.data.feed.SincronizadorDeFeed
+import com.campusdigital.core.data.horario.SincronizadorDeHorario
 import com.campusdigital.core.database.AlmacenDeAnexosSql
 import com.campusdigital.core.database.CampusDigitalBase
 import com.campusdigital.core.database.FactoriaDeDriver
@@ -9,14 +14,23 @@ import com.campusdigital.core.database.RepositorioDePerfilSql
 import com.campusdigital.core.database.RepositorioDeTareasSql
 import com.campusdigital.core.domain.tiempo.Reloj
 import com.campusdigital.core.model.RepositorioDePerfil
+import com.campusdigital.core.model.academico.BloqueHorario
+import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.horario.RepositorioDeHorarioManual
+import com.campusdigital.core.model.feed.RepositorioAjustesFeed
 import com.campusdigital.core.security.claves.ProveedorDeClaveKeystore
+import com.campusdigital.core.security.compartir.CriptografiaBleTink
 import com.campusdigital.core.security.preferencias.PreferenciasDeSeguridadFabrica
 import com.campusdigital.datos.AccesoAAnexos
+import com.campusdigital.datos.FeedApp
 import com.campusdigital.datos.LectorDeHorarioAssets
 import com.campusdigital.datos.RepositorioDePerfilDiferido
 import com.campusdigital.notificaciones.ReceptorDeRecordatorios
+import com.campusdigital.platform.bluetooth.AdaptadorBluetoothAndroid
+import com.campusdigital.platform.bluetooth.CanalBluetoothTarjeta
 import com.campusdigital.platform.notifications.AlarmasDeTareas
+import com.campusdigital.platform.notifications.NotificadorDeFeed
+import com.campusdigital.platform.notifications.ProgramadorDeFeed
 import com.campusdigital.platform.pdf.LectorPdf
 import com.campusdigital.platform.pdf.LectorPdfPdfBox
 import com.campusdigital.tiempo.RelojDelSistema
@@ -49,9 +63,26 @@ abstract class ComponenteApp(
     val accesoAAnexos by lazy { AccesoAAnexos(contexto, almacenDeAnexos) }
     val lectorDeHorario by lazy { LectorDeHorarioAssets(contexto.assets) }
     val reloj: Reloj by lazy { RelojDelSistema() }
+    val canalBluetooth: CanalBluetoothTarjeta by lazy {
+        AdaptadorBluetoothAndroid(contexto, CriptografiaBleTink())
+    }
     val repositorioDeHorarioManual: RepositorioDeHorarioManual by lazy {
         PreferenciasDeSeguridadFabrica.obtenerHorarioManual(contexto)
     }
+    val contextoApp: Context get() = contexto
+    val ajustesFeed: RepositorioAjustesFeed by lazy {
+        PreferenciasDeSeguridadFabrica.obtenerAjustesFeed(contexto)
+    }
+    val sincronizadorFeed: SincronizadorDeFeed by lazy { FeedApp.crearSincronizador(contexto) }
+    val sincronizadorHorario: SincronizadorDeHorario by lazy {
+        FeedApp.crearSincronizadorHorario(contexto, lectorDeHorario::leer)
+    }
+    val notificadorFeed: NotificadorDeFeed by lazy { NotificadorDeFeed(contexto) }
+    val programadorFeed: ProgramadorDeFeed by lazy { ProgramadorDeFeed(contexto) }
+    val coordinadorActualizacion: CoordinadorActualizacion by lazy { FabricaActualizador.crear(contexto) }
+
+    suspend fun cargarHorarioConRespaldo(periodo: PeriodoAcademico): Resultado<List<BloqueHorario>> =
+        sincronizadorHorario.obtenerConRespaldo(periodo, intentarRed = false)
 
     @AppScope
     @Provides

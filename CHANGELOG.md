@@ -14,6 +14,438 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
 - El porcentaje de avance se calcula con los tokens estimados por el propio plan
   (columna «Tokens est.»), no con el número de archivos.
 
+## 11.1 y 11.2 — Campus: esquema, migración, inconsistencias e informe
+
+- Modelos canónicos en `:core:model/campus`: `EdificioCampus`, `ZonaCampus`,
+  `EstadoEdificio`, `CategoriaCampus`, `UbicacionCampus` y
+  `CatalogoEdificiosCampus`, usando `codigo` como identificador único sin
+  depender de índices internos.
+- Nuevo módulo `:tools:campus-build` (`LectorFuentesCampus`, `AuditorDeCampus` y
+  `GenerarCampus`): migra los 131 registros reales de `Univalle/`
+  (`_fuentes_datos/datos_edificios.json`, `indice_edificios.csv` y los 131
+  `info.txt`) derivando `categorias[]` y generando `edificios.json` más
+  `informe_campus.md`.
+- El auditor comprueba y reporta explícitamente la divergencia `95/36` en
+  JSON/CSV frente a `88/43` en las carpetas (`B6`–`B12`), el hueco `D11` en la
+  numeración de la zona D y los 44 registros sin coordenadas.
+- **Verificado:** `./gradlew --offline :core:model:check :tools:campus-build:check :arquitectura:check` (`BUILD SUCCESSFUL`: 2 pruebas en `MigradorDeCampusTest` contra el paquete real `Univalle/`, `detekt` y `ktlint`).
+
+```mermaid
+flowchart LR
+    Src[Univalle: JSON + CSV + 131 info.txt] --> Lector[LectorFuentesCampus]
+    Lector --> Json[edificios.json por codigo]
+    Lector --> Auditor[AuditorDeCampus]
+    Auditor --> Inf[informe_campus.md: 95/36 vs 88/43, D11]
+```
+
+## 10.2 — Actualización en sabor `play`
+
+- Nuevo módulo `:platform:updates-play` aislado con `play:app-update` y
+  `play:app-update-ktx` (`2.1.0`), `EvaluadorEstadoPlay` y `ActualizadorPlay`
+  en modo flexible (`IMMEDIATE` reservado para prioridad crítica >= 4) y
+  soporte de «Recordar más tarde».
+- Cableado en `:app` con `playImplementation(project(":platform:updates-play"))`
+  y `CoordinadorActualizacion` por sabor (`src/foss` y `src/play`), garantizando
+  que el sabor `foss` no incluya ninguna dependencia propietaria.
+- **Verificado:** `./gradlew :platform:updates-play:check :app:check :app:verificarPresupuesto :app:assembleFossDebug --write-verification-metadata sha256 --write-locks`, reverificación `--offline` de `:platform:updates-play:check :platform:updates-foss:check :arquitectura:check :app:testFossDebugUnitTest :app:testPlayDebugUnitTest` (`BUILD SUCCESSFUL`: 2 pruebas en `ActualizadorPlayTest`, 7 en `:app:testFossDebugUnitTest` y 7 en `:app:testPlayDebugUnitTest`, `detekt`, `ktlint` y `lint`) y presupuesto `foss` sin aumento (`APK foss: 15,22 MB (límite 25 MB)`).
+
+```mermaid
+flowchart LR
+    App[:app CoordinadorActualizacion] -->|sabor foss| Foss[:platform:updates-foss]
+    App -->|sabor play| Play[:platform:updates-play]
+    Foss --> Dominio[:core:domain GestorActualizacionesApp]
+    Play --> Dominio
+```
+
+## 10.1 — Actualización en sabor `foss`
+
+- Dominio puro en `:core:domain/actualizaciones`: `VersionSemantica`,
+  `AnalizadorDeVersionFirmada` (`version.json` con URL `https://` estricta,
+  SHA-256 del APK, notas, bandera `critica` y vigencia ISO-8601), contrato
+  `GestorActualizacionesApp` y `ReglaRecordatorioActualizacion` (posposición de
+  7 días por «Recordar más tarde», salvo versión superior o actualización crítica).
+- Nuevo módulo `:platform:updates-foss` con `ActualizadorFoss` y
+  `SharedPreferencesRecordatorioActualizacion`: consulta `version.json` y
+  `version.json.sig` por HTTPS, verifica firma Ed25519 antes de analizar JSON y
+  nunca descarga ni autoinstala APKs (abre la página de descarga previa
+  confirmación del dominio y SHA-256 esperado).
+- Cableado exclusivo al sabor libre (`fossImplementation`) con
+  `FabricaActualizador` (`src/foss` y marcador temporal `src/play`) y
+  `BannerActualizacionApp` en `:app`.
+- **Verificado:** `./gradlew --offline :core:domain:check :platform:updates-foss:check :arquitectura:check :app:check` (`BUILD SUCCESSFUL`: 3 pruebas en `ActualizacionesTest`, 2 en `ActualizadorFossTest`, 7 en `:app:testFossDebugUnitTest`, `detekt`, `ktlint` y `lint`).
+
+```mermaid
+flowchart LR
+    Version[version.json + .sig] --> Ed[Verifica Ed25519]
+    Ed --> Parse[AnalizadorDeVersionFirmada]
+    Parse --> Snooze[ReglaRecordatorioActualizacion]
+    Snooze -->|Disponible| Banner[BannerActualizacionApp + diálogo SHA-256]
+```
+
+## 9.7 — Horarios por paquete firmado
+
+- `LectorDePaqueteHorario` en `:core:domain` ahora expone `sha256` y `version`
+  opcionales del manifiesto y exige versión positiva (`>= 1`).
+- `GenerarHorario` y el nuevo `FirmadorDeHorario` en `:tools:schedule-build`
+  incluyen `"version"` en `manifiesto.json` y añaden el subcomando `firmar`
+  reutilizando `ClavesEd25519Jvm` (`:tools:feedctl`) para verificar el SHA-256
+  de `bloques.json` y firmar los bytes exactos de `manifiesto.json` en
+  `manifiesto.json.sig`.
+- `FuenteRemotaFeed` añade `descargarArchivo` y `:core:data` incorpora
+  `CacheArchivosHorario`, `OrigenDeHorario` y `SincronizadorDeHorario`:
+  verifica firma Ed25519 sobre `manifiesto.json`, comprueba el SHA-256 de
+  `bloques.json`, impide retrocesos de versión (`version < previa`) y cae en la
+  copia de respaldo incluida en el APK (`LectorDeHorarioAssets`, también validada
+  por SHA-256) cuando no hay red ni caché previa.
+- Cableado en `:app` (`FeedApp`, `ComponenteApp` y `NavegacionPrincipal`) para
+  servir `cargarHorarioConRespaldo` en Carrera y Tareas.
+- **Verificado:** `./gradlew --offline :tools:schedule-build:check :core:domain:check :core:network:check :core:data:check :arquitectura:check :app:check` (`BUILD SUCCESSFUL`: 3 pruebas en `:tools:schedule-build`, 6 en `:core:data`, 153 en `:core:domain`, 4 en `:core:network`, 3 en `:arquitectura`, 7 en `:app:testFossDebugUnitTest`, `detekt`, `ktlint` y `lint`) y `:app:verificarPresupuesto :app:assembleFossDebug` (`APK foss: 15,22 MB (límite 25 MB)`).
+
+```mermaid
+flowchart LR
+    Tool[schedule-build firmar] --> Sig[manifiesto.json + .sig + SHA-256 bloques]
+    Sig --> Sync[SincronizadorDeHorario]
+    Sync -->|Firma o SHA inválidos| Reject[Descartar y conservar caché]
+    Sync -->|Sin red ni caché| Apk[Respaldo APK LectorDeHorarioAssets]
+```
+
+## 9.6 — Pantalla de noticias
+
+- Nuevo módulo `:feature:feed` con `EstadoNoticiasFeed`, `ControladorDeFeed`,
+  `ModuloNoticiasFeed`, `TarjetaEntradaFeed` y `DialogoAjustesFeed`: tarjeta
+  desplegable «Noticias de la U» integrada en `:feature:perfil`
+  (`PantallaPerfil`) solo cuando no está en edición.
+- Muestra tarjetas con y sin imagen WebP verificada por SHA-256 (respetando la
+  opción «solo con Wi-Fi», con atribución obligatoria y confirmación del dominio
+  antes de abrir enlaces externos) y un diálogo de preferencias por tipo de
+  aviso. En modo sin conexión muestra la última copia válida en caché con
+  región viva accesible (`LiveRegionMode.Polite`).
+- Cableado en `:app` (`FeedApp`, `ModuloNoticiasDesdeApp`, `ComponenteApp`,
+  `AplicacionCampusDigital`, `NavegacionPrincipal`) junto con
+  `res/xml/seguridad_red.xml` (`cleartextTrafficPermitted="false"`) y ejecución
+  periódica de `TrabajadorFeed` vía WorkManager.
+- **Verificado:** `./gradlew --offline :feature:feed:check :feature:perfil:check :core:domain:check :core:data:check :core:network:check :core:security:check :platform:notifications:check :arquitectura:check :app:check` (`BUILD SUCCESSFUL`, 3 pruebas en `ControladorDeFeedTest`, `detekt`, `ktlint` y `lint`), `:feature:feed:assembleDebugAndroidTest` (`ModuloNoticiasFeedTest` compilado para dispositivo/emulador) y `:app:verificarPresupuesto` (APK `foss`: 15,22 MB sobre el límite de 25 MB; copia de pruebas en `docs/CampusDigital-foss-debug.apk`).
+
+```mermaid
+flowchart LR
+    Perfil[PantallaPerfil] --> Modulo[ModuloNoticiasFeed]
+    Modulo --> Controlador[ControladorDeFeed]
+    Controlador -->|Sin red| Cache[SincronizadorDeFeed caché]
+    Controlador -->|Wi-Fi / red| Red[ClienteHttpFeed HTTPS + Ed25519]
+```
+
+## 9.5 — WorkManager y notificaciones del feed
+
+- `AjustesDelFeed` y `RepositorioAjustesFeed` en `:core:model`, respaldados en
+  `:core:security` por `AlmacenDeAjustesFeedDataStore` (cifrado con Tink),
+  guardan las preferencias por tipo (`noticia`, `notificación`, `alerta`), la
+  descarga de imágenes solo por Wi-Fi, el intervalo (acotado entre 6 y 12 h)
+  y el historial reciente de identificadores ya notificados.
+- `FiltroDeNotificacionesFeed` y `NotificadorDeFeed` en `:platform:notifications`
+  crean tres canales separados (`feed_noticias`, `feed_notificaciones`,
+  `feed_alertas`), respetan el modo «No molestar» y el permiso de
+  notificaciones en Android 13+, y omiten entradas vencidas, deshabilitadas o
+  ya notificadas.
+- `TrabajadorFeed` y `ProgramadorDeFeed` programan con WorkManager 2.12.0 la
+  consulta periódica cada 6–12 horas condicionada a red conectada y batería no
+  baja.
+- **Verificado:** 23 pruebas en `:core:security` (incluida persistencia cifrada
+  en `AlmacenDeAjustesFeedDataStoreTest`) y 6 pruebas en
+  `:platform:notifications` (`FiltroDeNotificacionesFeedTest`,
+  `ProgramadorDeFeedTest` y `HorasDeRecordatorioTest`), `ktlint`, `detekt` y
+  `lint`.
+
+```mermaid
+flowchart LR
+    Work[ProgramadorDeFeed 6-12 h] -->|Red + batería| Worker[TrabajadorFeed]
+    Worker --> Filtro[FiltroDeNotificacionesFeed]
+    Filtro -->|Solo nuevas vigentes| Canales[3 canales sin saltar DND]
+```
+
+## 9.4 — Cliente del feed: red, ETag y caché
+
+- `ClienteHttpFeed` en `:core:network` descarga por `https://` estricto en
+  producción, envía `If-None-Match` (`ETag`), maneja `304 Not Modified` sin
+  descargar cuerpo y corta la lectura si supera el límite (256 KB para el feed,
+  300 KB para imágenes). El manifiesto de `:core:network` declara `INTERNET` y
+  `ACCESS_NETWORK_STATE`.
+- Nuevo módulo `:core:data` con `ClavesPublicasFeed` (soporta clave principal y
+  clave de respaldo), `CacheArchivosFeed` (escritura atómica y revalidación de
+  firma y SHA-256 al leer) y `SincronizadorDeFeed`.
+- `SincronizadorDeFeed` verifica la firma Ed25519 sobre los bytes exactos antes
+  de analizar el JSON, exige versión estrictamente monótona y descarta todo el
+  feed nuevo ante firma inválida conservando intacto el último feed válido en
+  caché. Soporta lista de espejos, calcula `nuevasEntradas` y verifica el
+  SHA-256 de cada imagen WebP antes de cachearla.
+- **Verificado:** 4 pruebas en `:core:network` (incluidas pruebas contra
+  servidor HTTP local con `ETag` / 304 y límite de tamaño) y 4 pruebas en
+  `:core:data` (firma inválida conserva caché anterior, 304, rotación `k1`→`k2`,
+  respaldo por espejos, verificación SHA-256 y permiso de descarga), más
+  `ktlint`, `detekt` y `lint` sin errores.
+
+```mermaid
+flowchart LR
+    Red[ClienteHttpFeed + ETag] -->|304| Cache[CacheArchivosFeed]
+    Red -->|200| Firma[ClavesPublicasFeed k1/k2]
+    Firma -->|Inválida| Descarte[Descarta y conserva caché]
+    Firma -->|Válida| Val[AnalizadorDeFeed]
+    Val -->|Versión mayor| Cache
+```
+
+## 9.3 — `feedctl`: imágenes, hash y pre-commit
+
+- `ImagenesFeedctl` convierte imágenes a WebP sin metadatos EXIF (`cwebp` o
+  `ffmpeg`), ajusta la calidad hasta respetar el tope de 300 KB, lee las
+  dimensiones reales (`VP8`, `VP8L`, `VP8X`) y guarda el archivo con su SHA-256
+  (`img/<sha256>.webp`).
+- `DetectorDeSecretos`, `.gitleaks.toml` y el gancho `.githooks/pre-commit`
+  (activado con `git config core.hooksPath .githooks`) rechazan archivos de
+  claves privadas (`.key`, `.pem`, `.p12`, `.jks`, `.age`), nombres `*privada*`
+  y cabeceras PEM antes del commit.
+- `RotacionDeClaves` y [`docs/seguridad/ROTACION_CLAVES.md`](docs/seguridad/ROTACION_CLAVES.md)
+  documentan la rotación entre clave principal y clave de respaldo y la
+  revocación de emergencia.
+- **Verificado:** 10 pruebas JVM en `:tools:feedctl` (incluidas optimización real
+  a WebP con `ffmpeg`, lectura de cabeceras WebP, detección de secretos,
+  rotación de `kid` y ejecución real del gancho `pre-commit` bloqueando una
+  clave privada preparada para commit), `ktlint` y `detekt`.
+
+```mermaid
+flowchart LR
+    Imagen[PNG / JPG] -->|ImagenesFeedctl| Webp[img/sha256.webp <= 300 KB]
+    Clave[privada.key] -->|git add| Hook[.githooks/pre-commit]
+    Hook -->|DetectorDeSecretos / gitleaks| Bloqueo[Commit rechazado]
+```
+
+## 9.2 — `feedctl`: validar y firmar
+
+- Nuevo módulo CLI JVM `:tools:feedctl` (`FeedctlMain`). Reutiliza
+  `AnalizadorDeFeed` del dominio antes de firmar para impedir la publicación
+  de documentos con errores de esquema, tamaños excesivos o datos personales.
+- `ClavesEd25519Jvm` genera claves Ed25519 con el proveedor estándar de JDK 21
+  en formato crudo de 32 bytes (privada con permisos `600`) y firmas RFC 8032
+  de 64 bytes en Base64, compatibles byte a byte con `VerificadorEd25519` (Tink)
+  en la app.
+- `ComandosFeedctl` ofrece `claves`, `validar`, `subir-version`, `firmar` (con
+  autoverificación contra clave pública) y `verificar`.
+- **Verificado:** 4 pruebas JVM en `:tools:feedctl` (incluyendo el vector
+  oficial RFC 8032 sección 7.1 y validación/firmado/rechazo de datos personales)
+  y 22 pruebas en `:core:security` (incluyendo verificación cruzada de firma
+  JDK Ed25519 con Tink), más `ktlint`, `detekt` y `lint`.
+
+```mermaid
+flowchart LR
+    Json[feed.json] -->|AnalizadorDeFeed| Valido[Esquema sin PII]
+    Valido -->|ClavesEd25519Jvm| Sig[feed.json.sig Base64]
+    Sig -->|VerificadorEd25519 Tink| App[Validado en la app]
+```
+
+## 9.1 — Esquema del feed y validador
+
+- Se definió el modelo del feed firmado en `:core:domain` (`EsquemaFeed.kt`):
+  `SCHEMA_FEED_V1 = 1`, tope de 256 KB para `feed.json`, 300 KB por imagen WebP,
+  hasta 200 entradas, tres tipos (`noticia`, `notificacion`, `alerta`) y tres
+  niveles (`informativo`, `importante`, `critico`).
+- `InstanteUtcIso` analiza fechas ISO-8601 con zona explícita (`Z` o `±HH:MM`)
+  en Kotlin multiplataforma puro. `AnalizadorDeFeed` rechaza cargas vacías o
+  mayores a 256 KB antes de interpretar el JSON y exige esquema estricto sin
+  claves desconocidas.
+- `ValidadorDeFeed` verifica monotonicidad respecto a la última versión
+  guardada, caducidad (`expira` y `vence`), enlaces solo `https://`, metadatos y
+  consistencia de nombre/SHA-256 en imágenes, y la regla de «nunca datos
+  personales» (sin correos ni teléfonos en título, resumen ni cuerpo).
+- Nuevo módulo `:core:network` con `FuenteRemotaFeed` (contrato con `ETag` y
+  `SinCambios` 304) y `DecodificadorFirmaBase64` (exige firma Ed25519 de 64
+  bytes).
+- **Verificado:** 153 pruebas JVM en `:core:domain` (incluidas 6 negativas y
+  positivas de `AnalizadorDeFeedTest` y 2 de `InstanteUtcIsoTest`), 2 pruebas en
+  `:core:network` (`DecodificadorFirmaBase64Test`), `ktlint`, `detekt`, `lint` y
+  Konsist (`:arquitectura:check`).
+
+```mermaid
+flowchart LR
+    Bytes[feed.json <= 256 KB] --> Analizador[AnalizadorDeFeed]
+    Analizador --> Validador[ValidadorDeFeed]
+    Validador -->|Versión monótona, sin PII, vigente| Feed[FeedFirmado]
+    Sig[feed.json.sig] --> Base64[DecodificadorFirmaBase64]
+```
+
+## 8.5 — BLE: pantallas y vista previa
+
+- Nuevo módulo `:feature:share`. `PantallaBluetooth` coordina los modos Enviar
+  y Recibir con `ControladorBluetooth`, solicita en caliente los permisos de
+  Bluetooth según la versión de Android y detiene cualquier anuncio o escaneo al
+  salir de la pantalla (`DisposableEffect`).
+- `SeccionEmisorBle` lista receptores cercanos ordenados por señal, muestra el
+  código visual de 6 dígitos en `TarjetaCodigoConfirmacion` y bloquea el envío
+  hasta la confirmación explícita.
+- `SeccionReceptorBle` mantiene visibilidad por 60 s con cuenta regresiva,
+  muestra el código visual y presenta en `VistaPreviaTarjetaRecibida` solo los
+  campos recibidos con acciones «Guardar contacto» (genera `.vcf` temporal vía
+  `tarjetaDeContacto(DatosDeTarjeta)` y `CompartidorDeTarjeta.abrirContacto`) o
+  «Descartar».
+- `:feature:perfil` incorpora el botón «Bluetooth cercano» (oculto al editar) y
+  `:app` lo enlaza en `NavegacionPrincipal` / `RutaDeBluetooth` con
+  `AdaptadorBluetoothAndroid` y `CriptografiaBleTink` desde `ComponenteApp`.
+- **Verificado:** 3 pruebas locales de `ControladorBluetoothTest`, 145 en
+  `:core:domain`, 21 en `:core:security`, 9 en `:platform:share`, 5 en
+  `:platform:bluetooth`, 19 en `:feature:perfil`, 3 de arquitectura (Konsist) y
+  7 de `:app:testFossDebugUnitTest`; `ktlint`, `detekt` y `lint` sin errores;
+  APK de pruebas instrumentadas de `:feature:share` compilado (`PantallaBluetoothTest`);
+  APK `foss` de release en **15,06 MB** (límite: 25 MB). El APK de depuración
+  de `docs/CampusDigital-foss-debug.apk` se regeneró (39 699 086 bytes; SHA-256
+  `2c7d2b469b0783f9ca82036565cdbbfa5399c1777ed7b79be5950411fc542946`).
+- Queda pendiente únicamente la prueba física de intercambio real entre dos
+  teléfonos de marcas distintas.
+
+```mermaid
+flowchart LR
+    Perfil[PantallaPerfil] -->|Bluetooth cercano| Share[PantallaBluetooth]
+    Share --> Controlador[ControladorBluetooth]
+    Controlador --> Canal[CanalBluetoothTarjeta]
+    Controlador -->|Guardar contacto| Vcf[CompartidorDeTarjeta]
+```
+
+## 8.4 — BLE en Android
+
+- Nuevo módulo `:platform:bluetooth`. `PermisosBluetooth` separa Android 12+
+  (`BLUETOOTH_SCAN` con `neverForLocation`, `BLUETOOTH_ADVERTISE` y
+  `BLUETOOTH_CONNECT`) de Android 8.0–11 (`ACCESS_FINE_LOCATION` con
+  `maxSdkVersion="30"` solo para escanear; el modo recibir no pide ubicación).
+- `ServidorGattBle` anuncia el UUID propio del servicio (`UUID_SERVICIO_BLE`)
+  en el paquete principal durante 60 s con cuenta regresiva, expone las
+  características GATT de escritura y notificación y conduce `SesionReceptorBle`.
+- `EscanerBle` y `ClienteGattBle` descubren teléfonos cercanos con `ScanFilter`
+  por UUID, deduplican por dirección MAC ordenando por RSSI, negocian MTU y
+  ejecutan el saludo X25519 y el envío fragmentado tras confirmar el código.
+- `AdaptadorBluetoothAndroid` verifica soporte BLE, adaptador encendido,
+  permisos y ubicación en Android < 12 antes de delegar al servidor o cliente.
+- **Verificado:** 5 pruebas unitarias en `:platform:bluetooth` (`PermisosBluetoothTest`
+  y `FiltroDescubrimientoBleTest`), `ktlint`, `detekt`, `lint` y compilación
+  del APK de pruebas instrumentadas (`AdaptadorBluetoothAndroidTest`). El
+  descubrimiento real entre dos teléfonos físicos de marcas distintas queda
+  pendiente de la prueba de campo al cerrar 8.5.
+
+```mermaid
+flowchart LR
+    Adaptador[AdaptadorBluetoothAndroid] -->|Permisos y disponibilidad| Servidor[ServidorGattBle]
+    Adaptador -->|Escaneo filtrado| Escaner[EscanerBle]
+    Adaptador -->|Conexión y MTU| Cliente[ClienteGattBle]
+    Servidor --> Protocolo[SesionReceptorBle]
+    Cliente --> Emisor[SesionEmisorBle]
+```
+
+## 8.3 — Protocolo BLE (dominio y seguridad)
+
+- Se cerró `DatosDeTarjeta` en `:core:domain` con su codificación binaria `CDT1`,
+  validación de longitudes/UTF-8 y filtrado estricto por los interruptores de
+  privacidad (`datosDeTarjeta`), junto con las constantes y transcrito del
+  protocolo BLE (`PROTOCOLO_BLE_VERSION = 1`, UUID propio de servicio y
+  características, `MTU_MINIMO_BLE = 23`, `TIEMPO_VISIBILIDAD_RECEPTOR_SEGUNDOS = 60`).
+- `FragmentadorBle` y `ReensambladorBle` dividen y reconstruyen mensajes según
+  el MTU negociado con cabecera de 6 bytes (`versión`, `tipo`, `índice`,
+  `total`), rechazando versiones no soportadas, fragmentos duplicados,
+  inconsistencias entre fragmentos y cargas mayores a 8 192 bytes.
+- `SesionEmisorBle` y `SesionReceptorBle` implementan la máquina de estados del
+  intercambio: saludo con clave efímera X25519, derivación del código visual de
+  6 dígitos, bloqueo del envío/descifrado hasta confirmar el código y borrado
+  en memoria de claves efímeras y simétricas al terminar o cerrar.
+- `CriptografiaBleTink` en `:core:security` implementa `CriptografiaBle` usando
+  Tink (`X25519`, `Hkdf` HMAC-SHA256 ligado al transcrito ordenado y
+  `ChaCha20Poly1305` como AEAD).
+- **Verificado:** 145 pruebas JVM en `:core:domain` (6 de `DatosDeTarjetaTest`,
+  4 de `FragmentacionBleTest` y 4 de `SesionBleTest`), 21 pruebas unitarias en
+  `:core:security` (incluidas 4 de `CriptografiaBleTinkTest` con vectores
+  RFC 7748 sección 6.1, rechazo de alteraciones AEAD/transcrito y sesión
+  completa a MTU mínimo), además de `ktlint`, `detekt`, `lint` y Konsist
+  (`:arquitectura:check`), `:platform:share:check` y `:feature:perfil:check`.
+
+```mermaid
+flowchart LR
+    Emisor[SesionEmisorBle] -->|Saludo X25519 + MTU| Receptor[SesionReceptorBle]
+    Receptor -->|Saludo X25519 + MTU| Emisor
+    Emisor <-->|Código visual de 6 dígitos| Receptor
+    Emisor -->|DatosDeTarjeta cifrados AEAD| Receptor
+```
+
+## 8.2 — Tarjeta de contacto y código QR
+
+- `tarjetaDeContacto` genera una vCard 3.0 con el nombre visible, la carrera,
+  el correo, el teléfono y los enlaces que tengan el interruptor activo. El
+  código y el semestre van en `NOTE`; los campos vacíos se omiten y los
+  caracteres especiales se escapan. Las líneas se pliegan a 75 octetos con
+  CRLF, como pide RFC 2426.
+- El botón «Contacto (.vcf)» escribe `cache/compartir/tarjeta-estudiantil.vcf`
+  en UTF-8 y lo comparte con una URI temporal de `FileProvider`
+  (`text/x-vcard`). No se guarda en la galería ni se pide almacenamiento.
+- «Código QR» dibuja en pantalla la misma vCard con ZXing 3.5.3
+  (`ErrorCorrectionLevel.M`, margen de 2 módulos). La imagen se libera al cerrar
+  el diálogo y nunca se envía a un servidor. El QR solo contiene los datos
+  activados en la tarjeta.
+- Pruebas: 6 pruebas JVM de la vCard (privacidad por defecto, campos activados,
+  interruptores, escapes, plegado y campos vacíos) y 3 del QR (lectura con
+  ZXing, texto vacío y tamaño mínimo); 2 pruebas instrumentadas nuevas para la
+  vCard en caché y el QR dibujado en un `Bitmap`, además de las pruebas de
+  interfaz de los cuatro botones.
+- **Verificado:** 9 pruebas locales de `:platform:share`, 19 de `:feature:perfil`,
+  ktlint y detekt de ambos módulos, `:app:assembleFossDebug`, APK de pruebas
+  instrumentadas de compartir y APK de release dentro del presupuesto (15,03 MB).
+  La lectura del QR con la cámara de otro teléfono queda pendiente de la prueba
+  en dispositivo.
+- El APK de depuración de `docs/` se regeneró con esta fase (39 459 140 bytes;
+  SHA-256 `83958f6398cf3de2f18c2e28e1f2f6cf7d4023e65cfa3cd26acba457ba3c8e3e`).
+
+## 8.1 — Tarjeta PNG y texto
+
+- Nuevo módulo `:platform:share`. Escribe la tarjeta como
+  `cache/compartir/tarjeta-estudiantil.png`, la expone con una URI temporal de
+  `FileProvider` (`com.campusdigital.compartir`) y construye las intenciones de
+  `image/png` y `text/plain`. **No se guarda en la galería**, no pide permisos de
+  almacenamiento y no añade el permiso de Internet.
+- Perfil captura la tarjeta con `GraphicsLayer` en el momento de pulsar
+  «Compartir imagen». La captura incluye solo la tarjeta y su margen, con el
+  fondo del tema. «Compartir texto» usa `textoPlanoDeTarjeta`, que respeta los
+  interruptores de la tarjeta, omite los campos vacíos y añade el semestre.
+- Los botones se ocultan mientras se edita el perfil. `EstadoDeCompartir`
+  agrupa las acciones, el estado de carga y el mensaje de error, que se anuncia
+  con región activa para lectores de pantalla.
+- Pruebas: 5 pruebas JVM del texto compartido (privacidad por defecto, campos
+  activados, apellido oculto, líneas vacías y enlaces); 3 pruebas de interfaz
+  del perfil (botones y modo edición) y 2 pruebas instrumentadas de compartir
+  (PNG en caché con firma de archivo y tipo de las intenciones), compiladas
+  para ejecutarse en un dispositivo.
+- **Verificado:** 19 pruebas locales de `:feature:perfil`, ktlint y detekt de
+  los módulos tocados, `:app:assembleFossDebug`, el APK de pruebas
+  instrumentadas de `:platform:share` y el APK de release dentro del
+  presupuesto (15,00 MB). La comprobación en Android del selector real queda
+  pendiente, igual que el resto de pruebas instrumentadas.
+- El APK de depuración de `docs/` se regeneró con esta fase (41 597 016 bytes;
+  SHA-256 `76c2e86efa2fb30116133841907e5586ef194a49831e37331a50be8939308a8b`).
+
+## 7.1 — Publicación temprana (preparación)
+
+- Se preparó la documentación de publicación en `docs/publicacion/`: política de
+  privacidad, ficha de Play, respuestas de Seguridad de datos, guion y calendario
+  de pruebas cerradas, y verificación de los requisitos vigentes (12 testers
+  durante 14 días continuos, identidad, registro del paquete, API 36 y AAB).
+- La política se publica como página estándar en `docs/privacidad.html`. Perfil
+  enlaza esa URL con `URL_POLITICA_DE_PRIVACIDAD`; el enlace se abre en el
+  navegador y la app sigue sin declarar el permiso de Internet.
+- El sitio público de `docs/` se completa con `index.html` (presentación,
+  descarga del APK y estado del proyecto) y `eula.html` (términos de uso). Las
+  tres páginas se enlazan entre sí; el EULA reconoce la GPL-3.0-or-later y no
+  añade restricciones a sus libertades.
+- **Verificado:** ktlint y detekt de `:feature:perfil`, 14 pruebas locales del
+  perfil, compilación de la prueba instrumentada del enlace, APK de release
+  dentro del presupuesto (15,00 MB) y APK de depuración instalable en `docs/`
+  (unos 40 MB por incluir las cuatro ABI y símbolos de depuración).
+- **Pendiente para cerrar la fase:** cuenta e identidad del titular, publicación
+  HTTPS de la política, icono, gráfico y capturas, clave de carga y AAB firmado,
+  alta de 12 testers durante 14 días y solicitud de producción. No se marca como
+  completada hasta iniciar las pruebas cerradas.
+- **Decisión del 12/12/2026:** la publicación se pospone para el final, después
+  de M16. La preparación y los textos quedan guardados para entonces.
+
 ## 6.14 — Archivo de tareas y cambio de semestre
 
 - «Tareas» usa el semestre del calendario académico. En enero y julio sigue
@@ -31,7 +463,26 @@ arquitectónicas en [`docs/ADR/`](docs/ADR/).
   archivar a mano.
 - Los recordatorios se limitan al semestre vigente. Los datos conservados
   siguen en la base cifrada; la exportación del respaldo corresponde a 16.1.
-- **Verificación en curso.**
+- **Verificado:** esquema `7.db` y migración 6→7 con SQLDelight; 131 pruebas
+  de dominio, 26 de base de datos, 3 de notificaciones, 5 del importador y
+  3 de arquitectura (168 locales); ktlint y detekt en los módulos modificados;
+  APK de depuración, APK de pruebas instrumentadas y `assembleFossDebug`
+  compilados. El APK `foss` pesa 15,00 MB (límite: 25 MB) y se publica en
+  [`docs/CampusDigital-foss-debug.apk`](docs/CampusDigital-foss-debug.apk).
+- Queda pendiente ejecutar las pruebas instrumentadas en un dispositivo o
+  emulador (el AVD local no completó el arranque) y comprobar en Android el
+  recordatorio con la app cerrada y tras reiniciar.
+
+```mermaid
+flowchart LR
+    Reimportar[Reimportar el SIRA] -->|Falta una materia| Archiva[Archivar sus tareas]
+    Archiva --> Archivo[Archivo de tareas]
+    Semestre[Semestre del calendario] -->|Enero y julio| Anterior[Semestre anterior]
+    Anterior --> Archivo
+    Archivo -->|Abrir o guardar copia| PDF[PDF revisados]
+    PDF -->|Confirmación explícita| Borra[Eliminar solo esos PDF]
+    Archivo -->|Conservar| Resto[Texto, imágenes, enlaces y compañeros]
+```
 
 ## 6.13 — Recordatorios de tareas
 
@@ -960,20 +1411,24 @@ classDiagram
 | M3 · Perfil | 3/3 | 100 % |
 | M4 · Importador del SIRA | 9/9 | 100 % |
 | M5 · Carrera | 4/4 | 100 % |
-| M6 · Horario y Tareas | 13/14 | 448 160 / 482 320 (92,9 %) |
-| M7–M16 | 0/53 | 0 % |
-| **Total** | **42/96** | **1 399 920 / 3 254 880 (43,0 %)** |
+| M6 · Horario y Tareas | 14/14 | 482 320 / 482 320 (100 %) |
+| M7 · Publicación temprana | 0/1 | pospuesta para después de M16 |
+| M8 · Compartir | 2/5 | 61 840 / 61 840 (100 % de las fases 8.1–8.2) |
+| M9–M16 | 0/47 | 0 % |
+| **Total** | **45/96** | **1 495 920 / 3 254 880 (46,0 %)** |
 
-Falta aproximadamente el **57,0 % del esfuerzo estimado**. Para cerrar M6
-queda la fase 6.14: alrededor del **1,0 % del esfuerzo total**.
+Falta aproximadamente el **54,0 % del esfuerzo estimado**. M6 queda cerrado y la
+app es publicable como primera versión. La fase 7.1 está preparada, pero se hará
+al final, después de M16; sigue la 8.3.
 
 ## Pendiente inmediato
 
-- 6.14: archivo por cambio de semestre, receso y tareas de asignaturas
-  canceladas o ausentes tras reimportar.
+- 8.3: protocolo BLE (X25519, código de 6 dígitos, AEAD y fragmentación).
 - Comprobar en Android los recordatorios con la app cerrada y tras reiniciar.
 - Ejecutar por primera vez las pruebas instrumentadas en un emulador o
-  dispositivo real.
+  dispositivo real (incluidas las de compartir la tarjeta).
+- Al final: cerrar 7.1 con cuenta, política publicada, AAB firmado y 12 testers
+  durante 14 días.
 - Decidir los puntos abiertos del plan (orden del nombre importado, espejos del
   feed, fuente de verdad de estados del campus, D11, Bluetooth, noticias,
   licencia de fotos, reglas académicas y cuenta de Play).

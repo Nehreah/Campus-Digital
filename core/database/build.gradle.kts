@@ -19,6 +19,7 @@ sqldelight {
 }
 
 dependencies {
+    implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:domain"))
     implementation(project(":core:security"))

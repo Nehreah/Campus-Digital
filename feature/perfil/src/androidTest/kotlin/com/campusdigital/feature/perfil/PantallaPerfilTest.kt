@@ -150,4 +150,82 @@ class PantallaPerfilTest {
 
         assertEquals(1, guardados)
     }
+
+    @Test
+    fun `el enlace de privacidad avisa a la navegacion`() {
+        var abierto = 0
+        val estado = EstadoPerfil(perfil = perfil, original = perfil)
+        regla.setContent {
+            TemaCampusDigital {
+                ContenidoPerfil(
+                    estado = estado,
+                    acciones = AccionesPerfil(),
+                    alAbrirPrivacidad = { abierto++ },
+                )
+            }
+        }
+
+        regla.onNodeWithText("Política de privacidad").performClick()
+
+        assertEquals(1, abierto)
+    }
+
+    @Test
+    fun `los botones de compartir avisan a la pantalla`() {
+        var imagenes = 0
+        var textos = 0
+        var contactos = 0
+        var codigos = 0
+        val estado = EstadoPerfil(perfil = perfil, original = perfil)
+        regla.setContent {
+            TemaCampusDigital {
+                ContenidoPerfil(
+                    estado = estado,
+                    acciones = AccionesPerfil(),
+                    compartir =
+                        EstadoDeCompartir(
+                            alCompartirImagen = { imagenes++ },
+                            alCompartirTexto = { textos++ },
+                            alCompartirContacto = { contactos++ },
+                            alMostrarQr = { codigos++ },
+                        ),
+                )
+            }
+        }
+
+        regla.onNodeWithText("Compartir imagen").performClick()
+        regla.onNodeWithText("Compartir texto").performClick()
+        regla.onNodeWithText("Contacto (.vcf)").performClick()
+        regla.onNodeWithText("Código QR").performClick()
+
+        assertEquals(1, imagenes)
+        assertEquals(1, textos)
+        assertEquals(1, contactos)
+        assertEquals(1, codigos)
+    }
+
+    @Test
+    fun `compartir no aparece mientras se edita`() {
+        val estado = EstadoPerfil(perfil = perfil, original = perfil, editando = true)
+        regla.setContent {
+            TemaCampusDigital {
+                ContenidoPerfil(
+                    estado = estado,
+                    acciones = AccionesPerfil(),
+                    compartir =
+                        EstadoDeCompartir(
+                            alCompartirImagen = {},
+                            alCompartirTexto = {},
+                            alCompartirContacto = {},
+                            alMostrarQr = {},
+                        ),
+                )
+            }
+        }
+
+        regla.onNodeWithText("Compartir imagen").assertDoesNotExist()
+        regla.onNodeWithText("Compartir texto").assertDoesNotExist()
+        regla.onNodeWithText("Contacto (.vcf)").assertDoesNotExist()
+        regla.onNodeWithText("Código QR").assertDoesNotExist()
+    }
 }

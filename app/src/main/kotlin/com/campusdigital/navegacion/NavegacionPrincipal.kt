@@ -1,9 +1,11 @@
 package com.campusdigital.navegacion
 
 import android.content.ActivityNotFoundException
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -38,12 +40,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.campusdigital.actualizaciones.BannerActualizacionApp
 import com.campusdigital.arranque.ArranqueDePerfil
 import com.campusdigital.arranque.CargadorDePerfil
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.FabImportarDatos
 import com.campusdigital.core.designsystem.componentes.rememberEstadoFab
+import com.campusdigital.core.domain.actualizaciones.EstadoActualizacion
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.academico.AsignaturaCursada
 import com.campusdigital.core.model.academico.MatriculaSemestre
@@ -141,7 +145,66 @@ private fun NavegacionConPerfil(
     val rutaActual = entradaActual?.destination?.route
     val importacion: ImportacionPendiente = viewModel()
     val enVistaPrevia = rutaActual == RutasExtra.VISTA_PREVIA_IMPORTACION
+    val ocultarFab = enVistaPrevia || rutaActual == RutasExtra.COMPARTIR_BLUETOOTH
     val mensajes = remember { SnackbarHostState() }
+    val ambitoCorrutinas = rememberCoroutineScope()
+    val actividad = LocalActivity.current
+    val gestorActualizaciones = componente.coordinadorActualizacion.gestor
+    var estadoActualizacion by remember { mutableStateOf<EstadoActualizacion>(EstadoActualizacion.SinComprobar) }
+
+    LaunchedEffect(gestorActualizaciones) {
+        estadoActualizacion = gestorActualizaciones.comprobar(System.currentTimeMillis())
+    }
+
+    EfectosDeImportacion(importacion, componente, controlador, mensajes)
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        snackbarHost = { SnackbarHost(hostState = mensajes) },
+        floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
+        bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutaActual = rutaActual) },
+    ) { relleno ->
+        Box(modifier = Modifier.padding(relleno)) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                BannerActualizacionApp(
+                    estado = estadoActualizacion,
+                    alRecordarMasTarde = { codigo ->
+                        estadoActualizacion = EstadoActualizacion.AlDia
+                        ambitoCorrutinas.launch {
+                            gestorActualizaciones.recordarMasTarde(codigo, System.currentTimeMillis())
+                        }
+                    },
+                    alCompletarInstalacion = {
+                        actividad?.let { componente.coordinadorActualizacion.iniciarActualizacion(it) }
+                    },
+                )
+                GrafoPrincipal(
+                    controlador = controlador,
+                    componente = componente,
+                    perfil = perfil,
+                    importacion = importacion,
+                    mensajes = mensajes,
+                    alActualizarPerfil = alActualizarPerfil,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            if (importacion.leyendo) {
+                PantallaDeCarga(descripcion = "Leyendo el tabulado")
+            }
+        }
+    }
+}
+
+@Composable
+private fun GrafoPrincipal(
+    controlador: NavHostController,
+    componente: ComponenteApp,
+    perfil: Perfil,
+    importacion: ImportacionPendiente,
+    mensajes: SnackbarHostState,
+    alActualizarPerfil: (Perfil) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val ambitoCorrutinas = rememberCoroutineScope()
     var edificioSeleccionado by rememberSaveable { mutableStateOf<String?>(null) }
     var recargaTareas by remember { mutableIntStateOf(0) }
@@ -150,64 +213,47 @@ private fun NavegacionConPerfil(
         controlador.navigate(Destino.CAMPUS.ruta) { launchSingleTop = true }
     }
 
-    EfectosDeImportacion(importacion, componente, controlador, mensajes)
-
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        snackbarHost = { SnackbarHost(hostState = mensajes) },
-        floatingActionButton = {
-            FabDelTabulado(importacion, componente.lectorPdf, enVistaPrevia)
-        },
-        bottomBar = {
-            if (!enVistaPrevia) BarraInferior(controlador = controlador, rutaActual = rutaActual)
-        },
-    ) { relleno ->
-        NavHost(
-            navController = controlador,
-            startDestination = Destino.PERFIL.ruta,
-            modifier = Modifier.padding(relleno),
-        ) {
-            composable(Destino.PERFIL.ruta) {
-                RutaDePerfil(componente, perfil, alActualizarPerfil)
-            }
-            composable(Destino.CARRERA.ruta) {
-                RutaDeCarrera(componente, importacion, controlador, abrirEdificio)
-            }
-            composable(Destino.CAMPUS.ruta) { PantallaCampus(edificioSeleccionado) }
-            composable(RutasExtra.TAREAS) {
-                RutaDeTareas(componente, controlador)
-            }
-            composable(RutasExtra.ARCHIVO_TAREAS) {
-                RutaDeArchivo(componente) { controlador.popBackStack() }
-            }
-            composable("${RutasExtra.ASIGNATURA_TAREAS}/{periodo}/{programa}/{codigo}/{grupo}") { entrada ->
-                RutaDeAsignatura(
-                    componente = componente,
-                    controlador = controlador,
-                    claves = clavesDe(entrada),
-                    recarga = recargaTareas,
-                    alIrAlEdificio = abrirEdificio,
-                )
-            }
-            rutasDeTarea(componente, controlador) {
-                controlador.popBackStack()
-                recargaTareas++
-            }
-            composable(Destino.ASUNTOS.ruta) { PantallaAsuntos() }
-            composable(Destino.HISTORIA.ruta) { PantallaHistoria() }
-            composable(RutasExtra.VISTA_PREVIA_IMPORTACION) {
-                RutaDeVistaPrevia(
-                    importacion = importacion,
-                    componente = componente,
-                    controlador = controlador,
-                    ambito = ambitoCorrutinas,
-                    mensajes = mensajes,
-                    alActualizarPerfil = alActualizarPerfil,
-                )
-            }
+    NavHost(
+        navController = controlador,
+        startDestination = Destino.PERFIL.ruta,
+        modifier = modifier,
+    ) {
+        composable(Destino.PERFIL.ruta) {
+            RutaDePerfil(componente, perfil, controlador, alActualizarPerfil)
         }
-        if (importacion.leyendo) {
-            PantallaDeCarga(Modifier.padding(relleno), "Leyendo el tabulado")
+        composable(RutasExtra.COMPARTIR_BLUETOOTH) {
+            RutaDeBluetooth(componente, perfil) { controlador.popBackStack() }
+        }
+        composable(Destino.CARRERA.ruta) {
+            RutaDeCarrera(componente, importacion, controlador, abrirEdificio)
+        }
+        composable(Destino.CAMPUS.ruta) { PantallaCampus(edificioSeleccionado) }
+        composable(RutasExtra.TAREAS) { RutaDeTareas(componente, controlador) }
+        composable(RutasExtra.ARCHIVO_TAREAS) { RutaDeArchivo(componente) { controlador.popBackStack() } }
+        composable("${RutasExtra.ASIGNATURA_TAREAS}/{periodo}/{programa}/{codigo}/{grupo}") { entrada ->
+            RutaDeAsignatura(
+                componente = componente,
+                controlador = controlador,
+                claves = clavesDe(entrada),
+                recarga = recargaTareas,
+                alIrAlEdificio = abrirEdificio,
+            )
+        }
+        rutasDeTarea(componente, controlador) {
+            controlador.popBackStack()
+            recargaTareas++
+        }
+        composable(Destino.ASUNTOS.ruta) { PantallaAsuntos() }
+        composable(Destino.HISTORIA.ruta) { PantallaHistoria() }
+        composable(RutasExtra.VISTA_PREVIA_IMPORTACION) {
+            RutaDeVistaPrevia(
+                importacion = importacion,
+                componente = componente,
+                controlador = controlador,
+                ambito = ambitoCorrutinas,
+                mensajes = mensajes,
+                alActualizarPerfil = alActualizarPerfil,
+            )
         }
     }
 }
@@ -216,12 +262,17 @@ private fun NavegacionConPerfil(
 private fun RutaDePerfil(
     componente: ComponenteApp,
     perfil: Perfil,
+    controlador: NavHostController,
     alActualizarPerfil: (Perfil) -> Unit,
 ) {
     PantallaPerfil(
         repositorio = componente.repositorioDePerfil,
         perfilInicial = perfil,
         alGuardar = alActualizarPerfil,
+        alAbrirBluetooth = {
+            controlador.navigate(RutasExtra.COMPARTIR_BLUETOOTH) { launchSingleTop = true }
+        },
+        moduloNoticias = { ModuloNoticiasDesdeApp(componente) },
     )
 }
 
@@ -275,7 +326,7 @@ private fun RutaDeCarrera(
     PantallaCarrera(
         cargarHistorial = componente.repositorioAcademico::historial,
         hayImportacion = importacion.hayImportacion,
-        cargarHorario = componente.lectorDeHorario::leer,
+        cargarHorario = componente::cargarHorarioConRespaldo,
         repositorioHorarioManual = componente.repositorioDeHorarioManual,
         alIrAlEdificio = alIrAlEdificio,
         alAbrirTareas = { controlador.navigate(RutasExtra.TAREAS) { launchSingleTop = true } },
@@ -290,7 +341,7 @@ private fun RutaDeTareas(
     PantallaTareas(
         cargarHistorial = componente.repositorioAcademico::historial,
         cargarTareas = componente.repositorioDeTareas::porSemestre,
-        cargarHorario = componente.lectorDeHorario::leer,
+        cargarHorario = componente::cargarHorarioConRespaldo,
         reloj = componente.reloj,
         alAbrirAsignatura = { matricula, asignatura ->
             controlador.navigate(
@@ -373,7 +424,7 @@ private fun RutaDeAsignatura(
                     matricula = matricula,
                     asignatura = asignatura,
                     cargarTareas = componente.repositorioDeTareas::porAsignatura,
-                    cargarHorario = componente.lectorDeHorario::leer,
+                    cargarHorario = componente::cargarHorarioConRespaldo,
                     reloj = componente.reloj,
                     alIrAlEdificio = alIrAlEdificio,
                     alCrearTarea = {

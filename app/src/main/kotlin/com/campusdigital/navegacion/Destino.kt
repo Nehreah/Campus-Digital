@@ -24,6 +24,7 @@ enum class Destino(
 /** Rutas adicionales que no están en la barra inferior. */
 object RutasExtra {
     const val VISTA_PREVIA_IMPORTACION = "vista-previa-importacion"
+    const val COMPARTIR_BLUETOOTH = "perfil/bluetooth"
     const val TAREAS = "tareas"
     const val ARCHIVO_TAREAS = "tareas/archivo"
     const val ASIGNATURA_TAREAS = "tareas/asignatura"

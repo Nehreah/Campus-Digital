@@ -15,11 +15,14 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.longOrNull
 
 /** Paquete de horario generado en el build (plan 6.2 y 6.4). */
 data class PaqueteDeHorario(
     val periodo: PeriodoAcademico,
     val bloques: List<BloqueHorario>,
+    val sha256: String? = null,
+    val version: Long = 1L,
 )
 
 /**
@@ -60,7 +63,12 @@ object LectorDePaqueteHorario {
                     throw PaqueteInvalido("Fila ${indice + 1}: ${error.message}", error)
                 }
             }
-        return PaqueteDeHorario(datos.periodo, bloques)
+        return PaqueteDeHorario(
+            periodo = datos.periodo,
+            bloques = bloques,
+            sha256 = datos.sha256,
+            version = datos.version,
+        )
     }
 
     private fun leerManifiesto(manifiesto: JsonObject): DatosDelManifiesto {
@@ -75,7 +83,10 @@ object LectorDePaqueteHorario {
             manifiesto.texto("periodo") == periodo.clave,
             "El periodo del manifiesto no coincide con sus fechas.",
         )
-        return DatosDelManifiesto(periodo)
+        val version = manifiesto.largoOpcional("version") ?: 1L
+        exigir(version >= 1L, "La versión del paquete debe ser positiva.")
+        val sha256 = manifiesto.textoOpcional("sha256")?.lowercase()
+        return DatosDelManifiesto(periodo = periodo, sha256 = sha256, version = version)
     }
 
     private fun leerBloque(
@@ -134,6 +145,8 @@ object LectorDePaqueteHorario {
 
     private data class DatosDelManifiesto(
         val periodo: PeriodoAcademico,
+        val sha256: String?,
+        val version: Long,
     )
 }
 
@@ -183,6 +196,13 @@ private fun JsonObject.enteroOpcional(nombre: String): Int? {
     if (campo is JsonNull) return null
     val primitivo = campo as? JsonPrimitive ?: throw PaqueteInvalido("$nombre debe ser un número entero.")
     return primitivo.intOrNull ?: throw PaqueteInvalido("$nombre debe ser un número entero.")
+}
+
+private fun JsonObject.largoOpcional(nombre: String): Long? {
+    val campo = get(nombre) ?: return null
+    if (campo is JsonNull) return null
+    val primitivo = campo as? JsonPrimitive ?: throw PaqueteInvalido("$nombre debe ser un número entero.")
+    return primitivo.longOrNull ?: throw PaqueteInvalido("$nombre debe ser un número entero.")
 }
 
 private fun JsonObject.obligatorio(nombre: String): String {

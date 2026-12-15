@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  La imagen compartida vive solo en la caché privada. La URI temporal deja de
+  ser válida al terminar la app o al limpiar la caché, y nunca se escribe en la
+  galería (plan 8.1 y 8.9).
+-->
+<paths>
+    <cache-path
+        name="tarjeta"
+        path="compartir/" />
+</paths>

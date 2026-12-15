@@ -29,6 +29,8 @@ object PreferenciasDeSeguridadFabrica {
 
     fun obtenerHorarioManual(contexto: Context): AlmacenDeHorarioManualDataStore = instancias(contexto).horarioManual
 
+    fun obtenerAjustesFeed(contexto: Context): AlmacenDeAjustesFeedDataStore = instancias(contexto).ajustesFeed
+
     private fun instancias(contexto: Context): Instancias =
         instancia ?: synchronized(this) {
             instancia ?: crear(contexto.applicationContext).also { instancia = it }
@@ -44,6 +46,7 @@ object PreferenciasDeSeguridadFabrica {
         return Instancias(
             preferencias = AlmacenDePreferenciasDataStore(datos, cifrador),
             horarioManual = AlmacenDeHorarioManualDataStore(datos, cifrador),
+            ajustesFeed = AlmacenDeAjustesFeedDataStore(datos, cifrador),
         )
     }
 
@@ -62,6 +65,7 @@ object PreferenciasDeSeguridadFabrica {
     private class Instancias(
         val preferencias: AlmacenDePreferencias,
         val horarioManual: AlmacenDeHorarioManualDataStore,
+        val ajustesFeed: AlmacenDeAjustesFeedDataStore,
     )
 
     private const val NOMBRE_ARCHIVO = "seguridad.preferences_pb"

@@ -1,3 +1,4 @@
+import campodigital.TareaGenerarCampus
 import campodigital.TareaGenerarHorario
 import org.gradle.api.attributes.Usage
 
@@ -57,21 +58,48 @@ val generarHorario by tasks.registering(TareaGenerarHorario::class) {
     assets.set(layout.buildDirectory.dir("generated/assets/horario"))
 }
 
+val generadorCampus by configurations.creating {
+    isCanBeConsumed = false
+    attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
+}
+
+val dirFuentesCampus =
+    listOf(
+        rootProject.layout.projectDirectory.dir("content/campus/fuentes").asFile,
+        rootProject.layout.projectDirectory.asFile.parentFile.resolve("Univalle"),
+    ).firstOrNull { it.isDirectory }
+
+val generarCampus by tasks.registering(TareaGenerarCampus::class) {
+    group = "build"
+    description = "Genera edificios.json, informe_campus.md y campus.db (SQLite FTS) en assets."
+    if (dirFuentesCampus != null) {
+        origenCampus.set(dirFuentesCampus)
+    }
+    generador.from(generadorCampus)
+    assets.set(layout.buildDirectory.dir("generated/assets/campus"))
+}
+
 androidComponents {
     onVariants { variante ->
         variante.sources.assets?.addGeneratedSourceDirectory(generarHorario, TareaGenerarHorario::assets)
+        variante.sources.assets?.addGeneratedSourceDirectory(generarCampus, TareaGenerarCampus::assets)
     }
 }
 
 dependencies {
     generadorHorario(project(":tools:schedule-build"))
+    generadorCampus(project(":tools:campus-build"))
     implementation(project(":core:model"))
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
     implementation(project(":core:database"))
     implementation(project(":core:security"))
+    implementation(project(":core:network"))
+    implementation(project(":core:data"))
     implementation(project(":core:designsystem"))
     implementation(project(":feature:perfil"))
+    implementation(project(":feature:feed"))
+    implementation(project(":feature:share"))
     implementation(project(":feature:carrera"))
     implementation(project(":feature:tasks"))
     implementation(project(":feature:importer"))
@@ -81,6 +109,10 @@ dependencies {
     implementation(project(":platform:pdf"))
     implementation(project(":platform:files"))
     implementation(project(":platform:notifications"))
+    implementation(project(":platform:bluetooth"))
+    implementation(project(":platform:share"))
+    "fossImplementation"(project(":platform:updates-foss"))
+    "playImplementation"(project(":platform:updates-play"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.core.ktx)

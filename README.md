@@ -12,7 +12,8 @@ estudiantiles e historia. Funciona **sin conexión** y no envía datos a servido
 
 El APK está en `docs/`, es la variante libre (`foss`) con firma de depuración y
 se puede instalar en Android 8.0 o posterior. Es una compilación de prueba para
-instalación directa.
+instalación directa; por ser de depuración ocupa unos 40 MB. La variante de
+release queda dentro del presupuesto de 25 MB.
 
 ## Estado
 
@@ -24,15 +25,23 @@ instalación directa.
 | M3 | Perfil | completado (3.1–3.3; 3.4 retirada) |
 | M4 | Importador del SIRA | completado (4.1–4.9) |
 | M5 | Carrera (pensum y métricas) | completado (5.1–5.4) |
-| M6 | Horario y Tareas (6.1–6.14) — **primera versión publicable** | en curso (6.1–6.13 implementadas; siguiente 6.14) |
-| M7–M16 | Compartir, feed, campus, mapa, asuntos, historia, publicación | pendiente |
+| M6 | Horario y Tareas (6.1–6.14) — **primera versión publicable** | completado (6.1–6.14) |
+| M7 | Publicación temprana | pospuesta para después de M16 (documentación preparada) |
+| M8 | Compartir (8.1–8.5) | completado (8.1–8.5) |
+| M9 | Feed firmado (9.1–9.7) | completado (9.1–9.7) |
+| M10 | Actualizaciones (10.1–10.2) | completado (10.1–10.2) |
+| M11 | Campus: datos (11.1–11.6) | en curso (11.1–11.2 completadas) |
+| M12–M16 | Campus pantallas, mapa, asuntos (con objetos perdidos), historia y publicación final | pendiente |
 
-Avance actual: **42 de 96 microfases** (43,0 % del esfuerzo estimado por tokens).
+Avance actual: **59 de 98 microfases** (58,6 % del esfuerzo estimado por tokens).
+La siguiente microfase es la 11.3 (tubería de imágenes WebP del campus). La publicación
+temprana (M7) se hará al final, después de M16.
 El detalle de cada entrega está en el [manual de cambios](CHANGELOG.md).
 
-El plan completo vive en `docs/PLAN.html` (v2.3, 96 microfases; basado en el
+El plan completo vive en `docs/PLAN.html` (v2.4, 98 microfases; basado en el
 documento de proyecto v2.0). La v2.2 rediseñó «Tareas» (de 2 a 9 fases, ahora en
-M6) y la v2.3 fijó sus decisiones.
+M6), la v2.3 fijó sus decisiones y la v2.4 incorporó «Objetos perdidos» en M14
+(fases 14.9–14.10).
 
 ## Importar el tabulado del SIRA
 
@@ -93,7 +102,13 @@ con su próxima clase. La fase 6.10 abre la asignatura con su información,
 bloques de horario, «Ir al edificio» y las tareas agrupadas en activas y
 entregadas. La fase 6.11 añade el detalle y la edición de tareas, con compañeros
 elegidos desde el selector de contactos del sistema. La fase 6.12 suma los
-anexos: PDF, imágenes y enlaces con su dominio visible antes de abrir.
+anexos: PDF, imágenes y enlaces con su dominio visible antes de abrir. La fase
+6.13 agrega recordatorios locales (alarma inexacta, sin permiso de alarmas
+exactas) y la 6.14 cierra el módulo con el **Archivo de tareas** en solo lectura:
+allí quedan las tareas de semestres anteriores, las archivadas y las de materias
+canceladas o ausentes. Antes de archivar una tarea de un semestre anterior se
+pueden abrir o guardar sus PDF; solo esos PDF se eliminan tras confirmar.
+En enero y julio se conserva el semestre anterior.
 
 1. **Tareas del semestre:** materias matriculadas (sin canceladas), tareas
    activas y un módulo con scroll con una tarjeta por asignatura (próximo
@@ -165,5 +180,12 @@ docs/                arquitectura, ADR, seguridad, privacidad, manual de conteni
 ## Privacidad
 
 Sin analítica, sin SDK de seguimiento y sin servidores propios. Los datos
-personales (incluidas las tareas y sus anexos) se guardan cifrados en el dispositivo. Ver `docs/SEGURIDAD.md`
-(cuando exista) y la política de privacidad antes de publicar.
+personales (incluidas las tareas y sus anexos) se guardan cifrados en el
+dispositivo. La app no declara el permiso de Internet. El sitio público está en
+[`docs/index.html`](docs/index.html): presenta la app y enlaza la
+[política de privacidad](docs/privacidad.html) y los
+[términos de uso (EULA)](docs/eula.html). La política se abre también desde
+**Perfil**.
+
+La preparación de la ficha de Play y de las pruebas cerradas está en
+[`docs/publicacion/`](docs/publicacion/README.md).
