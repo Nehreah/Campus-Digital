@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "version": 1,
+  "generado": "2026-12-25T19:00:00Z",
+  "kid": "k1",
+  "entradas": [
+    {
+      "id": "bienvenida-campus-2026",
+      "tipo": "noticia",
+      "nivel": "informativo",
+      "titulo": "Canal oficial de Campus Digital activo",
+      "resumen": "Las noticias, avisos y actualizaciones de horarios ahora se sincronizan directamente desde el repositorio público.",
+      "publicado": "2026-12-25T19:00:00Z"
+    }
+  ]
+}

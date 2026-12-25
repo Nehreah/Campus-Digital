@@ -1,1 +1,9 @@
-{"habilitado":false,"origenes":[],"claves_hex":{}}
+{
+  "habilitado": true,
+  "origenes": [
+    "https://nehreah.github.io/Campus-Digital"
+  ],
+  "claves_hex": {
+    "k1": "e09a5bdc9126da2c9d88b0782b73690d79407ee966fa5c52c6e66d2af2269e26"
+  }
+}
