@@ -17,6 +17,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import kotlin.math.min
 import kotlin.math.roundToInt
 import androidx.compose.ui.layout.onSizeChanged
@@ -100,15 +102,9 @@ internal fun Plano(
     val teselas = fondoLocal(detalle,tam,foco,pan,zoom)
     if (grande) {
         androidx.compose.foundation.layout.Row {
-            androidx.compose.material3.TextButton(onClick = { zoom = (zoom * 1.5f).coerceAtMost(10f) }) {
-                androidx.compose.material3.Text("Acercar")
-            }
-            androidx.compose.material3.TextButton(onClick = { zoom = (zoom / 1.5f).coerceAtLeast(.12f) }) {
-                androidx.compose.material3.Text("Alejar")
-            }
-            androidx.compose.material3.TextButton(onClick = { zoom = 1f; pan = Offset.Zero }) {
-                androidx.compose.material3.Text("Centrar")
-            }
+            BotonCampus(texto = "Acercar", tipo = TipoBoton.TEXTO, onClick = { zoom = (zoom * 1.5f).coerceAtMost(10f) })
+            BotonCampus(texto = "Alejar", tipo = TipoBoton.TEXTO, onClick = { zoom = (zoom / 1.5f).coerceAtLeast(.12f) })
+            BotonCampus(texto = "Centrar", tipo = TipoBoton.TEXTO, onClick = { zoom = 1f; pan = Offset.Zero })
         }
     }
     Canvas(modifier.onSizeChanged { tam = it }.background(Color(0xFFE1EDDE)).then(gestos)

@@ -6,15 +6,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,7 +25,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TarjetaCristalVioleta
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.model.campus.CategoriaCampus
 import com.campusdigital.core.model.campus.EdificioCampus
 import com.campusdigital.core.model.campus.ZonaCampus
@@ -50,7 +52,13 @@ internal fun ControlesCampus(
                 placeholder = { Text("Código, nombre o dependencia") },
                 singleLine = true, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 trailingIcon = {
-                    if (consulta.isNotEmpty()) TextButton(onClick = { alConsulta("") }) { Text("Borrar") }
+                    if (consulta.isNotEmpty()) {
+                        BotonCampus(
+                            texto = "Borrar",
+                            onClick = { alConsulta("") },
+                            tipo = TipoBoton.TEXTO,
+                        )
+                    }
                 },
                 modifier = Modifier.fillMaxWidth().testTag("buscar_campus"),
             )
@@ -95,17 +103,24 @@ private fun FiltroChip(etiqueta: String, seleccionado: Boolean, alPulsar: () -> 
         selected = seleccionado,
         onClick = alPulsar,
         label = { Text(etiqueta) },
-        modifier = Modifier.sizeIn(minHeight = 48.dp),
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
     )
 }
 
 @Composable
 internal fun TarjetaEdificioCampus(edificio: EdificioCampus, seleccionado: Boolean, alAbrir: () -> Unit) {
     TarjetaCampus(modifier = Modifier.fillMaxWidth().testTag("edificio-${edificio.codigo}"), onClick = alAbrir) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.secondaryContainer) {
-                    Text(edificio.codigo, Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ) {
+                    Text(edificio.codigo, Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelLarge)
                 }
                 if (seleccionado) Text("Desde tu horario", color = MaterialTheme.colorScheme.primary,
@@ -142,8 +157,8 @@ internal fun SeleccionHorario(
     alAbrir: () -> Unit,
     alMostrar: () -> Unit,
 ) {
-    Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.primaryContainer) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    TarjetaCristalVioleta(destacada = true, paddingContenido = 12.dp) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Edificio solicitado: $codigo", style = MaterialTheme.typography.titleMedium)
             Text(when {
                 edificio == null -> "No se encontró una coincidencia única en el catálogo."
@@ -151,10 +166,10 @@ internal fun SeleccionHorario(
                 else -> "${edificio.codigo} · ${edificio.nombreCompleto}"
             }, style = MaterialTheme.typography.bodyMedium)
             if (edificio != null && !visible) {
-                TextButton(onClick = alMostrar) { Text("Mostrar en listado") }
+                BotonCampus(texto = "Mostrar en listado", onClick = alMostrar, tipo = TipoBoton.TEXTO)
             }
-            if (edificio != null) TextButton(onClick = alAbrir) { Text("Ver ficha") }
-            TextButton(onClick = alLimpiar) { Text("Limpiar selección") }
+            if (edificio != null) BotonCampus(texto = "Ver ficha", onClick = alAbrir, tipo = TipoBoton.TEXTO)
+            BotonCampus(texto = "Limpiar selección", onClick = alLimpiar, tipo = TipoBoton.TEXTO)
         }
     }
 }

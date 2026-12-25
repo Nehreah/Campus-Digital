@@ -2,10 +2,8 @@ package com.campusdigital.feature.perfil.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
@@ -85,8 +83,8 @@ fun ContenidoOnboarding(
                 .fillMaxSize()
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
             text = "Bienvenido a CampusDigital",
@@ -146,7 +144,6 @@ fun ContenidoOnboarding(
                 color = MaterialTheme.colorScheme.error,
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
         BotonCampus(
             texto = "Guardar y continuar",
             onClick = alGuardar,

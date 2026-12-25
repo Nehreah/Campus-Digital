@@ -78,9 +78,9 @@ private fun ListaDeDispositivosBle(
     alConectar: (DispositivoBleEncontrado) -> Unit,
     alCancelar: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(IconosCampus.BluetoothSearching, contentDescription = null)
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Buscando receptores cercanos", style = MaterialTheme.typography.titleMedium)
@@ -126,9 +126,9 @@ private fun TarjetaProgresoBle(
         Text(titulo, style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(6.dp))
         Text(detalle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         CircularProgressIndicator(strokeWidth = 2.dp)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         BotonCampus(texto = "Cancelar", onClick = alCancelar, tipo = TipoBoton.TEXTO)
     }
 }
@@ -136,7 +136,7 @@ private fun TarjetaProgresoBle(
 @Composable
 private fun TarjetaEnvioCompletado(alFinalizar: () -> Unit) {
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(
                 IconosCampus.CheckCircle,
                 contentDescription = null,
@@ -151,7 +151,7 @@ private fun TarjetaEnvioCompletado(alFinalizar: () -> Unit) {
                 )
             }
         }
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         BotonCampus(texto = "Listo", onClick = alFinalizar)
     }
 }
@@ -166,8 +166,8 @@ internal fun TarjetaErrorBle(
         Text("No se pudo completar", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(6.dp))
         Text(mensaje, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
-        Spacer(modifier = Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BotonCampus(
                 texto = "Volver",
                 onClick = alCancelar,

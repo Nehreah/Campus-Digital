@@ -1,6 +1,5 @@
 package com.campusdigital.feature.tasks
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,13 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,6 +33,7 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.horario.EmparejadorDeHorario
@@ -207,11 +205,8 @@ private fun TarjetaDeInformacion(
     matricula: MatriculaSemestre,
     asignatura: AsignaturaCursada,
 ) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
+    TarjetaCampus(Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Información", style = MaterialTheme.typography.titleSmall)
             Text(
                 "Periodo: ${matricula.periodo.clave} · ${matricula.periodo.descripcion}",
@@ -299,11 +294,8 @@ private fun FilaDeBloque(
     val esPractica =
         bloque.tipo == TipoDeBloqueHorario.PRACTICA &&
             requireNotNull(bloque.fin) - requireNotNull(bloque.inicio) >= 8
-    Card(Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+    TarjetaCampus(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -327,12 +319,12 @@ private fun FilaDeBloque(
             }
             val edificio = bloque.edificio
             if (!edificio.isNullOrBlank()) {
-                TextButton(
+                BotonCampus(
+                    texto = "Ir al edificio",
                     onClick = { alIrAlEdificio(edificio) },
-                    modifier = Modifier.semantics { contentDescription = "Ir al edificio $edificio" },
-                ) {
-                    Text("Ir al edificio")
-                }
+                    tipo = TipoBoton.TEXTO,
+                    descripcionAccesible = "Ir al edificio $edificio",
+                )
             }
         }
     }
@@ -359,16 +351,11 @@ private fun FilaDeTarea(
     vencida: Boolean,
     alAbrir: () -> Unit,
 ) {
-    Card(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = alAbrir),
+    TarjetaCampus(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = alAbrir,
     ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(tarea.titulo, style = MaterialTheme.typography.titleSmall)
             Text(
                 if (tarea.estaEntregada) {

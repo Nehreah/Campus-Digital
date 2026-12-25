@@ -5,7 +5,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,7 +14,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -63,8 +64,10 @@ internal fun DescargaPlantillaRelatoria() {
             "Formato Word editable. Incluye identificación, orden del día, acuerdos, votaciones y compromisos.",
             style = MaterialTheme.typography.bodyMedium,
         )
-        TextButton(
-            enabled = !ocupado,
+        BotonCampus(
+            texto = if (ocupado) "Guardando…" else "Descargar plantilla Word (.docx)",
+            tipo = TipoBoton.TEXTO,
+            habilitado = !ocupado,
             modifier = Modifier.testTag("asamblea_descargar_plantilla"),
             onClick = {
                 aviso = null
@@ -74,9 +77,7 @@ internal fun DescargaPlantillaRelatoria() {
                     aviso = "No se pudo abrir el selector de archivos."
                 }
             },
-        ) {
-            Text(if (ocupado) "Guardando…" else "Descargar plantilla Word (.docx)")
-        }
+        )
         aviso?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
 }

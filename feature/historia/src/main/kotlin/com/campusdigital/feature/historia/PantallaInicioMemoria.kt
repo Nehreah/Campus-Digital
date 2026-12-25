@@ -16,16 +16,18 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.data.memoria.*
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.designsystem.memoria.*
 import com.campusdigital.core.domain.memoria.ProgresoMemoria
 import com.campusdigital.core.domain.memoria.RepositorioProgresoMemoria
+import com.campusdigital.core.model.memoria.CatalogoMemoria
 import com.campusdigital.core.model.memoria.TerritorioMemoria
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
-import com.campusdigital.core.model.memoria.CatalogoMemoria
+import kotlinx.coroutines.withContext
 
 @Composable
 fun InicioMemoria(
@@ -35,7 +37,8 @@ fun InicioMemoria(
     repositorioCompartido: RepositorioMemoria? = null,
 ) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio =
+        repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     var progreso by remember(progresoLocal) { mutableStateOf<ProgresoMemoria?>(null) }
     var errorProgreso by remember(progresoLocal) { mutableStateOf(false) }
@@ -43,9 +46,17 @@ fun InicioMemoria(
     var consulta by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(repositorio, recarga) { repositorio.cargar() }
     LaunchedEffect(progresoLocal, recarga) {
-        try { progreso = progresoLocal.obtener(); errorProgreso = false }
-        catch (e: CancellationException) { throw e }
-        catch (_: Exception) { progreso = null; errorProgreso = true }
+        try {
+            progreso = progresoLocal.obtener()
+            errorProgreso = false
+        } catch (
+            e: CancellationException,
+        ) {
+            throw e
+        } catch (_: Exception) {
+            progreso = null
+            errorProgreso = true
+        }
     }
     val almacenRevision = remember(contexto) { AlmacenAndroidMemoria(contexto) }
     var revisionTemporal by remember { mutableStateOf<CatalogoMemoria?>(null) }
@@ -56,38 +67,66 @@ fun InicioMemoria(
     val scope = rememberCoroutineScope()
     LaunchedEffect(almacenRevision, recarga) {
         try {
-            val datos = withContext(Dispatchers.IO) { almacenRevision.catalogoTemporal() to almacenRevision.excluidosTemporales() }
-            revisionTemporal = datos.first; excluidos = datos.second
-        } catch (e: CancellationException) { throw e }
-        catch (_: Exception) { errorRevision = true }
+            val datos =
+                withContext(Dispatchers.IO) {
+                    almacenRevision.catalogoTemporal() to
+                        almacenRevision.excluidosTemporales()
+                }
+            revisionTemporal = datos.first
+            excluidos = datos.second
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            errorRevision = true
+        }
     }
     val disponible = estado as? EstadoCatalogoMemoria.Disponible
     val publicos = remember(disponible) { disponible?.catalogo?.buscar().orEmpty() }
     val conteos = remember(publicos) { conteosTerritoriosMemoria(publicos) }
     val ultimo = remember(publicos, progreso) { ultimoAcontecimientoMemoria(publicos, progreso) }
     TemaMemoria {
-        LazyColumn(modifier = modifier.fillMaxSize().testTag("memoria_indice"),
-            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(
+            modifier = modifier.fillMaxSize().testTag("memoria_indice"),
+            contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 88.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             item(key = "portada") {
                 TarjetaMemoria {
                     EncabezadoMemoria("Memoria", "Historia del movimiento estudiantil")
-                    Text("Explora las luchas, ideas y experiencias que han transformado la universidad en Cali, Colombia y América Latina.", style = MaterialTheme.typography.bodyLarge)
-                    Image(painter = painterResource(R.drawable.memoria_fox_editorial_explorer), contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(156.dp))
-                    AccionMemoria("Explorar la memoria", { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas()) },
-                        Modifier.fillMaxWidth().testTag("memoria_abrir_atlas"))
-                    OutlinedButton(onClick = { alAbrir(SeccionMemoria.RETOS, SeleccionAtlas()) },
-                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("memoria_abrir_retos")) {
-                        Text("Retos y prácticas")
-                    }
+                    Text(
+                        "Explora las luchas, ideas y experiencias que han transformado la universidad en Cali, Colombia y América Latina.",
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Image(
+                        painter = painterResource(R.drawable.memoria_fox_editorial_explorer),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(156.dp),
+                    )
+                    AccionMemoria(
+                        "Explorar la memoria",
+                        { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas()) },
+                        Modifier.fillMaxWidth().testTag("memoria_abrir_atlas"),
+                    )
+                    BotonCampus(
+                        texto = "Retos y prácticas",
+                        onClick = { alAbrir(SeccionMemoria.RETOS, SeleccionAtlas()) },
+                        tipo = TipoBoton.SECUNDARIO,
+                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("memoria_abrir_retos"),
+                    )
                     ultimo?.let { evento ->
-                        OutlinedButton(onClick = { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(acontecimiento = evento.id)) },
-                            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("memoria_continuar")) {
-                            Text("Continuar: ${evento.titulo}")
-                        }
+                        BotonCampus(
+                            texto = "Continuar: ${evento.titulo}",
+                            onClick = { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(acontecimiento = evento.id)) },
+                            tipo = TipoBoton.SECUNDARIO,
+                            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("memoria_continuar"),
+                        )
                     }
-                    if (errorProgreso) Text("El progreso local no está disponible. Puedes explorar sin él.", style = MaterialTheme.typography.bodySmall)
+                    if (errorProgreso) {
+                        Text(
+                            "El progreso local no está disponible. Puedes explorar sin él.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                 }
             }
             revisionTemporal?.let { temporal ->
@@ -96,91 +135,215 @@ fun InicioMemoria(
                 item(key = "revision_temporal") {
                     TarjetaMemoria {
                         Text("Revisión editorial temporal", style = MaterialTheme.typography.titleLarge)
-                        Text("Solo esta compilación de prueba. Los cambios se guardan en este dispositivo y no modifican el catálogo definitivo.")
-                        Text("${temporal.acontecimientos.size - ocultosVigentes.size} visibles · ${ocultosVigentes.size} ocultos")
-                        OutlinedButton(onClick = { mostrarRevision = !mostrarRevision }) {
-                            Text(if (mostrarRevision) "Cerrar revisión" else "Revisar acontecimientos")
+                        Text(
+                            "Solo esta compilación de prueba. Los cambios se guardan en este dispositivo y no modifican el catálogo definitivo.",
+                        )
+                        Text(
+                            "${temporal.acontecimientos.size - ocultosVigentes.size} visibles · ${ocultosVigentes.size} ocultos",
+                        )
+                        BotonCampus(
+                            texto = if (mostrarRevision) "Cerrar revisión" else "Revisar acontecimientos",
+                            onClick = { mostrarRevision = !mostrarRevision },
+                            tipo = TipoBoton.SECUNDARIO,
+                        )
+                        if (ocultosVigentes.isNotEmpty()) {
+                            BotonCampus(
+                                texto = "Copiar IDs ocultos",
+                                onClick = {
+                                    val clipboard =
+                                        contexto.getSystemService(
+                                            android.content.Context.CLIPBOARD_SERVICE,
+                                        ) as android.content.ClipboardManager
+                                    clipboard.setPrimaryClip(
+                                        android.content.ClipData.newPlainText(
+                                            "IDs ocultos en Memoria",
+                                            ocultosVigentes.sorted().joinToString("\n"),
+                                        ),
+                                    )
+                                },
+                                tipo = TipoBoton.TEXTO,
+                            )
                         }
-                        if (ocultosVigentes.isNotEmpty()) TextButton(onClick = {
-                            val clipboard = contexto.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("IDs ocultos en Memoria", ocultosVigentes.sorted().joinToString("\n")))
-                        }) { Text("Copiar IDs ocultos") }
                         if (errorRevision) Text("No se pudo completar la operación local.")
                     }
                 }
-                if (mostrarRevision) items(temporal.acontecimientos, key = { "revision_${it.id.valor}" }) { evento ->
-                    TarjetaMemoria {
-                        Text(evento.titulo, style = MaterialTheme.typography.titleMedium)
-                        Text(evento.fecha.etiqueta)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(if (evento.id.valor in excluidos) "Oculto" else "Visible", Modifier.weight(1f))
-                            Switch(checked = evento.id.valor !in excluidos, enabled = !guardandoRevision,
-                                onCheckedChange = { visible ->
-                                    guardandoRevision = true
-                                    scope.launch {
-                                        try {
-                                            val ok = withContext(Dispatchers.IO) { almacenRevision.ocultarTemporal(evento.id, !visible) }
-                                            errorRevision = !ok
-                                            if (ok) {
-                                                excluidos = almacenRevision.excluidosTemporales()
-                                                repositorio.cargar()
-                                                recarga++
+                if (mostrarRevision) {
+                    items(temporal.acontecimientos, key = { "revision_${it.id.valor}" }) { evento ->
+                        TarjetaMemoria {
+                            Text(evento.titulo, style = MaterialTheme.typography.titleMedium)
+                            Text(evento.fecha.etiqueta)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(if (evento.id.valor in excluidos) "Oculto" else "Visible", Modifier.weight(1f))
+                                Switch(
+                                    checked = evento.id.valor !in excluidos,
+                                    enabled = !guardandoRevision,
+                                    onCheckedChange = { visible ->
+                                        guardandoRevision = true
+                                        scope.launch {
+                                            try {
+                                                val ok =
+                                                    withContext(
+                                                        Dispatchers.IO,
+                                                    ) { almacenRevision.ocultarTemporal(evento.id, !visible) }
+                                                errorRevision = !ok
+                                                if (ok) {
+                                                    excluidos = almacenRevision.excluidosTemporales()
+                                                    repositorio.cargar()
+                                                    recarga++
+                                                }
+                                            } catch (
+                                                e: CancellationException,
+                                            ) {
+                                                throw e
+                                            } catch (
+                                                _: Exception,
+                                            ) {
+                                                errorRevision = true
+                                            } finally {
+                                                guardandoRevision = false
                                             }
-                                        } catch (e: CancellationException) { throw e }
-                                        catch (_: Exception) { errorRevision = true }
-                                        finally { guardandoRevision = false }
-                                    }
-                                })
+                                        }
+                                    },
+                                )
+                            }
+                            if (evento.id.valor !in excluidos) {
+                                BotonCampus(
+                                    texto = "Consultar ficha y fuentes",
+                                    onClick = {
+                                        alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(acontecimiento = evento.id))
+                                    },
+                                    tipo = TipoBoton.TEXTO,
+                                )
+                            }
                         }
-                        if (evento.id.valor !in excluidos) TextButton(onClick = {
-                            alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(acontecimiento = evento.id))
-                        }) { Text("Consultar ficha y fuentes") }
                     }
                 }
             }
             item(key = "busqueda") {
                 TarjetaMemoria {
-                    Text("Buscar en Memoria", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-                    OutlinedTextField(value = consulta, onValueChange = { consulta = it.take(256) }, singleLine = true,
-                        label = { Text("Acontecimiento, año o tema") }, modifier = Modifier.fillMaxWidth().testTag("memoria_busqueda_inicio"))
-                    AccionMemoria("Buscar acontecimientos", { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(consulta = consulta.trim())) },
-                        Modifier.fillMaxWidth().testTag("memoria_buscar"), habilitada = consulta.isNotBlank())
+                    Text(
+                        "Buscar en Memoria",
+                        Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    OutlinedTextField(
+                        value = consulta,
+                        onValueChange = { consulta = it.take(256) },
+                        singleLine = true,
+                        label = { Text("Acontecimiento, año o tema") },
+                        modifier = Modifier.fillMaxWidth().testTag("memoria_busqueda_inicio"),
+                    )
+                    AccionMemoria(
+                        "Buscar acontecimientos",
+                        { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(consulta = consulta.trim())) },
+                        Modifier.fillMaxWidth().testTag("memoria_buscar"),
+                        habilitada = consulta.isNotBlank(),
+                    )
                 }
             }
             item(key = "estado") {
                 when (val actual = estado) {
-                    EstadoCatalogoMemoria.Cargando -> AvisoMemoria(EstadoVisualMemoria.CARGANDO, "Consultando el catálogo local.")
-                    is EstadoCatalogoMemoria.Error -> AvisoMemoria(EstadoVisualMemoria.ERROR, actual.mensaje, textoAccion = "Reintentar", onAccion = { recarga++ })
+                    EstadoCatalogoMemoria.Cargando ->
+                        AvisoMemoria(
+                            EstadoVisualMemoria.CARGANDO,
+                            "Consultando el catálogo local.",
+                        )
+                    is EstadoCatalogoMemoria.Error ->
+                        AvisoMemoria(EstadoVisualMemoria.ERROR, actual.mensaje, textoAccion = "Reintentar", onAccion = {
+                            recarga++
+                        })
                     is EstadoCatalogoMemoria.Disponible -> {
-                        if (publicos.isEmpty()) AvisoMemoria(EstadoVisualMemoria.VACIO, "El catálogo está en revisión editorial. Aún no hay acontecimientos autorizados para publicación.")
-                        else Text("${publicos.size} acontecimientos disponibles sin conexión", style = MaterialTheme.typography.bodyMedium)
+                        if (publicos.isEmpty()) {
+                            AvisoMemoria(
+                                EstadoVisualMemoria.VACIO,
+                                "El catálogo está en revisión editorial. Aún no hay acontecimientos autorizados para publicación.",
+                            )
+                        } else {
+                            Text(
+                                "${publicos.size} acontecimientos disponibles sin conexión",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
                         actual.aviso?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     }
                 }
             }
-            item(key = "territorios_titulo") { Text("Explorar por territorio", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge) }
-            items(listOf(TerritorioMemoria.CALI_UNIVALLE, TerritorioMemoria.COLOMBIA, TerritorioMemoria.AMERICA_LATINA), key = { "territorio_${it.name}" }) { territorio ->
+            item(key = "territorios_titulo") {
+                Text(
+                    "Explorar por territorio",
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            }
+            items(
+                listOf(
+                    TerritorioMemoria.CALI_UNIVALLE,
+                    TerritorioMemoria.COLOMBIA,
+                    TerritorioMemoria.AMERICA_LATINA,
+                ),
+                key = {
+                    "territorio_${it.name}"
+                },
+            ) { territorio ->
                 TarjetaMemoria {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                         Icon(IconosCampus.Place, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
                         Column(Modifier.weight(1f)) {
                             Text(nombreTerritorioMemoria(territorio), style = MaterialTheme.typography.titleMedium)
-                            Text(if (disponible == null) "Catálogo local por consultar" else "${conteos.getValue(territorio)} acontecimientos disponibles", style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                if (disponible ==
+                                    null
+                                ) {
+                                    "Catálogo local por consultar"
+                                } else {
+                                    "${conteos.getValue(territorio)} acontecimientos disponibles"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                            )
                         }
                     }
-                    OutlinedButton(onClick = { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(territorio = territorio)) },
-                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("memoria_territorio_${territorio.name.lowercase()}")) {
-                        Text("Explorar ${nombreTerritorioMemoria(territorio)}")
-                    }
+                    BotonCampus(
+                        texto = "Explorar ${nombreTerritorioMemoria(territorio)}",
+                        onClick = { alAbrir(SeccionMemoria.ATLAS, SeleccionAtlas(territorio = territorio)) },
+                        tipo = TipoBoton.SECUNDARIO,
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .sizeIn(
+                                    minHeight = 48.dp,
+                                ).testTag("memoria_territorio_${territorio.name.lowercase()}"),
+                    )
                 }
             }
-            item(key = "accesos_titulo") { Text("Tu recorrido", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge) }
-            items(SeccionMemoria.accesos.filter { it != SeccionMemoria.ATLAS }.filterNot { it == SeccionMemoria.RETOS }, key = { it.ruta }) { seccion ->
+            item(key = "accesos_titulo") {
+                Text("Tu recorrido", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            }
+            items(
+                SeccionMemoria.accesos
+                    .filter {
+                        it != SeccionMemoria.ATLAS
+                    }.filterNot { it == SeccionMemoria.RETOS },
+                key = { it.ruta },
+            ) { seccion ->
                 TarjetaMemoria {
-                    TextButton(onClick = { alAbrir(seccion, SeleccionAtlas()) }, modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("memoria_abrir_${seccion.name.lowercase()}")) {
-                        Text(seccion.titulo)
-                    }
-                    Text(if (seccion.disponible) "Acceso local" else "En preparación", style = MaterialTheme.typography.bodySmall)
+                    BotonCampus(
+                        texto = seccion.titulo,
+                        onClick = { alAbrir(seccion, SeleccionAtlas()) },
+                        tipo = TipoBoton.TEXTO,
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .sizeIn(
+                                    minHeight = 48.dp,
+                                ).testTag("memoria_abrir_${seccion.name.lowercase()}"),
+                    )
+                    Text(
+                        if (seccion.disponible) "Acceso local" else "En preparación",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                 }
             }
         }

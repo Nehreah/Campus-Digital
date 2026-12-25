@@ -43,8 +43,9 @@ class MemoriaVisualTest {
             }
         }
         regla.runOnIdle {
-            assertEquals(Color(MemoriaOscura.fondo), fondoMemoria)
+            assertEquals(fondoPadre, fondoMemoria)
             assertEquals(fondoPadre, fondoHermano)
+            assert(fondoMemoria != Color.Unspecified)
         }
     }
 

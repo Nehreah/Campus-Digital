@@ -91,9 +91,9 @@ private fun TarjetaVisibilidadBle(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         LinearProgressIndicator(progress = { progreso }, modifier = Modifier.fillMaxWidth())
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         BotonCampus(texto = "Detener", onClick = alCancelar, tipo = TipoBoton.SECUNDARIO)
     }
 }
@@ -119,18 +119,18 @@ private fun VistaPreviaTarjetaRecibida(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             campos.forEach { (etiqueta, valor) ->
                 Text(text = "$etiqueta: $valor", style = MaterialTheme.typography.bodyMedium)
             }
         }
         mensaje?.let { aviso ->
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Text(text = aviso, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
-        Spacer(modifier = Modifier.height(16.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Spacer(modifier = Modifier.height(4.dp))
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             BotonCampus(
                 texto = if (guardado) "Cerrar" else "Descartar",
                 onClick = alDescartar,

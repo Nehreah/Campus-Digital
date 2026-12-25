@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,13 +15,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +34,9 @@ import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.model.academico.tareas.Anexo
 import com.campusdigital.core.model.academico.tareas.EstadoDeTarea
@@ -102,12 +102,17 @@ private fun ListaDelArchivo(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(entradas, key = { it.tarea.id }) { entrada ->
-            Card(Modifier.fillMaxWidth().clickable { alElegir(entrada) }) {
-                Column(Modifier.padding(12.dp)) {
-                    Text(entrada.tarea.titulo, style = MaterialTheme.typography.titleSmall)
-                    Text("${entrada.tarea.periodo.clave} · ${entrada.asignatura}")
-                    Text(entrada.motivo, style = MaterialTheme.typography.labelMedium)
-                }
+            TarjetaCampus(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { alElegir(entrada) },
+            ) {
+                Text(entrada.tarea.titulo, style = MaterialTheme.typography.titleSmall)
+                Text("${entrada.tarea.periodo.clave} · ${entrada.asignatura}")
+                Text(
+                    entrada.motivo,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
     }
@@ -143,13 +148,13 @@ private fun DetalleDeArchivo(
         }
         aviso?.let { Text(it, modifier = Modifier.padding(horizontal = 16.dp)) }
         if (puedeArchivar) {
-            TextButton(
+            BotonCampus(
+                texto = if (entrada.tarea.archivada) "Eliminar PDF del semestre" else "Archivar tarea",
                 onClick = { confirmando = true },
-                enabled = !guardando,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            ) {
-                Text(if (entrada.tarea.archivada) "Eliminar PDF del semestre" else "Archivar tarea")
-            }
+                tipo = TipoBoton.TEXTO,
+                habilitado = !guardando,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
         }
     }
     if (confirmando) {
@@ -195,8 +200,8 @@ private fun ConfirmarArchivo(
                 },
             )
         },
-        confirmButton = { TextButton(onClick = alConfirmar) { Text("Confirmar") } },
-        dismissButton = { TextButton(onClick = alCancelar) { Text("Volver a la tarea") } },
+        confirmButton = { BotonCampus(texto = "Confirmar", onClick = alConfirmar, tipo = TipoBoton.TEXTO) },
+        dismissButton = { BotonCampus(texto = "Volver a la tarea", onClick = alCancelar, tipo = TipoBoton.TEXTO) },
     )
 }
 
@@ -232,13 +237,15 @@ private fun ExportarPdfDelArchivo(
         val id = anexo.archivoId
         if (id != null) {
             val nombre = anexo.nombreArchivo ?: "Tarea.pdf"
-            TextButton(
-                enabled = disponible,
+            BotonCampus(
+                texto = "Guardar copia: $nombre",
                 onClick = {
                     idElegido = id
                     selector.launch(nombre)
                 },
-            ) { Text("Guardar copia: $nombre") }
+                tipo = TipoBoton.TEXTO,
+                habilitado = disponible,
+            )
         }
     }
 }

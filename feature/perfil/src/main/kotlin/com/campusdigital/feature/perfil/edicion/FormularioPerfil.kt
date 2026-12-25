@@ -34,8 +34,8 @@ fun FormularioPerfil(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = modifier.padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         CamposDeDatos(estado = estado, acciones = acciones)
         PreferenciasDeTarjeta(estado = estado, acciones = acciones)
@@ -54,7 +54,7 @@ private fun CamposDeDatos(
     estado: EstadoPerfil,
     acciones: AccionesPerfil,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(text = "Datos", style = MaterialTheme.typography.titleMedium)
         CampoDeTexto(
             etiqueta = "Nombre",
@@ -222,7 +222,7 @@ private fun InterruptorTarjeta(
                 onValueChange = onCambiar,
             )
     Row(
-        modifier = seleccion.padding(vertical = 6.dp),
+        modifier = seleccion.padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

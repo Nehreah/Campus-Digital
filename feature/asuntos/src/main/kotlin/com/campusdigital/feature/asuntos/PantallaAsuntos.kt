@@ -12,7 +12,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
@@ -21,10 +20,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TextoTarjeta
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 
 /** M14.1: portada y navegación. Las herramientas posteriores conservan sus propias microfases. */
@@ -45,13 +46,13 @@ fun PantallaAsuntos(
                     .padding(bottom = 88.dp),
         ) {
             seccion.padre?.let { padre ->
-                TextButton(
+                BotonCampus(
+                    texto = "Volver",
                     onClick = { alAbrir(padre) },
-                    modifier = Modifier.padding(horizontal = 12.dp).testTag("asuntos_volver"),
-                ) {
-                    Icon(IconosCampus.ArrowBack, contentDescription = null)
-                    Text("Volver", modifier = Modifier.padding(start = 8.dp))
-                }
+                    tipo = TipoBoton.TEXTO,
+                    icono = IconosCampus.ArrowBack,
+                    modifier = Modifier.padding(horizontal = 8.dp).testTag("asuntos_volver"),
+                )
             }
             EncabezadoSeccion(
                 titulo = seccion.titulo,
@@ -76,15 +77,15 @@ fun PantallaAsuntos(
                         text = "CampusDigital es un proyecto independiente. Si necesitas ayuda ahora, " +
                             "acude a los canales institucionales o a una persona de confianza. " +
                             "Esta pantalla no es un servicio de emergencia.",
-                        modifier = Modifier.padding(horizontal = 24.dp),
+                        modifier = Modifier.padding(horizontal = 16.dp),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             } else {
                 Column(
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     for (hija in seccion.hijos) {
                         TarjetaAsuntos(hija) { alAbrir(hija) }
@@ -104,7 +105,7 @@ private fun TarjetaAsuntos(seccion: SeccionAsuntos, alAbrir: () -> Unit) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Icon(
                 imageVector = if (seccion.enConstruccion) IconosCampus.Info else IconosCampus.Groups,

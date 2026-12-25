@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCristalVioleta
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.designsystem.tema.PaletaCampus
@@ -109,16 +109,15 @@ private fun RutaDePerfil(
             controlador.navigate(RutasExtra.COMPARTIR_BLUETOOTH) { launchSingleTop = true }
         },
         moduloNoticias = {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 if (conMatricula) {
                     FilaAccionPerfil(
                         icono = IconosCampus.Schedule,
                         texto = "Ver horario del día",
                         onClick = alAbrirHorario,
-                    )
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
                     )
                 }
                 FilaAccionPerfil(
@@ -126,14 +125,13 @@ private fun RutaDePerfil(
                     texto = "Copias de seguridad",
                     onClick = alAbrirRespaldo,
                 )
-                Spacer(modifier = Modifier.height(8.dp))
                 SelectorAparienciaPerfil(
                     paletaActual = paletaActual,
                     modoOscuro = modoOscuro,
                     alCambiarPaleta = alCambiarPaleta,
                     alCambiarModoOscuro = alCambiarModoOscuro,
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(2.dp))
                 ModuloNoticiasDesdeApp(componente)
             }
         },
@@ -175,7 +173,7 @@ private fun SelectorAparienciaPerfil(
                 modifier = Modifier.semantics { contentDescription = "Alternar modo oscuro" },
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -211,33 +209,34 @@ private fun FilaAccionPerfil(
     texto: String,
     onClick: () -> Unit,
 ) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onClick)
-                .padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    TarjetaCampus(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        onClick = onClick,
     ) {
-        Icon(
-            imageVector = icono,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(22.dp),
-        )
-        Text(
-            text = texto,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
-        Icon(
-            imageVector = IconosCampus.KeyboardArrowRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(20.dp),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(
+                imageVector = icono,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = texto,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Icon(
+                imageVector = IconosCampus.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(18.dp),
+            )
+        }
     }
 }
 

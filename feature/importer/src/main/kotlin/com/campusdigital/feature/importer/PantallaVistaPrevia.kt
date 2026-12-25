@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -33,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.tema.TemaCampusDigital
 import com.campusdigital.core.domain.academico.AdvertenciaDeImportacion
@@ -110,8 +109,8 @@ fun ContenidoVistaPrevia(
             modifier
                 .fillMaxSize()
                 .safeDrawingPadding(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
             Text(
@@ -124,7 +123,7 @@ fun ContenidoVistaPrevia(
                         "Las advertencias no impiden guardar.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = 4.dp),
             )
         }
 
@@ -185,23 +184,17 @@ fun ContenidoVistaPrevia(
 
 @Composable
 private fun TarjetaDeAdvertencias(advertencias: List<AdvertenciaDeImportacion>) {
-    Card(
-        colors =
-            CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.errorContainer,
-            ),
+    TarjetaCampus(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = "Revisa estos avisos",
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.error,
             )
             advertencias.forEach { advertencia ->
                 Text(
@@ -241,11 +234,8 @@ private fun TarjetaDeAsignatura(
     alCambiarNota: (String) -> Unit,
     habilitada: Boolean,
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+    TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

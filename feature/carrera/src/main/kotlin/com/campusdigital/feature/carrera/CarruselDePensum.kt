@@ -112,8 +112,8 @@ private fun PaginaDelPeriodo(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 88.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item { EncabezadoDelPeriodo(matricula) }
         items(matricula.asignaturas, key = { "${it.codigo}:${it.grupo}" }) { asignatura ->
@@ -224,11 +224,11 @@ private fun TarjetaDeAsignatura(asignatura: AsignaturaCursada) {
             asignatura.nota != null -> IconosCampus.CheckCircle
             else -> IconosCampus.Block
         }
-    TarjetaCristalVioleta(radio = 20.dp) {
+    TarjetaCristalVioleta(radio = 18.dp) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(
                 modifier =

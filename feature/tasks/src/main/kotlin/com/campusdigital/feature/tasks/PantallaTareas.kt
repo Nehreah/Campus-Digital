@@ -1,25 +1,20 @@
 package com.campusdigital.feature.tasks
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,8 +30,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.carrera.SemestreActual
 import com.campusdigital.core.domain.academico.horario.EmparejadorDeHorario
@@ -99,7 +97,14 @@ fun PantallaTareas(
                 }
             },
         )
-        alAbrirArchivo?.let { TextButton(onClick = it) { Text("Archivo de tareas") } }
+        alAbrirArchivo?.let {
+            BotonCampus(
+                texto = "Archivo de tareas",
+                onClick = it,
+                tipo = TipoBoton.TEXTO,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
+        }
         when (val resultado = historial) {
             null -> Cargando("Cargando tus tareas", Modifier.weight(1f))
             is Resultado.Fallo ->
@@ -274,7 +279,6 @@ private fun PanelDelSemestre(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Indicador(
                 valor = materias,
@@ -309,15 +313,13 @@ private fun Indicador(
     etiqueta: String,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier) {
-        Column(Modifier.padding(12.dp)) {
-            Text("$valor", style = MaterialTheme.typography.headlineMedium)
-            Text(
-                etiqueta,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+    TarjetaCampus(modifier) {
+        Text("$valor", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            etiqueta,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
@@ -331,17 +333,14 @@ private fun TarjetaDeAsignatura(
 ) {
     val proxima = remember(bloques, ahora) { ProximaClase.de(bloques, ahora) }
     val proximaTarea = tareas.firstOrNull()
-    Card(
+    TarjetaCampus(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clickable(onClick = alAbrir)
                 .semantics(mergeDescendants = true) {},
+        onClick = alAbrir,
     ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     asignatura.nombre,

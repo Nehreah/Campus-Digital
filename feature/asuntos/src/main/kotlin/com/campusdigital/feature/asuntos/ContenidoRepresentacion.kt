@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,15 +16,17 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 
 @Composable
 internal fun ContenidoRepresentacion(seccion: SeccionAsuntos, alAbrir: (SeccionAsuntos) -> Unit) {
     val esOrganizaciones = seccion == SeccionAsuntos.ORGANIZACIONES
     val relacionada = if (seccion == SeccionAsuntos.CONSEJOS) SeccionAsuntos.REPRESENTANTES else SeccionAsuntos.CONSEJOS
     Column(
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp).testTag("representacion_${seccion.id}"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("representacion_${seccion.id}"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text("Guía informativa · revisión documental ${CatalogoRepresentacion.revisionDocumental}",
             style = MaterialTheme.typography.titleMedium)
@@ -36,10 +37,12 @@ internal fun ContenidoRepresentacion(seccion: SeccionAsuntos, alAbrir: (SeccionA
         for (ficha in CatalogoRepresentacion.fichas(seccion)) {
             var abierta by rememberSaveable(ficha.id) { mutableStateOf(false) }
             TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
-                TextButton(onClick = { abierta = !abierta },
-                    modifier = Modifier.fillMaxWidth().testTag("representacion_ficha_${ficha.id}")) {
-                    Text("${ficha.titulo} · ${if (abierta) "Ocultar" else "Leer"}")
-                }
+                BotonCampus(
+                    texto = "${ficha.titulo} · ${if (abierta) "Ocultar" else "Leer"}",
+                    onClick = { abierta = !abierta },
+                    tipo = TipoBoton.TEXTO,
+                    modifier = Modifier.fillMaxWidth().testTag("representacion_ficha_${ficha.id}"),
+                )
                 if (abierta) {
                     Text(ficha.descripcion, style = MaterialTheme.typography.bodyMedium)
                     EnlaceFuente(ficha.fuente)
@@ -51,8 +54,11 @@ internal fun ContenidoRepresentacion(seccion: SeccionAsuntos, alAbrir: (SeccionA
         Text("El contenido se puede leer sin conexión. Los enlaces requieren internet y abren el navegador externo.",
             style = MaterialTheme.typography.bodySmall)
         for (fuente in CatalogoRepresentacion.fuentesPara(seccion)) EnlaceFuente(fuente)
-        TextButton(onClick = { alAbrir(relacionada) }, modifier = Modifier.testTag("representacion_relacionada")) {
-            Text("Consultar ${relacionada.titulo.lowercase()}")
-        }
+        BotonCampus(
+            texto = "Consultar ${relacionada.titulo.lowercase()}",
+            onClick = { alAbrir(relacionada) },
+            tipo = TipoBoton.TEXTO,
+            modifier = Modifier.testTag("representacion_relacionada"),
+        )
     }
 }

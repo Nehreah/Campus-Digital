@@ -1,6 +1,5 @@
 package com.campusdigital.core.designsystem.memoria
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -8,9 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -25,6 +21,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 
 @Composable
@@ -37,11 +35,12 @@ fun EncabezadoMemoria(titulo: String, subtitulo: String, modifier: Modifier = Mo
 
 @Composable
 fun AccionMemoria(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier, habilitada: Boolean = true) {
-    Button(
+    BotonCampus(
+        texto = texto,
         onClick = onClick,
         modifier = modifier.sizeIn(minWidth = MedidasMemoria.TACTIL_MINIMA.dp, minHeight = MedidasMemoria.TACTIL_MINIMA.dp),
-        enabled = habilitada,
-    ) { Text(texto) }
+        habilitado = habilitada,
+    )
 }
 
 @Composable
@@ -67,13 +66,8 @@ fun FiltroMemoria(texto: String, seleccionado: Boolean, onClick: () -> Unit, mod
 
 @Composable
 fun TarjetaMemoria(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-    ) {
+    TarjetaCampus(modifier = modifier.fillMaxWidth()) {
         Column(
-            Modifier.padding(MedidasMemoria.MARGEN.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             content = contenido,
         )
@@ -92,7 +86,7 @@ fun EtiquetaMemoria(texto: String, tipo: TipoEtiquetaMemoria, modifier: Modifier
         TipoEtiquetaMemoria.SELECCION -> esquema.primaryContainer to esquema.onPrimaryContainer
     }
     Surface(modifier, shape = MaterialTheme.shapes.small, color = fondo, contentColor = textoColor) {
-        Text(texto, Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
+        Text(texto, Modifier.padding(horizontal = 8.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium)
     }
 }
 

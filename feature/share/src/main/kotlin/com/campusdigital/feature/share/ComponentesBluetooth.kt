@@ -41,7 +41,7 @@ internal fun TarjetaCodigoConfirmacion(
                 text = "Código de verificación",
                 style = MaterialTheme.typography.titleMedium,
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = codigoEspaciado,
                 style = MaterialTheme.typography.displaySmall,
@@ -53,16 +53,16 @@ internal fun TarjetaCodigoConfirmacion(
                         liveRegion = LiveRegionMode.Polite
                     },
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = pregunta,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 BotonCampus(
                     texto = "Cancelar",
@@ -118,13 +118,13 @@ internal fun TarjetaDisponibilidadBle(
         }
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
         Text(text = titulo, style = MaterialTheme.typography.titleMedium)
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = detalle,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         if (esPermiso) {
             BotonCampus(texto = "Conceder permiso", onClick = alPedirPermisos)
         } else if (disponibilidad != EstadoDisponibilidadBle.NO_SOPORTADO) {

@@ -3,6 +3,8 @@ package com.campusdigital.feature.campus.melendez
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import java.io.File
@@ -48,25 +50,42 @@ internal fun ControlDetalle(
     if (ocupado) LinearProgressIndicator()
     if (mensaje.isNotBlank()) Text(mensaje)
     if (archivo == null) {
-        TextButton(onClick = { importar.launch(arrayOf("*/*")) }, enabled = !ocupado) {
-            Text("Importar melendez-v1.mbtiles · 2,28 MB")
-        }
+        BotonCampus(
+            texto = "Importar melendez-v1.mbtiles · 2,28 MB",
+            onClick = { importar.launch(arrayOf("*/*")) },
+            tipo = TipoBoton.TEXTO,
+            habilitado = !ocupado,
+        )
     } else {
-        TextButton(onClick = { cambiar(!activo) }, enabled = !ocupado) {
-            Text(if (activo) "Mostrar básico" else "Mostrar detalle")
-        }
-        TextButton(onClick = { confirmar = true }, enabled = !ocupado) { Text("Eliminar detalle local") }
+        BotonCampus(
+            texto = if (activo) "Mostrar básico" else "Mostrar detalle",
+            onClick = { cambiar(!activo) },
+            tipo = TipoBoton.TEXTO,
+            habilitado = !ocupado,
+        )
+        BotonCampus(
+            texto = "Eliminar detalle local",
+            onClick = { confirmar = true },
+            tipo = TipoBoton.TEXTO,
+            habilitado = !ocupado,
+        )
     }
     if (confirmar) AlertDialog(
         onDismissRequest = { confirmar = false },
         title = { Text("¿Eliminar solo el detalle?") },
         text = { Text("El mapa básico, el horario y el directorio se conservan.") },
         confirmButton = {
-            TextButton(onClick = {
-                confirmar = false
-                operar { AlmacenPlano.borrar(ctx); null }
-            }) { Text("Eliminar") }
+            BotonCampus(
+                texto = "Eliminar",
+                tipo = TipoBoton.TEXTO,
+                onClick = {
+                    confirmar = false
+                    operar { AlmacenPlano.borrar(ctx); null }
+                },
+            )
         },
-        dismissButton = { TextButton(onClick = { confirmar = false }) { Text("Cancelar") } },
+        dismissButton = {
+            BotonCampus(texto = "Cancelar", tipo = TipoBoton.TEXTO, onClick = { confirmar = false })
+        },
     )
 }

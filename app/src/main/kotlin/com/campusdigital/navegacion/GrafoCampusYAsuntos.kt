@@ -10,7 +10,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.campusdigital.core.database.campus.LectorDeCampusSqlite
-import com.campusdigital.core.designsystem.tema.TemaCampusDigital
 import com.campusdigital.core.model.campus.EdificioCampus
 import com.campusdigital.core.model.campus.EstadoEdificio
 import com.campusdigital.core.model.campus.FotoCampus
@@ -51,9 +50,7 @@ internal fun NavGraphBuilder.grafoCampusYAsuntos(
             }
         BackHandler(enabled = codigoDetalleCampus != null) { alCambiarDetalleCampus(null) }
         val agendaMapa = recordarAgendaMapa(componente, clavePerfil to importacion)
-        val banderas = recordarBanderasPilotoTema()
-        TemaCampusDigital(temaAlternativo = banderas.campus) {
-            PantallaCampus(
+        PantallaCampus(
                 cargarCatalogo = cargar,
                 edificioSeleccionado = edificioSeleccionado,
                 alLimpiarSeleccion = alLimpiarSeleccion,
@@ -68,7 +65,6 @@ internal fun NavGraphBuilder.grafoCampusYAsuntos(
                 errorAgenda = agendaMapa.errorLectura,
                 iniciarNavegacion = navegarAlAmpliar,
             )
-        }
     }
     composable(Destino.ASUNTOS.ruta) {
         var idSeccion by rememberSaveable { mutableStateOf(SeccionAsuntos.INICIO.id) }

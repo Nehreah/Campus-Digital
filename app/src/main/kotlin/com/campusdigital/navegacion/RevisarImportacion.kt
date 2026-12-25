@@ -20,6 +20,7 @@ import com.campusdigital.core.domain.academico.ResultadoDeFusion
 import com.campusdigital.core.domain.academico.importar.TabuladoAnalizado
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.academico.ProgramaAcademico
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import com.campusdigital.feature.importer.PantallaVistaPrevia
 
 /** Confirma la identidad que se trasladará del SIRA al perfil. */
@@ -55,17 +56,19 @@ internal fun RevisarImportacion(
         puedeConfirmar =
             datos.nombre.isNotBlank() && datos.codigoPrograma.isNotBlank() && datos.nombrePrograma.isNotBlank(),
     ) { habilitado ->
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Confirma tu perfil", style = MaterialTheme.typography.titleMedium)
-            Text("Código estudiantil: ${encabezado.estudiante.codigo}")
-            encabezado.correoInstitucional?.let { Text(it) }
-            CampoImportado("Nombre", datos.nombre, { datos.nombre = it }, habilitado)
-            CampoImportado("Apellidos", datos.apellido, { datos.apellido = it }, habilitado)
-            if (encabezado.programa == null) {
-                CampoImportado("Código del programa", datos.codigoPrograma, { datos.codigoPrograma = it }, habilitado)
-                CampoImportado("Nombre del programa", datos.nombrePrograma, { datos.nombrePrograma = it }, habilitado)
-            } else {
-                Text(datos.nombrePrograma)
+        TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Confirma tu perfil", style = MaterialTheme.typography.titleMedium)
+                Text("Código estudiantil: ${encabezado.estudiante.codigo}")
+                encabezado.correoInstitucional?.let { Text(it) }
+                CampoImportado("Nombre", datos.nombre, { datos.nombre = it }, habilitado)
+                CampoImportado("Apellidos", datos.apellido, { datos.apellido = it }, habilitado)
+                if (encabezado.programa == null) {
+                    CampoImportado("Código del programa", datos.codigoPrograma, { datos.codigoPrograma = it }, habilitado)
+                    CampoImportado("Nombre del programa", datos.nombrePrograma, { datos.nombrePrograma = it }, habilitado)
+                } else {
+                    Text(datos.nombrePrograma)
+                }
             }
         }
     }

@@ -14,13 +14,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +29,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.di.ComponenteApp
 import com.campusdigital.notificaciones.recordatoriosVigentes
 import kotlinx.coroutines.CancellationException
@@ -75,8 +74,10 @@ fun PantallaRespaldo(componente: ComponenteApp, alCerrar: () -> Unit, alRestaura
             onDismissRequest = { pendiente = null },
             title = { Text("Sustituir los datos locales") },
             text = { Text("Se reemplazarán perfil, historial académico, tareas, compañeros y anexos. Las copias nuevas también sustituyen el progreso de Memoria; las antiguas lo conservan. Crea antes una copia si quieres conservarlos. No se combinarán los datos.") },
-            dismissButton = { TextButton(onClick = { pendiente = null }) { Text("Cancelar") } },
-            confirmButton = { TextButton(onClick = {
+            dismissButton = {
+                BotonCampus(texto = "Cancelar", onClick = { pendiente = null }, tipo = TipoBoton.TEXTO)
+            },
+            confirmButton = { BotonCampus(texto = "Sustituir datos", tipo = TipoBoton.TEXTO, onClick = {
                 pendiente = null
                 ocupado = true
                 val secreto = frase.toCharArray()
@@ -103,17 +104,28 @@ fun PantallaRespaldo(componente: ComponenteApp, alCerrar: () -> Unit, alRestaura
                     catch (_: Exception) { mensaje = "No se pudo restaurar. Comprueba la frase, la versión y la integridad del archivo. Los datos previos se conservan si la transacción no se confirmó." }
                     finally { secreto.fill('\u0000'); ocupado = false }
                 }
-            }) { Text("Sustituir datos") } },
+            }) },
         )
     }
     if (restaurado && !ocupado) {
-        AlertDialog(onDismissRequest = {}, title = { Text("Restauración finalizada") },
-            text = { Text(mensaje) }, confirmButton = { TextButton(onClick = alRestaurar) { Text("Recargar aplicación") } })
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Restauración finalizada") },
+            text = { Text(mensaje) },
+            confirmButton = {
+                BotonCampus(texto = "Recargar aplicación", onClick = alRestaurar, tipo = TipoBoton.TEXTO)
+            },
+        )
     }
-    Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        TextButton(onClick = alCerrar, enabled = !ocupado && !restaurado) { Text("Volver") }
-        Text("Copias de seguridad", style = MaterialTheme.typography.headlineMedium)
+    Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        BotonCampus(
+            texto = "Volver",
+            onClick = alCerrar,
+            tipo = TipoBoton.TEXTO,
+            habilitado = !ocupado && !restaurado,
+        )
+        Text("Copias de seguridad", style = MaterialTheme.typography.headlineSmall)
         Text("Traslada tus datos a otro dispositivo. La copia contiene tu perfil, historial, tareas, compañeros, archivos adjuntos y progreso de Memoria. No incluye claves del dispositivo ni preferencias independientes del historial, como el horario manual.")
         Text("Usa una frase de paso larga y única (12–256 caracteres). No hay recuperación de la frase olvidada. Elige un almacenamiento de confianza; la aplicación no sube el archivo automáticamente.")
         OutlinedTextField(value = frase, onValueChange = { if (it.length <= 256) frase = it },
@@ -122,10 +134,31 @@ fun PantallaRespaldo(componente: ComponenteApp, alCerrar: () -> Unit, alRestaura
         OutlinedTextField(value = repetida, onValueChange = { if (it.length <= 256) repetida = it },
             enabled = !ocupado && !restaurado, singleLine = true, label = { Text("Repite la frase para exportar") },
             visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
-        Button(enabled = !ocupado && !restaurado && frase.length >= 12 && frase == repetida,
-            onClick = { ocupado = true; try { exportador.launch("CampusDigital.cdbak") } catch (_: Exception) { ocupado = false; mensaje = "No se pudo abrir el selector." } }, modifier = Modifier.fillMaxWidth()) { Text("Guardar copia cifrada") }
-        OutlinedButton(enabled = !ocupado && !restaurado && frase.length >= 12,
-            onClick = { ocupado = true; try { importador.launch(arrayOf("*/*")) } catch (_: Exception) { ocupado = false; mensaje = "No se pudo abrir el selector." } }, modifier = Modifier.fillMaxWidth()) { Text("Restaurar desde una copia") }
+        BotonCampus(
+            texto = "Guardar copia cifrada",
+            habilitado = !ocupado && !restaurado && frase.length >= 12 && frase == repetida,
+            onClick = {
+                ocupado = true
+                try { exportador.launch("CampusDigital.cdbak") } catch (_: Exception) {
+                    ocupado = false
+                    mensaje = "No se pudo abrir el selector."
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        BotonCampus(
+            texto = "Restaurar desde una copia",
+            tipo = TipoBoton.SECUNDARIO,
+            habilitado = !ocupado && !restaurado && frase.length >= 12,
+            onClick = {
+                ocupado = true
+                try { importador.launch(arrayOf("*/*")) } catch (_: Exception) {
+                    ocupado = false
+                    mensaje = "No se pudo abrir el selector."
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
         if (ocupado) { CircularProgressIndicator(); Text("Procesando copia de seguridad…") }
         if (mensaje.isNotEmpty()) Text(mensaje, style = MaterialTheme.typography.bodyMedium)
     }

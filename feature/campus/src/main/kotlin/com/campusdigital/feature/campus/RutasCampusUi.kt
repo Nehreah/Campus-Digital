@@ -10,6 +10,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.domain.campus.GrafoPeatonal
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.domain.campus.LectorGrafoPeatonal
 import java.security.MessageDigest
 import org.json.JSONObject
@@ -54,8 +57,11 @@ internal fun SelectorAccesoCampus(titulo: String, accesos: List<AccesoRutaCampus
             if (visibles.isEmpty()) Text("No hay accesos documentados para esta búsqueda.")
             LazyColumn(Modifier.heightIn(max = 300.dp)) {
                 items(visibles, key = { it.id }) { acceso ->
-                    TextButton(onClick = { alElegir(acceso) }, modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.fillMaxWidth()) {
+                    TarjetaCampus(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { alElegir(acceso) },
+                    ) {
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(listOfNotNull(acceso.codigo, acceso.nombre).joinToString(" · "))
                             Text(if (acceso.codigo == null) "Entrada al campus" else "Acceso documentado", style = MaterialTheme.typography.labelSmall)
                         }
@@ -63,5 +69,7 @@ internal fun SelectorAccesoCampus(titulo: String, accesos: List<AccesoRutaCampus
                 }
             }
         }
-    }, confirmButton = { TextButton(onClick = alCerrar) { Text("Cerrar") } })
+    }, confirmButton = {
+        BotonCampus(texto = "Cerrar", onClick = alCerrar, tipo = TipoBoton.TEXTO)
+    })
 }

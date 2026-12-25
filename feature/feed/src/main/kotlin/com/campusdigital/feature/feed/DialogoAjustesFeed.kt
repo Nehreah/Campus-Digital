@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +15,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.model.feed.AjustesDelFeed
 
 /** Diálogo de preferencias por tipo de aviso e imágenes solo con Wi-Fi (plan 8.10 y 9.6). */
@@ -41,9 +42,11 @@ internal fun DialogoAjustesFeed(
                 FilaInterruptor("Descargar imágenes solo con Wi-Fi", soloWifi) { soloWifi = it }
             }
         },
-        dismissButton = { TextButton(onClick = alCerrar) { Text("Cancelar") } },
+        dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCerrar, tipo = TipoBoton.TEXTO) },
         confirmButton = {
-            TextButton(
+            BotonCampus(
+                texto = "Guardar",
+                tipo = TipoBoton.TEXTO,
                 onClick = {
                     alGuardar(
                         ajustes.copy(
@@ -54,7 +57,7 @@ internal fun DialogoAjustesFeed(
                         ),
                     )
                 },
-            ) { Text("Guardar") }
+            )
         },
     )
 }

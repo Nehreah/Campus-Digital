@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,7 +59,7 @@ internal fun TarjetaEntradaFeed(
     TarjetaCampus(modifier = modifier.fillMaxWidth()) {
         if (archivada) Text("Aviso archivado · no vigente", style = MaterialTheme.typography.labelMedium)
         else EtiquetaDeEntrada(entrada.tipo, entrada.nivel)
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         Text(text = entrada.titulo, style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
@@ -70,7 +69,7 @@ internal fun TarjetaEntradaFeed(
         )
         val imagen = entrada.imagen
         if (imagen != null && imagenBytes != null) {
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             ImagenDeEntrada(imagen, imagenBytes)
         }
         if (expandida && !entrada.cuerpo.isNullOrBlank()) {
@@ -181,7 +180,7 @@ private fun DialogoConfirmarEnlace(
         onDismissRequest = alCancelar,
         title = { Text("Abrir enlace externo") },
         text = { Text("Se abrirá en el navegador externo el sitio: $dominio") },
-        dismissButton = { TextButton(onClick = alCancelar) { Text("Cancelar") } },
-        confirmButton = { TextButton(onClick = alConfirmar) { Text("Abrir") } },
+        dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCancelar, tipo = TipoBoton.TEXTO) },
+        confirmButton = { BotonCampus(texto = "Abrir", onClick = alConfirmar, tipo = TipoBoton.TEXTO) },
     )
 }

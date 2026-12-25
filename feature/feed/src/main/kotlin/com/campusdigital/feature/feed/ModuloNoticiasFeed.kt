@@ -13,7 +13,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import java.text.DateFormat
 import java.util.Date
@@ -24,7 +23,9 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.model.feed.AjustesDelFeed
 
@@ -67,7 +68,7 @@ private fun EncabezadoNoticias(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Icon(
                 imageVector = IconosCampus.Description,
@@ -106,8 +107,8 @@ private fun EncabezadoNoticias(
 @Composable
 private fun ContenidoDesplegadoNoticias(estado: EstadoNoticiasFeed) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (!estado.actualizacionDisponible) Text("Actualización remota no configurada; consulta local disponible.", style = MaterialTheme.typography.bodySmall)
         if (estado.recuperado) Text("Copia de respaldo recuperada. Su vigencia no está confirmada.", style = MaterialTheme.typography.bodySmall)
@@ -128,8 +129,12 @@ private fun ContenidoDesplegadoNoticias(estado: EstadoNoticiasFeed) {
         }
         var verArchivo by remember { mutableStateOf(false) }
         var pagina by remember(verArchivo, estado.entradas.map { it.id }, estado.archivadas.map { it.id }) { mutableIntStateOf(0) }
-        if (estado.archivadas.isNotEmpty()) TextButton(onClick = { verArchivo = !verArchivo }) {
-            Text(if (verArchivo) "Ver avisos vigentes" else "Ver archivo (${estado.archivadas.size})")
+        if (estado.archivadas.isNotEmpty()) {
+            BotonCampus(
+                texto = if (verArchivo) "Ver avisos vigentes" else "Ver archivo (${estado.archivadas.size})",
+                onClick = { verArchivo = !verArchivo },
+                tipo = TipoBoton.TEXTO,
+            )
         }
         val archivo = verArchivo && estado.archivadas.isNotEmpty()
         val visibles = if (archivo) estado.archivadas else estado.entradas
@@ -141,10 +146,19 @@ private fun ContenidoDesplegadoNoticias(estado: EstadoNoticiasFeed) {
             TarjetaEntradaFeed(entrada = entrada, imagenBytes = entrada.imagen?.let { estado.imagenesPorHash[it.sha256] }, archivada = archivo)
         }
         if (paginas > 1) Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { pagina = actual - 1 }, enabled = actual > 0) { Text("Anterior") }
+            BotonCampus(
+                texto = "Anterior",
+                onClick = { pagina = actual - 1 },
+                tipo = TipoBoton.TEXTO,
+                habilitado = actual > 0,
+            )
             Text("${actual+1} / $paginas")
-            TextButton(onClick = { pagina = actual + 1 }, enabled = actual < paginas-1) { Text("Siguiente") }
+            BotonCampus(
+                texto = "Siguiente",
+                onClick = { pagina = actual + 1 },
+                tipo = TipoBoton.TEXTO,
+                habilitado = actual < paginas - 1,
+            )
         }
-        Spacer(modifier = Modifier.height(4.dp))
     }
 }

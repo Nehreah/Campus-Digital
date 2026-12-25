@@ -61,9 +61,9 @@ fun TarjetaEstudiante(
         val extras = datos.filterNot { it.first == "Código" || it.first == "Semestre" }
 
         if (codigo != null || semestre != null) {
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 verticalAlignment = Alignment.CenterVertically,
@@ -93,7 +93,7 @@ fun TarjetaEstudiante(
             }
         }
         if (extras.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             extras.forEach { (etiqueta, valor) ->
                 DatoDeTarjeta(etiqueta = etiqueta, valor = valor)
             }

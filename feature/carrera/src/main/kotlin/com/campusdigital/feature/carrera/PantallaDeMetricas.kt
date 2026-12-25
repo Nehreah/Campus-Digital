@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -34,7 +34,7 @@ internal fun PantallaDeMetricas(historial: List<MatriculaSemestre>) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item { ResumenDeMetricas(resumen) }
         item {
@@ -50,8 +50,8 @@ internal fun PantallaDeMetricas(historial: List<MatriculaSemestre>) {
 @Composable
 private fun ResumenDeMetricas(resumen: MetricasDelHistorial) {
     val acumulado = resumen.acumulado
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    TarjetaCampus(Modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             TituloDeMetricas("Resumen del historial")
             Text("Promedio acumulado: ${textoDelPromedio(acumulado.promedioPonderado)}")
             Text("Créditos matriculados: ${acumulado.creditosMatriculados}")

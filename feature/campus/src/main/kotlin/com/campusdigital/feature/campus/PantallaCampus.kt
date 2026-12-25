@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -102,10 +103,14 @@ fun PantallaCampus(
             subtitulo = "Sede Meléndez · Explora sus espacios",
             icono = IconosCampus.Map,
         )
-        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !verMapa, onClick = { verMapa = false }, label = { Text("Listado") })
-            FilterChip(selected = verMapa && !puntos, onClick = { verMapa = true; puntos = false }, label = { Text("Mapa") })
-            FilterChip(selected = verMapa && puntos, onClick = { verMapa = true; puntos = true }, label = { Text("Puntos") })
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val coloresChip = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            FilterChip(selected = !verMapa, onClick = { verMapa = false }, label = { Text("Listado") }, colors = coloresChip)
+            FilterChip(selected = verMapa && !puntos, onClick = { verMapa = true; puntos = false }, label = { Text("Mapa") }, colors = coloresChip)
+            FilterChip(selected = verMapa && puntos, onClick = { verMapa = true; puntos = true }, label = { Text("Puntos") }, colors = coloresChip)
         }
         if (verMapa && !puntos) {
             estadosPantalla.SaveableStateProvider("mapa-melendez") {
@@ -204,8 +209,8 @@ private fun ListaCampus(
         consulta = ""
     }
     LazyColumn(
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 88.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxSize().testTag("lista_campus"),
     ) {
         if (!codigo.isNullOrBlank()) {
@@ -252,7 +257,7 @@ private fun ListaCampus(
         visibles.groupBy { it.zona }.forEach { (zona, grupo) ->
             item(key = "zona-${zona.clave}") {
                 Text("Zona ${zona.clave} · ${zona.descripcion}", style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.padding(top = 8.dp).semantics { heading() })
+                    modifier = Modifier.padding(top = 4.dp).semantics { heading() })
             }
             items(grupo, key = { "edificio-${it.codigo}" }) { edificio ->
                 TarjetaEdificioCampus(edificio, edificio.codigo == seleccionado?.codigo) { alAbrirDetalle(edificio.codigo) }

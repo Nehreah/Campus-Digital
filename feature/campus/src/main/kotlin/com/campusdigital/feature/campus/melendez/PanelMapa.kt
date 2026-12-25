@@ -20,6 +20,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.model.academico.BloqueHorario
 import com.campusdigital.core.model.campus.EdificioCampus
 import com.campusdigital.feature.campus.*
@@ -237,7 +239,7 @@ fun MapaMelendez(
                 Column(Modifier.heightIn(max = 190.dp).verticalScroll(rememberScrollState())) {
                     resultados.forEach { id ->
                         val nombre = edificios.find { it.codigo == id }?.nombreCompleto ?: campus.edificios[id]?.nombre.orEmpty()
-                        TextButton(onClick = { elegir(id) }) { Text("$id · $nombre") }
+                        BotonCampus(texto = "$id · $nombre", tipo = TipoBoton.TEXTO, onClick = { elegir(id) })
                     }
                 }
             }
@@ -253,9 +255,11 @@ fun MapaMelendez(
                 else -> "${proxima.nombre} · ${proxima.inicio.format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))}"
             }, style = MaterialTheme.typography.titleMedium)
             if (conflicto) candidatas.forEach { sesion ->
-                TextButton(onClick = { alAmpliarConRuta?.invoke(sesion.edificio, false) ?: ampliar(sesion.edificio) }) {
-                    Text(sesion.nombre)
-                }
+                BotonCampus(
+                    texto = sesion.nombre,
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { alAmpliarConRuta?.invoke(sesion.edificio, false) ?: ampliar(sesion.edificio) },
+                )
             }
         }
         if (objetivo != null) {
@@ -281,41 +285,55 @@ fun MapaMelendez(
                 Text("$desde · ${r.metros} m · ≈ ${(r.metros + 74) / 75} min")
                 Text(campus.aviso(destino, r), style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(onClick = { navegar = false; usarGps = false; detenerHasta = clave; aviso = "" }) { Text("Detener") }
+            BotonCampus(
+                texto = "Detener",
+                tipo = TipoBoton.TEXTO,
+                onClick = { navegar = false; usarGps = false; detenerHasta = clave; aviso = "" },
+            )
             if (!compacto) {
                 Text("Punto de partida", style = MaterialTheme.typography.titleMedium)
-                TextButton(onClick = {
-                    if (permisoCampus(ctx) == PermisoCampus.PRECISO) usarGps = true
-                    else {
-                        pendiente = destino.id
-                        permiso.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
-                    }
-                }) { Text("Mi ubicación") }
+                BotonCampus(
+                    texto = "Mi ubicación",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = {
+                        if (permisoCampus(ctx) == PermisoCampus.PRECISO) usarGps = true
+                        else {
+                            pendiente = destino.id
+                            permiso.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                        }
+                    },
+                )
                 if (aviso.isNotEmpty()) Text(aviso)
                 campus.puertas.forEachIndexed { i, e ->
-                    TextButton(onClick = {
-                        usarGps = false
-                        aviso = ""
-                        puerta = i
-                        preferencias.edit().putString(clavePorteria, e.nombre).apply()
-                    }) { Text(e.nombre) }
+                    BotonCampus(
+                        texto = e.nombre,
+                        tipo = TipoBoton.TEXTO,
+                        onClick = {
+                            usarGps = false
+                            aviso = ""
+                            puerta = i
+                            preferencias.edit().putString(clavePorteria, e.nombre).apply()
+                        },
+                    )
                 }
             }
         } else if (destino != null && !compacto) {
-            Button(onClick = { navegar = true }) { Text("Cómo llegar") }
+            BotonCampus(texto = "Cómo llegar", onClick = { navegar = true })
         }
-        if (compacto) TextButton(onClick = { alAmpliarConRuta?.invoke(objetivo, enRuta) ?: ampliar(objetivo) }) {
-            Text("Ampliar mapa")
-        }
+        if (compacto) BotonCampus(
+            texto = "Ampliar mapa",
+            tipo = TipoBoton.TEXTO,
+            onClick = { alAmpliarConRuta?.invoke(objetivo, enRuta) ?: ampliar(objetivo) },
+        )
         else {
             if (objetivo != null) {
                 citas.filter { it.edificio == objetivo }.forEach { sesion ->
                     Text(sesion.nombre + " · " + sesion.inicio.format(DateTimeFormatter.ofPattern("dd/MM HH:mm")))
                 }
                 if (edificios.any { it.codigo == objetivo }) {
-                    TextButton(onClick = { abrirFicha(objetivo) }) { Text("Ver ficha") }
+                    BotonCampus(texto = "Ver ficha", tipo = TipoBoton.TEXTO, onClick = { abrirFicha(objetivo) })
                 }
-                TextButton(onClick = { elegir(null) }) { Text("Vista general") }
+                BotonCampus(texto = "Vista general", tipo = TipoBoton.TEXTO, onClick = { elegir(null) })
             }
             ControlDetalle(detalle, mostrarDetalle, { mostrarDetalle = it }) { detalle = it }
             Row(

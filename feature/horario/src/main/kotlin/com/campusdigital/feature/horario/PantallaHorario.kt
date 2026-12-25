@@ -14,15 +14,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,7 +39,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.common.resultado.ErrorDeOperacion
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.CapsulaHorario
+import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.domain.academico.horario.AsignaturaEnHorario
 import com.campusdigital.core.domain.academico.horario.EmparejadorDeHorario
 import com.campusdigital.core.domain.academico.horario.HorarioEmparejado
@@ -113,13 +112,20 @@ fun ModuloDeHorario(
     }
 
     Column(modifier = modifier) {
-        TextButton(onClick = { desplegado = !desplegado }) {
-            Text(if (desplegado) "Ocultar horario" else "Ver horario")
-        }
+        BotonCampus(
+            texto = if (desplegado) "Ocultar horario" else "Ver horario",
+            onClick = { desplegado = !desplegado },
+            tipo = TipoBoton.TEXTO,
+            modifier = Modifier.padding(start = 8.dp),
+        )
         if (desplegado) {
             descripcionLocal?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             if (actualizarHorario != null) {
-                TextButton(enabled = !actualizando && !cargando, onClick = {
+                BotonCampus(
+                    texto = if (actualizando) "Actualizando…" else "Actualizar horario",
+                    habilitado = !actualizando && !cargando,
+                    tipo = TipoBoton.TEXTO,
+                    onClick = {
                     alcance.launch {
                         actualizando = true
                         mensajeActualizacion = null
@@ -147,14 +153,19 @@ fun ModuloDeHorario(
                         catch (_: Exception) { mensajeActualizacion = "No se pudo actualizar; se conserva el horario disponible." }
                         finally { actualizando = false }
                     }
-                }) { Text(if (actualizando) "Actualizando…" else "Actualizar horario") }
+                },
+                )
             } else {
                 Text("Consulta local · actualización remota no configurada", style = MaterialTheme.typography.labelSmall)
             }
             mensajeActualizacion?.let { Text(it,style = MaterialTheme.typography.bodySmall) }
             if (errorLecturaManual) {
                 Text("No se pudieron leer los bloques manuales; no se han borrado. Se conserva lo ya cargado.")
-                TextButton(onClick = { recargaManual++ }) { Text("Reintentar bloques manuales") }
+                BotonCampus(
+                    texto = "Reintentar bloques manuales",
+                    onClick = { recargaManual++ },
+                    tipo = TipoBoton.TEXTO,
+                )
             }
             errorBorradoManual?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             CuerpoDelHorario(
@@ -231,7 +242,11 @@ private fun CuerpoDelHorario(
             } else {
                 Column {
                     Text(resultado.error.mensaje)
-                    TextButton(onClick = alReintentar) { Text("Reintentar consulta local") }
+                    BotonCampus(
+                        texto = "Reintentar consulta local",
+                        onClick = alReintentar,
+                        tipo = TipoBoton.TEXTO,
+                    )
                 }
             }
             when (val manual = EmparejadorDeHorario.emparejar(matricula, manuales, permitirSinBloques = true)) {
@@ -283,7 +298,7 @@ internal fun ContenidoDelHorario(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (horario.choques.isNotEmpty()) {
             Text(
@@ -402,23 +417,19 @@ private fun SeccionDeCasos(
             modifier = Modifier.semantics { heading() },
         )
         asignaturas.forEach { enHorario ->
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
+            TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         "${enHorario.asignatura.nombre} · ${enHorario.asignatura.codigo}-${enHorario.asignatura.grupo}",
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Text(detalle, style = MaterialTheme.typography.bodySmall)
                     if (alAgregarManual != null) {
-                        TextButton(onClick = { alAgregarManual(enHorario) }) {
-                            Text("Agregar bloque manual")
-                        }
+                        BotonCampus(
+                            texto = "Agregar bloque manual",
+                            onClick = { alAgregarManual(enHorario) },
+                            tipo = TipoBoton.TEXTO,
+                        )
                     }
                 }
             }
@@ -439,14 +450,8 @@ private fun SeccionDeManuales(
             modifier = Modifier.semantics { heading() },
         )
         manuales.forEach { bloque ->
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
+            TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         "${bloque.asignatura} · ${bloque.codigo}-${bloque.grupo}",
                         style = MaterialTheme.typography.labelLarge,
@@ -459,7 +464,11 @@ private fun SeccionDeManuales(
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         AccionDelEdificio(bloque, alIrAlEdificio)
                         if (alQuitarManual != null) {
-                            TextButton(onClick = { alQuitarManual(bloque) }) { Text("Quitar") }
+                            BotonCampus(
+                                texto = "Quitar",
+                                onClick = { alQuitarManual(bloque) },
+                                tipo = TipoBoton.TEXTO,
+                            )
                         }
                     }
                 }
@@ -475,12 +484,12 @@ private fun AccionDelEdificio(
 ) {
     val edificio = bloque.edificio
     if (edificio != null && alIrAlEdificio != null) {
-        TextButton(
+        BotonCampus(
+            texto = "Ir al edificio",
             onClick = { alIrAlEdificio(edificio) },
-            modifier = Modifier.semantics { contentDescription = "Ir al edificio $edificio" },
-        ) {
-            Text("Ir al edificio")
-        }
+            tipo = TipoBoton.TEXTO,
+            descripcionAccesible = "Ir al edificio $edificio",
+        )
     }
 }
 
@@ -517,8 +526,9 @@ private fun DialogoBloqueManual(
             )
         },
         confirmButton = {
-            Button(
-                enabled = horasValidas,
+            BotonCampus(
+                texto = "Guardar",
+                habilitado = horasValidas,
                 onClick = {
                     alGuardar(
                         bloqueManual(
@@ -530,9 +540,9 @@ private fun DialogoBloqueManual(
                         ),
                     )
                 },
-            ) { Text("Guardar") }
+            )
         },
-        dismissButton = { TextButton(onClick = alCerrar) { Text("Cancelar") } },
+        dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCerrar, tipo = TipoBoton.TEXTO) },
     )
 }
 

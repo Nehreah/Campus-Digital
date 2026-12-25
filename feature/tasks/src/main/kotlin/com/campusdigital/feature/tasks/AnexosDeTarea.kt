@@ -15,7 +15,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +29,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.common.resultado.Resultado
+import com.campusdigital.core.designsystem.componentes.BotonCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.domain.academico.tareas.ValidadorDeTarea
 import com.campusdigital.core.domain.perfil.ValidadorDeUrl
 import com.campusdigital.core.model.academico.tareas.Anexo
@@ -186,8 +187,8 @@ private fun BotonesDeAnexos(
     alAdjuntarArchivo: () -> Unit,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        TextButton(onClick = alAgregarEnlace) { Text("Agregar enlace") }
-        TextButton(onClick = alAdjuntarArchivo) { Text("Adjuntar archivo") }
+        BotonCampus(texto = "Agregar enlace", onClick = alAgregarEnlace, tipo = TipoBoton.TEXTO)
+        BotonCampus(texto = "Adjuntar archivo", onClick = alAdjuntarArchivo, tipo = TipoBoton.TEXTO)
     }
 }
 
@@ -212,10 +213,10 @@ private fun FilaDeAnexo(
             )
         }
         if (alAbrir != null) {
-            TextButton(onClick = alAbrir) { Text("Abrir") }
+            BotonCampus(texto = "Abrir", onClick = alAbrir, tipo = TipoBoton.TEXTO)
         }
         if (alQuitar != null) {
-            TextButton(onClick = alQuitar) { Text("Quitar") }
+            BotonCampus(texto = "Quitar", onClick = alQuitar, tipo = TipoBoton.TEXTO)
         }
     }
 }
@@ -251,15 +252,17 @@ private fun DialogoDeAnexo(
                 title = { Text("Abrir enlace") },
                 text = { Text("Vas a abrir ${dominioDe(url)} en el navegador.\n\n$url") },
                 confirmButton = {
-                    TextButton(
+                    BotonCampus(
+                        texto = "Abrir",
                         onClick = {
                             val intencion = Intent(Intent.ACTION_VIEW, Uri.parse(url).normalizeScheme())
                             abrirIntencion(contexto, intencion)?.let(alAvisar)
                             alCerrar()
                         },
-                    ) { Text("Abrir") }
+                        tipo = TipoBoton.TEXTO,
+                    )
                 },
-                dismissButton = { TextButton(onClick = alCerrar) { Text("Cancelar") } },
+                dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCerrar, tipo = TipoBoton.TEXTO) },
             )
         }
         is DialogoDeAnexo.Quitar -> {
@@ -276,9 +279,9 @@ private fun DialogoDeAnexo(
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { alQuitar(dialogo.anexo) }) { Text("Quitar") }
+                    BotonCampus(texto = "Quitar", onClick = { alQuitar(dialogo.anexo) }, tipo = TipoBoton.TEXTO)
                 },
-                dismissButton = { TextButton(onClick = alCerrar) { Text("Cancelar") } },
+                dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCerrar, tipo = TipoBoton.TEXTO) },
             )
         }
     }
@@ -319,18 +322,18 @@ private fun DialogoParaAgregarEnlace(
             }
         },
         confirmButton = {
-            TextButton(
+            BotonCampus(
+                texto = "Agregar",
                 onClick = {
                     val limpia = url.trim()
                     error = ValidadorDeUrl.validar(limpia)?.mensaje
                     if (error == null) alAgregar(limpia, titulo.trim().takeIf(String::isNotEmpty))
                 },
-                enabled = url.isNotBlank(),
-            ) {
-                Text("Agregar")
-            }
+                tipo = TipoBoton.TEXTO,
+                habilitado = url.isNotBlank(),
+            )
         },
-        dismissButton = { TextButton(onClick = alCerrar) { Text("Cancelar") } },
+        dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCerrar, tipo = TipoBoton.TEXTO) },
     )
 }
 

@@ -29,7 +29,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -267,7 +266,7 @@ private fun DialogoDeCodigoQr(
                     contentDescription = "Código QR con los datos visibles de tu tarjeta",
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f),
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text =
                         "Escanea el código desde otro teléfono para guardar tu contacto. " +
@@ -277,9 +276,7 @@ private fun DialogoDeCodigoQr(
             }
         },
         confirmButton = {
-            TextButton(onClick = alCerrar) {
-                Text("Cerrar")
-            }
+            BotonCampus(texto = "Cerrar", onClick = alCerrar, tipo = TipoBoton.TEXTO)
         },
     )
 }
@@ -415,7 +412,7 @@ fun ContenidoPerfil(
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 TarjetaEstudiante(
                     perfil = estado.perfil,
                     modifier = modificadorDeTarjeta,
@@ -423,21 +420,21 @@ fun ContenidoPerfil(
             }
         }
         if (!estado.editando) {
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             SeccionDeCompartir(compartir)
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             moduloNoticias?.invoke()
         }
         MensajesDeEstado(estado = estado)
         if (estado.editando) {
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             FormularioPerfil(estado = estado, acciones = acciones)
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(8.dp))
             BotonesDeEdicion(estado = estado, acciones = acciones)
         }
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Row(
-            modifier = Modifier.padding(horizontal = 20.dp),
+            modifier = Modifier.padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -458,10 +455,10 @@ fun ContenidoPerfil(
                 texto = "Política de privacidad",
                 onClick = abrir,
                 tipo = TipoBoton.TEXTO,
-                modifier = Modifier.padding(horizontal = 20.dp),
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
         }
-        Spacer(modifier = Modifier.height(96.dp))
+        Spacer(modifier = Modifier.height(88.dp))
     }
 }
 
@@ -477,7 +474,7 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
         )
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (accionesCirculares.isNotEmpty()) {
@@ -492,14 +489,14 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
                                 .weight(1f)
                                 .clip(RoundedCornerShape(14.dp))
                                 .clickable(enabled = !compartir.compartiendo, onClick = accion.onClick)
-                                .padding(vertical = 4.dp),
+                                .padding(vertical = 2.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Box(
                             modifier =
                                 Modifier
-                                    .size(54.dp)
+                                    .size(48.dp)
                                     .clip(CircleShape)
                                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))
                                     .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
@@ -534,9 +531,9 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(
                         imageVector = IconosCampus.Bluetooth,
@@ -565,7 +562,7 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.error,
@@ -589,7 +586,7 @@ private fun MensajesDeEstado(estado: EstadoPerfil) {
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
         style = MaterialTheme.typography.bodyMedium,
         color =
@@ -607,7 +604,7 @@ private fun BotonesDeEdicion(
     acciones: AccionesPerfil,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         BotonCampus(

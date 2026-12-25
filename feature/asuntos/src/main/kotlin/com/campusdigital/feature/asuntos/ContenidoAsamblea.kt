@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,13 +17,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 
 @Composable
 internal fun ContenidoAsamblea(catalogo: CatalogoAsamblea = CatalogoAsamblea.orientativo, avisos: AvisosModeracion? = null) {
     Column(
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp).testTag("asamblea_contenido"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("asamblea_contenido"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             "Guía orientativa · borrador pendiente de revisión",
@@ -53,12 +54,12 @@ internal fun ContenidoAsamblea(catalogo: CatalogoAsamblea = CatalogoAsamblea.ori
 private fun FichaDesplegable(ficha: FichaAsamblea) {
     var abierta by rememberSaveable(ficha.id) { mutableStateOf(false) }
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
-        TextButton(
+        BotonCampus(
+            texto = "${ficha.titulo} · ${if (abierta) "Ocultar" else "Leer"}",
+            tipo = TipoBoton.TEXTO,
             modifier = Modifier.fillMaxWidth().testTag("asamblea_ficha_${ficha.id}"),
             onClick = { abierta = !abierta },
-        ) {
-            Text("${ficha.titulo} · ${if (abierta) "Ocultar" else "Leer"}")
-        }
+        )
         if (abierta) {
             Text(ficha.descripcion, style = MaterialTheme.typography.bodyMedium)
             EnlaceFuente(ficha.fuente)
@@ -70,9 +71,11 @@ private fun FichaDesplegable(ficha: FichaAsamblea) {
 internal fun EnlaceFuente(fuente: FuenteAsamblea) {
     val navegador = LocalUriHandler.current
     var error by rememberSaveable(fuente.url) { mutableStateOf(false) }
-    TextButton(onClick = { error = runCatching { navegador.openUri(fuente.url) }.isFailure }) {
-        Text(fuente.titulo)
-    }
+    BotonCampus(
+        texto = fuente.titulo,
+        tipo = TipoBoton.TEXTO,
+        onClick = { error = runCatching { navegador.openUri(fuente.url) }.isFailure },
+    )
     if (error) {
         Text("No se pudo abrir el navegador. Fuente: ${fuente.url}", style = MaterialTheme.typography.bodySmall)
     }

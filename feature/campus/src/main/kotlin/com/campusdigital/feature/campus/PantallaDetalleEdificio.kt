@@ -15,9 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,7 +36,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.model.campus.EdificioCampus
 import com.campusdigital.core.model.campus.FotoCampus
 import com.campusdigital.core.model.campus.ThumbHash
@@ -61,11 +61,11 @@ internal fun PantallaDetalleEdificio(
 ) = key(edificio.codigo) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("detalle-campus"),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 96.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 88.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            TextButton(onClick = alVolver) { Text("Volver al campus") }
+            BotonCampus(texto = "Volver al campus", onClick = alVolver, tipo = TipoBoton.TEXTO)
             Text("${edificio.codigo} · Zona ${edificio.zona.clave}", style = MaterialTheme.typography.labelLarge)
             Text(edificio.nombreCompleto, style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading() })
@@ -114,7 +114,9 @@ internal fun PantallaDetalleEdificio(
                     Text("Precisión: ${ubicacion.precision.ifBlank { "No documentada" }}")
                     Text("Método: ${ubicacion.metodo.ifBlank { "No documentado" }}")
                 }
-                if (!edificio.esProyectadoOPendiente()) TextButton(onClick = alRuta) { Text("Cómo llegar") }
+                if (!edificio.esProyectadoOPendiente()) {
+                    BotonCampus(texto = "Cómo llegar", onClick = alRuta, tipo = TipoBoton.TEXTO)
+                }
                 Text("Las rutas requieren accesos y senderos documentados.", style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -157,7 +159,7 @@ private fun GaleriaEdificio(codigo: String, cargarFotos: suspend (String) -> Lis
             EstadoGaleria.Cargando -> CircularProgressIndicator()
             EstadoGaleria.Error -> {
                 Text("No fue posible leer las fotografías locales.")
-                TextButton(onClick = { intento++ }) { Text("Reintentar galería") }
+                BotonCampus(texto = "Reintentar galería", onClick = { intento++ }, tipo = TipoBoton.TEXTO)
             }
             is EstadoGaleria.Lista -> {
                 if (actual.fotos.isEmpty()) Text("No hay fotografías locales con atribución disponible.")
@@ -167,8 +169,18 @@ private fun GaleriaEdificio(codigo: String, cargarFotos: suspend (String) -> Lis
                     key(foto.archivoDetalle) { FotografiaLocal(foto, posicion + 1) }
                     Text("Fotografía ${posicion + 1} de ${actual.fotos.size}", style = MaterialTheme.typography.labelLarge)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        OutlinedButton(onClick = { indice = posicion - 1 }, enabled = posicion > 0) { Text("Anterior") }
-                        OutlinedButton(onClick = { indice = posicion + 1 }, enabled = posicion < actual.fotos.lastIndex) { Text("Siguiente") }
+                        BotonCampus(
+                            texto = "Anterior",
+                            onClick = { indice = posicion - 1 },
+                            tipo = TipoBoton.SECUNDARIO,
+                            habilitado = posicion > 0,
+                        )
+                        BotonCampus(
+                            texto = "Siguiente",
+                            onClick = { indice = posicion + 1 },
+                            tipo = TipoBoton.SECUNDARIO,
+                            habilitado = posicion < actual.fotos.lastIndex,
+                        )
                     }
                     TituloFicha("Atribución")
                     Text("Autor: ${foto.autor}")
@@ -243,13 +255,17 @@ catch (_: IllegalArgumentException) { null }
 private fun EnlaceFuente(url: String, etiqueta: String) {
     val uriHandler = LocalUriHandler.current
     var error by remember(url) { mutableStateOf(false) }
-    TextButton(onClick = {
-        error = try {
-            uriHandler.openUri(url)
-            false
-        } catch (_: IllegalArgumentException) { true }
-        catch (_: ActivityNotFoundException) { true }
-        catch (_: SecurityException) { true }
-    }) { Text(etiqueta) }
+    BotonCampus(
+        texto = etiqueta,
+        tipo = TipoBoton.TEXTO,
+        onClick = {
+            error = try {
+                uriHandler.openUri(url)
+                false
+            } catch (_: IllegalArgumentException) { true }
+            catch (_: ActivityNotFoundException) { true }
+            catch (_: SecurityException) { true }
+        },
+    )
     if (error) Text("No se pudo abrir el enlace. Consulta la URL indicada.")
 }

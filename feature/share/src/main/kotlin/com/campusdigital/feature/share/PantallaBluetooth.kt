@@ -129,8 +129,8 @@ fun ContenidoBluetooth(
             },
         )
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (estado.modo == ModoBluetooth.SELECCION) {
                 SelectorDeModoBle(alElegirEnviar, alElegirRecibir)
@@ -146,7 +146,7 @@ fun ContenidoBluetooth(
                 SeccionReceptorBle(estado, alConfirmarCodigoReceptor, alGuardarTarjeta, alReintentar, alCancelarModo)
             }
         }
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -157,24 +157,24 @@ private fun SelectorDeModoBle(
 ) {
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
         Text("Enviar mi tarjeta", style = MaterialTheme.typography.titleMedium)
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(2.dp))
         Text(
             "Busca un teléfono en modo recibir, confirma el código de 6 dígitos y envía solo los campos activos.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         BotonCampus(texto = "Enviar por Bluetooth", onClick = alElegirEnviar, icono = IconosCampus.Bluetooth)
     }
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
         Text("Recibir una tarjeta", style = MaterialTheme.typography.titleMedium)
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(2.dp))
         Text(
             "Queda visible 60 segundos sin emparejamiento previo y revisa los datos antes de guardarlos.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         BotonCampus(
             texto = "Recibir por Bluetooth",
             onClick = alElegirRecibir,

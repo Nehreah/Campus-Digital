@@ -11,12 +11,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,7 +30,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import kotlinx.coroutines.delay
 
 private val saverModeracion: Saver<EstadoModeracion, Any> = listSaver(
@@ -108,10 +108,14 @@ internal fun TemporizadorModeracion(avisos: AvisosModeracion? = null) {
         onDispose { vista.keepScreenOn = anterior }
     }
     TarjetaCampus(modifier = Modifier.fillMaxWidth().testTag("moderacion_temporizador")) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Temporizador de moderación", style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.semantics { heading() })
             Text("Perfiles orientativos. Elegir uno reinicia el reloj del turno, sin cambiar la cola.")
+            val coloresChip = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
             for (fila in EstadoModeracion.PERFILES.chunked(2)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (minutos in fila) {
@@ -120,6 +124,7 @@ internal fun TemporizadorModeracion(avisos: AvisosModeracion? = null) {
                             onClick = { aplicar { e, t -> e.elegirPerfil(minutos, t) } },
                             enabled = !corriendo,
                             label = { Text("$minutos min") },
+                            colors = coloresChip,
                             modifier = Modifier.weight(1f).testTag("moderacion_perfil_$minutos"),
                         )
                     }
@@ -132,48 +137,84 @@ internal fun TemporizadorModeracion(avisos: AvisosModeracion? = null) {
                 modifier = Modifier.align(Alignment.CenterHorizontally).testTag("moderacion_reloj"))
             Text(when { restante == 0L -> "Tiempo agotado"; corriendo -> "En curso"; else -> "En pausa / listo" },
                 modifier = Modifier.align(Alignment.CenterHorizontally))
-            Button(
+            BotonCampus(
+                texto = if (corriendo) "Pausar" else "Iniciar / continuar",
                 onClick = { aplicar { e, t -> if (e.corriendo(t)) e.pausar(t) else e.iniciar(t) } },
-                enabled = restante > 0L,
+                habilitado = restante > 0L,
                 modifier = Modifier.fillMaxWidth().testTag("moderacion_iniciar_pausar"),
-            ) { Text(if (corriendo) "Pausar" else "Iniciar / continuar") }
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { aplicar { e, t -> e.extender(t) } },
-                    enabled = restante < EstadoModeracion.MAX_MS,
-                    modifier = Modifier.weight(1f).testTag("moderacion_extender")) { Text("+30 s") }
-                OutlinedButton(onClick = { aplicar { e, _ -> e.reiniciar() } },
-                    modifier = Modifier.weight(1f).testTag("moderacion_reiniciar")) { Text("Reiniciar") }
+                BotonCampus(
+                    texto = "+30 s",
+                    tipo = TipoBoton.SECUNDARIO,
+                    onClick = { aplicar { e, t -> e.extender(t) } },
+                    habilitado = restante < EstadoModeracion.MAX_MS,
+                    modifier = Modifier.weight(1f).testTag("moderacion_extender"),
+                )
+                BotonCampus(
+                    texto = "Reiniciar",
+                    tipo = TipoBoton.SECUNDARIO,
+                    onClick = { aplicar { e, _ -> e.reiniciar() } },
+                    modifier = Modifier.weight(1f).testTag("moderacion_reiniciar"),
+                )
             }
             if (avisos != null) {
                 Text("Aviso de finalización", style = MaterialTheme.typography.titleMedium)
                 Text(mensaje, style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { avisos.solicitarNotificaciones(); mensaje = avisos.estado() }) { Text("Permitir / configurar notificaciones") }
-                TextButton(onClick = { avisos.configurarExactitud(); mensaje = avisos.estado() }) { Text("Configurar alarmas exactas") }
-                TextButton(onClick = {
-                    val fin = estado.venceEnMs
-                    mensaje = if (fin != null && fin > SystemClock.elapsedRealtime()) avisos.programar(fin) else avisos.estado()
-                }) { Text("Actualizar aviso después de configurar") }
-                FilterChip(selected = mantenerPantalla, onClick = { mantenerPantalla = !mantenerPantalla },
-                    label = { Text("Mantener pantalla encendida") })
+                BotonCampus(
+                    texto = "Permitir / configurar notificaciones",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { avisos.solicitarNotificaciones(); mensaje = avisos.estado() },
+                )
+                BotonCampus(
+                    texto = "Configurar alarmas exactas",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { avisos.configurarExactitud(); mensaje = avisos.estado() },
+                )
+                BotonCampus(
+                    texto = "Actualizar aviso después de configurar",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = {
+                        val fin = estado.venceEnMs
+                        mensaje = if (fin != null && fin > SystemClock.elapsedRealtime()) avisos.programar(fin) else avisos.estado()
+                    },
+                )
+                FilterChip(
+                    selected = mantenerPantalla,
+                    onClick = { mantenerPantalla = !mantenerPantalla },
+                    label = { Text("Mantener pantalla encendida") },
+                    colors = coloresChip,
+                )
                 Text("El aviso respeta el silencio, No molestar y los ajustes del sistema. Puede retrasarse sin permiso exacto.", style = MaterialTheme.typography.bodySmall)
             }
             Text("Cola de oradores (${estado.cola.size})", style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() })
             Text("Turnos numerados, sin nombres ni datos personales.")
-            OutlinedButton(onClick = { aplicar { e, _ -> e.agregar() } },
-                enabled = estado.cola.size < EstadoModeracion.MAX_COLA,
-                modifier = Modifier.fillMaxWidth().testTag("moderacion_agregar")) { Text("Agregar turno") }
+            BotonCampus(
+                texto = "Agregar turno",
+                tipo = TipoBoton.SECUNDARIO,
+                onClick = { aplicar { e, _ -> e.agregar() } },
+                habilitado = estado.cola.size < EstadoModeracion.MAX_COLA,
+                modifier = Modifier.fillMaxWidth().testTag("moderacion_agregar"),
+            )
             if (estado.cola.isEmpty()) Text("No hay turnos pendientes.")
             for (id in estado.cola) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Turno $id", modifier = Modifier.weight(1f))
-                    TextButton(onClick = { aplicar { e, _ -> e.quitar(id) } },
-                        modifier = Modifier.testTag("moderacion_quitar_$id")) { Text("Quitar $id") }
+                    BotonCampus(
+                        texto = "Quitar $id",
+                        tipo = TipoBoton.TEXTO,
+                        onClick = { aplicar { e, _ -> e.quitar(id) } },
+                        modifier = Modifier.testTag("moderacion_quitar_$id"),
+                    )
                 }
             }
-            Button(onClick = { aplicar { e, t -> if (e.corriendo(t)) e else e.siguiente() } },
-                enabled = estado.cola.isNotEmpty() && !corriendo,
-                modifier = Modifier.fillMaxWidth().testTag("moderacion_siguiente")) { Text("Pasar al siguiente turno") }
+            BotonCampus(
+                texto = "Pasar al siguiente turno",
+                onClick = { aplicar { e, t -> if (e.corriendo(t)) e else e.siguiente() } },
+                habilitado = estado.cola.isNotEmpty() && !corriendo,
+                modifier = Modifier.fillMaxWidth().testTag("moderacion_siguiente"),
+            )
             Text("El tiempo no avanza la cola automáticamente. Pausa antes de pasar al siguiente turno. " +
                 "Al salir de La Asamblea se descarta la sesión. El aviso no se conserva tras reiniciar el dispositivo.",
                 style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp))

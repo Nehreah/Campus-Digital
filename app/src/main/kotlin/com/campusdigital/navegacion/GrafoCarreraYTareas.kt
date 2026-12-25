@@ -13,7 +13,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
-import com.campusdigital.core.designsystem.tema.TemaCampusDigital
 import com.campusdigital.core.model.academico.AsignaturaCursada
 import com.campusdigital.core.model.academico.MatriculaSemestre
 import com.campusdigital.core.model.academico.tareas.Tarea
@@ -37,10 +36,7 @@ internal fun NavGraphBuilder.grafoCarreraYTareas(
     alIrAlEdificio: (String) -> Unit,
 ) {
     composable(Destino.CARRERA.ruta) {
-        val banderas = recordarBanderasPilotoTema()
-        TemaCampusDigital(temaAlternativo = banderas.carreraYHorario) {
-            RutaDeCarrera(componente, importacion, controlador, iniciarEnHorario, alConsumirHorarioInicial, alIrAlEdificio)
-        }
+        RutaDeCarrera(componente, importacion, controlador, iniciarEnHorario, alConsumirHorarioInicial, alIrAlEdificio)
     }
     composable(RutasExtra.TAREAS) { RutaDeTareas(componente, controlador) }
     composable(RutasExtra.ARCHIVO_TAREAS) { RutaDeArchivo(componente) { controlador.popBackStack() } }

@@ -18,7 +18,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +37,7 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.domain.academico.carrera.SemestreActual
 import com.campusdigital.core.domain.academico.tareas.TransicionesDeTarea
@@ -277,7 +277,7 @@ private fun FormularioDeTarea(
             modifier
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         OutlinedTextField(
             value = estado.titulo,
@@ -454,14 +454,14 @@ private fun SeccionDeCompaneros(
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(
+                BotonCampus(
+                    texto = "Quitar",
                     onClick = { estado.companeros = estado.companeros.filterIndexed { i, _ -> i != indice } },
-                ) {
-                    Text("Quitar")
-                }
+                    tipo = TipoBoton.TEXTO,
+                )
             }
         }
-        TextButton(onClick = alAgregar) { Text("Agregar desde contactos") }
+        BotonCampus(texto = "Agregar desde contactos", onClick = alAgregar, tipo = TipoBoton.TEXTO)
     }
 }
 
@@ -489,12 +489,12 @@ private fun AccionesDeEstado(
         )
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (estado.estado == EstadoDeTarea.PENDIENTE) {
-                TextButton(onClick = alIniciar) { Text("Iniciar") }
+                BotonCampus(texto = "Iniciar", onClick = alIniciar, tipo = TipoBoton.TEXTO)
             }
             if (estado.estado != EstadoDeTarea.ENTREGADA) {
-                TextButton(onClick = alEntregar) { Text("Marcar entregada") }
+                BotonCampus(texto = "Marcar entregada", onClick = alEntregar, tipo = TipoBoton.TEXTO)
             } else {
-                TextButton(onClick = alReabrir) { Text("Reabrir") }
+                BotonCampus(texto = "Reabrir", onClick = alReabrir, tipo = TipoBoton.TEXTO)
             }
         }
     }
@@ -519,6 +519,11 @@ private fun <T> ChipsDeOpciones(
                     selected = opcion == seleccion,
                     onClick = { alElegir(opcion) },
                     label = { Text(texto(opcion)) },
+                    colors =
+                        androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        ),
                 )
             }
         }

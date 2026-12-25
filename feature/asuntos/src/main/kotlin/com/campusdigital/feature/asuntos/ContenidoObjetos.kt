@@ -8,6 +8,7 @@ import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -16,7 +17,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -51,11 +54,16 @@ internal fun ContenidoObjetos(acceso: AccesoObjetosUi?) {
             resultado = ResultadoObjetosUi.NoDisponible("El catálogo ha caducado. Actualiza para consultar avisos vigentes.")
         }
     }
-    Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Avisos informativos. CampusDigital no certifica la propiedad ni la entrega de los objetos.",
             style = MaterialTheme.typography.bodyMedium)
-        OutlinedButton(onClick = { carga = true; solicitud++ }, enabled = !carga && acceso?.catalogoConfigurado == true,
-            modifier = Modifier.fillMaxWidth().testTag("objetos_actualizar")) { Text("Actualizar catálogo") }
+        BotonCampus(
+            texto = "Actualizar catálogo",
+            tipo = TipoBoton.SECUNDARIO,
+            onClick = { carga = true; solicitud++ },
+            habilitado = !carga && acceso?.catalogoConfigurado == true,
+            modifier = Modifier.fillMaxWidth().testTag("objetos_actualizar"),
+        )
         if (carga) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (catalogo == null) {
             if (!carga) Text((resultado as? ResultadoObjetosUi.NoDisponible)?.mensaje ?: "Catálogo no disponible.")
@@ -65,13 +73,22 @@ internal fun ContenidoObjetos(acceso: AccesoObjetosUi?) {
             OutlinedTextField(value = consulta, onValueChange = { consulta = it.take(160); pagina = 0 },
                 modifier = Modifier.fillMaxWidth().testTag("objetos_buscar"), label = { Text("Buscar objeto o lugar") }, singleLine = true)
             // Dos filas para que todas las opciones sean alcanzables también con texto grande.
+            val coloresChip = FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 for (grupo in listOf(listOf(null, EstadoObjetoUi.PERDIDO), listOf(EstadoObjetoUi.ENCONTRADO, EstadoObjetoUi.ENTREGADO))) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (estado in grupo) {
                             val clave = estado?.name.orEmpty()
-                            FilterChip(selected = filtro == clave, onClick = { filtro = clave; pagina = 0 },
-                                label = { Text(estado?.etiqueta ?: "Todos") }, modifier = Modifier.testTag("objetos_filtro_${clave.ifEmpty { "todos" }}"))
+                            FilterChip(
+                                selected = filtro == clave,
+                                onClick = { filtro = clave; pagina = 0 },
+                                label = { Text(estado?.etiqueta ?: "Todos") },
+                                colors = coloresChip,
+                                modifier = Modifier.testTag("objetos_filtro_${clave.ifEmpty { "todos" }}"),
+                            )
                         }
                     }
                 }
@@ -87,8 +104,8 @@ internal fun ContenidoObjetos(acceso: AccesoObjetosUi?) {
             if (paginas > 1) {
                 Text("Página ${actual + 1} de $paginas")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { pagina = actual - 1 }, enabled = actual > 0) { Text("Anterior") }
-                    OutlinedButton(onClick = { pagina = actual + 1 }, enabled = actual + 1 < paginas) { Text("Siguiente") }
+                    BotonCampus(texto = "Anterior", tipo = TipoBoton.SECUNDARIO, onClick = { pagina = actual - 1 }, habilitado = actual > 0)
+                    BotonCampus(texto = "Siguiente", tipo = TipoBoton.SECUNDARIO, onClick = { pagina = actual + 1 }, habilitado = actual + 1 < paginas)
                 }
             }
         }
@@ -97,8 +114,13 @@ internal fun ContenidoObjetos(acceso: AccesoObjetosUi?) {
         Text("Se abrirá un borrador en tu aplicación de correo. Revisa qué información compartes; no incluyas datos personales o documentos de identidad. CampusDigital no envía el correo automáticamente.")
         if (correo == null) Text("El buzón de recepción todavía no está configurado.")
         for (estado in listOf(EstadoObjetoUi.PERDIDO, EstadoObjetoUi.ENCONTRADO)) {
-            OutlinedButton(onClick = { reporte = estado; errorCorreo = false }, enabled = correo != null,
-                modifier = Modifier.fillMaxWidth().testTag("objetos_reportar_${estado.name}")) { Text("Reportar objeto ${estado.etiqueta.lowercase()}") }
+            BotonCampus(
+                texto = "Reportar objeto ${estado.etiqueta.lowercase()}",
+                tipo = TipoBoton.SECUNDARIO,
+                onClick = { reporte = estado; errorCorreo = false },
+                habilitado = correo != null,
+                modifier = Modifier.fillMaxWidth().testTag("objetos_reportar_${estado.name}"),
+            )
         }
         if (errorCorreo) Text("No se pudo abrir una aplicación de correo. No se ha enviado ningún reporte.")
     }
@@ -107,14 +129,21 @@ internal fun ContenidoObjetos(acceso: AccesoObjetosUi?) {
         val (asunto, cuerpo) = plantillaReporteObjeto(tipo)
         AlertDialog(onDismissRequest = { reporte = null }, title = { Text("Abrir borrador de correo") },
             text = { Text("Destinatario: $correo\n\nAsunto: $asunto\n\nSe abrirá una plantilla sin tus datos de perfil. Podrás editarla, revisar el destinatario y decidir si enviarla.") },
-            confirmButton = { TextButton(onClick = {
-                reporte = null
-                val uri = Uri.parse("mailto:${Uri.encode(correo, "@")}?subject=${Uri.encode(asunto)}&body=${Uri.encode(cuerpo)}")
-                try { contexto.startActivity(Intent(Intent.ACTION_SENDTO, uri)) }
-                catch (_: ActivityNotFoundException) { errorCorreo = true }
-                catch (_: SecurityException) { errorCorreo = true }
-            }, modifier = Modifier.testTag("objetos_confirmar_correo")) { Text("Abrir correo") } },
-            dismissButton = { TextButton(onClick = { reporte = null }) { Text("Cancelar") } })
+            confirmButton = {
+                BotonCampus(
+                    texto = "Abrir correo",
+                    tipo = TipoBoton.TEXTO,
+                    modifier = Modifier.testTag("objetos_confirmar_correo"),
+                    onClick = {
+                        reporte = null
+                        val uri = Uri.parse("mailto:${Uri.encode(correo, "@")}?subject=${Uri.encode(asunto)}&body=${Uri.encode(cuerpo)}")
+                        try { contexto.startActivity(Intent(Intent.ACTION_SENDTO, uri)) }
+                        catch (_: ActivityNotFoundException) { errorCorreo = true }
+                        catch (_: SecurityException) { errorCorreo = true }
+                    },
+                )
+            },
+            dismissButton = { BotonCampus(texto = "Cancelar", tipo = TipoBoton.TEXTO, onClick = { reporte = null }) })
     }
 }
 

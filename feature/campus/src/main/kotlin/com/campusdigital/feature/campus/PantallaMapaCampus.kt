@@ -26,7 +26,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -100,6 +102,10 @@ private fun MapaNativo(local: MapaLocal, edificios: List<EdificioCampus>, alAbri
     var datosRutas by remember(local) { mutableStateOf<DatosRutasCampus?>(null) }
     var cargandoRutas by remember(local) { mutableStateOf(true) }
     var mensajeRuta by remember(local) { mutableStateOf("") }
+    val coloresChip = FilterChipDefaults.filterChipColors(
+        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    )
     var origen by remember(local) { mutableStateOf<AccesoRutaCampus?>(null) }
     var destino by remember(local) { mutableStateOf<AccesoRutaCampus?>(null) }
     var selector by remember(local) { mutableStateOf<String?>(null) }
@@ -305,23 +311,33 @@ private fun MapaNativo(local: MapaLocal, edificios: List<EdificioCampus>, alAbri
     Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Mapa sin conexión", style = MaterialTheme.typography.titleSmall)
-            FilterChip(mostrarFiltros || categoria != null || mostrarProyectados, { mostrarFiltros = !mostrarFiltros }, label = { Text("Filtros") })
-            FilterChip(mostrarRutas, {
-                mostrarRutas = !mostrarRutas
-                if (!mostrarRutas && modoPunto != null) { modoPunto = null; mensajeRuta = "" }
-            }, label = { Text("Rutas") }, enabled = datosRutas != null)
+            FilterChip(mostrarFiltros || categoria != null || mostrarProyectados, { mostrarFiltros = !mostrarFiltros }, label = { Text("Filtros") }, colors = coloresChip)
+            FilterChip(
+                selected = mostrarRutas,
+                onClick = {
+                    mostrarRutas = !mostrarRutas
+                    if (!mostrarRutas && modoPunto != null) { modoPunto = null; mensajeRuta = "" }
+                },
+                label = { Text("Rutas") },
+                enabled = datosRutas != null,
+                colors = coloresChip,
+            )
             Text("${puntos.size} ubicaciones", style = MaterialTheme.typography.labelMedium)
         }
         if (mostrarFiltros) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(categoria == null, { categoria = null }, label = { Text("Todas") })
+            FilterChip(categoria == null, { categoria = null }, label = { Text("Todas") }, colors = coloresChip)
             CategoriaCampus.entries.forEach { c ->
-                FilterChip(categoria == c, { categoria = if (categoria == c) null else c },
-                    label = { Text("${iconosCampus[c.clave]?.first.orEmpty()} · ${c.etiqueta}") })
+                FilterChip(
+                    selected = categoria == c,
+                    onClick = { categoria = if (categoria == c) null else c },
+                    label = { Text("${iconosCampus[c.clave]?.first.orEmpty()} · ${c.etiqueta}") },
+                    colors = coloresChip,
+                )
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            FilterChip(mostrarProyectados, { mostrarProyectados = !mostrarProyectados }, label = { Text("P · Proyectados") })
+            FilterChip(mostrarProyectados, { mostrarProyectados = !mostrarProyectados }, label = { Text("P · Proyectados") }, colors = coloresChip)
         }
         }
         if (!local.tieneCartografia) Text(
@@ -331,67 +347,135 @@ private fun MapaNativo(local: MapaLocal, edificios: List<EdificioCampus>, alAbri
         Box(Modifier.weight(1f).fillMaxWidth()) {
             AndroidView(factory = { vista }, modifier = Modifier.fillMaxSize().semantics { contentDescription = "Mapa referencial del campus. El listado ofrece acceso alternativo a los edificios." })
             Column(Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-                FilledTonalButton(onClick = { vista.cambiarZoom(2.0) }) { Text("Ampliar") }
-                FilledTonalButton(onClick = { vista.cambiarZoom(0.5) }) { Text("Alejar") }
+                BotonCampus(texto = "Ampliar", onClick = { vista.cambiarZoom(2.0) }, tipo = TipoBoton.SECUNDARIO)
+                BotonCampus(texto = "Alejar", onClick = { vista.cambiarZoom(0.5) }, tipo = TipoBoton.SECUNDARIO)
             }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedButton(enabled = listo, onClick = {
-                solicitar = false; seguirCamara = false; posicion = null; mensajeUbicacion = ""
-                vista.verCompleto()
-            }) { Text("Campus completo") }
-            if (!solicitar) OutlinedButton(enabled = listo && visible && !solicitar, onClick = {
-                if (permisoCampus(contexto) != PermisoCampus.PRECISO) {
-                    permisos.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                } else { seguirCamara = true; solicitar = true }
-            }) { Text("Seguir ubicación") }
-            if (solicitar && !seguirCamara) OutlinedButton(onClick = {
-                modoPunto = null; seguirCamara = true
-                posicion?.let { vista.centrar(it.longitud,it.latitud,true) }
-            }) { Text("Recentrar GPS") }
-            if (solicitar || posicion != null) TextButton(onClick = {
-                solicitar = false; seguirCamara = false; posicion = null; mensajeUbicacion = ""
-            }) { Text("Detener GPS") }
+            BotonCampus(
+                texto = "Campus completo",
+                tipo = TipoBoton.SECUNDARIO,
+                habilitado = listo,
+                onClick = {
+                    solicitar = false; seguirCamara = false; posicion = null; mensajeUbicacion = ""
+                    vista.verCompleto()
+                },
+            )
+            if (!solicitar) {
+                BotonCampus(
+                    texto = "Seguir ubicación",
+                    tipo = TipoBoton.SECUNDARIO,
+                    habilitado = listo && visible && !solicitar,
+                    onClick = {
+                        if (permisoCampus(contexto) != PermisoCampus.PRECISO) {
+                            permisos.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                        } else { seguirCamara = true; solicitar = true }
+                    },
+                )
+            }
+            if (solicitar && !seguirCamara) {
+                BotonCampus(
+                    texto = "Recentrar GPS",
+                    tipo = TipoBoton.SECUNDARIO,
+                    onClick = {
+                        modoPunto = null; seguirCamara = true
+                        posicion?.let { vista.centrar(it.longitud,it.latitud,true) }
+                    },
+                )
+            }
+            if (solicitar || posicion != null) {
+                BotonCampus(
+                    texto = "Detener GPS",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = {
+                        solicitar = false; seguirCamara = false; posicion = null; mensajeUbicacion = ""
+                    },
+                )
+            }
         }
         if (mensajeUbicacion.isNotBlank()) Text(mensajeUbicacion, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodySmall)
         if (mostrarRutas) {
         Column(Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedButton(enabled = listo && datosRutas != null, onClick = {
-                seguirCamara = false; modoPunto = "origen"; mensajeRuta = "Toca un punto verde como origen."
-            }) { Text("Origen: ${origen?.nombre ?: "Marcar"}") }
-            OutlinedButton(enabled = listo && datosRutas != null, onClick = {
-                seguirCamara = false; codigoDestino = null; modoPunto = "destino"; mensajeRuta = "Toca un punto verde como destino."
-            }) { Text("Destino: ${destino?.nombre ?: "Marcar"}") }
-            if (accesos.isNotEmpty()) TextButton(onClick = { selector = "origen"; modoPunto = null }) { Text("Accesos documentados") }
-            if (modoPunto != null) TextButton(onClick = { modoPunto = null; mensajeRuta = "" }) { Text("Cancelar selección") }
+            BotonCampus(
+                texto = "Origen: ${origen?.nombre ?: "Marcar"}",
+                tipo = TipoBoton.SECUNDARIO,
+                habilitado = listo && datosRutas != null,
+                onClick = {
+                    seguirCamara = false; modoPunto = "origen"; mensajeRuta = "Toca un punto verde como origen."
+                },
+            )
+            BotonCampus(
+                texto = "Destino: ${destino?.nombre ?: "Marcar"}",
+                tipo = TipoBoton.SECUNDARIO,
+                habilitado = listo && datosRutas != null,
+                onClick = {
+                    seguirCamara = false; codigoDestino = null; modoPunto = "destino"; mensajeRuta = "Toca un punto verde como destino."
+                },
+            )
+            if (accesos.isNotEmpty()) {
+                BotonCampus(
+                    texto = "Accesos documentados",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { selector = "origen"; modoPunto = null },
+                )
+            }
+            if (modoPunto != null) {
+                BotonCampus(
+                    texto = "Cancelar selección",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { modoPunto = null; mensajeRuta = "" },
+                )
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(enabled = listo && origen != null && destino != null && rutaPosible == true && !calcularRuta, onClick = { seguirCamara = false; calcularRuta = true }) { Text("Cómo llegar") }
-            if (calcularRuta || ruta != null) TextButton(onClick = { limpiarRuta() }) { Text(if (calcularRuta) "Cancelar ruta" else "Quitar ruta") }
+            BotonCampus(
+                texto = "Cómo llegar",
+                habilitado = listo && origen != null && destino != null && rutaPosible == true && !calcularRuta,
+                onClick = { seguirCamara = false; calcularRuta = true },
+            )
+            if (calcularRuta || ruta != null) {
+                BotonCampus(
+                    texto = if (calcularRuta) "Cancelar ruta" else "Quitar ruta",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { limpiarRuta() },
+                )
+            }
         }
         if (rutaPosible == false) Text("Los puntos no están conectados por senderos registrados con el filtro actual.", style = MaterialTheme.typography.bodySmall)
         val candidato = remember(datosRutas, posicion, haciaDestino) {
             posicion?.let { p -> datosRutas?.grafo?.let { puntoSenderoCercanoCampus(it,p,haciaDestino) } }
         }
-        FilterChip(evitarEscaleras, {
-            limpiarRuta(); evitarEscaleras = !evitarEscaleras
-        }, label = { Text("Evitar escaleras registradas") }, enabled = !calcularRuta)
+        FilterChip(
+            selected = evitarEscaleras,
+            onClick = {
+                limpiarRuta(); evitarEscaleras = !evitarEscaleras
+            },
+            label = { Text("Evitar escaleras registradas") },
+            enabled = !calcularRuta,
+            colors = coloresChip,
+        )
         if (modoPunto == "destino" && codigoDestino != null && candidatoEdificio == null) Text("No hay un sendero conectable a menos de 35 m del edificio. Puedes marcar otro punto verde.", style = MaterialTheme.typography.bodySmall)
         if (modoPunto == "destino") candidatoEdificio?.let { cercano ->
-            TextButton(onClick = {
-                limpiarRuta(); destino = cercano.acceso; modoPunto = null; codigoDestino = null
-                mensajeRuta = "Destino aproximado en sendero; no es una entrada verificada."
-            }) { Text("Sendero próximo al edificio (≈${kotlin.math.ceil(cercano.metros).toInt()} m directos)") }
+            BotonCampus(
+                texto = "Sendero próximo al edificio (≈${kotlin.math.ceil(cercano.metros).toInt()} m directos)",
+                tipo = TipoBoton.TEXTO,
+                onClick = {
+                    limpiarRuta(); destino = cercano.acceso; modoPunto = null; codigoDestino = null
+                    mensajeRuta = "Destino aproximado en sendero; no es una entrada verificada."
+                },
+            )
         }
         if (ruta == null && !calcularRuta) candidato?.let { cercano ->
-            TextButton(onClick = {
-                limpiarRuta()
-                origen = cercano.acceso; modoPunto = null; seguirCamara = false
-                mensajeRuta = "Origen marcado en el sendero. Comprueba que puedes alcanzarlo; no se traza un tramo desde el GPS."
-            }) {
-                Text("Marcar sendero cercano (≈${kotlin.math.ceil(cercano.metros).toInt()} m en línea recta)")
-            }
+            BotonCampus(
+                texto = "Marcar sendero cercano (≈${kotlin.math.ceil(cercano.metros).toInt()} m en línea recta)",
+                tipo = TipoBoton.TEXTO,
+                onClick = {
+                    limpiarRuta()
+                    origen = cercano.acceso; modoPunto = null; seguirCamara = false
+                    mensajeRuta = "Origen marcado en el sendero. Comprueba que puedes alcanzarlo; no se traza un tramo desde el GPS."
+                },
+            )
         }
         }
         }
@@ -420,9 +504,13 @@ private fun MapaNativo(local: MapaLocal, edificios: List<EdificioCampus>, alAbri
                     }?.takeIf { it.metros <= 15 }
                 }
                 cercano?.let {
-                    TextButton(onClick = {
-                        nuevoOrigen = it.acceso; modoPunto = null; seguirCamara = false; calcularRuta = true
-                    }) { Text("Recalcular desde sendero cercano (≈${kotlin.math.ceil(it.metros).toInt()} m directos)") }
+                    BotonCampus(
+                        texto = "Recalcular desde sendero cercano (≈${kotlin.math.ceil(it.metros).toInt()} m directos)",
+                        tipo = TipoBoton.TEXTO,
+                        onClick = {
+                            nuevoOrigen = it.acceso; modoPunto = null; seguirCamara = false; calcularRuta = true
+                        },
+                    )
                 }
             }
         }
@@ -431,7 +519,6 @@ private fun MapaNativo(local: MapaLocal, edificios: List<EdificioCampus>, alAbri
         if (ruta != null) Text("Recorrido referencial · verifica accesos y condiciones.", style = MaterialTheme.typography.labelSmall)
         if (solicitar) Text("GPS activo solo en esta pantalla; no se guarda la ubicación.", style = MaterialTheme.typography.labelSmall)
         Text(if (local.tieneCartografia) "© OpenStreetMap contributors · ODbL" else "Catálogo · coordenadas aproximadas", style = MaterialTheme.typography.labelSmall)
-        Spacer(Modifier.height(8.dp))
     }
 
     selector?.let { tipo ->
@@ -457,19 +544,39 @@ private fun MapaNativo(local: MapaLocal, edificios: List<EdificioCampus>, alAbri
                             Text("${e.codigo} · ${e.nombreCompleto}", style = MaterialTheme.typography.titleSmall)
                             Text("Zona ${e.zona.clave} · ${e.categorias.joinToString { it.etiqueta }}", style = MaterialTheme.typography.bodySmall)
                             if (e.esProyectadoOPendiente()) Text("Proyectado o discrepante", style = MaterialTheme.typography.labelSmall)
-                            TextButton(onClick = { seleccion = emptyList(); alAbrirDetalle(e.codigo) }) { Text("Ver ficha") }
-                            if (datosRutas != null) TextButton(onClick = { seleccion = emptyList(); elegirDestino(e.codigo) }) { Text("Cómo llegar") }
+                            BotonCampus(
+                                texto = "Ver ficha",
+                                tipo = TipoBoton.TEXTO,
+                                onClick = { seleccion = emptyList(); alAbrirDetalle(e.codigo) },
+                            )
+                            if (datosRutas != null) {
+                                BotonCampus(
+                                    texto = "Cómo llegar",
+                                    tipo = TipoBoton.TEXTO,
+                                    onClick = { seleccion = emptyList(); elegirDestino(e.codigo) },
+                                )
+                            }
                         }
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { seleccion = emptyList() }) { Text("Cerrar") } },
+            confirmButton = {
+                BotonCampus(
+                    texto = "Cerrar",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { seleccion = emptyList() },
+                )
+            },
             dismissButton = {
                 if (seleccion.size > 1 && vista.puedeAmpliar) {
-                    TextButton(onClick = {
-                        vista.ampliar(seleccion.map { it.longitud }.average(), seleccion.map { it.latitud }.average())
-                        seleccion = emptyList()
-                    }) { Text("Ampliar grupo") }
+                    BotonCampus(
+                        texto = "Ampliar grupo",
+                        tipo = TipoBoton.TEXTO,
+                        onClick = {
+                            vista.ampliar(seleccion.map { it.longitud }.average(), seleccion.map { it.latitud }.average())
+                            seleccion = emptyList()
+                        },
+                    )
                 }
             },
         )

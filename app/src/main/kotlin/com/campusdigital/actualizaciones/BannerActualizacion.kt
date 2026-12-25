@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +51,7 @@ internal fun BannerActualizacionApp(
         )
     }
 
-    TarjetaCampus(modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+    TarjetaCampus(modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         Text(
             text = "Nueva versión v${disponible.versionNombre} disponible",
             style = MaterialTheme.typography.titleSmall,
@@ -65,7 +64,7 @@ internal fun BannerActualizacionApp(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AccionPrincipalBanner(
                 disponible = disponible,
@@ -122,7 +121,7 @@ private fun DialogoConfirmarDescarga(
         onDismissRequest = alCancelar,
         title = { Text("Abrir descarga externa") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Se abrirá en el navegador el sitio: $dominio")
                 if (!sha256.isNullOrBlank()) {
                     Text(
@@ -132,7 +131,7 @@ private fun DialogoConfirmarDescarga(
                 }
             }
         },
-        dismissButton = { TextButton(onClick = alCancelar) { Text("Cancelar") } },
-        confirmButton = { TextButton(onClick = alConfirmar) { Text("Abrir") } },
+        dismissButton = { BotonCampus(texto = "Cancelar", onClick = alCancelar, tipo = TipoBoton.TEXTO) },
+        confirmButton = { BotonCampus(texto = "Abrir", onClick = alConfirmar, tipo = TipoBoton.TEXTO) },
     )
 }

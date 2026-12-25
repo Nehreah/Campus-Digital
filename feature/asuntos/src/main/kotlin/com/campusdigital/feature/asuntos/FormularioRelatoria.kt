@@ -7,11 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -26,7 +24,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.TarjetaCampus
+import com.campusdigital.core.designsystem.componentes.TipoBoton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,9 +81,13 @@ internal fun FormularioRelatoria() {
     TarjetaCampus(modifier = Modifier.fillMaxWidth()) {
         Text("Generar acta de asamblea", style = MaterialTheme.typography.titleMedium)
         Text("Diligencia el formulario y guarda un Word editable sin conexión.")
-        TextButton(onClick = { abierto = !abierto }, enabled = !ocupado, modifier = Modifier.testTag("relatoria_abrir")) {
-            Text(if (abierto) "Ocultar formulario" else "Abrir formulario de relatoría")
-        }
+        BotonCampus(
+            texto = if (abierto) "Ocultar formulario" else "Abrir formulario de relatoría",
+            onClick = { abierto = !abierto },
+            tipo = TipoBoton.TEXTO,
+            habilitado = !ocupado,
+            modifier = Modifier.testTag("relatoria_abrir"),
+        )
         if (abierto) {
             Text("Borrador temporal: al salir de La Asamblea o recrear la pantalla se puede perder. Guarda el Word antes de salir. Usa solo datos necesarios y autorizados. Las firmas se diligencian manualmente.", style = MaterialTheme.typography.bodySmall)
             Text("1. Identificación", style = MaterialTheme.typography.titleMedium)
@@ -98,8 +102,9 @@ internal fun FormularioRelatoria() {
             CampoActa(EsquemaRelatoria.varios, generales["VARIOS"].orEmpty(), !ocupado, "relatoria_VARIOS") { generales["VARIOS"] = it }
             FilasActa("6. Compromisos", "compromiso", compromisos, EsquemaRelatoria.compromisos, !ocupado)
             Text("Los resultados de votación se registran tal como fueron acordados; el formulario no determina mayorías ni certifica el acta.", style = MaterialTheme.typography.bodySmall)
-            Button(
-                enabled = !ocupado,
+            BotonCampus(
+                texto = if (ocupado) "Preparando o guardando…" else "Generar y guardar Word (.docx)",
+                habilitado = !ocupado,
                 modifier = Modifier.fillMaxWidth().testTag("relatoria_generar"),
                 onClick = {
                     val acta = BorradorRelatoria(generales.toMap(), agenda.map { it.valores.toMap() }, mociones.map { it.valores.toMap() }, compromisos.map { it.valores.toMap() })
@@ -122,17 +127,31 @@ internal fun FormularioRelatoria() {
                         }
                     }
                 },
-            ) { Text(if (ocupado) "Preparando o guardando…" else "Generar y guardar Word (.docx)") }
+            )
             for (error in errores) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-            TextButton(enabled = !ocupado, onClick = { confirmarBorrado = true }) { Text("Limpiar borrador") }
+            BotonCampus(
+                texto = "Limpiar borrador",
+                tipo = TipoBoton.TEXTO,
+                habilitado = !ocupado,
+                onClick = { confirmarBorrado = true },
+            )
             if (confirmarBorrado) {
                 Text("¿Eliminar los datos de este borrador? Los archivos ya guardados no se modifican.")
                 Row {
-                    TextButton(enabled = !ocupado, onClick = {
-                        generales.clear(); agenda.clear(); mociones.clear(); compromisos.clear()
-                        errores = emptyList(); aviso = null; confirmarBorrado = false
-                    }) { Text("Eliminar") }
-                    TextButton(onClick = { confirmarBorrado = false }) { Text("Cancelar") }
+                    BotonCampus(
+                        texto = "Eliminar",
+                        tipo = TipoBoton.TEXTO,
+                        habilitado = !ocupado,
+                        onClick = {
+                            generales.clear(); agenda.clear(); mociones.clear(); compromisos.clear()
+                            errores = emptyList(); aviso = null; confirmarBorrado = false
+                        },
+                    )
+                    BotonCampus(
+                        texto = "Cancelar",
+                        tipo = TipoBoton.TEXTO,
+                        onClick = { confirmarBorrado = false },
+                    )
                 }
             }
         }
@@ -160,13 +179,22 @@ private fun FilasActa(titulo: String, id: String, filas: MutableList<FilaRelator
     Text(titulo, style = MaterialTheme.typography.titleMedium)
     if (filas.isEmpty()) Text("Sin registros. Puedes agregar los necesarios.", style = MaterialTheme.typography.bodySmall)
     for ((indice, fila) in filas.withIndex()) key(fila) {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Registro ${indice + 1}", style = MaterialTheme.typography.labelLarge)
             for (campo in campos) CampoActa(campo, fila.valores[campo.clave].orEmpty(), habilitado, "relatoria_${id}_${indice}_${campo.clave}") { fila.valores[campo.clave] = it }
-            TextButton(enabled = habilitado, onClick = { filas.remove(fila) }) { Text("Eliminar registro ${indice + 1}") }
+            BotonCampus(
+                texto = "Eliminar registro ${indice + 1}",
+                tipo = TipoBoton.TEXTO,
+                habilitado = habilitado,
+                onClick = { filas.remove(fila) },
+            )
         }
     }
-    TextButton(enabled = habilitado && filas.size < EsquemaRelatoria.MAX_FILAS, onClick = { filas.add(FilaRelatoria()) }, modifier = Modifier.testTag("relatoria_agregar_$id")) {
-        Text("Agregar registro (${filas.size}/${EsquemaRelatoria.MAX_FILAS})")
-    }
+    BotonCampus(
+        texto = "Agregar registro (${filas.size}/${EsquemaRelatoria.MAX_FILAS})",
+        tipo = TipoBoton.TEXTO,
+        habilitado = habilitado && filas.size < EsquemaRelatoria.MAX_FILAS,
+        onClick = { filas.add(FilaRelatoria()) },
+        modifier = Modifier.testTag("relatoria_agregar_$id"),
+    )
 }
