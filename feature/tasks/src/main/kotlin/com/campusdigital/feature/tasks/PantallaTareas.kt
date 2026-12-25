@@ -86,6 +86,7 @@ fun PantallaTareas(
     Column(modifier = modifier.fillMaxSize()) {
         EncabezadoSeccion(
             titulo = "Tareas",
+            icono = IconosCampus.Assignment,
             subtitulo =
                 if (momento.mes == MesAcademico.ENERO || momento.mes == MesAcademico.JULIO) {
                     "Receso · se mantiene el semestre anterior"

@@ -21,6 +21,7 @@ fun TemaCampusDigital(
     colorDinamico: Boolean = false,
     temaAlternativo: Boolean = false,
     temaVioleta: Boolean = false,
+    paleta: PaletaCampus? = null,
     content: @Composable () -> Unit,
 ) {
     val contexto = LocalContext.current
@@ -28,7 +29,8 @@ fun TemaCampusDigital(
 
     val esquema =
         when {
-            temaVioleta -> EsquemaVioletaOscuro
+            paleta != null -> paleta.esquema(modoOscuro)
+            temaVioleta -> PaletaCampus.MORADO.esquema(modoOscuro)
             usaDinamico && modoOscuro -> dynamicDarkColorScheme(contexto)
             usaDinamico -> dynamicLightColorScheme(contexto)
             temaAlternativo && modoOscuro -> EsquemaCampusOscuro

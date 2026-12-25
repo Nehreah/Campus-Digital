@@ -8,46 +8,41 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.campusdigital.core.designsystem.tema.VioletaAcento
-import com.campusdigital.core.designsystem.tema.VioletaBorde
-import com.campusdigital.core.designsystem.tema.VioletaFondoBase
-import com.campusdigital.core.designsystem.tema.VioletaFondoMedio
 
-/** Fondo oscuro con ondas y destellos violeta sutiles. */
+/** Fondo atmosférico pastel/neón que se adapta a la paleta clara u oscura activa. */
 @Composable
 fun FondoEstelarVioleta(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val esquema = MaterialTheme.colorScheme
+    val esOscuro = esquema.background.luminance() < 0.5f
+    val acento = esquema.primary
+    val brilloAlto = if (esOscuro) 0.28f else 0.14f
+    val brilloMedio = if (esOscuro) 0.18f else 0.09f
+
     Box(
         modifier =
             modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        listOf(VioletaFondoBase, VioletaFondoMedio, VioletaFondoBase),
+                        listOf(esquema.background, esquema.surfaceVariant.copy(alpha = if (esOscuro) 0.35f else 0.45f), esquema.background),
                     ),
                 ),
     ) {
@@ -56,44 +51,44 @@ fun FondoEstelarVioleta(
             val h = size.height
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0x559B4DFF), Color.Transparent),
-                    center = Offset(w * 0.92f, h * 0.08f),
+                    colors = listOf(acento.copy(alpha = brilloAlto), Color.Transparent),
+                    center = Offset(w * 0.90f, h * 0.06f),
                     radius = w * 0.65f,
                 ),
-                center = Offset(w * 0.92f, h * 0.08f),
+                center = Offset(w * 0.90f, h * 0.06f),
                 radius = w * 0.65f,
             )
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0x387B2CBF), Color.Transparent),
-                    center = Offset(w * 0.95f, h * 0.30f),
-                    radius = w * 0.45f,
+                    colors = listOf(acento.copy(alpha = brilloMedio), Color.Transparent),
+                    center = Offset(w * 0.10f, h * 0.45f),
+                    radius = w * 0.50f,
                 ),
-                center = Offset(w * 0.95f, h * 0.30f),
-                radius = w * 0.45f,
+                center = Offset(w * 0.10f, h * 0.45f),
+                radius = w * 0.50f,
             )
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(Color(0x406D28D9), Color.Transparent),
-                    center = Offset(w * 0.85f, h * 0.88f),
+                    colors = listOf(acento.copy(alpha = brilloAlto * 0.85f), Color.Transparent),
+                    center = Offset(w * 0.85f, h * 0.90f),
                     radius = w * 0.55f,
                 ),
-                center = Offset(w * 0.85f, h * 0.88f),
+                center = Offset(w * 0.85f, h * 0.90f),
                 radius = w * 0.55f,
             )
             val onda = Path().apply {
-                moveTo(0f, h * 0.22f)
-                cubicTo(w * 0.35f, h * 0.14f, w * 0.68f, h * 0.04f, w, h * 0.08f)
-                lineTo(w, h * 0.30f)
-                cubicTo(w * 0.62f, h * 0.22f, w * 0.32f, h * 0.32f, 0f, h * 0.38f)
+                moveTo(0f, h * 0.18f)
+                cubicTo(w * 0.35f, h * 0.10f, w * 0.68f, h * 0.02f, w, h * 0.06f)
+                lineTo(w, h * 0.25f)
+                cubicTo(w * 0.62f, h * 0.18f, w * 0.32f, h * 0.28f, 0f, h * 0.34f)
                 close()
             }
             drawPath(
                 path = onda,
                 brush = Brush.linearGradient(
-                    colors = listOf(Color(0x149B4DFF), Color(0x0528114D)),
-                    start = Offset(0f, h * 0.10f),
-                    end = Offset(w, h * 0.35f),
+                    colors = listOf(acento.copy(alpha = if (esOscuro) 0.10f else 0.06f), Color.Transparent),
+                    start = Offset(0f, h * 0.08f),
+                    end = Offset(w, h * 0.30f),
                 ),
             )
         }
@@ -101,33 +96,39 @@ fun FondoEstelarVioleta(
     }
 }
 
-/** Tarjeta translúcida oscura con borde violeta suave. */
+/** Tarjeta translúcida compacta con borde neón/pastel según la paleta activa. */
 @Composable
 fun TarjetaCristalVioleta(
     modifier: Modifier = Modifier,
-    radio: Dp = 22.dp,
+    radio: Dp = 18.dp,
     destacada: Boolean = false,
+    paddingContenido: Dp = 14.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val esquema = MaterialTheme.colorScheme
     val forma = RoundedCornerShape(radio)
     val fondo =
         if (destacada) {
             Brush.linearGradient(
-                colors = listOf(Color(0xE6221042), Color(0xCC160B2B), Color(0xE630145C)),
+                colors = listOf(
+                    esquema.surface.copy(alpha = 0.94f),
+                    esquema.primaryContainer.copy(alpha = 0.42f),
+                ),
             )
         } else {
             Brush.verticalGradient(
-                colors = listOf(Color(0xCC1D1038), Color(0xBF150B29)),
+                colors = listOf(
+                    esquema.surface.copy(alpha = 0.92f),
+                    esquema.surfaceVariant.copy(alpha = 0.32f),
+                ),
             )
         }
+    val bordeColor = if (destacada) esquema.primary.copy(alpha = 0.55f) else esquema.outlineVariant
     Surface(
         modifier =
             modifier
                 .fillMaxWidth()
-                .border(
-                    BorderStroke(1.dp, if (destacada) Color(0x66C77DFF) else VioletaBorde),
-                    forma,
-                ),
+                .border(BorderStroke(1.dp, bordeColor), forma),
         shape = forma,
         color = Color.Transparent,
     ) {
@@ -136,33 +137,8 @@ fun TarjetaCristalVioleta(
                 Modifier
                     .fillMaxWidth()
                     .background(fondo, forma)
-                    .padding(18.dp),
+                    .padding(paddingContenido),
             content = content,
-        )
-    }
-}
-
-/** Marca superior «CampusDigital» con acento violeta en «Digital». */
-@Composable
-fun BarraMarcaCampusDigital(modifier: Modifier = Modifier) {
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text =
-                buildAnnotatedString {
-                    withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.Bold)) {
-                        append("Campus")
-                    }
-                    withStyle(SpanStyle(color = VioletaAcento, fontWeight = FontWeight.SemiBold)) {
-                        append("Digital")
-                    }
-                },
-            fontSize = 22.sp,
         )
     }
 }

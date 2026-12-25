@@ -81,8 +81,9 @@ fun TemaMemoria(
     oscuro: Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f,
     contenido: @Composable () -> Unit,
 ) {
+    val esquemaPadre = MaterialTheme.colorScheme
     MaterialTheme(
-        colorScheme = esquemaMemoria(oscuro),
+        colorScheme = esquemaPadre,
         typography = tipografiaMemoria,
         shapes = Shapes(
             extraSmall = RoundedCornerShape(6.dp), small = RoundedCornerShape(10.dp),
@@ -90,7 +91,7 @@ fun TemaMemoria(
             large = RoundedCornerShape(22.dp), extraLarge = RoundedCornerShape(28.dp),
         ),
     ) {
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Color.Transparent) {
             Box { contenido() }
         }
     }

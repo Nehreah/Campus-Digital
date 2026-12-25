@@ -56,6 +56,7 @@ fun PantallaAsuntos(
             EncabezadoSeccion(
                 titulo = seccion.titulo,
                 subtitulo = if (seccion.enConstruccion) null else seccion.descripcion,
+                icono = IconosCampus.Groups,
                 modifier = Modifier.semantics { heading() },
             )
             if (seccion == SeccionAsuntos.ASAMBLEA) {

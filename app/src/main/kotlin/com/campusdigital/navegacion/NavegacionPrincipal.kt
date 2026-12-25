@@ -63,10 +63,10 @@ import com.campusdigital.arranque.CargadorDePerfil
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.database.campus.LectorDeCampusSqlite
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
-import com.campusdigital.core.designsystem.componentes.BarraMarcaCampusDigital
 import com.campusdigital.core.designsystem.componentes.FabImportarDatos
 import com.campusdigital.core.designsystem.componentes.FondoEstelarVioleta
 import com.campusdigital.core.designsystem.componentes.rememberEstadoFab
+import com.campusdigital.core.designsystem.tema.PaletaCampus
 import com.campusdigital.core.domain.actualizaciones.EstadoActualizacion
 import com.campusdigital.core.model.Perfil
 import com.campusdigital.core.model.campus.EdificioCampus
@@ -102,6 +102,10 @@ import kotlinx.coroutines.launch
 fun NavegacionPrincipal(
     componente: ComponenteApp,
     modifier: Modifier = Modifier,
+    paletaActual: PaletaCampus = PaletaCampus.MORADO,
+    modoOscuro: Boolean = true,
+    alCambiarPaleta: (PaletaCampus) -> Unit = {},
+    alCambiarModoOscuro: (Boolean) -> Unit = {},
 ) {
     val repositorioDePerfil = componente.repositorioDePerfil
     var arranque by remember(repositorioDePerfil) {
@@ -143,6 +147,10 @@ fun NavegacionPrincipal(
                 alActualizarPerfil = { actualizado ->
                     arranque = ArranqueDePerfil.Listo(actualizado)
                 },
+                paletaActual = paletaActual,
+                modoOscuro = modoOscuro,
+                alCambiarPaleta = alCambiarPaleta,
+                alCambiarModoOscuro = alCambiarModoOscuro,
                 modifier = modifier,
             )
     }
@@ -177,6 +185,10 @@ private fun NavegacionConPerfil(
     componente: ComponenteApp,
     alActualizarPerfil: (Perfil) -> Unit,
     alAbrirRespaldo: () -> Unit,
+    paletaActual: PaletaCampus,
+    modoOscuro: Boolean,
+    alCambiarPaleta: (PaletaCampus) -> Unit,
+    alCambiarModoOscuro: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val controlador = rememberNavController()
@@ -201,14 +213,11 @@ private fun NavegacionConPerfil(
         Scaffold(
             modifier = modifier.fillMaxSize(),
             containerColor = Color.Transparent,
-            topBar = {
-                BarraMarcaCampusDigital(modifier = Modifier.statusBarsPadding())
-            },
             snackbarHost = { SnackbarHost(hostState = mensajes) },
             floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
             bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = entradaActual?.destination?.hierarchy?.mapNotNull { it.route }?.toSet().orEmpty()) },
         ) { relleno ->
-            Box(modifier = Modifier.padding(relleno)) {
+            Box(modifier = Modifier.padding(relleno).statusBarsPadding()) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     BannerActualizacionApp(
                         estado = estadoActualizacion,
@@ -230,6 +239,10 @@ private fun NavegacionConPerfil(
                         mensajes = mensajes,
                         alActualizarPerfil = alActualizarPerfil,
                         alAbrirRespaldo = alAbrirRespaldo,
+                        paletaActual = paletaActual,
+                        modoOscuro = modoOscuro,
+                        alCambiarPaleta = alCambiarPaleta,
+                        alCambiarModoOscuro = alCambiarModoOscuro,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -250,6 +263,10 @@ private fun GrafoPrincipal(
     mensajes: SnackbarHostState,
     alActualizarPerfil: (Perfil) -> Unit,
     alAbrirRespaldo: () -> Unit,
+    paletaActual: PaletaCampus,
+    modoOscuro: Boolean,
+    alCambiarPaleta: (PaletaCampus) -> Unit,
+    alCambiarModoOscuro: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val ambitoCorrutinas = rememberCoroutineScope()
@@ -284,6 +301,10 @@ private fun GrafoPrincipal(
                 abrirHorarioCarrera = true
                 controlador.navigate(Destino.CARRERA.ruta) { launchSingleTop = true }
             },
+            paletaActual = paletaActual,
+            modoOscuro = modoOscuro,
+            alCambiarPaleta = alCambiarPaleta,
+            alCambiarModoOscuro = alCambiarModoOscuro,
         )
         grafoCarreraYTareas(
             componente = componente,
@@ -374,43 +395,44 @@ private fun FabDelTabulado(
     )
 }
 
-/** Barra inferior flotante de cinco destinos; conserva el estado de cada pestaña. */
+/** Barra inferior flotante compacta adaptada al tema claro/oscuro y paleta activa. */
 @Composable
 internal fun BarraInferior(
     controlador: NavHostController,
     rutasActuales: Set<String>,
     modifier: Modifier = Modifier,
 ) {
+    val esquema = MaterialTheme.colorScheme
     Surface(
         modifier =
             modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(28.dp),
-        color = Color(0xE6140A26),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+        shape = RoundedCornerShape(24.dp),
+        color = esquema.surface.copy(alpha = 0.94f),
+        border = BorderStroke(1.dp, esquema.outlineVariant),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Destino.entries.forEach { destino ->
                 val seleccionado = destino.ruta in rutasActuales
-                val formaItem = RoundedCornerShape(22.dp)
+                val formaItem = RoundedCornerShape(18.dp)
                 val modificadorFondo =
                     if (seleccionado) {
                         Modifier.background(
                             Brush.verticalGradient(
-                                listOf(Color(0xFFD7B4FF), Color(0xFF9F62FF)),
+                                listOf(esquema.primary, esquema.primary.copy(alpha = 0.82f)),
                             ),
                             formaItem,
                         )
                     } else {
                         Modifier
                     }
-                val colorContenido = if (seleccionado) Color(0xFF17082B) else Color(0xFFEBE4F5)
+                val colorContenido = if (seleccionado) esquema.onPrimary else esquema.onSurfaceVariant
                 Column(
                     modifier =
                         Modifier
@@ -428,15 +450,15 @@ internal fun BarraInferior(
                                     }
                                 }
                             }
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     Icon(
                         imageVector = destino.icono,
                         contentDescription = null,
                         tint = colorContenido,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(20.dp),
                     )
                     Text(
                         text = destino.etiqueta,

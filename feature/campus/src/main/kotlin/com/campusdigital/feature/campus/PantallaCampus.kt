@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.model.campus.CategoriaCampus
 import com.campusdigital.core.model.campus.EdificioCampus
 import com.campusdigital.core.model.campus.FotoCampus
@@ -96,7 +97,11 @@ fun PantallaCampus(
             }
             return@Column
         }
-        EncabezadoSeccion(titulo = "Campus", subtitulo = "Sede Meléndez · Explora sus espacios")
+        EncabezadoSeccion(
+            titulo = "Campus",
+            subtitulo = "Sede Meléndez · Explora sus espacios",
+            icono = IconosCampus.Map,
+        )
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = !verMapa, onClick = { verMapa = false }, label = { Text("Listado") })
             FilterChip(selected = verMapa && !puntos, onClick = { verMapa = true; puntos = false }, label = { Text("Mapa") })

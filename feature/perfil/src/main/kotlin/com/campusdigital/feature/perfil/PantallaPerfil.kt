@@ -327,7 +327,6 @@ fun ContenidoPerfil(
         modifier =
             modifier
                 .fillMaxSize()
-                .safeDrawingPadding()
                 .verticalScroll(rememberScrollState()),
     ) {
         if (estado.editando) {
@@ -346,18 +345,19 @@ fun ContenidoPerfil(
             }
         } else {
             TarjetaCristalVioleta(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 destacada = true,
+                paddingContenido = 14.dp,
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Box(
                         modifier =
                             Modifier
-                                .size(64.dp)
+                                .size(52.dp)
                                 .clip(CircleShape)
                                 .background(
                                     Brush.radialGradient(
@@ -374,13 +374,13 @@ fun ContenidoPerfil(
                             imageVector = IconosCampus.Person,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.size(26.dp),
                         )
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Perfil",
-                            style = MaterialTheme.typography.headlineSmall,
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
@@ -397,7 +397,7 @@ fun ContenidoPerfil(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
@@ -405,7 +405,7 @@ fun ContenidoPerfil(
                                 imageVector = IconosCampus.Edit,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp),
+                                modifier = Modifier.size(15.dp),
                             )
                             Text(
                                 text = "Editar",
@@ -415,7 +415,7 @@ fun ContenidoPerfil(
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 TarjetaEstudiante(
                     perfil = estado.perfil,
                     modifier = modificadorDeTarjeta,
@@ -423,9 +423,9 @@ fun ContenidoPerfil(
             }
         }
         if (!estado.editando) {
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             SeccionDeCompartir(compartir)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             moduloNoticias?.invoke()
         }
         MensajesDeEstado(estado = estado)
