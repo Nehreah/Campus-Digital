@@ -48,7 +48,7 @@ fun ModuloNoticiasFeed(
         )
     }
 
-    Column(modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+    Column(modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         EncabezadoNoticias(estado, alAlternarDesplegado, alActualizar, alAbrirAjustes)
         AnimatedVisibility(visible = estado.desplegado) {
             ContenidoDesplegadoNoticias(estado)
@@ -67,8 +67,13 @@ private fun EncabezadoNoticias(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Icon(
+                imageVector = IconosCampus.Description,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
             Column(modifier = Modifier.weight(1f)) {
                 Text("Noticias de la U", style = MaterialTheme.typography.titleMedium)
                 val subtitulo =

@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val aplicacion = application as AplicacionCampusDigital
         setContent {
-            TemaCampusDigital {
+            TemaCampusDigital(modoOscuro = true, temaVioleta = true) {
                 NavegacionPrincipal(
                     componente = aplicacion.componente,
                 )

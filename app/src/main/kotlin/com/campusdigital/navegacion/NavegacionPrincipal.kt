@@ -5,18 +5,28 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,9 +39,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -48,7 +63,9 @@ import com.campusdigital.arranque.CargadorDePerfil
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.database.campus.LectorDeCampusSqlite
 import com.campusdigital.core.designsystem.componentes.EstadoVacio
+import com.campusdigital.core.designsystem.componentes.BarraMarcaCampusDigital
 import com.campusdigital.core.designsystem.componentes.FabImportarDatos
+import com.campusdigital.core.designsystem.componentes.FondoEstelarVioleta
 import com.campusdigital.core.designsystem.componentes.rememberEstadoFab
 import com.campusdigital.core.domain.actualizaciones.EstadoActualizacion
 import com.campusdigital.core.model.Perfil
@@ -180,39 +197,45 @@ private fun NavegacionConPerfil(
 
     EfectosDeImportacion(importacion, componente, controlador, mensajes)
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        snackbarHost = { SnackbarHost(hostState = mensajes) },
-        floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
-        bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = entradaActual?.destination?.hierarchy?.mapNotNull { it.route }?.toSet().orEmpty()) },
-    ) { relleno ->
-        Box(modifier = Modifier.padding(relleno)) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                BannerActualizacionApp(
-                    estado = estadoActualizacion,
-                    alRecordarMasTarde = { codigo ->
-                        estadoActualizacion = EstadoActualizacion.AlDia
-                        ambitoCorrutinas.launch {
-                            gestorActualizaciones.recordarMasTarde(codigo, System.currentTimeMillis())
-                        }
-                    },
-                    alCompletarInstalacion = {
-                        actividad?.let { componente.coordinadorActualizacion.iniciarActualizacion(it) }
-                    },
-                )
-                GrafoPrincipal(
-                    controlador = controlador,
-                    componente = componente,
-                    perfil = perfil,
-                    importacion = importacion,
-                    mensajes = mensajes,
-                    alActualizarPerfil = alActualizarPerfil,
-                    alAbrirRespaldo = alAbrirRespaldo,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            if (importacion.leyendo) {
-                PantallaDeCarga(descripcion = "Leyendo el tabulado")
+    FondoEstelarVioleta {
+        Scaffold(
+            modifier = modifier.fillMaxSize(),
+            containerColor = Color.Transparent,
+            topBar = {
+                BarraMarcaCampusDigital(modifier = Modifier.statusBarsPadding())
+            },
+            snackbarHost = { SnackbarHost(hostState = mensajes) },
+            floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
+            bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = entradaActual?.destination?.hierarchy?.mapNotNull { it.route }?.toSet().orEmpty()) },
+        ) { relleno ->
+            Box(modifier = Modifier.padding(relleno)) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    BannerActualizacionApp(
+                        estado = estadoActualizacion,
+                        alRecordarMasTarde = { codigo ->
+                            estadoActualizacion = EstadoActualizacion.AlDia
+                            ambitoCorrutinas.launch {
+                                gestorActualizaciones.recordarMasTarde(codigo, System.currentTimeMillis())
+                            }
+                        },
+                        alCompletarInstalacion = {
+                            actividad?.let { componente.coordinadorActualizacion.iniciarActualizacion(it) }
+                        },
+                    )
+                    GrafoPrincipal(
+                        controlador = controlador,
+                        componente = componente,
+                        perfil = perfil,
+                        importacion = importacion,
+                        mensajes = mensajes,
+                        alActualizarPerfil = alActualizarPerfil,
+                        alAbrirRespaldo = alAbrirRespaldo,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                if (importacion.leyendo) {
+                    PantallaDeCarga(descripcion = "Leyendo el tabulado")
+                }
             }
         }
     }
@@ -351,34 +374,78 @@ private fun FabDelTabulado(
     )
 }
 
-/** Barra inferior de cinco destinos; conserva el estado de cada pestaña. */
+/** Barra inferior flotante de cinco destinos; conserva el estado de cada pestaña. */
 @Composable
 internal fun BarraInferior(
     controlador: NavHostController,
     rutasActuales: Set<String>,
     modifier: Modifier = Modifier,
 ) {
-    NavigationBar(modifier = modifier) {
-        Destino.entries.forEach { destino ->
-            NavigationBarItem(
-                selected = destino.ruta in rutasActuales,
-                onClick = {
-                    if (destino != Destino.HISTORIA || destino.ruta !in rutasActuales) controlador.navigate(destino.ruta) {
-                        popUpTo(controlador.graph.findStartDestination().id) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
+    Surface(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(28.dp),
+        color = Color(0xE6140A26),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Destino.entries.forEach { destino ->
+                val seleccionado = destino.ruta in rutasActuales
+                val formaItem = RoundedCornerShape(22.dp)
+                val modificadorFondo =
+                    if (seleccionado) {
+                        Modifier.background(
+                            Brush.verticalGradient(
+                                listOf(Color(0xFFD7B4FF), Color(0xFF9F62FF)),
+                            ),
+                            formaItem,
+                        )
+                    } else {
+                        Modifier
                     }
-                },
-                icon = {
+                val colorContenido = if (seleccionado) Color(0xFF17082B) else Color(0xFFEBE4F5)
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .clip(formaItem)
+                            .then(modificadorFondo)
+                            .clickable {
+                                if (destino != Destino.HISTORIA || destino.ruta !in rutasActuales) {
+                                    controlador.navigate(destino.ruta) {
+                                        popUpTo(controlador.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                            .padding(vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(3.dp),
+                ) {
                     Icon(
                         imageVector = destino.icono,
                         contentDescription = null,
+                        tint = colorContenido,
+                        modifier = Modifier.size(22.dp),
                     )
-                },
-                label = { Text(destino.etiqueta) },
-            )
+                    Text(
+                        text = destino.etiqueta,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (seleccionado) FontWeight.SemiBold else FontWeight.Normal,
+                        color = colorContenido,
+                    )
+                }
+            }
         }
     }
 }

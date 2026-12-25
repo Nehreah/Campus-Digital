@@ -20,6 +20,7 @@ fun TemaCampusDigital(
     modoOscuro: Boolean = isSystemInDarkTheme(),
     colorDinamico: Boolean = false,
     temaAlternativo: Boolean = false,
+    temaVioleta: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val contexto = LocalContext.current
@@ -27,6 +28,7 @@ fun TemaCampusDigital(
 
     val esquema =
         when {
+            temaVioleta -> EsquemaVioletaOscuro
             usaDinamico && modoOscuro -> dynamicDarkColorScheme(contexto)
             usaDinamico -> dynamicLightColorScheme(contexto)
             temaAlternativo && modoOscuro -> EsquemaCampusOscuro

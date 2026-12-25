@@ -1,9 +1,13 @@
 package com.campusdigital.feature.perfil
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,10 +17,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -26,18 +37,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,6 +63,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.designsystem.componentes.BotonCampus
 import com.campusdigital.core.designsystem.componentes.EncabezadoSeccion
+import com.campusdigital.core.designsystem.componentes.TarjetaCristalVioleta
 import com.campusdigital.core.designsystem.componentes.TipoBoton
 import com.campusdigital.core.designsystem.iconos.IconosCampus
 import com.campusdigital.core.designsystem.tema.TemaCampusDigital
@@ -311,39 +330,102 @@ fun ContenidoPerfil(
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState()),
     ) {
-        EncabezadoSeccion(
-            titulo = if (estado.editando) "Editar perfil" else "Perfil",
-            subtitulo =
-                if (estado.editando) {
-                    "Solo el nombre es obligatorio"
-                } else {
-                    "Tus datos académicos"
-                },
-            accion =
-                if (estado.editando) {
-                    null
-                } else {
-                    {
-                        BotonCampus(
-                            texto = "Editar",
-                            onClick = acciones.editar,
-                            tipo = TipoBoton.TEXTO,
+        if (estado.editando) {
+            EncabezadoSeccion(
+                titulo = "Editar perfil",
+                subtitulo = "Solo el nombre es obligatorio",
+            )
+            TarjetaCristalVioleta(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                destacada = true,
+            ) {
+                TarjetaEstudiante(
+                    perfil = estado.perfil,
+                    modifier = modificadorDeTarjeta,
+                )
+            }
+        } else {
+            TarjetaCristalVioleta(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                destacada = true,
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(64.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    Brush.radialGradient(
+                                        listOf(
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                                        ),
+                                    ),
+                                )
+                                .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = IconosCampus.Person,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.size(30.dp),
                         )
                     }
-                },
-        )
-        TarjetaEstudiante(
-            perfil = estado.perfil,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .then(modificadorDeTarjeta)
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(8.dp),
-        )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Perfil",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = "Tus datos académicos",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Surface(
+                        onClick = acciones.editar,
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Icon(
+                                imageVector = IconosCampus.Edit,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = "Editar",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                TarjetaEstudiante(
+                    perfil = estado.perfil,
+                    modifier = modificadorDeTarjeta,
+                )
+            }
+        }
         if (!estado.editando) {
+            Spacer(modifier = Modifier.height(10.dp))
             SeccionDeCompartir(compartir)
+            Spacer(modifier = Modifier.height(8.dp))
             moduloNoticias?.invoke()
         }
         MensajesDeEstado(estado = estado)
@@ -353,13 +435,24 @@ fun ContenidoPerfil(
             Spacer(modifier = Modifier.height(24.dp))
             BotonesDeEdicion(estado = estado, acciones = acciones)
         }
-        Spacer(modifier = Modifier.height(24.dp))
-        Text(
-            text = "Tus datos se guardan cifrados en este dispositivo.",
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
             modifier = Modifier.padding(horizontal = 20.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(
+                imageVector = IconosCampus.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = "Tus datos se guardan cifrados en este dispositivo.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         alAbrirPrivacidad?.let { abrir ->
             BotonCampus(
                 texto = "Política de privacidad",
@@ -368,37 +461,102 @@ fun ContenidoPerfil(
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
         }
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(96.dp))
     }
 }
 
 @Composable
 private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
     if (!compartir.hayAcciones) return
+    val accionesCirculares =
+        listOfNotNull(
+            compartir.alCompartirImagen?.let { AccionCompartirCircular("Compartir\nimagen", IconosCampus.Image, it, compartir.compartiendo) },
+            compartir.alCompartirTexto?.let { AccionCompartirCircular("Compartir\ntexto", IconosCampus.Share, it, false) },
+            compartir.alCompartirContacto?.let { AccionCompartirCircular("Contacto\n(.vcf)", IconosCampus.Person, it, false) },
+            compartir.alMostrarQr?.let { AccionCompartirCircular("Código QR", IconosCampus.QrCode2, it, false) },
+        )
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        FilaDeCompartir(
-            izquierdo = compartir.alCompartirImagen?.let { Triple("Compartir imagen", IconosCampus.Share, it) },
-            derecho = compartir.alCompartirTexto?.let { Triple("Compartir texto", IconosCampus.Share, it) },
-            compartiendo = compartir.compartiendo,
-            cargaIzquierda = compartir.compartiendo,
-        )
-        FilaDeCompartir(
-            izquierdo = compartir.alCompartirContacto?.let { Triple("Contacto (.vcf)", IconosCampus.Person, it) },
-            derecho = compartir.alMostrarQr?.let { Triple("Código QR", IconosCampus.QrCode2, it) },
-            compartiendo = compartir.compartiendo,
-        )
-        compartir.alCompartirBluetooth?.let { accion ->
-            BotonCampus(
-                texto = "Bluetooth cercano",
-                onClick = accion,
+        if (accionesCirculares.isNotEmpty()) {
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                tipo = TipoBoton.SECUNDARIO,
-                icono = IconosCampus.Bluetooth,
-                habilitado = !compartir.compartiendo,
-            )
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                accionesCirculares.forEach { accion ->
+                    Column(
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(14.dp))
+                                .clickable(enabled = !compartir.compartiendo, onClick = accion.onClick)
+                                .padding(vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .size(54.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))
+                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (accion.cargando) {
+                                CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                            } else {
+                                Icon(
+                                    imageVector = accion.icono,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                            }
+                        }
+                        Text(
+                            text = accion.etiqueta,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+        }
+        compartir.alCompartirBluetooth?.let { accion ->
+            Surface(
+                onClick = { if (!compartir.compartiendo) accion() },
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(
+                        imageVector = IconosCampus.Bluetooth,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Text(
+                        text = "Bluetooth cercano",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Icon(
+                        imageVector = IconosCampus.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
         }
     }
     compartir.mensaje?.let { mensaje ->
@@ -415,41 +573,12 @@ private fun SeccionDeCompartir(compartir: EstadoDeCompartir) {
     }
 }
 
-@Composable
-private fun FilaDeCompartir(
-    izquierdo: Triple<String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit>?,
-    derecho: Triple<String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit>?,
-    compartiendo: Boolean,
-    cargaIzquierda: Boolean = false,
-) {
-    if (izquierdo == null && derecho == null) return
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        izquierdo?.let { (texto, icono, accion) ->
-            BotonCampus(
-                texto = texto,
-                onClick = accion,
-                modifier = Modifier.weight(1f),
-                tipo = TipoBoton.SECUNDARIO,
-                icono = icono,
-                habilitado = !compartiendo,
-                cargando = cargaIzquierda,
-            )
-        }
-        derecho?.let { (texto, icono, accion) ->
-            BotonCampus(
-                texto = texto,
-                onClick = accion,
-                modifier = Modifier.weight(1f),
-                tipo = TipoBoton.SECUNDARIO,
-                icono = icono,
-                habilitado = !compartiendo,
-            )
-        }
-    }
-}
+private data class AccionCompartirCircular(
+    val etiqueta: String,
+    val icono: ImageVector,
+    val onClick: () -> Unit,
+    val cargando: Boolean,
+)
 
 @Composable
 private fun MensajesDeEstado(estado: EstadoPerfil) {

@@ -156,3 +156,44 @@ internal val EsquemaCampusOscuro =
         inversePrimary = VerdeCampus,
         scrim = Color.Black,
     )
+
+internal val VioletaFondoBase = Color(0xFF0A0516)
+internal val VioletaFondoMedio = Color(0xFF150A2B)
+internal val VioletaTarjeta = Color(0xCC1A0E33)
+internal val VioletaAcento = Color(0xFFB86BFF)
+internal val VioletaBrillo = Color(0xFFD5A6FF)
+internal val VioletaContenedor = Color(0xFF2D1754)
+internal val VioletaBorde = Color(0x4DB86BFF)
+
+/** Esquema oscuro violeta (fidelidad visual de la interfaz actualizada). */
+internal val EsquemaVioletaOscuro =
+    darkColorScheme(
+        primary = VioletaAcento,
+        onPrimary = Color(0xFF1B0736),
+        primaryContainer = VioletaContenedor,
+        onPrimaryContainer = Color(0xFFF1E4FF),
+        secondary = Color(0xFF9E7BFF),
+        onSecondary = Color(0xFF170833),
+        secondaryContainer = Color(0xFF28154C),
+        onSecondaryContainer = Color(0xFFE7D9FF),
+        tertiary = Color(0xFF6EE7B7),
+        onTertiary = Color(0xFF062E1F),
+        tertiaryContainer = Color(0xFF124734),
+        onTertiaryContainer = Color(0xFFCFFAEA),
+        error = Color(0xFFFF8A8A),
+        onError = Color(0xFF4A0008),
+        errorContainer = Color(0xFF6E0E1A),
+        onErrorContainer = Color(0xFFFFDAD6),
+        background = VioletaFondoBase,
+        onBackground = Color(0xFFF5F0FF),
+        surface = VioletaTarjeta,
+        onSurface = Color(0xFFF5F0FF),
+        surfaceVariant = Color(0xFF241342),
+        onSurfaceVariant = Color(0xFFC7B8DF),
+        outline = Color(0xFF7B5EA7),
+        outlineVariant = VioletaBorde,
+        inverseSurface = Color(0xFFF5F0FF),
+        inverseOnSurface = VioletaFondoBase,
+        inversePrimary = Color(0xFF6A29B8),
+        scrim = Color.Black,
+    )

@@ -49,4 +49,17 @@ object IconosCampus {
     val Refresh by lazy { icono("Refresh", "M20 11 A8 8 0 1 0 18 18 M20 4 V11 H13") }
     val Settings by lazy { icono("Settings", "M10 3 H14 L15 6 L18 7 L21 10 V14 L18 17 L15 18 L14 21 H10 L9 18 L6 17 L3 14 V10 L6 7 L9 6 Z M12 9 A3 3 0 1 0 12 15 A3 3 0 1 0 12 9") }
     val Share by lazy { icono("Share", "M7 11 L17 6 M7 13 L17 18 M5 9 A3 3 0 1 0 5 15 A3 3 0 1 0 5 9 M19 3 A3 3 0 1 0 19 9 A3 3 0 1 0 19 3 M19 15 A3 3 0 1 0 19 21 A3 3 0 1 0 19 15") }
+    val Edit by lazy { icono("Edit", "M4 20 H8 L19 9 L15 5 L4 16 Z M13 7 L17 11") }
+    val CalendarMonth by lazy { icono("CalendarMonth", "M4 6 H20 V20 H4 Z M8 3 V7 M16 3 V7 M4 10 H20 M8 14 H9 M12 14 H13 M16 14 H17 M8 17 H9 M12 17 H13") }
+    val Badge by lazy { icono("Badge", "M3 6 H21 V18 H3 Z M7 11 A2 2 0 1 0 7 15 A2 2 0 1 0 7 11 M13 10 H18 M13 14 H17") }
+    val Image by lazy { icono("Image", "M4 5 H20 V19 H4 Z M8 10 A1.5 1.5 0 1 0 8 13 A1.5 1.5 0 1 0 8 10 M5 17 L10 12 L14 16 L17 13 L20 17") }
+    val Code by lazy { icono("Code", "M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M14 5 L10 19") }
+    val Science by lazy { icono("Science", "M9 3 H15 M10 3 V9 L5 18 Q4 20 6 20 H18 Q20 20 19 18 L14 9 V3 M7 15 H17") }
+    val Eco by lazy { icono("Eco", "M5 19 C5 10 11 5 20 5 C20 14 15 19 6 19 Z M5 19 L13 11") }
+    val Calculate by lazy { icono("Calculate", "M5 3 H19 V21 H5 Z M8 7 H16 M8 12 H10 M14 12 H16 M8 16 H10 M14 16 H16") }
+    val Block by lazy { icono("Block", "M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M6 18 L18 6") }
+    val BarChart by lazy { icono("BarChart", "M5 20 V13 M12 20 V6 M19 20 V10 M3 20 H21") }
+    val Security by lazy { icono("Security", "M12 3 L4 7 V12 C4 17 8 20 12 21 C16 20 20 17 20 12 V7 Z M9 12 L11 14 L15 10") }
+    val Schedule by lazy { icono("Schedule", "M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M12 7 V12 L15 14") }
+    val Description by lazy { icono("Description", "M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19 M9 13 H16 M9 17 H14") }
 }
