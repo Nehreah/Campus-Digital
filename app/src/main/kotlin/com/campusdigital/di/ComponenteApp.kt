@@ -6,6 +6,8 @@ import com.campusdigital.actualizaciones.FabricaActualizador
 import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.data.feed.SincronizadorDeFeed
 import com.campusdigital.core.data.horario.SincronizadorDeHorario
+import com.campusdigital.core.data.memoria.AlmacenAndroidMemoria
+import com.campusdigital.core.data.memoria.RepositorioMemoria
 import com.campusdigital.core.database.AlmacenDeAnexosSql
 import com.campusdigital.core.database.CampusDigitalBase
 import com.campusdigital.core.database.FactoriaDeDriver
@@ -53,6 +55,7 @@ abstract class ComponenteApp(
     private val driver by lazy { FactoriaDeDriver(contexto, ProveedorDeClaveKeystore(contexto)).crear() }
     private val base by lazy { CampusDigitalBase(driver) }
     val progresoMemoria by lazy { com.campusdigital.core.database.memoria.RepositorioProgresoSql { base } }
+    val repositorioMemoria by lazy { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val respaldo by lazy { com.campusdigital.core.database.respaldo.RespaldoSql { base to driver } }
 
     abstract val repositorioDePerfil: RepositorioDePerfil

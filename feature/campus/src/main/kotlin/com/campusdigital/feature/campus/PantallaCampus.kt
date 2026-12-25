@@ -42,6 +42,8 @@ import com.campusdigital.core.model.campus.FotoCampus
 import com.campusdigital.core.model.campus.ZonaCampus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import com.campusdigital.core.model.academico.BloqueHorario
+import com.campusdigital.feature.campus.melendez.MapaMelendez
 
 /** Catálogo local. El lector se proporciona desde la aplicación, no desde la UI. */
 @Composable
@@ -55,6 +57,11 @@ fun PantallaCampus(
     alCerrarDetalle: () -> Unit = {},
     cargarFotos: suspend (String) -> List<FotoCampus> = { emptyList() },
     buscarCatalogo: (suspend (String, FiltrosCampus) -> List<EdificioCampus>)? = null,
+    iniciarEnMapa: Boolean = false,
+    bloques: List<BloqueHorario> = emptyList(),
+    clavePerfil: String = "",
+    errorAgenda: Boolean = false,
+    iniciarNavegacion: Boolean = false,
 ) {
     var intento by remember { mutableIntStateOf(0) }
     var estado by remember(cargarCatalogo) { mutableStateOf<EstadoCatalogoCampus>(EstadoCatalogoCampus.Cargando) }
@@ -70,20 +77,46 @@ fun PantallaCampus(
         }
     }
     val estadosPantalla = rememberSaveableStateHolder()
-    var verMapa by rememberSaveable { mutableStateOf(false) }
+    var verMapa by rememberSaveable { mutableStateOf(iniciarEnMapa) }
+    var puntos by rememberSaveable { mutableStateOf(false) }
     var destinoRuta by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(edificioSeleccionado) {
+        if (edificioSeleccionado != null) {
+            destinoRuta = edificioSeleccionado
+            verMapa = true
+            puntos = false
+            alLimpiarSeleccion()
+        }
+    }
     val detalle = (estado as? EstadoCatalogoCampus.Listo)?.edificios?.singleOrNull { it.codigo == codigoDetalle }
     Column(modifier = modifier.fillMaxSize()) {
         if (detalle != null) {
             PantallaDetalleEdificio(detalle, cargarFotos, alCerrarDetalle) {
-                destinoRuta = detalle.codigo; verMapa = true; alCerrarDetalle()
+                destinoRuta = detalle.codigo; verMapa = true; puntos = false; alCerrarDetalle()
             }
             return@Column
         }
         EncabezadoSeccion(titulo = "Campus", subtitulo = "Sede Meléndez · Explora sus espacios")
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = !verMapa, onClick = { verMapa = false }, label = { Text("Listado") })
-            FilterChip(selected = verMapa, onClick = { verMapa = true }, label = { Text("Mapa") })
+            FilterChip(selected = verMapa && !puntos, onClick = { verMapa = true; puntos = false }, label = { Text("Mapa") })
+            FilterChip(selected = verMapa && puntos, onClick = { verMapa = true; puntos = true }, label = { Text("Puntos") })
+        }
+        if (verMapa && !puntos) {
+            estadosPantalla.SaveableStateProvider("mapa-melendez") {
+                MapaMelendez(
+                    edificios = (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(),
+                    bloques = bloques,
+                    solicitado = destinoRuta,
+                    consumir = { destinoRuta = null },
+                    abrirFicha = alAbrirDetalle,
+                    modifier = Modifier.weight(1f),
+                    clavePerfil = clavePerfil,
+                    errorAgenda = errorAgenda,
+                    iniciarNavegacion = iniciarNavegacion,
+                )
+            }
+            return@Column
         }
         if (verMapa) {
             PantallaMapaCampus(Modifier.weight(1f), (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(), alAbrirDetalle, destinoRuta) { destinoRuta = null }

@@ -3,9 +3,9 @@ package com.campusdigital.asuntos
 import com.campusdigital.feature.asuntos.BorradorRelatoria
 import com.campusdigital.feature.asuntos.EsquemaRelatoria
 import com.campusdigital.feature.asuntos.GeneradorRelatoria
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.zip.ZipInputStream

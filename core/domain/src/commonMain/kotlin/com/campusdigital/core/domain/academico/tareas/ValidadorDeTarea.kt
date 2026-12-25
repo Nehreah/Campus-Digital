@@ -73,6 +73,38 @@ object ValidadorDeTarea {
         }
     }
 
+    private val formatoNota = Regex("""^\d+(\.\d{1,2})?$""")
+    private val formatoPeso = Regex("""^\d+$""")
+
+    fun interpretarNota(texto: String): Resultado<Double?> {
+        val limpio = texto.trim()
+        if (limpio.isEmpty()) return Resultado.Exito(null)
+        val normalizado = limpio.replace(',', '.')
+        if (!formatoNota.matches(normalizado)) {
+            return Resultado.Fallo(
+                error("nota_formato", "Escribe una nota válida entre 0 y 5 con hasta dos decimales."),
+            )
+        }
+        val valor = normalizado.toDoubleOrNull()
+        if (valor == null || !valor.isFinite() || valor !in NOTA_MINIMA..NOTA_MAXIMA) {
+            return Resultado.Fallo(error("nota_invalida", "La nota debe estar entre $NOTA_MINIMA y $NOTA_MAXIMA."))
+        }
+        return Resultado.Exito(valor)
+    }
+
+    fun interpretarPeso(texto: String): Resultado<Int?> {
+        val limpio = texto.trim()
+        if (limpio.isEmpty()) return Resultado.Exito(null)
+        if (!formatoPeso.matches(limpio)) {
+            return Resultado.Fallo(error("peso_invalido", "El peso debe estar entre $PESO_MINIMO y $PESO_MAXIMO."))
+        }
+        val valor = limpio.toIntOrNull()
+        if (valor == null || valor !in PESO_MINIMO..PESO_MAXIMO) {
+            return Resultado.Fallo(error("peso_invalido", "El peso debe estar entre $PESO_MINIMO y $PESO_MAXIMO."))
+        }
+        return Resultado.Exito(valor)
+    }
+
     private fun validarFechaDeRecordatorio(tarea: Tarea): ErrorDeOperacion? {
         if (tarea.recordatorio != RecordatorioDeTarea.PERSONALIZADO) return null
         val fecha = tarea.fechaRecordatorio

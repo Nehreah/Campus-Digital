@@ -2,10 +2,10 @@ package com.campusdigital.asuntos
 
 import com.campusdigital.feature.asuntos.EstadoModeracion
 import com.campusdigital.feature.asuntos.formatoModeracion
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class EstadoModeracionTest {
     @Test fun relojMonotonicoSinDeriva() {

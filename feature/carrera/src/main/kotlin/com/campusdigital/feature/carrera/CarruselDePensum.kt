@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -47,8 +48,11 @@ internal fun CarruselDePensum(
     alIrAlEdificio: (String) -> Unit,
     actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)?,
     descripcionHorario: (suspend (PeriodoAcademico) -> String?)?,
+    paginaInicial: Int = historial.lastIndex,
+    alCambiarPagina: (Int) -> Unit = {},
 ) {
-    val paginas = rememberPagerState(initialPage = historial.lastIndex) { historial.size }
+    val paginas = rememberPagerState(initialPage = paginaInicial.coerceIn(0, historial.lastIndex)) { historial.size }
+    LaunchedEffect(paginas.currentPage) { alCambiarPagina(paginas.currentPage) }
     val ambito = rememberCoroutineScope()
 
     Column(Modifier.fillMaxSize()) {

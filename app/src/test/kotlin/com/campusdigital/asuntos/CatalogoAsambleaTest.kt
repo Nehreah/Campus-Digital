@@ -4,10 +4,10 @@ import com.campusdigital.feature.asuntos.CatalogoAsamblea
 import com.campusdigital.feature.asuntos.FichaAsamblea
 import com.campusdigital.feature.asuntos.FuenteAsamblea
 import com.campusdigital.feature.asuntos.SeccionAsuntos
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class CatalogoAsambleaTest {
     @Test

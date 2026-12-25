@@ -35,7 +35,8 @@ class CatalogoMemoriaTest {
     }
     @Test fun precisionYOrden() {
         assertEquals(PrecisionFecha.ANIO, evento.fecha.precision)
-        assertNull(evento.fecha.inicio!!.dia); assertNull(evento.fecha.inicio.mes)
+        val inicio = assertNotNull(evento.fecha.inicio)
+        assertNull(inicio.dia); assertNull(inicio.mes)
         assertEquals(PrecisionFecha.MES, FechaHistorica("febrero", FechaParcial(2000, 2)).precision)
         assertEquals(PrecisionFecha.DIA, FechaHistorica("día", FechaParcial(2000, 2, 1)).precision)
         assertEquals(PrecisionFecha.DESCONOCIDA, FechaHistorica("sin fecha").precision)

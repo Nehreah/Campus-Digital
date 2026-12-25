@@ -24,9 +24,14 @@ import com.campusdigital.core.domain.memoria.JuegoMemoriaI
 import com.campusdigital.core.domain.memoria.JuegoMemoriaII
 
 @Composable
-fun PantallaRetosMemoria(alVolver: () -> Unit, alAbrirDetalle: (IdMemoria) -> Unit, progresoLocal: RepositorioProgresoMemoria? = null) {
+fun PantallaRetosMemoria(
+    alVolver: () -> Unit,
+    alAbrirDetalle: (IdMemoria) -> Unit,
+    progresoLocal: RepositorioProgresoMemoria? = null,
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repo = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repo = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repo.estado.collectAsState()
     var registro by remember(progresoLocal) { mutableStateOf<ProgresoMemoria?>(null) }
     var recargar by remember { mutableIntStateOf(0) }
@@ -61,10 +66,10 @@ fun PantallaRetosMemoria(alVolver: () -> Unit, alAbrirDetalle: (IdMemoria) -> Un
     androidx.activity.compose.BackHandler(enabled = reto != null) { reto = null }
     when (reto) {
         "huellas" -> PantallaHuellasRetosMemoria({ reto = null }, alAbrirDetalle)
-        "detective" -> PantallaDetectiveMemoria({ reto = null }, alAbrirDetalle)
-        "conexiones" -> PantallaConexionesMemoria({ reto = null }, alAbrirDetalle)
-        in JuegoMemoriaI.entries.map { it.name } -> PantallaJuegoAdicionalMemoria(JuegoMemoriaI.valueOf(reto!!), { reto = null }, alAbrirDetalle)
-        in JuegoMemoriaII.entries.map { it.name } -> PantallaJuegoCriticoMemoria(JuegoMemoriaII.valueOf(reto!!), { reto = null }, alAbrirDetalle)
+        "detective" -> PantallaDetectiveMemoria({ reto = null }, alAbrirDetalle, repo)
+        "conexiones" -> PantallaConexionesMemoria({ reto = null }, alAbrirDetalle, repo)
+        in JuegoMemoriaI.entries.map { it.name } -> PantallaJuegoAdicionalMemoria(JuegoMemoriaI.valueOf(reto!!), { reto = null }, alAbrirDetalle, repo)
+        in JuegoMemoriaII.entries.map { it.name } -> PantallaJuegoCriticoMemoria(JuegoMemoriaII.valueOf(reto!!), { reto = null }, alAbrirDetalle, repo)
         else -> TemaMemoria {
             LazyColumn(Modifier.fillMaxSize().testTag("memoria_retos_menu"), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item {

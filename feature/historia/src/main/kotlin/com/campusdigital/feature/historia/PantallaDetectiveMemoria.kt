@@ -14,9 +14,13 @@ import com.campusdigital.core.domain.memoria.*
 import com.campusdigital.core.model.memoria.IdMemoria
 
 @Composable
-fun PantallaDetectiveMemoria(alVolver: () -> Unit, alAbrirDetalle: (IdMemoria) -> Unit) {
+fun PantallaDetectiveMemoria(
+    alVolver: () -> Unit,
+    alAbrirDetalle: (IdMemoria) -> Unit,
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     var recarga by remember { mutableIntStateOf(0) }
     var semilla by remember { mutableLongStateOf(1L) }

@@ -23,9 +23,14 @@ import com.campusdigital.core.designsystem.memoria.*
 import com.campusdigital.core.model.memoria.*
 
 @Composable
-fun PantallaCronologiaMemoria(alVolver: () -> Unit, alAbrirAtlas: (IdMemoria) -> Unit, modifier: Modifier = Modifier) {
+fun PantallaCronologiaMemoria(
+    alVolver: () -> Unit,
+    alAbrirAtlas: (IdMemoria) -> Unit,
+    modifier: Modifier = Modifier,
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     var recarga by remember { mutableIntStateOf(0) }
     LaunchedEffect(repositorio, recarga) { repositorio.cargar() }

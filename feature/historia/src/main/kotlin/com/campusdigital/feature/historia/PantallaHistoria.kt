@@ -49,9 +49,18 @@ import com.campusdigital.core.model.memoria.IdMemoria
 
 /** Atlas provisional y progreso privado; las pantallas definitivas llegan en M17. */
 @Composable
-fun PantallaHistoria(progresoLocal: RepositorioProgresoMemoria, modifier: Modifier = Modifier, soloProgreso: Boolean = false, alVolver: () -> Unit, seleccionInicial: SeleccionAtlas = SeleccionAtlas(), desdeCronologia: Boolean = false, alAbrirDetalle: (IdMemoria) -> Unit = {}) {
+fun PantallaHistoria(
+    progresoLocal: RepositorioProgresoMemoria,
+    modifier: Modifier = Modifier,
+    soloProgreso: Boolean = false,
+    alVolver: () -> Unit,
+    seleccionInicial: SeleccionAtlas = SeleccionAtlas(),
+    desdeCronologia: Boolean = false,
+    alAbrirDetalle: (IdMemoria) -> Unit = {},
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     val scope = rememberCoroutineScope()
     var consulta by rememberSaveable { mutableStateOf(seleccionInicial.consulta) }

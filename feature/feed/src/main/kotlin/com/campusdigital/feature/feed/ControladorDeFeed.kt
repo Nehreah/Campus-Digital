@@ -90,10 +90,20 @@ class ControladorDeFeed(
             operaciones.withLock {
                 try {
                     ajustesRepo.guardar(nuevos)
-                    _estado.update { it.copy(ajustes = nuevos, mostrandoAjustes = false) }
+                    _estado.update { it.copy(ajustes = nuevos, mostrandoAjustes = false, mensajeAviso = null) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    _estado.update { it.copy(mensajeAviso = "No se pudieron guardar los ajustes.") }
+                    return@withLock
+                }
+                try {
                     cargarImagenes(permitirRed = actualizacionDisponible)
-                } catch (e: CancellationException) { throw e }
-                catch (_: Exception) { _estado.update { it.copy(mensajeAviso = "No se pudieron guardar los ajustes.") } }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    _estado.update { it.copy(mensajeAviso = "Ajustes guardados, pero no se pudieron cargar las imágenes.") }
+                }
             }
         }
     }

@@ -126,21 +126,30 @@ private fun EditorDeTarea(
     }
     val guardarTarea = {
         if (!guardando && !estado.anexosOcupados) {
-            error = null
-            guardando = true
-            ambito.launch {
-                val aviso =
-                    guardarConAnexos(
-                        estado = estado,
-                        tarea = estado.aTarea(matricula, asignatura, tareaInicial, ahora),
-                        guardar = guardar,
-                        archivos = archivos,
-                    )
-                if (aviso == null) {
-                    alVolver()
-                } else {
-                    error = aviso
-                    guardando = false
+            val pesoResultado = ValidadorDeTarea.interpretarPeso(estado.peso)
+            val notaResultado = ValidadorDeTarea.interpretarNota(estado.nota)
+            val errorValores =
+                (pesoResultado as? Resultado.Fallo)?.error?.mensaje
+                    ?: (notaResultado as? Resultado.Fallo)?.error?.mensaje
+            if (errorValores != null) {
+                error = errorValores
+            } else {
+                error = null
+                guardando = true
+                ambito.launch {
+                    val aviso =
+                        guardarConAnexos(
+                            estado = estado,
+                            tarea = estado.aTarea(matricula, asignatura, tareaInicial, ahora),
+                            guardar = guardar,
+                            archivos = archivos,
+                        )
+                    if (aviso == null) {
+                        alVolver()
+                    } else {
+                        error = aviso
+                        guardando = false
+                    }
                 }
             }
         }
@@ -397,23 +406,26 @@ private fun CamposDeFechaYHora(estado: EstadoDeEdicion) {
 
 @Composable
 private fun CamposDeValores(estado: EstadoDeEdicion) {
+    val errorPeso = (ValidadorDeTarea.interpretarPeso(estado.peso) as? Resultado.Fallo)?.error?.mensaje
+    val errorNota = (ValidadorDeTarea.interpretarNota(estado.nota) as? Resultado.Fallo)?.error?.mensaje
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value = estado.peso,
-            onValueChange = { estado.peso = it.filter(Char::isDigit).take(3) },
+            onValueChange = { estado.peso = it },
             label = { Text("Peso % (opcional)") },
             singleLine = true,
+            isError = errorPeso != null,
+            supportingText = errorPeso?.let { { Text(it) } },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(1f),
         )
         OutlinedTextField(
             value = estado.nota,
-            onValueChange = {
-                estado.nota =
-                    it.filter { caracter -> caracter.isDigit() || caracter == ',' || caracter == '.' }.take(4)
-            },
+            onValueChange = { estado.nota = it },
             label = { Text("Nota (opcional)") },
             singleLine = true,
+            isError = errorNota != null,
+            supportingText = errorNota?.let { { Text(it) } },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             modifier = Modifier.weight(1f),
         )
@@ -533,21 +545,17 @@ private suspend fun guardarConAnexos(
     guardar: suspend (Tarea) -> Resultado<Unit>,
     archivos: AccionesSobreArchivos,
 ): String? {
-    when (val resultado = guardar(tarea)) {
-        is Resultado.Fallo -> return resultado.error.mensaje
-        is Resultado.Exito -> Unit
-    }
-    var aviso: String? = null
-    for (pendiente in estado.pendientes.toList()) {
-        when (val resultado = archivos.importar(tarea.id, Uri.parse(pendiente.uri), pendiente.id)) {
-            is Resultado.Exito -> {
-                estado.anexos = estado.anexos.filterNot { it.archivoId == pendiente.id } + resultado.valor
-                estado.pendientes = estado.pendientes - pendiente
-            }
-            is Resultado.Fallo -> if (aviso == null) aviso = resultado.error.mensaje
-        }
-    }
-    return aviso?.let { "La tarea se guardó, pero no se pudo adjuntar un archivo: $it" }
+    val resultado =
+        GuardarTareaConAnexos.ejecutar(
+            tarea = tarea,
+            anexosActuales = estado.anexos,
+            pendientes = estado.pendientes,
+            guardar = guardar,
+            importarArchivo = archivos.importar,
+        )
+    estado.anexos = resultado.anexosActualizados
+    estado.pendientes = resultado.pendientesRestantes
+    return resultado.aviso
 }
 
 /** Estado editable y guardable; sobrevive a un giro de pantalla. */
@@ -605,8 +613,8 @@ private class EstadoDeEdicion(
             estado = estado,
             companeros = companeros,
             anexos = anexos,
-            pesoPorcentaje = peso.toIntOrNull(),
-            nota = nota.replace(',', '.').toDoubleOrNull(),
+            pesoPorcentaje = (ValidadorDeTarea.interpretarPeso(peso) as? Resultado.Exito)?.valor,
+            nota = (ValidadorDeTarea.interpretarNota(nota) as? Resultado.Exito)?.valor,
             fechaEntregaReal = if (estado == EstadoDeTarea.ENTREGADA) fechaReal ?: ahora.fechaHora else null,
             recordatorio = recordatorio,
             archivada = inicial?.archivada ?: false,

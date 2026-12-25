@@ -3,8 +3,8 @@ package com.campusdigital.asuntos
 import com.campusdigital.platform.notifications.DecisionAlarmaModeracion.*
 import com.campusdigital.platform.notifications.RegistroAlarmaModeracion
 import com.campusdigital.platform.notifications.decidirAlarmaModeracion
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class PoliticaAlarmaModeracionTest {
     private val r = RegistroAlarmaModeracion("actual", 100_000, 7)

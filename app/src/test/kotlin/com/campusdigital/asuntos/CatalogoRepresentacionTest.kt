@@ -2,8 +2,7 @@ package com.campusdigital.asuntos
 
 import com.campusdigital.feature.asuntos.CatalogoRepresentacion
 import com.campusdigital.feature.asuntos.SeccionAsuntos
-import org.junit.Assert.*
-import org.junit.Test
+import kotlin.test.*
 
 class CatalogoRepresentacionTest {
     @Test fun seccionesDisponibles() {

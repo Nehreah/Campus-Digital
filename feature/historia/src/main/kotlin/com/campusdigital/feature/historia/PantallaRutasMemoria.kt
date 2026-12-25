@@ -23,9 +23,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @Composable
-fun PantallaRutasMemoria(alVolver: () -> Unit, alAbrirDetalle: (IdMemoria) -> Unit) {
+fun PantallaRutasMemoria(
+    alVolver: () -> Unit,
+    alAbrirDetalle: (IdMemoria) -> Unit,
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     var recarga by remember { mutableIntStateOf(0) }
     LaunchedEffect(repositorio, recarga) { repositorio.cargar() }

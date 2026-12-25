@@ -28,9 +28,14 @@ import kotlinx.coroutines.launch
 import com.campusdigital.core.model.memoria.CatalogoMemoria
 
 @Composable
-fun InicioMemoria(progresoLocal: RepositorioProgresoMemoria, alAbrir: (SeccionMemoria, SeleccionAtlas) -> Unit, modifier: Modifier = Modifier) {
+fun InicioMemoria(
+    progresoLocal: RepositorioProgresoMemoria,
+    alAbrir: (SeccionMemoria, SeleccionAtlas) -> Unit,
+    modifier: Modifier = Modifier,
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     var progreso by remember(progresoLocal) { mutableStateOf<ProgresoMemoria?>(null) }
     var errorProgreso by remember(progresoLocal) { mutableStateOf(false) }
@@ -86,17 +91,19 @@ fun InicioMemoria(progresoLocal: RepositorioProgresoMemoria, alAbrir: (SeccionMe
                 }
             }
             revisionTemporal?.let { temporal ->
+                val vigentes = temporal.acontecimientos.map { it.id.valor }.toSet()
+                val ocultosVigentes = excluidos.intersect(vigentes)
                 item(key = "revision_temporal") {
                     TarjetaMemoria {
                         Text("Revisión editorial temporal", style = MaterialTheme.typography.titleLarge)
                         Text("Solo esta compilación de prueba. Los cambios se guardan en este dispositivo y no modifican el catálogo definitivo.")
-                        Text("${temporal.acontecimientos.size - excluidos.size} visibles · ${excluidos.size} ocultos")
+                        Text("${temporal.acontecimientos.size - ocultosVigentes.size} visibles · ${ocultosVigentes.size} ocultos")
                         OutlinedButton(onClick = { mostrarRevision = !mostrarRevision }) {
                             Text(if (mostrarRevision) "Cerrar revisión" else "Revisar acontecimientos")
                         }
-                        if (excluidos.isNotEmpty()) TextButton(onClick = {
+                        if (ocultosVigentes.isNotEmpty()) TextButton(onClick = {
                             val clipboard = contexto.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("IDs ocultos en Memoria", excluidos.sorted().joinToString("\n")))
+                            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("IDs ocultos en Memoria", ocultosVigentes.sorted().joinToString("\n")))
                         }) { Text("Copiar IDs ocultos") }
                         if (errorRevision) Text("No se pudo completar la operación local.")
                     }
@@ -114,7 +121,11 @@ fun InicioMemoria(progresoLocal: RepositorioProgresoMemoria, alAbrir: (SeccionMe
                                         try {
                                             val ok = withContext(Dispatchers.IO) { almacenRevision.ocultarTemporal(evento.id, !visible) }
                                             errorRevision = !ok
-                                            if (ok) { excluidos = almacenRevision.excluidosTemporales(); recarga++ }
+                                            if (ok) {
+                                                excluidos = almacenRevision.excluidosTemporales()
+                                                repositorio.cargar()
+                                                recarga++
+                                            }
                                         } catch (e: CancellationException) { throw e }
                                         catch (_: Exception) { errorRevision = true }
                                         finally { guardandoRevision = false }

@@ -35,15 +35,20 @@ internal class VistaPlanoCampus(contexto: Context, private val local: MapaLocal)
     private val colores = mutableMapOf<String,Int>()
     var alExplorar: () -> Unit = {}
     private val contorno = local.perimetro.takeIf { it.isNotEmpty() }?.let { camino(it, true) }
-    private var nodosRuta = emptyList<NodoPeatonal>()
+    private data class NodoProyectado(val nodo: NodoPeatonal, val mx: Double, val my: Double)
+    private data class MarcadorProyectado(val marcador: MarcadorPlano, val mx: Double, val my: Double)
+    private data class GrupoBase(val ids: List<String>, val mx: Double, val my: Double, val texto: String, val color: String, val nombre: String?)
+
+    private var nodosRuta = emptyList<NodoProyectado>()
+    private var nodosSeleccionables = emptyList<NodoProyectado>()
     private var redRuta: Path? = null
     private var seleccionandoNodo = false
     private var nodosPermitidos: Set<String>? = null
-    private fun seleccionables() = nodosRuta.filter { nodosPermitidos?.contains(it.id) != false }
-    private var extremos = emptyList<Pair<Boolean, NodoPeatonal>>()
+    private var extremos = emptyList<Pair<Boolean, NodoProyectado>>()
     var alElegirNodo: (NodoPeatonal?) -> Unit = {}
     fun redPeatonal(grafo: GrafoPeatonal?) {
-        nodosRuta = grafo?.nodosDisponibles().orEmpty()
+        nodosRuta = grafo?.nodosDisponibles().orEmpty().map { n -> NodoProyectado(n, p.x(n.longitud), p.y(n.latitud)) }
+        nodosSeleccionables = nodosRuta.filter { nodosPermitidos?.contains(it.nodo.id) != false }
         redRuta = grafo?.let { g -> Path().apply {
             for (t in g.tramosDisponibles()) {
                 val a = g.nodo(t.desde) ?: continue
@@ -56,13 +61,21 @@ internal class VistaPlanoCampus(contexto: Context, private val local: MapaLocal)
     }
     fun modoSendero(activo: Boolean, origen: NodoPeatonal?, destino: NodoPeatonal?, permitidos: Set<String>? = null) {
         nodosPermitidos = permitidos
-        seleccionandoNodo = activo; extremos = listOfNotNull(origen?.let { true to it }, destino?.let { false to it }); invalidate()
+        nodosSeleccionables = nodosRuta.filter { nodosPermitidos?.contains(it.nodo.id) != false }
+        seleccionandoNodo = activo
+        extremos = listOfNotNull(
+            origen?.let { true to NodoProyectado(it, p.x(it.longitud), p.y(it.latitud)) },
+            destino?.let { false to NodoProyectado(it, p.x(it.longitud), p.y(it.latitud)) },
+        )
+        invalidate()
     }
     private var centroX = p.ancho / 2
     private var centroY = p.alto / 2
     private var escala = 1.0
     private var minima = 1.0
-    private var lista = emptyList<MarcadorPlano>()
+    private var lista = emptyList<MarcadorProyectado>()
+    private var gruposBase = emptyList<GrupoBase>()
+    private var escalaGrupos = -1.0
     private var grupos = emptyList<GrupoPlano>()
     private var ruta: Path? = null
     private var gps: PosicionCampusLocal? = null
@@ -101,7 +114,11 @@ internal class VistaPlanoCampus(contexto: Context, private val local: MapaLocal)
     }
     fun ampliar(lon:Double,lat:Double) { escala*=2; centrar(lon,lat) }
     fun cambiarZoom(factor: Double) { alExplorar(); escala *= factor; acotar() }
-    fun marcadores(nuevos: List<MarcadorPlano>) { lista=nuevos; invalidate() }
+    fun marcadores(nuevos: List<MarcadorPlano>) {
+        lista = nuevos.map { m -> MarcadorProyectado(m, p.x(m.lon), p.y(m.lat)) }
+        escalaGrupos = -1.0
+        invalidate()
+    }
     fun ubicacion(nueva: PosicionCampusLocal?) { gps=nueva; invalidate() }
     fun recorrido(puntos: List<CoordenadaCampus>) {
         ruta=if(puntos.size>1) camino(puntos,false) else null
@@ -157,12 +174,24 @@ internal class VistaPlanoCampus(contexto: Context, private val local: MapaLocal)
         ruta?.let { linea(c,it,"#ffffff",8f);linea(c,it,"#6547bd",5f) }
         contorno?.let { linea(c,it,"#52735a",2f) }
         c.restoreToCount(guardado)
-        val tamaño=44*densidad
-        grupos=lista.groupBy { m -> floor(p.x(m.lon)*escala/tamaño).toLong() to floor(p.y(m.lat)*escala/tamaño).toLong() }.values.map { ms ->
-            val uno=ms.singleOrNull()
-            GrupoPlano(ms.map {it.id},px(ms.map {p.x(it.lon)}.average()),py(ms.map {p.y(it.lat)}.average()),
-                uno?.texto ?: ms.size.coerceAtMost(99).toString(),uno?.color ?: "#263B60", uno?.nombre)
+        val tamaño = 44 * densidad
+        if (escala != escalaGrupos) {
+            escalaGrupos = escala
+            gruposBase = lista.groupBy { m ->
+                floor(m.mx * escala / tamaño).toLong() to floor(m.my * escala / tamaño).toLong()
+            }.values.map { ms ->
+                val uno = ms.singleOrNull()?.marcador
+                GrupoBase(
+                    ids = ms.map { it.marcador.id },
+                    mx = ms.map { it.mx }.average(),
+                    my = ms.map { it.my }.average(),
+                    texto = uno?.texto ?: ms.size.coerceAtMost(99).toString(),
+                    color = uno?.color ?: "#263B60",
+                    nombre = uno?.nombre,
+                )
+            }
         }
+        grupos = gruposBase.map { b -> GrupoPlano(b.ids, px(b.mx), py(b.my), b.texto, b.color, b.nombre) }
         for(g in if (seleccionandoNodo) emptyList() else grupos) {
             if(g.x !in -20f..width+20f || g.y !in -20f..height+20f) continue
             pintura.style=Paint.Style.FILL;pintura.color=Color.WHITE;c.drawCircle(g.x,g.y,13*densidad,pintura)
@@ -187,11 +216,11 @@ internal class VistaPlanoCampus(contexto: Context, private val local: MapaLocal)
         }
         if (seleccionandoNodo) {
             pintura.style=Paint.Style.FILL; pintura.color=color("#16856a")
-            seleccionables().forEach { n -> c.drawCircle(px(p.x(n.longitud)),py(p.y(n.latitud)),3*densidad,pintura) }
+            nodosSeleccionables.forEach { n -> c.drawCircle(px(n.mx),py(n.my),3*densidad,pintura) }
         }
         extremos.forEach { (esOrigen,n) ->
             pintura.style=Paint.Style.FILL; pintura.color=Color.WHITE
-            val x=px(p.x(n.longitud)); val y=py(p.y(n.latitud))
+            val x=px(n.mx); val y=py(n.my)
             c.drawCircle(x,y,11*densidad,pintura)
             pintura.color=color(if(esOrigen) "#16856a" else "#6547bd")
             c.drawCircle(x,y,8*densidad,pintura)
@@ -243,13 +272,13 @@ internal class VistaPlanoCampus(contexto: Context, private val local: MapaLocal)
             if(seleccionandoNodo) {
                 // Selección visual de un nodo real. La tolerancia nunca supera 20 m del mapa.
                 val tolerancia=min(alcance.toDouble(),20.0*escala)
-                val nodo=seleccionables().minByOrNull { n ->
-                    val dx=px(p.x(n.longitud))-e.x; val dy=py(p.y(n.latitud))-e.y
+                val nodo=nodosSeleccionables.minByOrNull { n ->
+                    val dx=px(n.mx)-e.x; val dy=py(n.my)-e.y
                     dx*dx+dy*dy
                 }?.takeIf { n ->
-                    val dx=px(p.x(n.longitud))-e.x; val dy=py(p.y(n.latitud))-e.y
+                    val dx=px(n.mx)-e.x; val dy=py(n.my)-e.y
                     (dx*dx+dy*dy).toDouble()<=tolerancia*tolerancia
-                }
+                }?.nodo
                 alElegirNodo(nodo); performClick(); return true
             }
             val grupo=grupos.filter { (it.x-e.x)*(it.x-e.x)+(it.y-e.y)*(it.y-e.y)<=alcance*alcance }

@@ -28,6 +28,30 @@ internal fun VistaPreviaOscuro() {
     }
 }
 
+@Preview(name = "Tema alternativo claro", showBackground = true)
+@Composable
+internal fun VistaPreviaAlternativoClaro() {
+    TemaCampusDigital(modoOscuro = false, temaAlternativo = true) {
+        MuestraDelTema()
+    }
+}
+
+@Preview(name = "Tema alternativo oscuro", showBackground = true)
+@Composable
+internal fun VistaPreviaAlternativoOscuro() {
+    TemaCampusDigital(modoOscuro = true, temaAlternativo = true) {
+        MuestraDelTema()
+    }
+}
+
+@Preview(name = "Tema alternativo 200%", fontScale = 2f, showBackground = true)
+@Composable
+internal fun VistaPreviaAlternativoEscala200() {
+    TemaCampusDigital(modoOscuro = false, temaAlternativo = true) {
+        MuestraDelTema()
+    }
+}
+
 @Composable
 private fun MuestraDelTema() {
     Surface(modifier = Modifier.fillMaxSize()) {

@@ -6,6 +6,7 @@ import androidx.navigation.navArgument
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import com.campusdigital.core.data.memoria.RepositorioMemoria
 import com.campusdigital.core.domain.memoria.RepositorioProgresoMemoria
 import com.campusdigital.feature.historia.InicioMemoria
 import com.campusdigital.feature.historia.PantallaCronologiaMemoria
@@ -26,10 +27,14 @@ import com.campusdigital.feature.historia.SeccionMemoriaPendiente
 private const val RUTA_DETALLE_MEMORIA = "historia/detalle/{id}"
 
 /** Un único NavHost global; 'historia' conserva el contrato de la pestaña antigua. */
-internal fun NavGraphBuilder.grafoMemoria(controlador: NavHostController, progreso: RepositorioProgresoMemoria) {
+internal fun NavGraphBuilder.grafoMemoria(
+    controlador: NavHostController,
+    progreso: RepositorioProgresoMemoria,
+    repositorio: RepositorioMemoria? = null,
+) {
     navigation(startDestination = SeccionMemoria.INICIO.ruta, route = Destino.HISTORIA.ruta) {
         composable(SeccionMemoria.INICIO.ruta) { entrada ->
-            InicioMemoria(progresoLocal = progreso, alAbrir = { seccion, seleccion ->
+            InicioMemoria(progresoLocal = progreso, repositorioCompartido = repositorio, alAbrir = { seccion, seleccion ->
                 // Solo el índice abre rutas fijas; descarta pulsaciones repetidas durante la transición.
                 if (seccion in SeccionMemoria.accesos && controlador.currentDestination?.route == SeccionMemoria.INICIO.ruta) {
                     // Guardar únicamente parámetros internos simples, antes de navegar.
@@ -51,7 +56,7 @@ internal fun NavGraphBuilder.grafoMemoria(controlador: NavHostController, progre
                     entrada.savedStateHandle["memoria_fuente"] = fuente.valor
                     controlador.navigate(SeccionMemoria.BIBLIOTECA.ruta) { launchSingleTop = true }
                 }
-            })
+            }, repositorioCompartido = repositorio)
         }
         SeccionMemoria.accesos.forEach { seccion ->
             composable(seccion.ruta) { entrada ->
@@ -83,8 +88,8 @@ internal fun NavGraphBuilder.grafoMemoria(controlador: NavHostController, progre
                             if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
                         }
                         if (controlador.previousBackStackEntry?.destination?.route == SeccionMemoria.CRONOLOGIAS.ruta) {
-                            PantallaHistoria(progresoLocal = progreso, alVolver = volver, seleccionInicial = seleccion, desdeCronologia = true, alAbrirDetalle = abrirDetalle)
-                        } else PantallaHistoria(progresoLocal = progreso, alVolver = volver, seleccionInicial = seleccion, alAbrirDetalle = abrirDetalle)
+                            PantallaHistoria(progresoLocal = progreso, alVolver = volver, seleccionInicial = seleccion, desdeCronologia = true, alAbrirDetalle = abrirDetalle, repositorioCompartido = repositorio)
+                        } else PantallaHistoria(progresoLocal = progreso, alVolver = volver, seleccionInicial = seleccion, alAbrirDetalle = abrirDetalle, repositorioCompartido = repositorio)
                     }
                     SeccionMemoria.CRONOLOGIAS -> PantallaCronologiaMemoria(alVolver = volver, alAbrirAtlas = { id ->
                         if (controlador.currentDestination?.route == SeccionMemoria.CRONOLOGIAS.ruta) {
@@ -93,30 +98,30 @@ internal fun NavGraphBuilder.grafoMemoria(controlador: NavHostController, progre
                             entrada.savedStateHandle["memoria_acontecimiento"] = id.valor
                             controlador.navigate(SeccionMemoria.ATLAS.ruta) { launchSingleTop = true }
                         }
-                    })
+                    }, repositorioCompartido = repositorio)
                     SeccionMemoria.BIBLIOTECA -> {
                         val origen = controlador.previousBackStackEntry
                         val fuente = if (origen?.destination?.route == RUTA_DETALLE_MEMORIA) origen.savedStateHandle.get<String>("memoria_fuente")
                             ?.let { runCatching { IdMemoria(it) }.getOrNull() } else null
                         PantallaBibliotecaMemoria(alVolver = volver, alAbrirDetalle = { id ->
                             if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
-                        }, fuenteInicial = fuente)
+                        }, fuenteInicial = fuente, repositorioCompartido = repositorio)
                     }
                     SeccionMemoria.LECTURAS -> PantallaLecturasMemoria(progreso, volver)
                     SeccionMemoria.RUTAS -> PantallaRutasMemoria(alVolver = volver, alAbrirDetalle = { id ->
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
-                    })
+                    }, repositorioCompartido = repositorio)
                     SeccionMemoria.RETOS -> PantallaRetosMemoria(progresoLocal = progreso, alVolver = volver, alAbrirDetalle = { id ->
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
-                    })
+                    }, repositorioCompartido = repositorio)
                     SeccionMemoria.ARCHIVO -> PantallaArchivoVisual(alVolver = volver, alAbrirDetalle = { id ->
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
-                    })
+                    }, repositorioCompartido = repositorio)
                     SeccionMemoria.PASAPORTE -> PantallaPasaporteMemoria(progreso, volver, alAbrirDetalle = { id ->
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate("historia/detalle/${id.valor}")
                     }, alAbrirLecturas = {
                         if (controlador.currentBackStackEntry == entrada) controlador.navigate(SeccionMemoria.LECTURAS.ruta) { launchSingleTop = true }
-                    })
+                    }, repositorioCompartido = repositorio)
                     else -> SeccionMemoriaPendiente(seccion, volver)
                 }
             }

@@ -17,10 +17,15 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @Composable
-fun PantallaPasaporteMemoria(progresoLocal: RepositorioProgresoMemoria, alVolver: () -> Unit,
-    alAbrirDetalle: (IdMemoria) -> Unit, alAbrirLecturas: () -> Unit) {
+fun PantallaPasaporteMemoria(
+    progresoLocal: RepositorioProgresoMemoria,
+    alVolver: () -> Unit,
+    alAbrirDetalle: (IdMemoria) -> Unit,
+    alAbrirLecturas: () -> Unit,
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repo = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repo = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repo.estado.collectAsState()
     val catalogo = (estado as? EstadoCatalogoMemoria.Disponible)?.catalogo
     val disponibles = remember(catalogo) { piezasDisponiblesArchivo(catalogo) }

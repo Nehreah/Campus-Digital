@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 fun TemaCampusDigital(
     modoOscuro: Boolean = isSystemInDarkTheme(),
     colorDinamico: Boolean = false,
+    temaAlternativo: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val contexto = LocalContext.current
@@ -28,6 +29,8 @@ fun TemaCampusDigital(
         when {
             usaDinamico && modoOscuro -> dynamicDarkColorScheme(contexto)
             usaDinamico -> dynamicLightColorScheme(contexto)
+            temaAlternativo && modoOscuro -> EsquemaCampusOscuro
+            temaAlternativo -> EsquemaCampusClaro
             modoOscuro -> EsquemaOscuro
             else -> EsquemaClaro
         }

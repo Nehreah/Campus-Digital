@@ -83,3 +83,76 @@ internal val EsquemaOscuro =
         inversePrimary = Vino,
         scrim = Color.Black,
     )
+
+internal val VerdeCampus = Color(0xFF15593E)
+internal val VerdeCampusClaro = Color(0xFF84BE97)
+internal val VerdeCampusOscuro = Color(0xFF0C3826)
+internal val TerracotaCampus = Color(0xFFCD5510)
+internal val PapelCampus = Color(0xFFFAF8F4)
+internal val PapelCampusOscuro = Color(0xFF161A17)
+
+/** Esquema claro alternativo (Fase 3 · identidad nacida del campus). */
+internal val EsquemaCampusClaro =
+    lightColorScheme(
+        primary = VerdeCampus,
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFFCFE4C5),
+        onPrimaryContainer = VerdeCampusOscuro,
+        secondary = TerracotaCampus,
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFFFFDFCC),
+        onSecondaryContainer = Color(0xFF4A1B00),
+        tertiary = Ambar,
+        onTertiary = Color.White,
+        tertiaryContainer = Color(0xFFFFE3B0),
+        onTertiaryContainer = Color(0xFF3D2600),
+        error = RojoAlerta,
+        onError = Color.White,
+        errorContainer = Color(0xFFFFDAD6),
+        onErrorContainer = Color(0xFF410002),
+        background = PapelCampus,
+        onBackground = Carbon,
+        surface = Color(0xFFFFFFFF),
+        onSurface = Carbon,
+        surfaceVariant = Color(0xFFE1EDDE),
+        onSurfaceVariant = Color(0xFF3F4A42),
+        outline = Color(0xFF6B786E),
+        outlineVariant = Color(0xFFC4D1C6),
+        inverseSurface = Carbon,
+        inverseOnSurface = PapelCampus,
+        inversePrimary = VerdeCampusClaro,
+        scrim = Color.Black,
+    )
+
+/** Esquema oscuro alternativo (Fase 3 · alto contraste). */
+internal val EsquemaCampusOscuro =
+    darkColorScheme(
+        primary = VerdeCampusClaro,
+        onPrimary = Color(0xFF06291A),
+        primaryContainer = VerdeCampusOscuro,
+        onPrimaryContainer = Color(0xFFCFE4C5),
+        secondary = Color(0xFFFFB58E),
+        onSecondary = Color(0xFF4A1B00),
+        secondaryContainer = Color(0xFF702A00),
+        onSecondaryContainer = Color(0xFFFFDFCC),
+        tertiary = Color(0xFFE7B85C),
+        onTertiary = Color(0xFF3D2600),
+        tertiaryContainer = Color(0xFF5C3D00),
+        onTertiaryContainer = Color(0xFFFFE3B0),
+        error = Color(0xFFFFB4AB),
+        onError = Color(0xFF690005),
+        errorContainer = Color(0xFF93000A),
+        onErrorContainer = Color(0xFFFFDAD6),
+        background = PapelCampusOscuro,
+        onBackground = Color(0xFFE4EBE5),
+        surface = Color(0xFF1D221E),
+        onSurface = Color(0xFFE4EBE5),
+        surfaceVariant = Color(0xFF364238),
+        onSurfaceVariant = Color(0xFFC4D1C6),
+        outline = Color(0xFF8B998E),
+        outlineVariant = Color(0xFF364238),
+        inverseSurface = Color(0xFFE4EBE5),
+        inverseOnSurface = Color(0xFF161A17),
+        inversePrimary = VerdeCampus,
+        scrim = Color.Black,
+    )

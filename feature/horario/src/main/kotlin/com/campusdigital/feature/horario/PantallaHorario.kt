@@ -86,6 +86,7 @@ fun ModuloDeHorario(
     var manuales by remember(periodo.clave) { mutableStateOf<List<BloqueHorario>>(emptyList()) }
     var manualPara by remember(periodo.clave) { mutableStateOf<AsignaturaEnHorario?>(null) }
     var errorLecturaManual by remember(periodo.clave) { mutableStateOf(false) }
+    var errorBorradoManual by remember(periodo.clave) { mutableStateOf<String?>(null) }
     var errorManual by remember(periodo.clave) { mutableStateOf<String?>(null) }
     val alcance = rememberCoroutineScope()
     var actualizando by remember(periodo.clave) { mutableStateOf(false) }
@@ -126,8 +127,19 @@ fun ModuloDeHorario(
                             when (val nuevo = actualizarHorario(periodo)) {
                                 is Resultado.Exito -> {
                                     resultado = nuevo
-                                    descripcionLocal = descripcionHorario?.invoke(periodo)
-                                    mensajeActualizacion = "Horario local verificado."
+                                    val desc = try {
+                                        descripcionHorario?.invoke(periodo) to true
+                                    } catch (e: CancellationException) {
+                                        throw e
+                                    } catch (_: Exception) {
+                                        null to false
+                                    }
+                                    descripcionLocal = desc.first
+                                    mensajeActualizacion = if (desc.second) {
+                                        "Horario local verificado."
+                                    } else {
+                                        "Horario local verificado (fecha de actualización desconocida)."
+                                    }
                                 }
                                 is Resultado.Fallo -> mensajeActualizacion = nuevo.error.mensaje
                             }
@@ -144,19 +156,21 @@ fun ModuloDeHorario(
                 Text("No se pudieron leer los bloques manuales; no se han borrado. Se conserva lo ya cargado.")
                 TextButton(onClick = { recargaManual++ }) { Text("Reintentar bloques manuales") }
             }
+            errorBorradoManual?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             CuerpoDelHorario(
                 cargando = cargando,
                 resultado = resultado,
                 matricula = matricula,
                 manuales = manuales,
                 alReintentar = { intento++ },
-                alAgregarManual = { asignatura -> if (!errorLecturaManual) manualPara = asignatura },
+                alAgregarManual = { asignatura -> if (!errorLecturaManual && !actualizando) manualPara = asignatura },
                 alQuitarManual = { bloque ->
                     alcance.launch {
-                        if (!errorLecturaManual) {
+                        if (!errorLecturaManual && !actualizando) {
+                            errorBorradoManual = null
                             try { repositorioManual.borrar(bloque); recargaManual++ }
                             catch (e: CancellationException) { throw e }
-                            catch (_: Exception) { errorLecturaManual = true }
+                            catch (_: Exception) { errorBorradoManual = "No se pudo quitar el bloque." }
                         }
                     }
                 },

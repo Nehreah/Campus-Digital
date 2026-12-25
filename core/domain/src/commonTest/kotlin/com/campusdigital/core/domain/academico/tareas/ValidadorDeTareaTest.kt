@@ -60,6 +60,22 @@ class ValidadorDeTareaTest {
     }
 
     @Test
+    fun `interpretarNota distingue vacio valido y error sin truncar`() {
+        assertEquals(Resultado.Exito(null), ValidadorDeTarea.interpretarNota(""))
+        assertEquals(Resultado.Exito(null), ValidadorDeTarea.interpretarNota("   "))
+        assertEquals(Resultado.Exito(0.0), ValidadorDeTarea.interpretarNota("0"))
+        assertEquals(Resultado.Exito(5.0), ValidadorDeTarea.interpretarNota("5"))
+        assertEquals(Resultado.Exito(4.5), ValidadorDeTarea.interpretarNota("4.5"))
+        assertEquals(Resultado.Exito(4.5), ValidadorDeTarea.interpretarNota("4,5"))
+        assertIs<Resultado.Fallo>(ValidadorDeTarea.interpretarNota("4,,5"))
+        assertIs<Resultado.Fallo>(ValidadorDeTarea.interpretarNota("5,01"))
+        assertIs<Resultado.Fallo>(ValidadorDeTarea.interpretarNota("4.555"))
+        assertIs<Resultado.Fallo>(ValidadorDeTarea.interpretarNota("123456789"))
+        assertIs<Resultado.Fallo>(ValidadorDeTarea.interpretarPeso("2000"))
+        assertEquals(Resultado.Exito(25), ValidadorDeTarea.interpretarPeso("25"))
+    }
+
+    @Test
     fun `una tarea individual no lleva companeros`() {
         assertEquals(
             "companeros_en_individual",

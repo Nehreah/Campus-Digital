@@ -20,10 +20,16 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @Composable
-fun PantallaDetalleMemoria(id: IdMemoria?, progresoLocal: RepositorioProgresoMemoria, alVolver: () -> Unit,
-    alAbrirRelacionado: (IdMemoria) -> Unit, alAbrirFuente: (IdMemoria) -> Unit = {}) {
+fun PantallaDetalleMemoria(
+    id: IdMemoria?,
+    progresoLocal: RepositorioProgresoMemoria,
+    alVolver: () -> Unit,
+    alAbrirRelacionado: (IdMemoria) -> Unit,
+    alAbrirFuente: (IdMemoria) -> Unit = {},
+    repositorioCompartido: RepositorioMemoria? = null,
+) {
     val contexto = LocalContext.current.applicationContext
-    val repositorio = remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
+    val repositorio = repositorioCompartido ?: remember(contexto) { RepositorioMemoria(AlmacenAndroidMemoria(contexto)) }
     val estado by repositorio.estado.collectAsState()
     val scope = rememberCoroutineScope()
     var progreso by remember(progresoLocal) { mutableStateOf<ProgresoMemoria?>(null) }

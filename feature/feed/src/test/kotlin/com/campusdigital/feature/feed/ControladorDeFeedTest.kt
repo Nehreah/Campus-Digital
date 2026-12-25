@@ -82,6 +82,40 @@ class ControladorDeFeedTest {
         }
 
     @Test
+    fun falloAlCargarImagenesConservaAjustesYAvisa() =
+        runTest {
+            val entrada = crearEntrada(id = "n3", conImagen = true)
+            val repo = RepositorioAjustesMemoria(AjustesDelFeed(imagenesSoloWifi = true))
+            var fallarImagen = false
+            val controlador =
+                ControladorDeFeed(
+                    ambito = this,
+                    leerCache = { CargaDeNoticias(listOf(entrada), desdeCache = true) },
+                    sincronizarRed = { Resultado.Exito(CargaDeNoticias(listOf(entrada), desdeCache = false)) },
+                    cargarImagen = { _, _ ->
+                        if (fallarImagen) error("fallo de imagen")
+                        null
+                    },
+                    esWifiActivo = { true },
+                    ajustesRepo = repo,
+                )
+
+            controlador.iniciar()
+            advanceUntilIdle()
+            fallarImagen = true
+            controlador.guardarAjustes(AjustesDelFeed(imagenesSoloWifi = false))
+            advanceUntilIdle()
+
+            assertFalse(repo.obtener().imagenesSoloWifi)
+            assertFalse(controlador.estado.value.ajustes.imagenesSoloWifi)
+            assertFalse(controlador.estado.value.mostrandoAjustes)
+            assertEquals(
+                "Ajustes guardados, pero no se pudieron cargar las imágenes.",
+                controlador.estado.value.mensajeAviso,
+            )
+        }
+
+    @Test
     fun actualizacionExitosaLimpiaAvisoYRefrescaEntradas() =
         runTest {
             val vieja = crearEntrada(id = "v1", conImagen = false)
