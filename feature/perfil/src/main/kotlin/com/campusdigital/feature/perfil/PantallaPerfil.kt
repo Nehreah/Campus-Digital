@@ -76,7 +76,6 @@ fun PantallaPerfil(
     modifier: Modifier = Modifier,
     alAbrirBluetooth: (() -> Unit)? = null,
     moduloNoticias: (@Composable () -> Unit)? = null,
-    minimapa: (@Composable () -> Unit)? = null,
 ) {
     val modelo: ViewModelPerfil =
         viewModel(key = "perfil") { ViewModelPerfil(repositorio, perfilInicial) }
@@ -124,7 +123,6 @@ fun PantallaPerfil(
             },
         compartir = compartir,
         moduloNoticias = moduloNoticias,
-        minimapa = minimapa,
     )
 }
 
@@ -305,7 +303,6 @@ fun ContenidoPerfil(
     modificadorDeTarjeta: Modifier = Modifier,
     compartir: EstadoDeCompartir = EstadoDeCompartir(),
     moduloNoticias: (@Composable () -> Unit)? = null,
-    minimapa: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier =
@@ -346,7 +343,6 @@ fun ContenidoPerfil(
                     .padding(8.dp),
         )
         if (!estado.editando) {
-            minimapa?.invoke()
             SeccionDeCompartir(compartir)
             moduloNoticias?.invoke()
         }

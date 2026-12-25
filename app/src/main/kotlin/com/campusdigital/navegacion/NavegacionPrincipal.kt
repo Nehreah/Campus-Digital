@@ -257,12 +257,6 @@ private fun GrafoPrincipal(
             mensajes = mensajes,
             alActualizarPerfil = alActualizarPerfil,
             alAbrirRespaldo = alAbrirRespaldo,
-            alAmpliarMapa = { codigo, conRuta ->
-                edificioSeleccionado = codigo
-                navegarAlAmpliar = conRuta && codigo != null
-                codigoDetalleCampus = null
-                controlador.navigate(Destino.CAMPUS.ruta) { launchSingleTop = true }
-            },
             alAbrirHorario = {
                 abrirHorarioCarrera = true
                 controlador.navigate(Destino.CARRERA.ruta) { launchSingleTop = true }

@@ -24,11 +24,10 @@ internal fun NavGraphBuilder.grafoPerfil(
     mensajes: SnackbarHostState,
     alActualizarPerfil: (Perfil) -> Unit,
     alAbrirRespaldo: () -> Unit,
-    alAmpliarMapa: (String?, Boolean) -> Unit,
     alAbrirHorario: () -> Unit,
 ) {
     composable(Destino.PERFIL.ruta) {
-        RutaDePerfil(componente, perfil, importacion.hayImportacion == true, controlador, alActualizarPerfil, alAbrirRespaldo, alAmpliarMapa, alAbrirHorario)
+        RutaDePerfil(componente, perfil, importacion.hayImportacion == true, controlador, alActualizarPerfil, alAbrirRespaldo, alAbrirHorario)
     }
     composable(RutasExtra.COMPARTIR_BLUETOOTH) {
         RutaDeBluetooth(componente, perfil) { controlador.popBackStack() }
@@ -53,10 +52,8 @@ private fun RutaDePerfil(
     controlador: NavHostController,
     alActualizarPerfil: (Perfil) -> Unit,
     alAbrirRespaldo: () -> Unit,
-    ampliar: (String?, Boolean) -> Unit,
     alAbrirHorario: () -> Unit,
 ) {
-    val clavePerfil = perfil.codigo.ifBlank { "${perfil.nombre}|${perfil.apellido}" }
     PantallaPerfil(
         repositorio = componente.repositorioDePerfil,
         perfilInicial = perfil,
@@ -64,13 +61,10 @@ private fun RutaDePerfil(
         alAbrirBluetooth = {
             controlador.navigate(RutasExtra.COMPARTIR_BLUETOOTH) { launchSingleTop = true }
         },
-        minimapa = {
-            MinimapaPerfil(componente, clavePerfil, perfil, ampliar)
+        moduloNoticias = {
             if (conMatricula) {
                 TextButton(onClick = alAbrirHorario) { Text("Ver horario del día") }
             }
-        },
-        moduloNoticias = {
             TextButton(onClick = alAbrirRespaldo) { Text("Copias de seguridad") }
             ModuloNoticiasDesdeApp(componente)
         },
