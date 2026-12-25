@@ -22,7 +22,8 @@
         android:usesCleartextTraffic="false"
         android:label="CampusDigital"
         android:networkSecurityConfig="@xml/seguridad_red"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CampusDigital">
 
         <provider
             android:name=".datos.ProveedorDeAnexos"

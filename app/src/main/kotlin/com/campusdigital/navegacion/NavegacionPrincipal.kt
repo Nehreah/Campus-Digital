@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -217,7 +216,7 @@ private fun NavegacionConPerfil(
             floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
             bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = entradaActual?.destination?.hierarchy?.mapNotNull { it.route }?.toSet().orEmpty()) },
         ) { relleno ->
-            Box(modifier = Modifier.padding(relleno).statusBarsPadding()) {
+            Box(modifier = Modifier.padding(relleno)) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     BannerActualizacionApp(
                         estado = estadoActualizacion,
