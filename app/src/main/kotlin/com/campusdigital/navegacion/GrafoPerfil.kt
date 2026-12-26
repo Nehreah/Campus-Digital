@@ -20,6 +20,13 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import com.campusdigital.core.database.campus.LectorDeCampusSqlite
+import com.campusdigital.core.model.campus.EdificioCampus
+import com.campusdigital.feature.campus.melendez.MapaMelendez
+import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +59,7 @@ internal fun NavGraphBuilder.grafoPerfil(
     alActualizarPerfil: (Perfil) -> Unit,
     alAbrirRespaldo: () -> Unit,
     alAbrirHorario: () -> Unit,
+    alAbrirMapa: (String?, Boolean) -> Unit,
     paletaActual: PaletaCampus = PaletaCampus.MORADO,
     modoOscuro: Boolean = true,
     alCambiarPaleta: (PaletaCampus) -> Unit = {},
@@ -66,6 +74,7 @@ internal fun NavGraphBuilder.grafoPerfil(
             alActualizarPerfil = alActualizarPerfil,
             alAbrirRespaldo = alAbrirRespaldo,
             alAbrirHorario = alAbrirHorario,
+            alAbrirMapa = alAbrirMapa,
             paletaActual = paletaActual,
             modoOscuro = modoOscuro,
             alCambiarPaleta = alCambiarPaleta,
@@ -96,6 +105,7 @@ private fun RutaDePerfil(
     alActualizarPerfil: (Perfil) -> Unit,
     alAbrirRespaldo: () -> Unit,
     alAbrirHorario: () -> Unit,
+    alAbrirMapa: (String?, Boolean) -> Unit,
     paletaActual: PaletaCampus,
     modoOscuro: Boolean,
     alCambiarPaleta: (PaletaCampus) -> Unit,
@@ -114,6 +124,24 @@ private fun RutaDePerfil(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 if (conMatricula) {
+                    val clave = perfil.codigo.ifBlank { "${perfil.nombre}|${perfil.apellido}" }
+                    val agenda = recordarAgendaMapa(componente, clave)
+                    val contexto = LocalContext.current.applicationContext
+                    val edificios by produceState<List<EdificioCampus>>(emptyList(), contexto) {
+                        value = try {
+                            LectorDeCampusSqlite(contexto).buscar()
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            emptyList()
+                        }
+                    }
+                    MapaMelendez(
+                        edificios = edificios, bloques = agenda.bloques,
+                        solicitado = null, consumir = {}, abrirFicha = { alAbrirMapa(it, false) },
+                        compacto = true, clavePerfil = clave, errorAgenda = agenda.errorLectura,
+                        alAmpliarConRuta = alAbrirMapa,
+                    )
                     FilaAccionPerfil(
                         icono = IconosCampus.Schedule,
                         texto = "Ver horario del día",

@@ -11,6 +11,6 @@ kotlinc "$base"/academico/{BloqueHorario,PeriodoAcademico}.kt \
   "$base"/campus/EdificioCampus.kt \
   core/domain/src/commonMain/kotlin/com/campusdigital/core/domain/campus/RutasPeatonales.kt \
   "$feature"/CatalogoCampusUi.kt \
-  "$feature"/melendez/{Campus,Agenda,Seguimiento,Paquete}.kt \
+  "$feature"/melendez/{Campus,NavegacionCampus,Agenda,Seguimiento,Paquete}.kt \
   tools/campus-map/PruebasMelendez.kt -include-runtime -d "$work/prueba.jar"
 java -jar "$work/prueba.jar"

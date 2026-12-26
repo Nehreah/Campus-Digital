@@ -45,7 +45,7 @@ internal fun ControlDetalle(
         if (uri != null) operar { AlmacenPlano.importar(ctx, uri) }
     }
     HorizontalDivider()
-    Text("Cartografía · PsicoRuta 04", style = MaterialTheme.typography.titleMedium)
+    Text("Cartografía de Meléndez", style = MaterialTheme.typography.titleMedium)
     Text("Fecha de levantamiento desconocida. Recorridos de referencia.")
     if (ocupado) LinearProgressIndicator()
     if (mensaje.isNotBlank()) Text(mensaje)

@@ -20,6 +20,10 @@ internal data class Sesion(
     val edificio: String?,
     val inicio: LocalDateTime,
     val enCurso: Boolean,
+    val fin: LocalDateTime,
+    val aula: String?,
+    val grupo: String,
+    val referencia: String?,
 )
 
 internal fun agenda(
@@ -37,5 +41,19 @@ internal fun agenda(
     val periodo = YearMonth.of(p.anioInicio, p.mesInicio.numero)..YearMonth.of(p.anioFin, p.mesFin.numero)
     if (YearMonth.from(fechaClase) !in periodo) return@mapNotNull null
     val hora = fechaClase.atTime(inicio, 0)
-    Sesion(bloque.asignatura, identificar(bloque.edificio, catalogo), hora, !hora.isAfter(ahora))
+    val lugar = bloque.edificio?.takeIf { it.isNotBlank() }
+        ?: bloque.aula?.takeIf { codigo(it) != null }
+    Sesion(bloque.asignatura, identificar(lugar, catalogo), hora, !hora.isAfter(ahora),
+        fechaClase.atStartOfDay().plusHours(fin.toLong()), bloque.aula, bloque.grupo, lugar)
 }.distinct().sortedBy { it.inicio }
+
+
+private val horaClase = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
+private val fechaClase = java.time.format.DateTimeFormatter.ofPattern("EEE dd/MM", java.util.Locale("es","CO"))
+
+internal fun Sesion.detalle(): String = listOfNotNull(
+    "${inicio.format(fechaClase)} · ${inicio.format(horaClase)}–${fin.format(horaClase)}",
+    edificio ?: referencia ?: "Edificio por confirmar",
+    aula?.takeIf { it.isNotBlank() && it != referencia }?.let { "Aula $it" },
+    grupo.takeIf { it.isNotBlank() }?.let { "Gr. $it" },
+).joinToString(" · ")

@@ -131,13 +131,17 @@ class RepositorioAcademicoTest {
                 val corregida = grupo.asignaturas.first().copy(nombre = "CORREGIDA", editadoManual = true)
                 val editada = original.copy(periodos = listOf(grupo.copy(asignaturas = listOf(corregida))))
 
-                assertIs<Resultado.Exito<ResultadoDeFusion>>(repositorio.importar(editada, programa, revisado))
+                val repoFijo = RepositorioAcademicoSql(base) { 2026 to MesAcademico.DICIEMBRE }
+                assertIs<Resultado.Exito<ResultadoDeFusion>>(repoFijo.importar(editada, programa, revisado))
                 val reimportacion =
-                    assertIs<Resultado.Exito<ResultadoDeFusion>>(repositorio.importar(original, programa, revisado))
+                    assertIs<Resultado.Exito<ResultadoDeFusion>>(repoFijo.importar(original, programa, revisado))
                 assertEquals(1, reimportacion.valor.editadasConservadas)
                 assertEquals(2, reimportacion.valor.total)
-                assertTrue(repositorio.hayImportacion())
-                assertEquals(revisado.copy(carrera = programa.nombre, telefono = "3001234567"), perfiles.obtener())
+                assertTrue(repoFijo.hayImportacion())
+                assertEquals(
+                    revisado.copy(carrera = programa.nombre, telefono = "3001234567", semestre = 3),
+                    perfiles.obtener(),
+                )
             }
         }
 
@@ -166,6 +170,26 @@ class RepositorioAcademicoTest {
                 assertEquals(0L, base.academicoQueries.contarPeriodos().executeAsOne())
                 assertEquals(0L, base.academicoQueries.contarMatriculas().executeAsOne())
                 assertTrue(!repositorio.hayImportacion())
+            }
+        }
+
+    @Test
+    fun `al importar tabulado actualiza el semestre del perfil y sincroniza perfiles previos`() =
+        runBlocking {
+            conBase { base, _ ->
+                val perfiles = RepositorioDePerfilSql(base)
+                perfiles.guardar(Perfil(nombre = "Ana", semestre = 1))
+
+                val repoEnDiciembre2026 = RepositorioAcademicoSql(base) { 2026 to MesAcademico.DICIEMBRE }
+                val resultado = repoEnDiciembre2026.importar(tabla(periodo()), programa(), Perfil(nombre = "Ana"))
+
+                assertIs<Resultado.Exito<*>>(resultado)
+                assertEquals(3, perfiles.obtener()?.semestre)
+
+                perfiles.guardar(Perfil(nombre = "Ana", semestre = 1))
+                val sincronizado = repoEnDiciembre2026.sincronizarSemestreActual(2026, MesAcademico.DICIEMBRE)
+                assertEquals(3, sincronizado)
+                assertEquals(3, perfiles.obtener()?.semestre)
             }
         }
 

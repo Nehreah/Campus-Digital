@@ -82,8 +82,10 @@ fun PantallaCampus(
     var verMapa by rememberSaveable { mutableStateOf(iniciarEnMapa) }
     var puntos by rememberSaveable { mutableStateOf(false) }
     var destinoRuta by rememberSaveable { mutableStateOf<String?>(null) }
+    var iniciarRuta by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(edificioSeleccionado) {
         if (edificioSeleccionado != null) {
+            iniciarRuta = iniciarNavegacion
             destinoRuta = edificioSeleccionado
             verMapa = true
             puntos = false
@@ -118,12 +120,12 @@ fun PantallaCampus(
                     edificios = (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(),
                     bloques = bloques,
                     solicitado = destinoRuta,
-                    consumir = { destinoRuta = null },
+                    consumir = { destinoRuta = null; iniciarRuta = false },
                     abrirFicha = alAbrirDetalle,
                     modifier = Modifier.weight(1f),
                     clavePerfil = clavePerfil,
                     errorAgenda = errorAgenda,
-                    iniciarNavegacion = iniciarNavegacion,
+                    iniciarNavegacion = iniciarRuta,
                 )
             }
             return@Column

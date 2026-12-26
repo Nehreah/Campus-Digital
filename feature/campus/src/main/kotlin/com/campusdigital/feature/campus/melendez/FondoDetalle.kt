@@ -43,13 +43,17 @@ internal fun cobertura(a: Punto,b: Punto,escala: Float): Cobertura {
 
 @Composable
 internal fun fondoLocal(
-    archivo: File?, tam: IntSize, foco: List<Double>, pan: Offset, zoom: Float
+    archivo: File?, tam: IntSize, foco: List<Double>, pan: Offset, zoom: Float, rotar: Boolean = false
 ): List<Tesela> {
     if (archivo == null || tam.width <= 0 || tam.height <= 0) return emptyList()
     val escala = min(tam.width/foco[2],tam.height/foco[3]).toFloat()*.78f*zoom
     fun punto(x: Int,y: Int) = Punto(foco[0]+(x-tam.width/2f-pan.x)/escala,
         foco[1]+(y-tam.height/2f-pan.y)/escala)
-    val zona = cobertura(punto(0,0),punto(tam.width,tam.height),escala)
+    val zona = if (rotar) {
+        // Cubrir las esquinas al girar incluso si se desplazó la cámara.
+        val radio = hypot(tam.width / 2.0 + abs(pan.x), tam.height / 2.0 + abs(pan.y)) / escala
+        cobertura(Punto(foco[0]-radio,foco[1]-radio), Punto(foco[0]+radio,foco[1]+radio), escala)
+    } else cobertura(punto(0,0),punto(tam.width,tam.height),escala)
     val imagenes by produceState(emptyList<Tesela>(),archivo,zona) {
         delay(70)
         value = withContext(Dispatchers.IO) {

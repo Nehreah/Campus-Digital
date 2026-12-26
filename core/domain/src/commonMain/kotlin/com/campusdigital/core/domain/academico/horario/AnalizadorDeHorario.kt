@@ -5,6 +5,7 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.domain.academico.AnalizadorDePeriodo
 import com.campusdigital.core.model.academico.BloqueHorario
 import com.campusdigital.core.model.academico.DiaDeHorario
+import com.campusdigital.core.model.academico.PeriodoAcademico
 import com.campusdigital.core.model.academico.TipoDeBloqueHorario
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -45,13 +46,19 @@ object AnalizadorDeHorario {
                 } catch (error: FilaInvalida) {
                     return fallo("horario_fila_invalida", "Fila ${indice + 1}: ${error.message}")
                 }
-            if (bloques.isNotEmpty() && bloque.periodo != bloques.first().periodo) {
-                return fallo("horario_periodos_mezclados", "La fila ${indice + 1} pertenece a otro periodo.")
-            }
             bloques += bloque
         }
-        return Resultado.Exito(bloques)
+        val periodoMasReciente = bloques.maxOfWith(ORDEN_PERIODO) { it.periodo }
+        return Resultado.Exito(bloques.filter { it.periodo == periodoMasReciente })
     }
+
+    private val ORDEN_PERIODO =
+        compareBy<PeriodoAcademico>(
+            { it.anioInicio },
+            { it.mesInicio.numero },
+            { it.anioFin },
+            { it.mesFin.numero },
+        )
 
     private fun leerLista(texto: String): JsonArray? =
         try {

@@ -31,7 +31,7 @@ internal data class Edificio(val id: String, val nombre: String, val nodo: Int, 
 
 internal data class Entrada(val nombre: String, val nodo: Int)
 internal data class Tramo(val a: Int, val b: Int, val servicio: Boolean)
-internal data class Ruta(val puntos: List<Punto>, val metros: Int, val servicio: Boolean)
+internal data class Ruta(val puntos: List<Punto>, val metros: Int, val servicio: Boolean, val costeMm: Long = metros * 1000L)
 
 internal class Campus(archivo: Reader) {
     val edificios = linkedMapOf<String, Edificio>()
@@ -59,22 +59,26 @@ internal class Campus(archivo: Reader) {
             }
         }
         require(limite.size > 3 && puertas.isNotEmpty() && edificios.isNotEmpty())
-        require(edificios.size == 70 && puertas.size == 4 && puntos.size == 2333 && tramos.size == 2391)
+        require(edificios.size == 70 && puertas.size == 5 && puntos.size == 2333 && tramos.size == 2391)
         require(puntos.all { it.x.isFinite() && it.y.isFinite() })
         require(edificios.values.all { it.forma.size >= 3 && it.forma.first() == it.forma.last() })
-        // El TSV 04 no codifica sentido. El grafo dirigido original de CampusDigital sigue intacto.
-        grafo = GrafoPeatonal(
+        grafo = crearGrafo(true)
+        require(edificios.values.all { it.nodo in puntos.indices } && puertas.all { it.nodo in puntos.indices })
+    }
+
+    // Solo se construye si el usuario solicita la distancia estrictamente menor.
+    private val corto by lazy { crearGrafo(false) }
+
+    private fun crearGrafo(preferirSenderos: Boolean) = GrafoPeatonal(
             puntos.mapIndexed { id, p -> NodoPeatonal(id.toString(), p.x / 111120 - 76.538, 3.381 - p.y / 110580) },
             tramos.mapIndexedNotNull { id, t ->
                 if (t.a in nodosEnRevision || t.b in nodosEnRevision) return@mapIndexedNotNull null
                 val metros = puntos[t.a].distancia(puntos[t.b])
-                val coste = metros * if (t.servicio) 1.8 else 1.0
+                val coste = metros * if (preferirSenderos && t.servicio) 1.8 else 1.0
                 TramoPeatonal(id.toString(), t.a.toString(), t.b.toString(),
                     (coste * 1000).roundToLong(), DireccionPeatonal.AMBOS)
             },
         )
-        require(edificios.values.all { it.nodo in puntos.indices } && puertas.all { it.nodo in puntos.indices })
-    }
 
     fun buscar(texto: String): List<Edificio> {
         val q = clave(texto)
@@ -101,13 +105,10 @@ internal class Campus(archivo: Reader) {
         return interior
     }
 
-    fun cercano(p: Punto) = puntos.indices.filterNot { it in nodosEnRevision }.minByOrNull { puntos[it].distancia(p) }
-        ?.takeIf { dentro(p) && puntos[it].distancia(p) <= 45 }
-
     // En este adaptador, el coste interno usa la penalización. La UI solo recibe distancia física.
-    fun ruta(inicio: Int, fin: Int, cancelar: () -> Boolean = { false }): Ruta? {
+    fun ruta(inicio: Int, fin: Int, preferirSenderos: Boolean = true, cancelar: () -> Boolean = { false }): Ruta? {
         if (inicio in nodosEnRevision || fin in nodosEnRevision) return null
-        val resultado = grafo.calcular(inicio.toString(), fin.toString(), cancelar = cancelar)
+        val resultado = (if (preferirSenderos) grafo else corto).calcular(inicio.toString(), fin.toString(), cancelar = cancelar)
         if (resultado !is ResultadoRutaPeatonal.Encontrada) return null
         val ids = resultado.nodos.map { it.id.toInt() }
         val linea = ids.map { puntos[it] }
@@ -115,11 +116,12 @@ internal class Campus(archivo: Reader) {
             linea,
             linea.zipWithNext { a, b -> a.distancia(b) }.sum().roundToInt(),
             resultado.pasos.any { tramos[it.tramo.id.toInt()].servicio },
+            resultado.milimetros,
         )
     }
 
     fun aviso(e: Edificio, ruta: Ruta): String = buildList {
-        add("El cálculo excluye el paso en revisión de E20.")
+        if (e.id in enRevision) add("Código en revisión.")
         if (ruta.servicio) add("Incluye vías de servicio. Verifica el paso peatonal.")
         val otros = edificios.values.filter { it.id != e.id && it.nodo == e.nodo }
         if (otros.isNotEmpty()) add("Comparte el punto final con " + otros.joinToString { it.id } + ".")
@@ -129,7 +131,7 @@ internal class Campus(archivo: Reader) {
 
     companion object {
         // Resultados de tools/campus-map/verificar_psicoruta.py, fijados a la huella del TSV.
-        const val SHA = "507e885bee692d6a16f0c132b26dd5a8d890f24a6c3f4265d45bbb4640547222"
+        const val SHA = "a810f9ae5cfba15c999d6514f003a0eb0e2093f62b10a0239a3f10a70c0d3b79"
         val nodosEnRevision = setOf(2187, 2188)
         val enRevision = setOf("A2", "C7")
         val finalesLejanos = setOf("A7","B17","B18","B19","B20","C7","C9","D16",

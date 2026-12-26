@@ -2,6 +2,18 @@
 
 La app **Campus Digital** descarga actualizaciones de noticias y horarios directamente desde tu sitio desplegado en GitHub Pages (`https://nehreah.github.io/Campus-Digital`) sin necesidad de recompilar el APK.
 
+## Forma rápida (script interactivo)
+
+Desde `Campus-Digital/`, ejecuta:
+
+```bash
+./tools/publicar-contenido.sh
+```
+
+El script te preguntará qué quieres actualizar (noticias, horarios o ambos), incrementará la `version` automáticamente, pedirá los datos por consola, firmará con Ed25519 usando tu clave privada fuera del repositorio y te ofrecerá hacer `git commit` + `git push`.
+
+---
+
 Por seguridad, la app verifica que cada archivo esté firmado con **Ed25519** usando la clave pública `k1` configurada en:
 - `app/src/main/assets/noticias/configuracion_remota.json`
 - `app/src/main/assets/horarios/configuracion_remota.json`

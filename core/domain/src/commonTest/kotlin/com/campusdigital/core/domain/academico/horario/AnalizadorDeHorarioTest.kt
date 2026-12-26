@@ -48,12 +48,22 @@ class AnalizadorDeHorarioTest {
     }
 
     @Test
-    fun `compara los rangos completos aunque compartan clave`() {
-        val primera = fila("MAR", "7-9", "—")
-        val segunda = primera.replace("DICIEMBRE/2026", "NOVIEMBRE/2026")
-        val fallo = assertIs<Resultado.Fallo>(AnalizadorDeHorario.analizar("[$primera,$segunda]"))
+    fun `si hay dos periodos conserva solo el mas reciente e ignora el anterior`() {
+        val diciembre = fila("MAR", "7-9", "—")
+        val noviembre = diciembre.replace("DICIEMBRE/2026", "NOVIEMBRE/2026")
+        val exitoMismaClave =
+            assertIs<Resultado.Exito<List<BloqueHorario>>>(AnalizadorDeHorario.analizar("[$noviembre,$diciembre]"))
+        assertEquals(1, exitoMismaClave.valor.size)
+        assertEquals(12, exitoMismaClave.valor.single().periodo.mesFin.numero)
 
-        assertEquals("horario_periodos_mezclados", fallo.error.codigo)
+        val futuro =
+            diciembre
+                .replace("AGOSTO/2026 - DICIEMBRE/2026", "FEBRERO/2027 - JUNIO/2027")
+                .replace("750001C", "750002C")
+        val exitoDosPeriodos =
+            assertIs<Resultado.Exito<List<BloqueHorario>>>(AnalizadorDeHorario.analizar("[$diciembre,$futuro]"))
+        assertEquals(1, exitoDosPeriodos.valor.size)
+        assertEquals("I-2027", exitoDosPeriodos.valor.single().periodo.clave)
     }
 
     @Test

@@ -67,7 +67,7 @@ internal fun generarHorario(
     require(version >= 1L) { "La versión del paquete debe ser positiva." }
     val bloques =
         when (val resultado = AnalizadorDeHorario.analizar(entrada)) {
-            is Resultado.Exito -> resultado.valor
+            is Resultado.Exito -> resultado.valor.distinct()
             is Resultado.Fallo -> throw IllegalArgumentException(resultado.error.mensaje)
         }
     validarClaves(bloques)

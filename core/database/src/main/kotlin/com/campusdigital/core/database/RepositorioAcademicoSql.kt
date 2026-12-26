@@ -5,6 +5,7 @@ import com.campusdigital.core.common.resultado.Resultado
 import com.campusdigital.core.domain.academico.FusionDeTabulado
 import com.campusdigital.core.domain.academico.RepositorioAcademico
 import com.campusdigital.core.domain.academico.ResultadoDeFusion
+import com.campusdigital.core.domain.academico.carrera.SemestreActual
 import com.campusdigital.core.domain.academico.tabulado.TablaDePeriodo
 import com.campusdigital.core.domain.academico.tabulado.TablaDeTabulado
 import com.campusdigital.core.domain.academico.tabulado.ValidadorDeImportacion
@@ -18,6 +19,8 @@ import com.campusdigital.core.model.academico.ProgramaAcademico
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
+import java.time.ZoneId
 import com.campusdigital.core.database.Asignatura_cursada as FilaAsignatura
 
 /**
@@ -27,10 +30,18 @@ import com.campusdigital.core.database.Asignatura_cursada as FilaAsignatura
  * escribe todo dentro de una transacción. Las filas marcadas como editadas a
  * mano se conservan; reimportar el mismo PDF no crea filas nuevas.
  */
-class RepositorioAcademicoSql(
+class RepositorioAcademicoSql private constructor(
     abrirBase: () -> CampusDigitalBase,
+    private val fechaActual: () -> Pair<Int, MesAcademico>,
 ) : RepositorioAcademico {
-    constructor(base: CampusDigitalBase) : this({ base })
+    constructor(abrirBase: () -> CampusDigitalBase) : this(abrirBase, ::anioYMesActual)
+
+    constructor(base: CampusDigitalBase) : this({ base }, ::anioYMesActual)
+
+    constructor(
+        base: CampusDigitalBase,
+        fechaActual: () -> Pair<Int, MesAcademico>,
+    ) : this({ base }, fechaActual)
 
     private val base by lazy(abrirBase)
     private val consultas get() = base.academicoQueries
@@ -73,12 +84,20 @@ class RepositorioAcademicoSql(
             try {
                 val fusion =
                     base.transactionWithResult {
-                        perfilRevisado?.let { guardarPerfilImportado(it, programa) }
-                        validada.periodos
-                            .map { periodo -> guardarPeriodo(validada, periodo, programa) }
-                            .fold(ResultadoDeFusion(emptyList())) { acumulado, periodo ->
-                                acumulado + periodo
-                            }
+                        val resultado =
+                            validada.periodos
+                                .map { periodo -> guardarPeriodo(validada, periodo, programa) }
+                                .fold(ResultadoDeFusion(emptyList())) { acumulado, periodo ->
+                                    acumulado + periodo
+                                }
+                        val (anio, mes) = fechaActual()
+                        val semestreCalculado = calcularSemestreEnBase(anio, mes)
+                        if (perfilRevisado != null) {
+                            guardarPerfilImportado(perfilRevisado, programa, semestreCalculado)
+                        } else if (semestreCalculado != null) {
+                            actualizarSemestrePerfilEnBase(semestreCalculado)
+                        }
+                        resultado
                     }
                 Resultado.Exito(fusion)
             } catch (error: CancellationException) {
@@ -94,10 +113,48 @@ class RepositorioAcademicoSql(
             }
         }
 
+    /** Recalcula y sincroniza `perfil.semestre` según los periodos ya importados. */
+    suspend fun sincronizarSemestreActual(
+        anio: Int,
+        mes: MesAcademico,
+    ): Int? =
+        withContext(Dispatchers.IO) {
+            base.transactionWithResult {
+                val semestre = calcularSemestreEnBase(anio, mes) ?: return@transactionWithResult null
+                actualizarSemestrePerfilEnBase(semestre)
+                semestre
+            }
+        }
+
+    private fun calcularSemestreEnBase(
+        anio: Int,
+        mes: MesAcademico,
+    ): Int? {
+        val periodos =
+            consultas.obtenerHistorial().executeAsList().map { fila ->
+                PeriodoAcademico(
+                    anioInicio = fila.anio_inicio.toInt(),
+                    mesInicio = requireNotNull(MesAcademico.desdeNumero(fila.mes_inicio.toInt())),
+                    anioFin = fila.anio_fin.toInt(),
+                    mesFin = requireNotNull(MesAcademico.desdeNumero(fila.mes_fin.toInt())),
+                )
+            }
+        return SemestreActual.calcular(periodos, anio, mes)
+    }
+
+    private fun actualizarSemestrePerfilEnBase(semestre: Int) {
+        val repositorio = RepositorioDePerfilSql(base)
+        val actual = repositorio.obtenerEnBase() ?: return
+        if (actual.semestre != semestre) {
+            repositorio.guardarEnBase(actual.copy(semestre = semestre))
+        }
+    }
+
     /** Conserva los campos ajenos al tabulado y el correo anterior si el PDF no lo trae. */
     private fun guardarPerfilImportado(
         revisado: Perfil,
         programa: ProgramaAcademico,
+        semestreCalculado: Int?,
     ) {
         val repositorio = RepositorioDePerfilSql(base)
         val actual = repositorio.obtenerEnBase() ?: revisado
@@ -108,6 +165,7 @@ class RepositorioAcademicoSql(
                 codigo = revisado.codigo,
                 carrera = programa.nombre,
                 correo = revisado.correo.ifBlank { actual.correo },
+                semestre = semestreCalculado ?: actual.semestre,
             ),
         )
     }
@@ -296,3 +354,9 @@ private fun FilaAsignatura.aDominio(periodo: PeriodoAcademico): AsignaturaCursad
         editadoManual = editado_manual != 0L,
         presenteParaTareas = presente_para_tareas != 0L,
     )
+
+private fun anioYMesActual(): Pair<Int, MesAcademico> {
+    val hoy = LocalDate.now(ZoneId.of("America/Bogota"))
+    val mes = requireNotNull(MesAcademico.desdeNumero(hoy.monthValue))
+    return hoy.year to mes
+}

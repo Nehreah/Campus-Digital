@@ -78,7 +78,7 @@ def verificar():
             h = [tuple(map(float,p.split(','))) for p in poligono.split()]
             check(codigo not in edificios and h[0] == h[-1], codigo)
             edificios[codigo] = (int(nodo), h)
-    check(list(map(len,[puntos,aristas,puertas,edificios])) == [2333,2391,4,70], 'Inventario inesperado')
+    check(list(map(len,[puntos,aristas,puertas,edificios])) == [2333,2391,5,70], 'Inventario inesperado')
     adj = [[] for _ in puntos]
     for u,v,s in aristas:
         check(0 <= u < len(puntos) and 0 <= v < len(puntos) and s in (0,1), 'Arista inválida')
@@ -87,6 +87,9 @@ def verificar():
         check(peso>0 and all(a[0]!=v for a in adj[u]), 'Arista duplicada o nula')
         adj[u].append((v,peso,d,s))
         adj[v].append((u,peso,d,s))
+    check(puertas == [('Calle 13 · sur',169),('Calle 13 · norte',179),('Carrera 100',172),
+                      ('Calle 16',109),('Carrera 86',53)], 'Revisar puntos de acceso')
+    corta = [[(v,int(d*1000+.5),d,s) for v,_,d,s in vecinos] for vecinos in adj]
     cruces = set()
     lejanos = set()
     compartidos = set()
@@ -104,12 +107,14 @@ def verificar():
     check(len(compartidos)==6 and len(lejanos)==16, 'Revisar destinos')
     salida = io.StringIO()
     writer = csv.writer(salida, lineterminator='\n')
-    writer.writerow(['porteria','destino','metros','servicio','desvio_E20','final_lejano','final_compartido','revision_codigo'])
+    writer.writerow(['porteria','destino','metros','servicio','desvio_E20','final_lejano','final_compartido','revision_codigo','coste_senderos_mm','distancia_min_mm'])
     afectados = sin_desvio = 0
     for i,(_,inicio) in enumerate(puertas):
         _,prev = dijkstra(adj,inicio)
         alternos,revisado = dijkstra(adj,inicio,{2187,2188})
+        minimos, _ = dijkstra(corta,inicio,{2187,2188})
         for k,(destino,_) in edificios.items():
+            check(0 < minimos[destino] <= alternos[destino], 'Coste inesperado en '+k)
             v = destino
             original = set()
             while v != inicio:
@@ -132,8 +137,8 @@ def verificar():
             afectados+=int(desvio)
             sin_desvio+=int(destino not in alternos)
             writer.writerow([i,k,int(largo+.5),int(servicio),int(desvio),int(k in lejanos),
-                             int(destino in compartidos),int(k in ('A2','C7'))])
-    check(afectados==113 and sin_desvio==0, 'Revisar cruce E20')
+                             int(destino in compartidos),int(k in ('A2','C7')),alternos[destino],minimos[destino]])
+    check(afectados==135 and sin_desvio==0, 'Revisar cruce E20')
     return salida.getvalue()
 
 
@@ -144,4 +149,4 @@ if __name__=='__main__':
         archivo.write_text(resultado, encoding='utf-8')
     else:
         check(archivo.read_text(encoding='utf-8')==resultado, 'Diferencias con la referencia revisada')
-    print('499 teselas y 280 rutas verificadas. 113 desvíos al excluir los dos nodos de E20.')
+    print('499 teselas y 350 pares y 700 costes Dijkstra verificados. 135 desvíos al excluir los dos nodos de E20.')

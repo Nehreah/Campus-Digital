@@ -30,9 +30,17 @@ class MapaMelendezTest {
             regla.onAllNodes(androidx.compose.ui.test.hasText("Cómo llegar")).fetchSemanticsNodes().isNotEmpty()
         }
         regla.onNodeWithText("Cómo llegar").performScrollTo().performClick()
+        regla.waitUntil(10_000) {
+            regla.onAllNodes(androidx.compose.ui.test.hasText("Carrera 86")).fetchSemanticsNodes().isNotEmpty()
+        }
         regla.onNodeWithText("Calle 13 · norte").performScrollTo().performClick()
         regla.waitUntil(10_000) {
-            regla.onAllNodes(androidx.compose.ui.test.hasText("1212 m", substring = true)).fetchSemanticsNodes().isNotEmpty()
+            regla.onAllNodes(androidx.compose.ui.test.hasText("Desde Calle 13 · norte · 1212 m", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
+        regla.onNodeWithText("Menor distancia").performScrollTo().performClick()
+        regla.onNodeWithText("Carrera 86").performScrollTo().performClick()
+        regla.waitUntil(10_000) {
+            regla.onAllNodes(androidx.compose.ui.test.hasText("Desde Carrera 86 · 603 m", substring = true)).fetchSemanticsNodes().isNotEmpty()
         }
         regla.onNodeWithText("Detener").performScrollTo().performClick()
         regla.onNodeWithText("Cómo llegar").assertExists()
