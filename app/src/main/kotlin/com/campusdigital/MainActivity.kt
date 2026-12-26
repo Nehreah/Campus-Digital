@@ -27,10 +27,10 @@ class MainActivity : ComponentActivity() {
         val aplicacion = application as AplicacionCampusDigital
         val prefs = getSharedPreferences("apariencia_campus", Context.MODE_PRIVATE)
         val paletaInicial =
-            prefs.getString("paleta", PaletaCampus.MORADO.name)
+            prefs.getString("paleta", PaletaCampus.ROJO.name)
                 ?.let { nombre -> PaletaCampus.entries.firstOrNull { it.name == nombre } }
-                ?: PaletaCampus.MORADO
-        val oscuroInicial = prefs.getBoolean("oscuro", true)
+                ?: PaletaCampus.ROJO
+        val oscuroInicial = prefs.getBoolean("oscuro", false)
         aplicarBarrasDeSistema(oscuroInicial)
 
         setContent {

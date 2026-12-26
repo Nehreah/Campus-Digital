@@ -20,7 +20,8 @@ enum class PaletaCampus(
     VERDE("Verde", Color(0xFF34D399), Color(0xFF34D399), Color(0xFF059669)),
     AMARILLO("Amarillo", Color(0xFFFACC15), Color(0xFFFACC15), Color(0xFFB45309)),
     ROSADO("Rosado", Color(0xFFF472B6), Color(0xFFF472B6), Color(0xFFDB2777)),
-    TURQUESA("Turquesa", Color(0xFF2DD4BF), Color(0xFF2DD4BF), Color(0xFF0D9488));
+    TURQUESA("Turquesa", Color(0xFF2DD4BF), Color(0xFF2DD4BF), Color(0xFF0D9488)),
+    MONOCROMO("Blanco y negro", Color(0xFFD4D4D4), Color(0xFFFFFFFF), Color(0xFF111111));
 
     fun esquema(oscuro: Boolean): ColorScheme = if (oscuro) esquemaOscuro() else esquemaClaro()
 
@@ -96,6 +97,36 @@ enum class PaletaCampus(
                 variante = Color(0xFFE0FAF6),
                 borde = Color(0xFF99F6E4),
             )
+            MONOCROMO -> lightColorScheme(
+                primary = Color(0xFF111111),
+                onPrimary = Color.White,
+                primaryContainer = Color(0xFFE5E5E5),
+                onPrimaryContainer = Color(0xFF111111),
+                secondary = Color(0xFF2E2E2E),
+                onSecondary = Color.White,
+                secondaryContainer = Color(0xFFF0F0F0),
+                onSecondaryContainer = Color(0xFF111111),
+                tertiary = Color(0xFF111111),
+                onTertiary = Color.White,
+                tertiaryContainer = Color(0xFFE5E5E5),
+                onTertiaryContainer = Color(0xFF111111),
+                error = Color(0xFFBA1A1A),
+                onError = Color.White,
+                errorContainer = Color(0xFFFFDAD6),
+                onErrorContainer = Color(0xFF410002),
+                background = Color(0xFFFAFAFA),
+                onBackground = Color(0xFF111111),
+                surface = Color(0xFFFFFFFF),
+                onSurface = Color(0xFF111111),
+                surfaceVariant = Color(0xFFF0F0F0),
+                onSurfaceVariant = Color(0xFF4A4A4A),
+                outline = Color(0xFF111111),
+                outlineVariant = Color(0xFFD0D0D0),
+                inverseSurface = Color(0xFF111111),
+                inverseOnSurface = Color(0xFFFAFAFA),
+                inversePrimary = Color.White,
+                scrim = Color.Black,
+            )
         }
 
     private fun esquemaOscuro(): ColorScheme =
@@ -169,6 +200,36 @@ enum class PaletaCampus(
                 superficie = Color(0xFF0B1F22),
                 variante = Color(0xFF123034),
                 borde = Color(0xFF1D6B68),
+            )
+            MONOCROMO -> darkColorScheme(
+                primary = Color(0xFFFFFFFF),
+                onPrimary = Color(0xFF0A0A0A),
+                primaryContainer = Color(0xFF262626),
+                onPrimaryContainer = Color(0xFFFFFFFF),
+                secondary = Color(0xFFE5E5E5),
+                onSecondary = Color(0xFF0A0A0A),
+                secondaryContainer = Color(0xFF1E1E1E),
+                onSecondaryContainer = Color(0xFFFFFFFF),
+                tertiary = Color(0xFFFFFFFF),
+                onTertiary = Color(0xFF0A0A0A),
+                tertiaryContainer = Color(0xFF262626),
+                onTertiaryContainer = Color(0xFFFFFFFF),
+                error = Color(0xFFFF8A8A),
+                onError = Color(0xFF4A0008),
+                errorContainer = Color(0xFF6E0E1A),
+                onErrorContainer = Color(0xFFFFDAD6),
+                background = Color(0xFF050505),
+                onBackground = Color(0xFFFFFFFF),
+                surface = Color(0xFF121212),
+                onSurface = Color(0xFFFFFFFF),
+                surfaceVariant = Color(0xFF1E1E1E),
+                onSurfaceVariant = Color(0xFFBDBDBD),
+                outline = Color(0xFFFFFFFF),
+                outlineVariant = Color(0xFF404040),
+                inverseSurface = Color(0xFFFFFFFF),
+                inverseOnSurface = Color(0xFF050505),
+                inversePrimary = Color(0xFF111111),
+                scrim = Color.Black,
             )
         }
 }

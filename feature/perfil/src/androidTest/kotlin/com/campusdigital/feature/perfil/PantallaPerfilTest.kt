@@ -193,6 +193,8 @@ class PantallaPerfilTest {
             }
         }
 
+        regla.onNodeWithText("Compartir imagen").assertDoesNotExist()
+        regla.onNodeWithText("Compartir tarjeta").performClick()
         regla.onNodeWithText("Compartir imagen").performClick()
         regla.onNodeWithText("Compartir texto").performClick()
         regla.onNodeWithText("Contacto (.vcf)").performClick()
@@ -223,6 +225,7 @@ class PantallaPerfilTest {
             }
         }
 
+        regla.onNodeWithText("Compartir tarjeta").assertDoesNotExist()
         regla.onNodeWithText("Compartir imagen").assertDoesNotExist()
         regla.onNodeWithText("Compartir texto").assertDoesNotExist()
         regla.onNodeWithText("Contacto (.vcf)").assertDoesNotExist()

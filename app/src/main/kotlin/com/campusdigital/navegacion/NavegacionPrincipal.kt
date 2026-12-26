@@ -101,8 +101,8 @@ import kotlinx.coroutines.launch
 fun NavegacionPrincipal(
     componente: ComponenteApp,
     modifier: Modifier = Modifier,
-    paletaActual: PaletaCampus = PaletaCampus.MORADO,
-    modoOscuro: Boolean = true,
+    paletaActual: PaletaCampus = PaletaCampus.ROJO,
+    modoOscuro: Boolean = false,
     alCambiarPaleta: (PaletaCampus) -> Unit = {},
     alCambiarModoOscuro: (Boolean) -> Unit = {},
 ) {
@@ -296,12 +296,6 @@ private fun GrafoPrincipal(
             mensajes = mensajes,
             alActualizarPerfil = alActualizarPerfil,
             alAbrirRespaldo = alAbrirRespaldo,
-            alAbrirMapa = { codigo, conRuta ->
-                edificioSeleccionado = codigo
-                navegarAlAmpliar = conRuta && codigo != null
-                codigoDetalleCampus = null
-                controlador.navigate(Destino.CAMPUS.ruta) { launchSingleTop = true }
-            },
             alAbrirHorario = {
                 abrirHorarioCarrera = true
                 controlador.navigate(Destino.CARRERA.ruta) { launchSingleTop = true }
