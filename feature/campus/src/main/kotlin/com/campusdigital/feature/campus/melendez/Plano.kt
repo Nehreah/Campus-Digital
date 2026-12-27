@@ -225,7 +225,21 @@ internal fun Plano(
                 tocar((porEtiqueta ?: porForma ?: porCentro)?.key)
             }
         }) {
-        val escala = min(size.width / foco[2], size.height / foco[3]).toFloat() * .78f * zoom
+        val escalaAjuste = min(size.width / foco[2], size.height / foco[3]).toFloat() * .82f
+        val escalaCoberturaAtlas = if (atlas != null && grande && vistaCompleta) {
+            maxOf(size.width / 1600f, size.height / 1800f)
+        } else {
+            0f
+        }
+        val escala = maxOf(escalaAjuste, escalaCoberturaAtlas) * zoom
+        // Fondo continuo para que nunca aparezcan franjas negras alrededor del mapa.
+        drawRect(
+            color = if (atlas != null) {
+                if (noche) Color(0xFF1A2118) else Color(0xFFDCC99E)
+            } else {
+                colores.etiquetaFondo.copy(alpha = 0.35f)
+            },
+        )
         val pivot = center + pan
         val rad = Math.toRadians(giro.value.toDouble())
         val co = cos(rad).toFloat()
@@ -415,10 +429,16 @@ internal fun Plano(
         if (grande && (vistaCompleta || ruta == null)) campus.puertas.forEachIndexed { i, puerta ->
             val centro = pt(campus.puntos[puerta.nodo])
             entradas[puerta] = centro
-            drawCircle(Color(0xFF202719), 14.dp.toPx(), centro)
-            drawCircle(Color(0xFFB99A58), 12.6.dp.toPx(), centro)
-            drawCircle(Color(0xFFEAD5A5), 10.6.dp.toPx(), centro)
-            tinta.color = Color(0xFF202719).toArgb()
+            if (atlas != null) {
+                drawCircle(Color(0xFF202719), 14.dp.toPx(), centro)
+                drawCircle(Color(0xFFB99A58), 12.6.dp.toPx(), centro)
+                drawCircle(Color(0xFFEAD5A5), 10.6.dp.toPx(), centro)
+                tinta.color = Color(0xFF202719).toArgb()
+            } else {
+                drawCircle(colores.etiquetaFondo, 13.dp.toPx(), centro)
+                drawCircle(colores.ruta, 10.5.dp.toPx(), centro)
+                tinta.color = colores.rutaCasco.toArgb()
+            }
             drawContext.canvas.nativeCanvas.drawText((i+1).toString(), centro.x, centro.y + 4.dp.toPx(), tinta)
         }
         tinta.textSize = 12.dp.toPx()

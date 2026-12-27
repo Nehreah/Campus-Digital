@@ -217,7 +217,7 @@ private fun NavegacionConPerfil(
             containerColor = Color.Transparent,
             snackbarHost = { SnackbarHost(hostState = mensajes) },
             floatingActionButton = { FabDelTabulado(importacion, componente.lectorPdf, ocultarFab) },
-            bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = rutasActuales, estiloAtlas = enCampus) },
+            bottomBar = { if (!enVistaPrevia) BarraInferior(controlador = controlador, rutasActuales = rutasActuales) },
         ) { relleno ->
             val layoutDir = androidx.compose.ui.platform.LocalLayoutDirection.current
             Box(
@@ -407,17 +407,14 @@ private fun FabDelTabulado(
     )
 }
 
-/** Barra inferior flotante compacta adaptada al tema claro/oscuro o a la paleta Atlas en Campus. */
+/** Barra inferior flotante compacta adaptada al tema claro/oscuro y paleta activa. */
 @Composable
 internal fun BarraInferior(
     controlador: NavHostController,
     rutasActuales: Set<String>,
     modifier: Modifier = Modifier,
-    estiloAtlas: Boolean = false,
 ) {
     val esquema = MaterialTheme.colorScheme
-    val fondoBarra = if (estiloAtlas) Color(0xF0202719) else esquema.surface.copy(alpha = 0.94f)
-    val bordeBarra = if (estiloAtlas) Color(0x99B99A58) else esquema.outlineVariant
     Surface(
         modifier =
             modifier
@@ -425,8 +422,8 @@ internal fun BarraInferior(
                 .navigationBarsPadding()
                 .padding(horizontal = 12.dp, vertical = 6.dp),
         shape = RoundedCornerShape(24.dp),
-        color = fondoBarra,
-        border = BorderStroke(1.dp, bordeBarra),
+        color = esquema.surface.copy(alpha = 0.94f),
+        border = BorderStroke(1.dp, esquema.outlineVariant),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
@@ -438,25 +435,16 @@ internal fun BarraInferior(
                 val formaItem = RoundedCornerShape(18.dp)
                 val modificadorFondo =
                     if (seleccionado) {
-                        if (estiloAtlas) {
-                            Modifier.background(Color(0xFFEAD5A5), formaItem)
-                        } else {
-                            Modifier.background(
-                                Brush.verticalGradient(
-                                    listOf(esquema.primary, esquema.primary.copy(alpha = 0.82f)),
-                                ),
-                                formaItem,
-                            )
-                        }
+                        Modifier.background(
+                            Brush.verticalGradient(
+                                listOf(esquema.primary, esquema.primary.copy(alpha = 0.82f)),
+                            ),
+                            formaItem,
+                        )
                     } else {
                         Modifier
                     }
-                val colorContenido = when {
-                    estiloAtlas && seleccionado -> Color(0xFF202719)
-                    estiloAtlas -> Color(0xFFD5C49B)
-                    seleccionado -> esquema.onPrimary
-                    else -> esquema.onSurfaceVariant
-                }
+                val colorContenido = if (seleccionado) esquema.onPrimary else esquema.onSurfaceVariant
                 Column(
                     modifier =
                         Modifier

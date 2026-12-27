@@ -93,67 +93,61 @@ fun PantallaCampus(
         }
     }
     val detalle = (estado as? EstadoCatalogoCampus.Listo)?.edificios?.singleOrNull { it.codigo == codigoDetalle }
-    TemaAtlasCampus {
-        if (detalle != null) {
-            androidx.compose.material3.Surface(modifier = modifier.fillMaxSize(), color = AtlasCampusColores.Bosque) {
-                Column(Modifier.fillMaxSize().padding(top = 8.dp)) {
-                    PantallaDetalleEdificio(detalle, cargarFotos, alCerrarDetalle) {
-                        destinoRuta = detalle.codigo; verMapa = true; puntos = false; alCerrarDetalle()
-                    }
-                }
+    if (detalle != null) {
+        Column(modifier.fillMaxSize().padding(top = 8.dp)) {
+            PantallaDetalleEdificio(detalle, cargarFotos, alCerrarDetalle) {
+                destinoRuta = detalle.codigo; verMapa = true; puntos = false; alCerrarDetalle()
             }
-            return@TemaAtlasCampus
         }
-        val selectorModo: @Composable () -> Unit = {
-            SelectorModoAtlas(
-                verMapa = verMapa,
-                puntos = puntos,
-                alElegirListado = { verMapa = false },
-                alElegirMapa = { verMapa = true; puntos = false },
-                alElegirPuntos = { verMapa = true; puntos = true },
+        return
+    }
+    val selectorModo: @Composable () -> Unit = {
+        SelectorModoAtlas(
+            verMapa = verMapa,
+            puntos = puntos,
+            alElegirListado = { verMapa = false },
+            alElegirMapa = { verMapa = true; puntos = false },
+            alElegirPuntos = { verMapa = true; puntos = true },
+        )
+    }
+    if (verMapa && !puntos) {
+        estadosPantalla.SaveableStateProvider("mapa-melendez") {
+            MapaMelendez(
+                edificios = (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(),
+                bloques = bloques,
+                solicitado = destinoRuta,
+                consumir = { destinoRuta = null; iniciarRuta = false },
+                abrirFicha = alAbrirDetalle,
+                modifier = modifier.fillMaxSize(),
+                clavePerfil = clavePerfil,
+                errorAgenda = errorAgenda,
+                iniciarNavegacion = iniciarRuta,
+                selectorModo = selectorModo,
             )
         }
-        if (verMapa && !puntos) {
-            estadosPantalla.SaveableStateProvider("mapa-melendez") {
-                MapaMelendez(
-                    edificios = (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(),
-                    bloques = bloques,
-                    solicitado = destinoRuta,
-                    consumir = { destinoRuta = null; iniciarRuta = false },
-                    abrirFicha = alAbrirDetalle,
-                    modifier = modifier.fillMaxSize(),
-                    clavePerfil = clavePerfil,
-                    errorAgenda = errorAgenda,
-                    iniciarNavegacion = iniciarRuta,
-                    selectorModo = selectorModo,
-                )
-            }
-            return@TemaAtlasCampus
+        return
+    }
+    Column(modifier = modifier.fillMaxSize().padding(top = 8.dp)) {
+        EncabezadoSeccion(
+            titulo = "Campus",
+            subtitulo = "Sede Meléndez · Explora sus espacios",
+            icono = IconosCampus.Map,
+        )
+        Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+            selectorModo()
         }
-        androidx.compose.material3.Surface(modifier = modifier.fillMaxSize(), color = AtlasCampusColores.Bosque) {
-            Column(modifier = Modifier.fillMaxSize().padding(top = 8.dp)) {
-                EncabezadoSeccion(
-                    titulo = "Campus",
-                    subtitulo = "Sede Meléndez · Explora sus espacios",
-                    icono = IconosCampus.Map,
-                )
-                Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                    selectorModo()
-                }
-                if (verMapa) {
-                    PantallaMapaCampus(Modifier.weight(1f), (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(), alAbrirDetalle, destinoRuta) { destinoRuta = null }
-                    return@Column
-                }
-                when (val actual = estado) {
-                    EstadoCatalogoCampus.Cargando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(Modifier.semantics { contentDescription = "Cargando catálogo del campus" })
-                    }
-                    EstadoCatalogoCampus.NoDisponible -> EstadoSinCatalogo(edificioSeleccionado, false) { intento++ }
-                    EstadoCatalogoCampus.Error -> EstadoSinCatalogo(edificioSeleccionado, true) { intento++ }
-                    is EstadoCatalogoCampus.Listo -> estadosPantalla.SaveableStateProvider("lista-campus") {
-                        ListaCampus(actual.edificios, edificioSeleccionado, alLimpiarSeleccion, alAbrirDetalle, buscarCatalogo)
-                    }
-                }
+        if (verMapa) {
+            PantallaMapaCampus(Modifier.weight(1f), (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(), alAbrirDetalle, destinoRuta) { destinoRuta = null }
+            return@Column
+        }
+        when (val actual = estado) {
+            EstadoCatalogoCampus.Cargando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.semantics { contentDescription = "Cargando catálogo del campus" })
+            }
+            EstadoCatalogoCampus.NoDisponible -> EstadoSinCatalogo(edificioSeleccionado, false) { intento++ }
+            EstadoCatalogoCampus.Error -> EstadoSinCatalogo(edificioSeleccionado, true) { intento++ }
+            is EstadoCatalogoCampus.Listo -> estadosPantalla.SaveableStateProvider("lista-campus") {
+                ListaCampus(actual.edificios, edificioSeleccionado, alLimpiarSeleccion, alAbrirDetalle, buscarCatalogo)
             }
         }
     }
@@ -168,11 +162,12 @@ internal fun SelectorModoAtlas(
     alElegirPuntos: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val esquema = MaterialTheme.colorScheme
     androidx.compose.material3.Surface(
         modifier = modifier.fillMaxWidth(),
         shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
-        color = AtlasCampusColores.Bosque.copy(alpha = 0.92f),
-        border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Oliva.copy(alpha = 0.45f)),
+        color = esquema.surfaceVariant.copy(alpha = 0.72f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant.copy(alpha = 0.6f)),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(3.dp),
@@ -187,7 +182,7 @@ internal fun SelectorModoAtlas(
                     onClick = accion,
                     modifier = Modifier.weight(1f),
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
-                    color = if (activo) AtlasCampusColores.Pergamino else androidx.compose.ui.graphics.Color.Transparent,
+                    color = if (activo) esquema.primary else androidx.compose.ui.graphics.Color.Transparent,
                 ) {
                     Box(
                         modifier = Modifier.padding(vertical = 8.dp),
@@ -196,7 +191,7 @@ internal fun SelectorModoAtlas(
                         Text(
                             etiqueta,
                             style = MaterialTheme.typography.labelLarge,
-                            color = if (activo) AtlasCampusColores.Bosque else AtlasCampusColores.Pergamino,
+                            color = if (activo) esquema.onPrimary else esquema.onSurfaceVariant,
                         )
                     }
                 }

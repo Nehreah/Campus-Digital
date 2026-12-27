@@ -294,21 +294,22 @@ fun MapaMelendez(
             }
         }
     }
+    val esquema = MaterialTheme.colorScheme
     if (pantallaCompleta) {
         Dialog(onDismissRequest = { pantallaCompleta = false },
             properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Surface(Modifier.fillMaxSize(), color = AtlasCampusColores.Bosque) {
+            Surface(Modifier.fillMaxSize(), color = esquema.surface) {
                 Column(Modifier.safeDrawingPadding().padding(12.dp)) {
                     Text(destino?.let { "${it.id} · ${it.nombre}" } ?: "Campus Meléndez",
-                        style = MaterialTheme.typography.titleMedium, color = AtlasCampusColores.Pergamino)
-                    recorrido?.let { Text("${it.metros} m · ${it.minutosAPie()} min a pie", color = AtlasCampusColores.PergaminoSuave) }
-                    if (aviso.isNotBlank()) Text(aviso, style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.Ocre)
+                        style = MaterialTheme.typography.titleMedium, color = esquema.onSurface)
+                    recorrido?.let { Text("${it.metros} m · ${it.minutosAPie()} min a pie", color = esquema.onSurfaceVariant) }
+                    if (aviso.isNotBlank()) Text(aviso, style = MaterialTheme.typography.bodySmall, color = esquema.primary)
                     dibujo(Modifier.fillMaxWidth().weight(1f))
                     if (destino != null && !enRuta) TextButton(onClick = { elegir(destino.id, true) }) {
                         Text("Cómo llegar")
                     }
                     controles()
-                    Text("© OpenStreetMap contributors · ODbL", style = MaterialTheme.typography.labelSmall, color = AtlasCampusColores.PergaminoSuave)
+                    Text("© OpenStreetMap contributors · ODbL", style = MaterialTheme.typography.labelSmall, color = esquema.onSurfaceVariant)
                 }
             }
         }
@@ -396,8 +397,8 @@ fun MapaMelendez(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
-                color = AtlasCampusColores.Bosque.copy(alpha = 0.92f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.45f)),
+                color = esquema.surface.copy(alpha = 0.92f),
+                border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant.copy(alpha = 0.45f)),
             ) {
                 Column(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -411,14 +412,14 @@ fun MapaMelendez(
                         Surface(
                             modifier = Modifier.size(38.dp),
                             shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-                            color = AtlasCampusColores.BosqueElevado,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Oliva.copy(alpha = 0.5f)),
+                            color = esquema.surfaceVariant,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, esquema.secondary.copy(alpha = 0.5f)),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     com.campusdigital.core.designsystem.iconos.IconosCampus.Map,
                                     contentDescription = null,
-                                    tint = AtlasCampusColores.Pergamino,
+                                    tint = esquema.onSurface,
                                     modifier = Modifier.size(20.dp),
                                 )
                             }
@@ -427,12 +428,12 @@ fun MapaMelendez(
                             Text(
                                 "Campus",
                                 style = MaterialTheme.typography.titleLarge,
-                                color = AtlasCampusColores.Pergamino,
+                                color = esquema.onSurface,
                             )
                             Text(
                                 "Sede Meléndez",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = AtlasCampusColores.PergaminoSuave,
+                                color = esquema.onSurfaceVariant,
                             )
                         }
                     }
@@ -443,23 +444,23 @@ fun MapaMelendez(
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
-                        placeholder = { Text("Edificio, aula o nombre", color = AtlasCampusColores.PergaminoSuave.copy(alpha = 0.8f)) },
+                        placeholder = { Text("Edificio, aula o nombre", color = esquema.onSurfaceVariant.copy(alpha = 0.8f)) },
                         leadingIcon = {
                             Icon(
                                 com.campusdigital.core.designsystem.iconos.IconosCampus.Place,
                                 contentDescription = null,
-                                tint = AtlasCampusColores.Pergamino,
+                                tint = esquema.onSurface,
                                 modifier = Modifier.size(18.dp),
                             )
                         },
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = AtlasCampusColores.Pergamino,
-                            unfocusedBorderColor = AtlasCampusColores.Ocre.copy(alpha = 0.55f),
-                            focusedTextColor = AtlasCampusColores.Pergamino,
-                            unfocusedTextColor = AtlasCampusColores.Pergamino,
-                            cursorColor = AtlasCampusColores.Pergamino,
-                            focusedContainerColor = AtlasCampusColores.BosqueElevado.copy(alpha = 0.65f),
-                            unfocusedContainerColor = AtlasCampusColores.BosqueElevado.copy(alpha = 0.45f),
+                            focusedBorderColor = esquema.primary,
+                            unfocusedBorderColor = esquema.outlineVariant.copy(alpha = 0.55f),
+                            focusedTextColor = esquema.onSurface,
+                            unfocusedTextColor = esquema.onSurface,
+                            cursorColor = esquema.primary,
+                            focusedContainerColor = esquema.surfaceVariant.copy(alpha = 0.65f),
+                            unfocusedContainerColor = esquema.surfaceVariant.copy(alpha = 0.45f),
                         ),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = {
@@ -479,15 +480,15 @@ fun MapaMelendez(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
-                    color = AtlasCampusColores.Bosque.copy(alpha = 0.96f),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.5f)),
+                    color = esquema.surface.copy(alpha = 0.96f),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant.copy(alpha = 0.5f)),
                 ) {
                     Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState()).padding(8.dp)) {
                         if (resultados.isEmpty()) {
                             Text(
                                 "Sin coincidencias. Prueba el listado completo.",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = AtlasCampusColores.PergaminoSuave,
+                                color = esquema.onSurfaceVariant,
                                 modifier = Modifier.padding(8.dp),
                             )
                         } else {
@@ -512,8 +513,8 @@ fun MapaMelendez(
                 Surface(
                     onClick = { panelExpandido = true },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
-                    color = AtlasCampusColores.Bosque.copy(alpha = 0.9f),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Terracota.copy(alpha = 0.7f)),
+                    color = esquema.surface.copy(alpha = 0.9f),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, esquema.tertiary.copy(alpha = 0.7f)),
                 ) {
                     val textoChip = when {
                         aviso.isNotBlank() -> aviso
@@ -527,7 +528,7 @@ fun MapaMelendez(
                         textoChip,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                         style = MaterialTheme.typography.labelMedium,
-                        color = AtlasCampusColores.Pergamino,
+                        color = esquema.onSurface,
                         maxLines = 1,
                     )
                 }
@@ -545,13 +546,13 @@ fun MapaMelendez(
                 etiqueta = "Acercar",
                 onClick = { zoomInClicks++ },
             ) {
-                Text("+", style = MaterialTheme.typography.titleLarge, color = AtlasCampusColores.Pergamino)
+                Text("+", style = MaterialTheme.typography.titleLarge, color = esquema.onSurface)
             }
             BotonControlAtlas(
                 etiqueta = "Alejar",
                 onClick = { zoomOutClicks++ },
             ) {
-                Text("−", style = MaterialTheme.typography.titleLarge, color = AtlasCampusColores.Pergamino)
+                Text("−", style = MaterialTheme.typography.titleLarge, color = esquema.onSurface)
             }
             BotonControlAtlas(
                 etiqueta = "Capas del atlas",
@@ -561,7 +562,7 @@ fun MapaMelendez(
                 Icon(
                     com.campusdigital.core.designsystem.iconos.IconosCampus.Map,
                     contentDescription = null,
-                    tint = if (ilustrado || mostrarDetalle) AtlasCampusColores.Bosque else AtlasCampusColores.Pergamino,
+                    tint = if (ilustrado || mostrarDetalle) esquema.onPrimary else esquema.onSurface,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -583,7 +584,7 @@ fun MapaMelendez(
                 Icon(
                     com.campusdigital.core.designsystem.iconos.IconosCampus.Place,
                     contentDescription = null,
-                    tint = if (usarGps) AtlasCampusColores.Bosque else AtlasCampusColores.Pergamino,
+                    tint = if (usarGps) esquema.onPrimary else esquema.onSurface,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -602,8 +603,8 @@ fun MapaMelendez(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
-                color = AtlasCampusColores.Bosque.copy(alpha = 0.94f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.5f)),
+                color = esquema.surface.copy(alpha = 0.94f),
+                border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant.copy(alpha = 0.5f)),
             ) {
                 Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
                     // Asa de arrastre visual
@@ -611,7 +612,7 @@ fun MapaMelendez(
                         Surface(
                             modifier = Modifier.width(38.dp).height(4.dp),
                             shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
-                            color = AtlasCampusColores.PergaminoSuave.copy(alpha = 0.55f),
+                            color = esquema.onSurfaceVariant.copy(alpha = 0.55f),
                         ) {}
                     }
                     Spacer(Modifier.height(6.dp))
@@ -624,7 +625,7 @@ fun MapaMelendez(
                             Text(
                                 destino?.let { "${it.id} · ${it.nombre}" } ?: objetivo ?: "Explorar campus",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = AtlasCampusColores.Pergamino,
+                                color = esquema.onSurface,
                                 maxLines = 1,
                             )
                             Text(
@@ -637,7 +638,7 @@ fun MapaMelendez(
                                     else -> "Mapa disponible sin conexión"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = AtlasCampusColores.PergaminoSuave,
+                                color = esquema.onSurfaceVariant,
                             )
                         }
                         IconButton(onClick = { panelExpandido = !panelExpandido }) {
@@ -648,7 +649,7 @@ fun MapaMelendez(
                                     com.campusdigital.core.designsystem.iconos.IconosCampus.ExpandLess
                                 },
                                 contentDescription = if (panelExpandido) "Contraer panel" else "Expandir panel",
-                                tint = AtlasCampusColores.Pergamino,
+                                tint = esquema.onSurface,
                             )
                         }
                     }
@@ -669,35 +670,35 @@ fun MapaMelendez(
                                     minutos != null && minutos in 1L..30L -> "Clase en $minutos min"
                                     else -> "Próxima clase"
                                 }
-                                Text(titulo, style = MaterialTheme.typography.labelLarge, color = AtlasCampusColores.Terracota)
+                                Text(titulo, style = MaterialTheme.typography.labelLarge, color = esquema.tertiary)
                                 candidatas.forEach { sesion ->
-                                    Text(sesion.nombre, style = MaterialTheme.typography.titleSmall, color = AtlasCampusColores.Pergamino)
-                                    Text(sesion.detalle(), style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.PergaminoSuave)
+                                    Text(sesion.nombre, style = MaterialTheme.typography.titleSmall, color = esquema.onSurface)
+                                    Text(sesion.detalle(), style = MaterialTheme.typography.bodySmall, color = esquema.onSurfaceVariant)
                                     val id = sesion.edificio
                                     if (id != null && (conflicto || objetivo != id)) {
                                         TextButton(onClick = { elegir(id) }) { Text("Ver $id") }
                                     }
                                 }
                             } else if (!errorAgenda) {
-                                Text("Sin clases programadas en el periodo actual.", style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.PergaminoSuave)
+                                Text("Sin clases programadas en el periodo actual.", style = MaterialTheme.typography.bodySmall, color = esquema.onSurfaceVariant)
                             }
 
                             if (enRuta && destino != null) {
                                 val r = ruta?.getOrNull()
                                 if (r != null) {
                                     val llegada = ahora.plusMinutes(r.minutosAPie().toLong())
-                                    Text("Llegada aprox. ${llegada.format(DateTimeFormatter.ofPattern("HH:mm"))}", color = AtlasCampusColores.Pergamino)
+                                    Text("Llegada aprox. ${llegada.format(DateTimeFormatter.ofPattern("HH:mm"))}", color = esquema.onSurface)
                                     if (proxima != null && destino.id == proxima.edificio && !proxima.enCurso && llegada.isAfter(proxima.inicio)) {
-                                        Text("La llegada estimada es después del inicio de clase.", color = AtlasCampusColores.Terracota, style = MaterialTheme.typography.bodySmall)
+                                        Text("La llegada estimada es después del inicio de clase.", color = esquema.tertiary, style = MaterialTheme.typography.bodySmall)
                                     }
-                                    Text(campus.aviso(destino, r), style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.PergaminoSuave)
+                                    Text(campus.aviso(destino, r), style = MaterialTheme.typography.bodySmall, color = esquema.onSurfaceVariant)
                                 }
                                 BotonCampus(
                                     texto = "Detener",
                                     tipo = TipoBoton.TEXTO,
                                     onClick = { navegar = false; usarGps = false; detenerHasta = clave; aviso = "" },
                                 )
-                                Text("Punto de partida", style = MaterialTheme.typography.titleSmall, color = AtlasCampusColores.Pergamino)
+                                Text("Punto de partida", style = MaterialTheme.typography.titleSmall, color = esquema.onSurface)
                                 val proximaGps = punto?.let { p -> campus.puertas.minByOrNull { campus.puntos[it.nodo].distancia(p) } }
                                 accesos.orEmpty().forEach { opcion ->
                                     val e = opcion.puerta
@@ -706,8 +707,8 @@ fun MapaMelendez(
                                         TextButton(onClick = { desde(e) }, modifier = Modifier.weight(1f)) { Text(e.nombre) }
                                         Column(Modifier.weight(1f)) {
                                             Text("${campus.puertas.indexOf(e)+1} · ${rPuerta.metros} m · ${rPuerta.minutosAPie()} min", style = MaterialTheme.typography.bodySmall)
-                                            if (e == recomendada) Text("Recomendada", color = AtlasCampusColores.Ocre, style = MaterialTheme.typography.labelSmall)
-                                            if (e == entrada && cercano == null) Text("Seleccionada", color = AtlasCampusColores.Oliva, style = MaterialTheme.typography.labelSmall)
+                                            if (e == recomendada) Text("Recomendada", color = esquema.outlineVariant, style = MaterialTheme.typography.labelSmall)
+                                            if (e == entrada && cercano == null) Text("Seleccionada", color = esquema.secondary, style = MaterialTheme.typography.labelSmall)
                                             if (e == proximaGps) Text("Más cerca del GPS", style = MaterialTheme.typography.labelSmall)
                                         }
                                     }
@@ -715,7 +716,7 @@ fun MapaMelendez(
                                 Text(
                                     "El tiempo cuenta desde la portería o el sendero cercano. Comprueba el horario y el acceso peatonal.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = AtlasCampusColores.PergaminoSuave,
+                                    color = esquema.onSurfaceVariant,
                                 )
                             } else if (destino != null) {
                                 BotonCampus(texto = "Cómo llegar", onClick = { elegir(destino.id, true) }, modifier = Modifier.fillMaxWidth())
@@ -740,7 +741,7 @@ fun MapaMelendez(
             Text(
                 "© OpenStreetMap contributors · ODbL 1.0",
                 style = MaterialTheme.typography.labelSmall,
-                color = AtlasCampusColores.Pergamino,
+                color = esquema.onSurface,
             )
         }
     }
@@ -749,8 +750,8 @@ fun MapaMelendez(
     if (mostrarCapas) {
         ModalBottomSheet(
             onDismissRequest = { mostrarCapas = false },
-            containerColor = AtlasCampusColores.Bosque,
-            contentColor = AtlasCampusColores.Pergamino,
+            containerColor = esquema.surface,
+            contentColor = esquema.onSurface,
         ) {
             Column(
                 modifier = Modifier
@@ -759,7 +760,7 @@ fun MapaMelendez(
                     .padding(bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Capas y preferencias del Atlas", style = MaterialTheme.typography.titleLarge, color = AtlasCampusColores.Pergamino)
+                Text("Capas y preferencias del Atlas", style = MaterialTheme.typography.titleLarge, color = esquema.onSurface)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("Atlas ilustrado de Cali", Modifier.weight(1f))
                     Switch(checked = ilustrado, onCheckedChange = {
@@ -808,12 +809,13 @@ private fun BotonControlAtlas(
     activo: Boolean = false,
     contenido: @Composable () -> Unit,
 ) {
+    val esquema = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
         modifier = Modifier.size(44.dp),
         shape = androidx.compose.foundation.shape.CircleShape,
-        color = if (activo) AtlasCampusColores.Pergamino else AtlasCampusColores.Bosque.copy(alpha = 0.92f),
-        border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.65f)),
+        color = if (activo) esquema.primary else esquema.surface.copy(alpha = 0.94f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant),
     ) {
         Box(contentAlignment = Alignment.Center) {
             contenido()
