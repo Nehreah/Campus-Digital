@@ -94,6 +94,8 @@ fun PantallaPerfil(
     modifier: Modifier = Modifier,
     alAbrirBluetooth: (() -> Unit)? = null,
     moduloNoticias: (@Composable () -> Unit)? = null,
+    moduloApariencia: (@Composable () -> Unit)? = null,
+    moduloSeguridad: (@Composable () -> Unit)? = null,
 ) {
     val modelo: ViewModelPerfil =
         viewModel(key = "perfil") { ViewModelPerfil(repositorio, perfilInicial) }
@@ -141,6 +143,8 @@ fun PantallaPerfil(
             },
         compartir = compartir,
         moduloNoticias = moduloNoticias,
+        moduloApariencia = moduloApariencia,
+        moduloSeguridad = moduloSeguridad,
     )
 }
 
@@ -319,7 +323,12 @@ fun ContenidoPerfil(
     modificadorDeTarjeta: Modifier = Modifier,
     compartir: EstadoDeCompartir = EstadoDeCompartir(),
     moduloNoticias: (@Composable () -> Unit)? = null,
+    moduloApariencia: (@Composable () -> Unit)? = null,
+    moduloSeguridad: (@Composable () -> Unit)? = null,
 ) {
+    var pestanaEdicion by androidx.compose.runtime.saveable.rememberSaveable(estado.editando) {
+        androidx.compose.runtime.mutableIntStateOf(0)
+    }
     Column(
         modifier =
             modifier
@@ -327,18 +336,116 @@ fun ContenidoPerfil(
                 .verticalScroll(rememberScrollState()),
     ) {
         if (estado.editando) {
-            EncabezadoSeccion(
-                titulo = "Editar perfil",
-                subtitulo = "Solo el nombre es obligatorio",
-            )
-            TarjetaCristalVioleta(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                destacada = true,
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                TarjetaEstudiante(
-                    perfil = estado.perfil,
-                    modifier = modificadorDeTarjeta,
-                )
+                androidx.compose.material3.IconButton(onClick = acciones.cancelar) {
+                    Icon(
+                        imageVector = IconosCampus.ArrowBack,
+                        contentDescription = "Volver a Perfil",
+                        tint = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = "Editar y ajustes",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = "Datos, apariencia y seguridad",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            // Barra de navegación propia de Editar perfil
+            val tabsEdicion = listOf("Datos", "Apariencia", "Seguridad")
+            Surface(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                shape = RoundedCornerShape(999.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    tabsEdicion.forEachIndexed { idx, titulo ->
+                        val activa = pestanaEdicion == idx
+                        Surface(
+                            onClick = { pestanaEdicion = idx },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(999.dp),
+                            color = if (activa) MaterialTheme.colorScheme.primary else Color.Transparent,
+                        ) {
+                            Box(
+                                modifier = Modifier.padding(vertical = 8.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = titulo,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = if (activa) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            when (pestanaEdicion) {
+                1 -> {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    moduloApariencia?.invoke()
+                }
+                2 -> {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    moduloSeguridad?.invoke()
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = IconosCampus.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = "Tus datos se guardan cifrados en este dispositivo.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    alAbrirPrivacidad?.let { abrir ->
+                        BotonCampus(
+                            texto = "Política de privacidad",
+                            onClick = abrir,
+                            tipo = TipoBoton.TEXTO,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+                }
+                else -> {
+                    TarjetaCristalVioleta(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        destacada = true,
+                    ) {
+                        TarjetaEstudiante(
+                            perfil = estado.perfil,
+                            modifier = modificadorDeTarjeta,
+                        )
+                    }
+                    MensajesDeEstado(estado = estado)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FormularioPerfil(estado = estado, acciones = acciones)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    BotonesDeEdicion(estado = estado, acciones = acciones)
+                }
             }
         } else {
             TarjetaCristalVioleta(
@@ -418,45 +525,11 @@ fun ContenidoPerfil(
                     modifier = modificadorDeTarjeta,
                 )
             }
-        }
-        if (!estado.editando) {
             Spacer(modifier = Modifier.height(4.dp))
             SeccionDeCompartir(compartir)
             Spacer(modifier = Modifier.height(4.dp))
             moduloNoticias?.invoke()
-        }
-        MensajesDeEstado(estado = estado)
-        if (estado.editando) {
-            Spacer(modifier = Modifier.height(8.dp))
-            FormularioPerfil(estado = estado, acciones = acciones)
-            Spacer(modifier = Modifier.height(8.dp))
-            BotonesDeEdicion(estado = estado, acciones = acciones)
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Icon(
-                imageVector = IconosCampus.Info,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp),
-            )
-            Text(
-                text = "Tus datos se guardan cifrados en este dispositivo.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        alAbrirPrivacidad?.let { abrir ->
-            BotonCampus(
-                texto = "Política de privacidad",
-                onClick = abrir,
-                tipo = TipoBoton.TEXTO,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+            MensajesDeEstado(estado = estado)
         }
         Spacer(modifier = Modifier.height(88.dp))
     }

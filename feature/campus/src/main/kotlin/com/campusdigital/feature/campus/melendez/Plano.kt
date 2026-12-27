@@ -144,33 +144,41 @@ internal fun Plano(
         val h = objetos.maxOf { it.y } - y
         listOf(x + w / 2, y + h / 2, w.coerceAtLeast(170.0), h.coerceAtLeast(130.0))
     }
+    var tam by remember { mutableStateOf(IntSize.Zero) }
     var zoom by remember(destino, grande, vistaCompleta, reinicio, seguimiento, ilustrado) { mutableFloatStateOf(1f) }
     var pan by remember(destino, grande, vistaCompleta, reinicio, seguimiento, ilustrado) { mutableStateOf(Offset.Zero) }
+    val zoomMinimo = if (grande) .5f else 1f
+    fun acotarPan(desplazamiento: Offset, z: Float): Offset {
+        val limiteX = tam.width * maxOf(z, 1f) * .65f
+        val limiteY = tam.height * maxOf(z, 1f) * .65f
+        return Offset(
+            desplazamiento.x.coerceIn(-limiteX, limiteX),
+            desplazamiento.y.coerceIn(-limiteY, limiteY),
+        )
+    }
     LaunchedEffect(zoomIn) {
         if (zoomIn > 0) {
-            val z = (zoom * 1.35f).coerceIn(if (grande) .5f else 1f, 10f)
-            pan = pan * (z / zoom)
+            val z = (zoom * 1.35f).coerceIn(zoomMinimo, 10f)
+            pan = acotarPan(pan * (z / zoom), z)
             zoom = z
         }
     }
     LaunchedEffect(zoomOut) {
         if (zoomOut > 0) {
-            val z = (zoom / 1.35f).coerceIn(if (grande) .5f else 1f, 10f)
-            pan = pan * (z / zoom)
+            val z = (zoom / 1.35f).coerceIn(zoomMinimo, 10f)
+            pan = acotarPan(pan * (z / zoom), z)
             zoom = z
         }
     }
     val etiquetas = remember { mutableMapOf<Edificio, Offset>() }
     val centros = remember { mutableMapOf<Edificio, Offset>() }
     val formas = remember { mutableMapOf<Edificio, List<Offset>>() }
-    val gestos = Modifier.pointerInput(campus, destino, grande, vistaCompleta, reinicio, seguimiento, ilustrado) {
+    val gestos = Modifier.pointerInput(campus, destino, grande, vistaCompleta, reinicio, seguimiento, ilustrado, tam) {
         fun transformar(centro: Offset, cambio: Offset, factor: Float) {
-            val z = (zoom * factor).coerceIn(if (grande) .5f else 1f, 10f)
+            val z = (zoom * factor).coerceIn(zoomMinimo, 10f)
             val ancla = centro - Offset(size.width / 2f, size.height / 2f)
             val desplazamiento = ancla + (pan - ancla) * (z / zoom) + cambio
-            val limiteX = size.width * z * .55f
-            val limiteY = size.height * z * .55f
-            pan = Offset(desplazamiento.x.coerceIn(-limiteX, limiteX), desplazamiento.y.coerceIn(-limiteY, limiteY))
+            pan = acotarPan(desplazamiento, z)
             zoom = z
         }
         if (grande) {
@@ -189,7 +197,6 @@ internal fun Plano(
             }
         }
     }
-    var tam by remember { mutableStateOf(IntSize.Zero) }
     val teselas = fondoLocal(detalle, tam, foco, pan, zoom, orientar && !vistaCompleta)
     Canvas(modifier.onSizeChanged { tam = it }.clipToBounds().then(gestos)
         .semantics {
@@ -226,20 +233,33 @@ internal fun Plano(
             }
         }) {
         val escalaAjuste = min(size.width / foco[2], size.height / foco[3]).toFloat() * .82f
-        val escalaCoberturaAtlas = if (atlas != null && grande && vistaCompleta) {
-            maxOf(size.width / 1600f, size.height / 1800f)
+        val escala = escalaAjuste * zoom
+        // Fondo continuo + cuadrícula sutil para extender el mapa más allá de los bordes del atlas al alejar.
+        val fondoExtendido = if (atlas != null) {
+            if (noche) Color(0xFF1F271E) else Color(0xFFDCC99E)
         } else {
-            0f
+            if (noche) Color(0xFF1A2220) else Color(0xFFE7EDE4)
         }
-        val escala = maxOf(escalaAjuste, escalaCoberturaAtlas) * zoom
-        // Fondo continuo para que nunca aparezcan franjas negras alrededor del mapa.
-        drawRect(
-            color = if (atlas != null) {
-                if (noche) Color(0xFF1A2118) else Color(0xFFDCC99E)
-            } else {
-                colores.etiquetaFondo.copy(alpha = 0.35f)
-            },
-        )
+        val lineaExt = if (atlas != null) {
+            if (noche) Color(0x28EAD5A5) else Color(0x307C6038)
+        } else {
+            if (noche) Color(0x22A0B7AD) else Color(0x3015593E)
+        }
+        drawRect(color = fondoExtendido)
+        val pasoGrid = (120f * escala).coerceIn(28f, 96f)
+        val pivotTemp = center + pan
+        val offX = ((pivotTemp.x % pasoGrid) + pasoGrid) % pasoGrid
+        val offY = ((pivotTemp.y % pasoGrid) + pasoGrid) % pasoGrid
+        var gx = offX
+        while (gx < size.width) {
+            drawLine(lineaExt, Offset(gx, 0f), Offset(gx, size.height), strokeWidth = 1.dp.toPx())
+            gx += pasoGrid
+        }
+        var gy = offY
+        while (gy < size.height) {
+            drawLine(lineaExt, Offset(0f, gy), Offset(size.width, gy), strokeWidth = 1.dp.toPx())
+            gy += pasoGrid
+        }
         val pivot = center + pan
         val rad = Math.toRadians(giro.value.toDouble())
         val co = cos(rad).toFloat()

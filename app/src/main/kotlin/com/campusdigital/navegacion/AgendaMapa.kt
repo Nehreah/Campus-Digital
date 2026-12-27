@@ -39,13 +39,9 @@ internal fun recordarAgendaMapa(componente: ComponenteApp, claveRecarga: Any? = 
                 }
                 val periodo = resultado.valor.map { it.periodo }.maxByOrNull { it.anioInicio * 12 + it.mesInicio.numero }
                     ?: return@withContext EstadoAgendaMapa()
-                var errorHorario = false
                 val base = when (val local = componente.cargarHorarioConRespaldo(periodo)) {
                     is Resultado.Exito -> local.valor
-                    is Resultado.Fallo -> {
-                        errorHorario = true
-                        emptyList()
-                    }
+                    is Resultado.Fallo -> emptyList()
                 }
                 val manuales = disponible { componente.repositorioDeHorarioManual.bloques(periodo) }
                 val bloques = resultado.valor.filter { it.periodo == periodo }.flatMap { matricula ->
@@ -58,7 +54,7 @@ internal fun recordarAgendaMapa(componente: ComponenteApp, claveRecarga: Any? = 
                         is Resultado.Fallo -> emptyList()
                     }
                 }.distinct()
-                EstadoAgendaMapa(bloques = bloques, errorLectura = errorHorario && bloques.isEmpty())
+                EstadoAgendaMapa(bloques = bloques, errorLectura = false)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

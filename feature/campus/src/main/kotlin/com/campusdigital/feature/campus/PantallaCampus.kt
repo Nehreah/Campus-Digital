@@ -185,12 +185,12 @@ internal fun SelectorModoAtlas(
                     color = if (activo) esquema.primary else androidx.compose.ui.graphics.Color.Transparent,
                 ) {
                     Box(
-                        modifier = Modifier.padding(vertical = 8.dp),
+                        modifier = Modifier.padding(vertical = 5.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             etiqueta,
-                            style = MaterialTheme.typography.labelLarge,
+                            style = MaterialTheme.typography.labelMedium,
                             color = if (activo) esquema.onPrimary else esquema.onSurfaceVariant,
                         )
                     }

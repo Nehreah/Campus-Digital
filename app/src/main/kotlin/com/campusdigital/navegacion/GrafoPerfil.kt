@@ -21,6 +21,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -101,6 +103,7 @@ private fun RutaDePerfil(
     alCambiarPaleta: (PaletaCampus) -> Unit,
     alCambiarModoOscuro: (Boolean) -> Unit,
 ) {
+    val agendaHoy = recordarAgendaMapa(componente, conMatricula)
     PantallaPerfil(
         repositorio = componente.repositorioDePerfil,
         perfilInicial = perfil,
@@ -108,34 +111,148 @@ private fun RutaDePerfil(
         alAbrirBluetooth = {
             controlador.navigate(RutasExtra.COMPARTIR_BLUETOOTH) { launchSingleTop = true }
         },
+        moduloApariencia = {
+            SelectorAparienciaPerfil(
+                paletaActual = paletaActual,
+                modoOscuro = modoOscuro,
+                alCambiarPaleta = alCambiarPaleta,
+                alCambiarModoOscuro = alCambiarModoOscuro,
+            )
+        },
+        moduloSeguridad = {
+            FilaAccionPerfil(
+                icono = IconosCampus.Security,
+                texto = "Copias de seguridad",
+                onClick = alAbrirRespaldo,
+            )
+        },
         moduloNoticias = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 if (conMatricula) {
-                    FilaAccionPerfil(
-                        icono = IconosCampus.Schedule,
-                        texto = "Ver horario del día",
-                        onClick = alAbrirHorario,
+                    ModuloHorarioDelDiaDesplegable(
+                        bloques = agendaHoy.bloques,
                     )
                 }
-                FilaAccionPerfil(
-                    icono = IconosCampus.Security,
-                    texto = "Copias de seguridad",
-                    onClick = alAbrirRespaldo,
-                )
-                SelectorAparienciaPerfil(
-                    paletaActual = paletaActual,
-                    modoOscuro = modoOscuro,
-                    alCambiarPaleta = alCambiarPaleta,
-                    alCambiarModoOscuro = alCambiarModoOscuro,
-                )
                 Spacer(modifier = Modifier.height(2.dp))
                 ModuloNoticiasDesdeApp(componente)
             }
         },
     )
+}
+
+@Composable
+private fun ModuloHorarioDelDiaDesplegable(
+    bloques: List<com.campusdigital.core.model.academico.BloqueHorario>,
+) {
+    var desplegado by androidx.compose.runtime.saveable.rememberSaveable {
+        androidx.compose.runtime.mutableStateOf(false)
+    }
+    val diaHoy = when (java.time.LocalDate.now(java.time.ZoneId.of("America/Bogota")).dayOfWeek) {
+        java.time.DayOfWeek.MONDAY -> com.campusdigital.core.model.academico.DiaDeHorario.LUNES
+        java.time.DayOfWeek.TUESDAY -> com.campusdigital.core.model.academico.DiaDeHorario.MARTES
+        java.time.DayOfWeek.WEDNESDAY -> com.campusdigital.core.model.academico.DiaDeHorario.MIERCOLES
+        java.time.DayOfWeek.THURSDAY -> com.campusdigital.core.model.academico.DiaDeHorario.JUEVES
+        java.time.DayOfWeek.FRIDAY -> com.campusdigital.core.model.academico.DiaDeHorario.VIERNES
+        java.time.DayOfWeek.SATURDAY -> com.campusdigital.core.model.academico.DiaDeHorario.SABADO
+        else -> null
+    }
+    val deHoy = androidx.compose.runtime.remember(bloques, diaHoy) {
+        if (diaHoy == null) emptyList()
+        else bloques.filter { it.dia == diaHoy }.sortedBy { it.inicio ?: Int.MAX_VALUE }
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        TarjetaCampus(
+            modifier = Modifier.fillMaxWidth(),
+            onClick = { desplegado = !desplegado },
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(
+                    imageVector = IconosCampus.Schedule,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Horario del día",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = if (deHoy.isEmpty()) "Sin clases hoy" else "${deHoy.size} clase(s) hoy",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Icon(
+                    imageVector = if (desplegado) IconosCampus.ExpandLess else IconosCampus.ExpandMore,
+                    contentDescription = if (desplegado) "Contraer horario" else "Desplegar horario",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+        androidx.compose.animation.AnimatedVisibility(visible = desplegado) {
+            TarjetaCristalVioleta(radio = 16.dp, paddingContenido = 12.dp) {
+                if (deHoy.isEmpty()) {
+                    Text(
+                        text = "No tienes clases programadas para hoy.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        deHoy.forEach { bloque ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                val horaTexto = if (bloque.inicio != null && bloque.fin != null) {
+                                    "${bloque.inicio}:00–${bloque.fin}:00"
+                                } else {
+                                    "Sin hora"
+                                }
+                                Text(
+                                    text = horaTexto,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        text = bloque.asignatura,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                    val lugar = listOfNotNull(
+                                        bloque.edificio?.takeIf { it.isNotBlank() },
+                                        bloque.aula?.takeIf { it.isNotBlank() },
+                                    ).joinToString(" · ")
+                                    if (lugar.isNotBlank()) {
+                                        Text(
+                                            text = lugar,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

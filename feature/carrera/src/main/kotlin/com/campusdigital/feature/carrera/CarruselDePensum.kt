@@ -47,6 +47,9 @@ internal fun CarruselDePensum(
     actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)?,
     descripcionHorario: (suspend (PeriodoAcademico) -> String?)?,
     paginaInicial: Int = historial.lastIndex,
+    mostrarCanceladas: Boolean = false,
+    mostrarCreditos: Boolean = true,
+    resaltarSinCalificar: Boolean = true,
     alCambiarPagina: (Int) -> Unit = {},
 ) {
     val paginas = rememberPagerState(initialPage = paginaInicial.coerceIn(0, historial.lastIndex)) { historial.size }
@@ -61,7 +64,17 @@ internal fun CarruselDePensum(
         modifier = Modifier.fillMaxSize(),
         key = { indice -> historial[indice].let { "${it.periodo.clave}:${it.programa.codigo}" } },
     ) { indice ->
-        PaginaDelPeriodo(historial[indice], cargarHorario, repositorioHorarioManual, alIrAlEdificio, actualizarHorario, descripcionHorario)
+        PaginaDelPeriodo(
+            matricula = historial[indice],
+            cargarHorario = cargarHorario,
+            repositorioHorarioManual = repositorioHorarioManual,
+            alIrAlEdificio = alIrAlEdificio,
+            actualizarHorario = actualizarHorario,
+            descripcionHorario = descripcionHorario,
+            mostrarCanceladas = mostrarCanceladas,
+            mostrarCreditos = mostrarCreditos,
+            resaltarSinCalificar = resaltarSinCalificar,
+        )
     }
 }
 
@@ -73,14 +86,26 @@ private fun PaginaDelPeriodo(
     alIrAlEdificio: (String) -> Unit,
     actualizarHorario: (suspend (PeriodoAcademico) -> Resultado<List<BloqueHorario>>)?,
     descripcionHorario: (suspend (PeriodoAcademico) -> String?)?,
+    mostrarCanceladas: Boolean,
+    mostrarCreditos: Boolean,
+    resaltarSinCalificar: Boolean,
 ) {
+    val visibles = if (mostrarCanceladas) {
+        matricula.asignaturas
+    } else {
+        matricula.asignaturas.filterNot { it.estado == EstadoAsignatura.CANCELADA }
+    }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, top = 2.dp, end = 16.dp, bottom = 88.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        items(matricula.asignaturas, key = { "${it.codigo}:${it.grupo}" }) { asignatura ->
-            TarjetaDeAsignatura(asignatura)
+        items(visibles, key = { "${it.codigo}:${it.grupo}" }) { asignatura ->
+            TarjetaDeAsignatura(
+                asignatura = asignatura,
+                mostrarCreditos = mostrarCreditos,
+                resaltarSinCalificar = resaltarSinCalificar,
+            )
         }
         item {
             ModuloDeHorario(
@@ -107,8 +132,13 @@ private fun iconoDeAsignatura(nombre: String): ImageVector {
 }
 
 @Composable
-private fun TarjetaDeAsignatura(asignatura: AsignaturaCursada) {
+private fun TarjetaDeAsignatura(
+    asignatura: AsignaturaCursada,
+    mostrarCreditos: Boolean = true,
+    resaltarSinCalificar: Boolean = true,
+) {
     val cancelada = asignatura.estado == EstadoAsignatura.CANCELADA
+    val sinCalificar = !cancelada && asignatura.nota == null
     val estado =
         if (cancelada) {
             "Cancelada"
@@ -119,9 +149,13 @@ private fun TarjetaDeAsignatura(asignatura: AsignaturaCursada) {
         when {
             cancelada -> IconosCampus.Block
             asignatura.nota != null -> IconosCampus.CheckCircle
-            else -> IconosCampus.Block
+            else -> IconosCampus.Schedule
         }
-    val colorEstado = if (cancelada) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val colorEstado = when {
+        cancelada -> MaterialTheme.colorScheme.error
+        sinCalificar && resaltarSinCalificar -> MaterialTheme.colorScheme.tertiary
+        else -> MaterialTheme.colorScheme.primary
+    }
     TarjetaCristalVioleta(radio = 16.dp, paddingContenido = 8.dp) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -155,13 +189,15 @@ private fun TarjetaDeAsignatura(asignatura: AsignaturaCursada) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    "${asignatura.codigo} · G${asignatura.grupo} · ${asignatura.creditos} créd.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (mostrarCreditos) {
+                    Text(
+                        "${asignatura.codigo} · G${asignatura.grupo} · ${asignatura.creditos} créd.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,

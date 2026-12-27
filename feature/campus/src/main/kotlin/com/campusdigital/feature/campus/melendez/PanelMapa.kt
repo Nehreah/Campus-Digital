@@ -391,77 +391,58 @@ fun MapaMelendez(
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
                 color = esquema.surface.copy(alpha = 0.92f),
                 border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant.copy(alpha = 0.45f)),
             ) {
                 Column(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Surface(
-                            modifier = Modifier.size(38.dp),
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                            modifier = Modifier.size(30.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(9.dp),
                             color = esquema.surfaceVariant,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, esquema.secondary.copy(alpha = 0.5f)),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, esquema.secondary.copy(alpha = 0.45f)),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     com.campusdigital.core.designsystem.iconos.IconosCampus.Map,
                                     contentDescription = null,
                                     tint = esquema.onSurface,
-                                    modifier = Modifier.size(20.dp),
+                                    modifier = Modifier.size(16.dp),
                                 )
                             }
                         }
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                "Campus",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = esquema.onSurface,
-                            )
-                            Text(
-                                "Sede Meléndez",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = esquema.onSurfaceVariant,
-                            )
-                        }
+                        Text(
+                            "Campus",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = esquema.onSurface,
+                        )
+                        Text(
+                            "· Sede Meléndez",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = esquema.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
+                        )
                     }
 
-                    OutlinedTextField(
+                    androidx.compose.foundation.text.BasicTextField(
                         value = busqueda,
                         onValueChange = { busqueda = it },
-                        modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
-                        shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
-                        placeholder = { Text("Edificio, aula o nombre", color = esquema.onSurfaceVariant.copy(alpha = 0.8f)) },
-                        leadingIcon = {
-                            Icon(
-                                com.campusdigital.core.designsystem.iconos.IconosCampus.Place,
-                                contentDescription = null,
-                                tint = esquema.onSurface,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = esquema.primary,
-                            unfocusedBorderColor = esquema.outlineVariant.copy(alpha = 0.55f),
-                            focusedTextColor = esquema.onSurface,
-                            unfocusedTextColor = esquema.onSurface,
-                            cursorColor = esquema.primary,
-                            focusedContainerColor = esquema.surfaceVariant.copy(alpha = 0.65f),
-                            unfocusedContainerColor = esquema.surfaceVariant.copy(alpha = 0.45f),
-                        ),
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = esquema.onSurface),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(esquema.primary),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = {
                             resultados.firstOrNull()?.let {
@@ -469,6 +450,37 @@ fun MapaMelendez(
                                 panelExpandido = true
                             }
                         }),
+                        decorationBox = { innerTextField ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 38.dp),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+                                color = esquema.surfaceVariant.copy(alpha = 0.55f),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, esquema.outlineVariant.copy(alpha = 0.55f)),
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Icon(
+                                        com.campusdigital.core.designsystem.iconos.IconosCampus.Place,
+                                        contentDescription = null,
+                                        tint = esquema.onSurfaceVariant,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Box(Modifier.weight(1f)) {
+                                        if (busqueda.isEmpty()) {
+                                            Text(
+                                                "Edificio, aula o nombre",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = esquema.onSurfaceVariant.copy(alpha = 0.85f),
+                                            )
+                                        }
+                                        innerTextField()
+                                    }
+                                }
+                            }
+                        },
                     )
 
                     selectorModo?.invoke()
@@ -590,7 +602,7 @@ fun MapaMelendez(
             }
         }
 
-        // 4. Panel inferior desplegable + atribución OSM sobre la barra de navegación flotante
+        // 4. Atribución OSM encima del panel inferior desplegable sobre la barra flotante
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -600,6 +612,17 @@ fun MapaMelendez(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            Surface(
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+                color = esquema.surface.copy(alpha = 0.78f),
+            ) {
+                Text(
+                    "© OpenStreetMap contributors · ODbL 1.0",
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = esquema.onSurfaceVariant,
+                )
+            }
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
@@ -738,11 +761,6 @@ fun MapaMelendez(
                     }
                 }
             }
-            Text(
-                "© OpenStreetMap contributors · ODbL 1.0",
-                style = MaterialTheme.typography.labelSmall,
-                color = esquema.onSurface,
-            )
         }
     }
 

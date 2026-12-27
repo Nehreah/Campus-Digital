@@ -119,6 +119,7 @@ fun PantallaCarrera(
     }
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun SeccionesDeCarrera(
     historial: List<MatriculaSemestre>,
@@ -131,6 +132,13 @@ private fun SeccionesDeCarrera(
     iniciarEnHorario: Boolean,
     alConsumirHorarioInicial: () -> Unit,
 ) {
+    val contexto = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val prefs = remember(contexto) { contexto.getSharedPreferences("carrera_preferencias", android.content.Context.MODE_PRIVATE) }
+    var mostrarCanceladas by rememberSaveable { mutableStateOf(prefs.getBoolean("mostrar_canceladas", false)) }
+    var mostrarCreditos by rememberSaveable { mutableStateOf(prefs.getBoolean("mostrar_creditos", true)) }
+    var resaltarSinCalificar by rememberSaveable { mutableStateOf(prefs.getBoolean("resaltar_sin_calificar", true)) }
+    var mostrarConfig by remember { mutableStateOf(false) }
+
     var pestana by rememberSaveable { mutableIntStateOf(if (iniciarEnHorario) 1 else 0) }
     var periodoIndice by rememberSaveable { mutableIntStateOf(historial.lastIndex) }
     LaunchedEffect(iniciarEnHorario) {
@@ -153,6 +161,7 @@ private fun SeccionesDeCarrera(
             alAnterior = { if (indiceSeguro > 0) periodoIndice = indiceSeguro - 1 },
             alSiguiente = { if (indiceSeguro < historial.lastIndex) periodoIndice = indiceSeguro + 1 },
             alAbrirTareas = alAbrirTareas,
+            alAbrirConfig = { mostrarConfig = true },
         )
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
@@ -224,7 +233,83 @@ private fun SeccionesDeCarrera(
                         actualizarHorario = actualizarHorario,
                         descripcionHorario = descripcionHorario,
                         paginaInicial = indiceSeguro,
+                        mostrarCanceladas = mostrarCanceladas,
+                        mostrarCreditos = mostrarCreditos,
+                        resaltarSinCalificar = resaltarSinCalificar,
                         alCambiarPagina = { periodoIndice = it },
+                    )
+                }
+            }
+        }
+    }
+    if (mostrarConfig) {
+        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { mostrarConfig = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp).padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Configuración de Carrera", style = MaterialTheme.typography.titleLarge)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Mostrar asignaturas canceladas", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Incluye materias retiradas en la lista de cada semestre.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    androidx.compose.material3.Switch(
+                        checked = mostrarCanceladas,
+                        onCheckedChange = {
+                            mostrarCanceladas = it
+                            prefs.edit().putBoolean("mostrar_canceladas", it).apply()
+                        },
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Mostrar código, grupo y créditos", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Desactívalo para una vista más compacta.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    androidx.compose.material3.Switch(
+                        checked = mostrarCreditos,
+                        onCheckedChange = {
+                            mostrarCreditos = it
+                            prefs.edit().putBoolean("mostrar_creditos", it).apply()
+                        },
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Resaltar sin calificar", style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            "Distingue con color las materias pendientes de nota.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    androidx.compose.material3.Switch(
+                        checked = resaltarSinCalificar,
+                        onCheckedChange = {
+                            resaltarSinCalificar = it
+                            prefs.edit().putBoolean("resaltar_sin_calificar", it).apply()
+                        },
                     )
                 }
             }
@@ -240,6 +325,7 @@ private fun HeroDeCarrera(
     alAnterior: () -> Unit,
     alSiguiente: () -> Unit,
     alAbrirTareas: () -> Unit,
+    alAbrirConfig: () -> Unit = {},
 ) {
     val asignaturas = matricula.asignaturas
     val metricas = remember(asignaturas) { calcularMetricas(asignaturas) }
@@ -267,7 +353,7 @@ private fun HeroDeCarrera(
                 IconButton(
                     onClick = alAnterior,
                     enabled = indice > 0,
-                    modifier = Modifier.size(36.dp),
+                    modifier = Modifier.size(34.dp),
                 ) {
                     Icon(
                         imageVector = IconosCampus.KeyboardArrowLeft,
@@ -278,7 +364,7 @@ private fun HeroDeCarrera(
                 IconButton(
                     onClick = alSiguiente,
                     enabled = indice < total - 1,
-                    modifier = Modifier.size(36.dp),
+                    modifier = Modifier.size(34.dp),
                 ) {
                     Icon(
                         imageVector = IconosCampus.KeyboardArrowRight,
@@ -286,6 +372,16 @@ private fun HeroDeCarrera(
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
+            }
+            IconButton(
+                onClick = alAbrirConfig,
+                modifier = Modifier.size(34.dp),
+            ) {
+                Icon(
+                    imageVector = IconosCampus.Settings,
+                    contentDescription = "Configuración de Carrera",
+                    tint = MaterialTheme.colorScheme.primary,
+                )
             }
             Surface(
                 onClick = alAbrirTareas,
