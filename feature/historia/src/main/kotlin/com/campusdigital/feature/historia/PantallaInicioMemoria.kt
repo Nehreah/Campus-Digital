@@ -321,11 +321,66 @@ fun InicioMemoria(
             item(key = "accesos_titulo") {
                 Text("Tu recorrido", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             }
+            item(key = "pasaporte_resumen") {
+                val practicasHechas = remember(progreso) { practicasTerminadas(progreso).size }
+                val hallazgos = progreso?.exploraciones?.size ?: 0
+                val sellos = progreso?.sellos?.size ?: 0
+                val tieneAvance = practicasHechas > 0 || hallazgos > 0 || sellos > 0
+                Surface(
+                    onClick = { alAbrir(SeccionMemoria.PASAPORTE, SeleccionAtlas()) },
+                    modifier = Modifier.fillMaxWidth().testTag("memoria_abrir_pasaporte"),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                    ),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Image(
+                                painter = painterResource(
+                                    if (tieneAvance) {
+                                        R.drawable.memoria_fox_editorial_bust_satisfecho
+                                    } else {
+                                        R.drawable.memoria_fox_editorial_bust_amable
+                                    },
+                                ),
+                                contentDescription = null,
+                                modifier = Modifier.size(56.dp),
+                            )
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("Pasaporte", style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    "$hallazgos hallazgos · $sellos sellos · $practicasHechas/9 prácticas",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Icon(
+                                IconosCampus.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { practicasHechas.toFloat() / ModoPracticaMemoria.entries.size },
+                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                        )
+                    }
+                }
+            }
             items(
                 SeccionMemoria.accesos
-                    .filter {
-                        it != SeccionMemoria.ATLAS
-                    }.filterNot { it == SeccionMemoria.RETOS },
+                    .filter { it != SeccionMemoria.ATLAS }
+                    .filterNot { it == SeccionMemoria.RETOS || it == SeccionMemoria.PASAPORTE },
                 key = { it.ruta },
             ) { seccion ->
                 TarjetaMemoria {

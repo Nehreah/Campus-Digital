@@ -101,7 +101,7 @@ fun ContenidoHuellasMemoria(
         }
         itemsIndexed(orden, key = { _, id -> id.valor }) { indice, id ->
             val tarjeta = tarjetas.getValue(id)
-            TarjetaMemoria {
+            TarjetaMemoria(modifier = Modifier.animateItem()) {
                 Text("${indice + 1}. ${tarjeta.titulo}", style = MaterialTheme.typography.titleMedium)
                 val moverActual by rememberUpdatedState<(Int) -> Unit>({ pasos -> mover(id, pasos) })
                 Box(

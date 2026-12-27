@@ -36,6 +36,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapaMelendez(
     edificios: List<EdificioCampus>,
@@ -50,6 +51,7 @@ fun MapaMelendez(
     errorAgenda: Boolean = false,
     iniciarNavegacion: Boolean = false,
     alAmpliarConRuta: ((String?, Boolean) -> Unit)? = null,
+    selectorModo: (@Composable () -> Unit)? = null,
 ) {
     val ctx = LocalContext.current.applicationContext
     var ilustrado by opcionAtlas()
@@ -246,6 +248,10 @@ fun MapaMelendez(
     }
     var detalle by remember { mutableStateOf<File?>(null) }
     var mostrarDetalle by rememberSaveable { mutableStateOf(preferencias.getBoolean("detalle", false)) }
+    var zoomInClicks by remember { mutableIntStateOf(0) }
+    var zoomOutClicks by remember { mutableIntStateOf(0) }
+    var mostrarCapas by remember { mutableStateOf(false) }
+    var panelExpandido by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(ctx) { detalle = AlmacenPlano.detalle(ctx) }
     val recorrido = ruta?.getOrNull()
     @Composable
@@ -254,18 +260,23 @@ fun MapaMelendez(
             ilustrado = ilustrado, grande = !compacto, vistaCompleta = general, modifier = mod,
             centrar = cercano != null && !general, orientar = enRuta && frente,
             precision = precision, reinicio = reinicio, detalle = detalle?.takeIf { mostrarDetalle },
+            zoomIn = zoomInClicks, zoomOut = zoomOutClicks,
             alEntrada = { e ->
                 if (destino != null) desde(e)
                 else {
                     puerta = campus.puertas.indexOf(e)
                     aviso = "Salida por ${e.nombre}. Selecciona un edificio."
                     pantallaCompleta = false
+                    panelExpandido = true
                 }
             }) { edificio ->
                 if (compacto) {
                     val id = edificio?.id ?: objetivo
                     alAmpliarConRuta?.invoke(id, enRuta && id == objetivo) ?: ampliar(id)
-                } else if (edificio != null && !(enRuta && edificio == destino)) elegir(edificio.id)
+                } else if (edificio != null && !(enRuta && edificio == destino)) {
+                    elegir(edificio.id)
+                    panelExpandido = true
+                }
             }
     }
     @Composable
@@ -286,192 +297,526 @@ fun MapaMelendez(
     if (pantallaCompleta) {
         Dialog(onDismissRequest = { pantallaCompleta = false },
             properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Surface(Modifier.fillMaxSize()) {
+            Surface(Modifier.fillMaxSize(), color = AtlasCampusColores.Bosque) {
                 Column(Modifier.safeDrawingPadding().padding(12.dp)) {
                     Text(destino?.let { "${it.id} · ${it.nombre}" } ?: "Campus Meléndez",
-                        style = MaterialTheme.typography.titleMedium)
-                    recorrido?.let { Text("${it.metros} m · ${it.minutosAPie()} min a pie") }
-                    if (aviso.isNotBlank()) Text(aviso, style = MaterialTheme.typography.bodySmall)
+                        style = MaterialTheme.typography.titleMedium, color = AtlasCampusColores.Pergamino)
+                    recorrido?.let { Text("${it.metros} m · ${it.minutosAPie()} min a pie", color = AtlasCampusColores.PergaminoSuave) }
+                    if (aviso.isNotBlank()) Text(aviso, style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.Ocre)
                     dibujo(Modifier.fillMaxWidth().weight(1f))
                     if (destino != null && !enRuta) TextButton(onClick = { elegir(destino.id, true) }) {
                         Text("Cómo llegar")
                     }
                     controles()
-                    Text("© OpenStreetMap contributors · ODbL", style = MaterialTheme.typography.labelSmall)
+                    Text("© OpenStreetMap contributors · ODbL", style = MaterialTheme.typography.labelSmall, color = AtlasCampusColores.PergaminoSuave)
                 }
             }
         }
     }
-    val cuerpo = if (compacto) modifier else modifier.verticalScroll(rememberScrollState())
-    Column(cuerpo.padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (!compacto) {
-            val resultados = remember(busqueda, edificios) {
-                if (busqueda.isBlank()) emptyList()
+    if (compacto) {
+        Column(modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (errorAgenda) Text("No se pudo leer el horario local.", style = MaterialTheme.typography.bodySmall)
+            if (proxima != null) {
+                val titulo = when {
+                    conflicto -> "Clases simultáneas"
+                    proxima.enCurso -> "En curso"
+                    minutos != null && minutos in 1L..30L -> "Clase en $minutos min"
+                    else -> "Próxima clase"
+                }
+                Text(titulo, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                candidatas.forEach { sesion ->
+                    Text(sesion.nombre, style = MaterialTheme.typography.titleMedium)
+                    Text(sesion.detalle(), style = MaterialTheme.typography.bodyMedium)
+                    val id = sesion.edificio
+                    if (id != null && (conflicto || objetivo != id)) TextButton(onClick = {
+                        alAmpliarConRuta?.invoke(id, false) ?: ampliar(id)
+                    }) { Text("Ver $id") }
+                    if (id == null) Text("Sin edificio identificado para esta clase.", style = MaterialTheme.typography.bodySmall)
+                }
+            } else if (!errorAgenda) Text("Sin clases programadas en el periodo actual.", style = MaterialTheme.typography.bodySmall)
+            if (objetivo != null) {
+                Text(if (destino == null) "$objetivo · Sin ruta verificada. Consulta la ficha."
+                    else "${destino.id} · ${destino.nombre}")
+            }
+            if (!pantallaCompleta) dibujo(Modifier.fillMaxWidth().height(185.dp)
+                .onGloballyPositioned { visible = it.boundsInWindow().height > 1f })
+            else Spacer(Modifier.height(185.dp))
+            if (aviso.isNotBlank()) Text(aviso, style = MaterialTheme.typography.bodySmall)
+            if (enRuta && destino != null) {
+                val r = ruta?.getOrNull()
+                if (r == null) Text(if (ruta == null && accesos?.isEmpty() != true) "Calculando…" else "Sin ruta. Cambia el origen.")
                 else {
-                    val exacto = identificar(busqueda, edificios)
-                    (listOfNotNull(exacto) + campus.buscar(busqueda).map { it.id } +
-                        edificios.filter { !it.esProyectadoOPendiente() && it.nombreCompleto.contains(busqueda.trim(), true) }
-                            .map { it.codigo }).distinct().take(20)
+                    val desde = if (cercano != null) "Mi ubicación" else entrada?.nombre.orEmpty()
+                    Text("Desde $desde · ${r.metros} m · ≈ ${r.minutosAPie()} min")
+                }
+                BotonCampus(
+                    texto = "Detener",
+                    tipo = TipoBoton.TEXTO,
+                    onClick = { navegar = false; usarGps = false; detenerHasta = clave; aviso = "" },
+                )
+            } else if (destino != null) {
+                BotonCampus(texto = "Cómo llegar", onClick = {
+                    alAmpliarConRuta?.invoke(destino.id, true) ?: ampliar(destino.id)
+                })
+            }
+            BotonCampus(
+                texto = "Ampliar mapa",
+                tipo = TipoBoton.TEXTO,
+                onClick = { alAmpliarConRuta?.invoke(objetivo, enRuta) ?: ampliar(objetivo) },
+            )
+        }
+        return
+    }
+
+    // === MODO ATLAS INMERSIVO A PANTALLA COMPLETA ===
+    val resultados = remember(busqueda, edificios) {
+        if (busqueda.isBlank()) emptyList()
+        else {
+            val exacto = identificar(busqueda, edificios)
+            (listOfNotNull(exacto) + campus.buscar(busqueda).map { it.id } +
+                edificios.filter { !it.esProyectadoOPendiente() && it.nombreCompleto.contains(busqueda.trim(), true) }
+                    .map { it.codigo }).distinct().take(20)
+        }
+    }
+    Box(modifier = modifier.fillMaxSize()) {
+        // 1. Mapa a pantalla completa sin márgenes laterales
+        if (!pantallaCompleta) {
+            dibujo(Modifier.fillMaxSize().onGloballyPositioned { visible = it.boundsInWindow().height > 1f })
+        }
+
+        // 2. Encabezado flotante compacto + buscador flotante con resultados sobre el mapa
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+                color = AtlasCampusColores.Bosque.copy(alpha = 0.92f),
+                border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.45f)),
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Surface(
+                            modifier = Modifier.size(38.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                            color = AtlasCampusColores.BosqueElevado,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Oliva.copy(alpha = 0.5f)),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    com.campusdigital.core.designsystem.iconos.IconosCampus.Map,
+                                    contentDescription = null,
+                                    tint = AtlasCampusColores.Pergamino,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                            }
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                "Campus",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = AtlasCampusColores.Pergamino,
+                            )
+                            Text(
+                                "Sede Meléndez",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AtlasCampusColores.PergaminoSuave,
+                            )
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = busqueda,
+                        onValueChange = { busqueda = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+                        placeholder = { Text("Edificio, aula o nombre", color = AtlasCampusColores.PergaminoSuave.copy(alpha = 0.8f)) },
+                        leadingIcon = {
+                            Icon(
+                                com.campusdigital.core.designsystem.iconos.IconosCampus.Place,
+                                contentDescription = null,
+                                tint = AtlasCampusColores.Pergamino,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = AtlasCampusColores.Pergamino,
+                            unfocusedBorderColor = AtlasCampusColores.Ocre.copy(alpha = 0.55f),
+                            focusedTextColor = AtlasCampusColores.Pergamino,
+                            unfocusedTextColor = AtlasCampusColores.Pergamino,
+                            cursorColor = AtlasCampusColores.Pergamino,
+                            focusedContainerColor = AtlasCampusColores.BosqueElevado.copy(alpha = 0.65f),
+                            unfocusedContainerColor = AtlasCampusColores.BosqueElevado.copy(alpha = 0.45f),
+                        ),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = {
+                            resultados.firstOrNull()?.let {
+                                elegir(it)
+                                panelExpandido = true
+                            }
+                        }),
+                    )
+
+                    selectorModo?.invoke()
                 }
             }
-            OutlinedTextField(
-                value = busqueda,
-                onValueChange = { busqueda = it },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                label = { Text("Edificio, aula o nombre") },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = {
-                    resultados.firstOrNull()?.let { elegir(it) }
-                }),
-            )
-            if (busqueda.isNotBlank()) {
-                if (resultados.isEmpty()) Text("Sin coincidencias. Prueba el listado completo.")
-                Column(Modifier.heightIn(max = 190.dp).verticalScroll(rememberScrollState())) {
-                    resultados.forEach { id ->
-                        val nombre = edificios.find { it.codigo == id }?.nombreCompleto ?: campus.edificios[id]?.nombre.orEmpty()
-                        BotonCampus(texto = "$id · $nombre", tipo = TipoBoton.TEXTO, onClick = { elegir(id) })
+
+            // Resultados flotantes sobre el mapa
+            androidx.compose.animation.AnimatedVisibility(visible = busqueda.isNotBlank()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+                    color = AtlasCampusColores.Bosque.copy(alpha = 0.96f),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.5f)),
+                ) {
+                    Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState()).padding(8.dp)) {
+                        if (resultados.isEmpty()) {
+                            Text(
+                                "Sin coincidencias. Prueba el listado completo.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AtlasCampusColores.PergaminoSuave,
+                                modifier = Modifier.padding(8.dp),
+                            )
+                        } else {
+                            resultados.forEach { id ->
+                                val nombre = edificios.find { it.codigo == id }?.nombreCompleto ?: campus.edificios[id]?.nombre.orEmpty()
+                                BotonCampus(
+                                    texto = "$id · $nombre",
+                                    tipo = TipoBoton.TEXTO,
+                                    onClick = {
+                                        elegir(id)
+                                        panelExpandido = true
+                                    },
+                                )
+                            }
+                        }
                     }
                 }
             }
-        }
-        if (errorAgenda) Text("No se pudo leer el horario local.", style = MaterialTheme.typography.bodySmall)
-        if (proxima != null) {
-            val titulo = when {
-                conflicto -> "Clases simultáneas"
-                proxima.enCurso -> "En curso"
-                minutos != null && minutos in 1L..30L -> "Clase en $minutos min"
-                else -> "Próxima clase"
-            }
-            Text(titulo, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            candidatas.forEach { sesion ->
-                Text(sesion.nombre, style = MaterialTheme.typography.titleMedium)
-                Text(sesion.detalle(), style = MaterialTheme.typography.bodyMedium)
-                val id = sesion.edificio
-                if (id != null && (conflicto || objetivo != id)) TextButton(onClick = {
-                    if (compacto) alAmpliarConRuta?.invoke(id, false) ?: ampliar(id) else elegir(id)
-                }) { Text("Ver $id") }
-                if (id == null) Text("Sin edificio identificado para esta clase.", style = MaterialTheme.typography.bodySmall)
-            }
-            if (!proxima.enCurso) actuales.forEach { sesion ->
-                Text("En curso · ${sesion.nombre} · ${sesion.detalle()}", style = MaterialTheme.typography.bodySmall)
-            }
-        } else if (!errorAgenda) Text("Sin clases programadas en el periodo actual.", style = MaterialTheme.typography.bodySmall)
-        if (objetivo != null) {
-            Text(if (destino == null) "$objetivo · Sin ruta verificada. Consulta la ficha."
-                else "${destino.id} · ${destino.nombre}")
-        }
-        val alto = if (compacto) 185.dp else (LocalConfiguration.current.screenHeightDp.dp * .45f).coerceIn(250.dp, 510.dp)
-        val caja = if (ilustrado && !compacto) Modifier.fillMaxWidth().aspectRatio(8f / 9f)
-            else Modifier.fillMaxWidth().height(alto)
-        if (!pantallaCompleta) dibujo(caja
-            .onGloballyPositioned { visible = it.boundsInWindow().height > 1f })
-        else Spacer(Modifier.height(alto))
-        if (!compacto) controles()
-        if (aviso.isNotBlank()) Text(aviso, style = MaterialTheme.typography.bodySmall)
-        Text("© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright",
-            style = MaterialTheme.typography.labelSmall)
-        if (enRuta && destino != null) {
-            val r = ruta?.getOrNull()
-            if (r == null) Text(if (ruta == null && accesos?.isEmpty() != true) "Calculando…" else "Sin ruta. Cambia el origen.")
-            else {
-                val desde = if (cercano != null) "Mi ubicación" else entrada?.nombre.orEmpty()
-                val llegada = ahora.plusMinutes(r.minutosAPie().toLong())
-                Text("Desde $desde · ${r.metros} m · ≈ ${r.minutosAPie()} min")
-                Text("Llegada aprox. ${llegada.format(DateTimeFormatter.ofPattern("HH:mm"))}")
-                if (proxima != null && destino.id == proxima.edificio && !proxima.enCurso &&
-                    llegada.isAfter(proxima.inicio)) Text("La llegada estimada es después del inicio de clase.")
 
-                Text(campus.aviso(destino, r), style = MaterialTheme.typography.bodySmall)
+            // Aviso contextual de horario o estado (sin ocupar espacio permanente)
+            if (busqueda.isBlank() && (errorAgenda || (proxima != null && minutos != null && minutos in 1L..30L) || aviso.isNotBlank())) {
+                Surface(
+                    onClick = { panelExpandido = true },
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+                    color = AtlasCampusColores.Bosque.copy(alpha = 0.9f),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Terracota.copy(alpha = 0.7f)),
+                ) {
+                    val textoChip = when {
+                        aviso.isNotBlank() -> aviso
+                        errorAgenda -> "No se pudo leer el horario local."
+                        proxima != null && conflicto -> "Clases simultáneas · Ver opciones"
+                        proxima != null && proxima.enCurso -> "En curso · ${proxima.nombre}"
+                        proxima != null -> "Clase en $minutos min · ${proxima.nombre}"
+                        else -> ""
+                    }
+                    Text(
+                        textoChip,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = AtlasCampusColores.Pergamino,
+                        maxLines = 1,
+                    )
+                }
             }
-            BotonCampus(
-                texto = "Detener",
-                tipo = TipoBoton.TEXTO,
-                onClick = { navegar = false; usarGps = false; detenerHasta = clave; aviso = "" },
+        }
+
+        // 3. Controles verticales flotantes a la derecha (+, −, Capas, Ubicación)
+        Column(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            BotonControlAtlas(
+                etiqueta = "Acercar",
+                onClick = { zoomInClicks++ },
+            ) {
+                Text("+", style = MaterialTheme.typography.titleLarge, color = AtlasCampusColores.Pergamino)
+            }
+            BotonControlAtlas(
+                etiqueta = "Alejar",
+                onClick = { zoomOutClicks++ },
+            ) {
+                Text("−", style = MaterialTheme.typography.titleLarge, color = AtlasCampusColores.Pergamino)
+            }
+            BotonControlAtlas(
+                etiqueta = "Capas del atlas",
+                activo = ilustrado || mostrarDetalle,
+                onClick = { mostrarCapas = true },
+            ) {
+                Icon(
+                    com.campusdigital.core.designsystem.iconos.IconosCampus.Map,
+                    contentDescription = null,
+                    tint = if (ilustrado || mostrarDetalle) AtlasCampusColores.Bosque else AtlasCampusColores.Pergamino,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            BotonControlAtlas(
+                etiqueta = "Mi ubicación",
+                activo = usarGps,
+                onClick = {
+                    general = false
+                    reinicio++
+                    if (permisoCampus(ctx) == PermisoCampus.PRECISO) {
+                        usarGps = !usarGps
+                        if (usarGps) aviso = "Buscando posición…"
+                    } else {
+                        pendiente = destino?.id
+                        permiso.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                    }
+                },
+            ) {
+                Icon(
+                    com.campusdigital.core.designsystem.iconos.IconosCampus.Place,
+                    contentDescription = null,
+                    tint = if (usarGps) AtlasCampusColores.Bosque else AtlasCampusColores.Pergamino,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+
+        // 4. Panel inferior desplegable + atribución OSM sobre la barra de navegación flotante
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(start = 12.dp, end = 12.dp, bottom = 74.dp),
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+                color = AtlasCampusColores.Bosque.copy(alpha = 0.94f),
+                border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.5f)),
+            ) {
+                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+                    // Asa de arrastre visual
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Surface(
+                            modifier = Modifier.width(38.dp).height(4.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+                            color = AtlasCampusColores.PergaminoSuave.copy(alpha = 0.55f),
+                        ) {}
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                destino?.let { "${it.id} · ${it.nombre}" } ?: objetivo ?: "Explorar campus",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = AtlasCampusColores.Pergamino,
+                                maxLines = 1,
+                            )
+                            Text(
+                                when {
+                                    enRuta && recorrido != null -> {
+                                        val desde = if (cercano != null) "Mi ubicación" else entrada?.nombre.orEmpty()
+                                        "Desde $desde · ${recorrido.metros} m · ≈ ${recorrido.minutosAPie()} min"
+                                    }
+                                    enRuta -> "Calculando ruta…"
+                                    else -> "Mapa disponible sin conexión"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AtlasCampusColores.PergaminoSuave,
+                            )
+                        }
+                        IconButton(onClick = { panelExpandido = !panelExpandido }) {
+                            Icon(
+                                if (panelExpandido) {
+                                    com.campusdigital.core.designsystem.iconos.IconosCampus.ExpandMore
+                                } else {
+                                    com.campusdigital.core.designsystem.iconos.IconosCampus.ExpandLess
+                                },
+                                contentDescription = if (panelExpandido) "Contraer panel" else "Expandir panel",
+                                tint = AtlasCampusColores.Pergamino,
+                            )
+                        }
+                    }
+
+                    androidx.compose.animation.AnimatedVisibility(visible = panelExpandido) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 280.dp)
+                                .verticalScroll(rememberScrollState())
+                                .padding(top = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            if (proxima != null) {
+                                val titulo = when {
+                                    conflicto -> "Clases simultáneas"
+                                    proxima.enCurso -> "En curso"
+                                    minutos != null && minutos in 1L..30L -> "Clase en $minutos min"
+                                    else -> "Próxima clase"
+                                }
+                                Text(titulo, style = MaterialTheme.typography.labelLarge, color = AtlasCampusColores.Terracota)
+                                candidatas.forEach { sesion ->
+                                    Text(sesion.nombre, style = MaterialTheme.typography.titleSmall, color = AtlasCampusColores.Pergamino)
+                                    Text(sesion.detalle(), style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.PergaminoSuave)
+                                    val id = sesion.edificio
+                                    if (id != null && (conflicto || objetivo != id)) {
+                                        TextButton(onClick = { elegir(id) }) { Text("Ver $id") }
+                                    }
+                                }
+                            } else if (!errorAgenda) {
+                                Text("Sin clases programadas en el periodo actual.", style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.PergaminoSuave)
+                            }
+
+                            if (enRuta && destino != null) {
+                                val r = ruta?.getOrNull()
+                                if (r != null) {
+                                    val llegada = ahora.plusMinutes(r.minutosAPie().toLong())
+                                    Text("Llegada aprox. ${llegada.format(DateTimeFormatter.ofPattern("HH:mm"))}", color = AtlasCampusColores.Pergamino)
+                                    if (proxima != null && destino.id == proxima.edificio && !proxima.enCurso && llegada.isAfter(proxima.inicio)) {
+                                        Text("La llegada estimada es después del inicio de clase.", color = AtlasCampusColores.Terracota, style = MaterialTheme.typography.bodySmall)
+                                    }
+                                    Text(campus.aviso(destino, r), style = MaterialTheme.typography.bodySmall, color = AtlasCampusColores.PergaminoSuave)
+                                }
+                                BotonCampus(
+                                    texto = "Detener",
+                                    tipo = TipoBoton.TEXTO,
+                                    onClick = { navegar = false; usarGps = false; detenerHasta = clave; aviso = "" },
+                                )
+                                Text("Punto de partida", style = MaterialTheme.typography.titleSmall, color = AtlasCampusColores.Pergamino)
+                                val proximaGps = punto?.let { p -> campus.puertas.minByOrNull { campus.puntos[it.nodo].distancia(p) } }
+                                accesos.orEmpty().forEach { opcion ->
+                                    val e = opcion.puerta
+                                    val rPuerta = opcion.camino
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        TextButton(onClick = { desde(e) }, modifier = Modifier.weight(1f)) { Text(e.nombre) }
+                                        Column(Modifier.weight(1f)) {
+                                            Text("${campus.puertas.indexOf(e)+1} · ${rPuerta.metros} m · ${rPuerta.minutosAPie()} min", style = MaterialTheme.typography.bodySmall)
+                                            if (e == recomendada) Text("Recomendada", color = AtlasCampusColores.Ocre, style = MaterialTheme.typography.labelSmall)
+                                            if (e == entrada && cercano == null) Text("Seleccionada", color = AtlasCampusColores.Oliva, style = MaterialTheme.typography.labelSmall)
+                                            if (e == proximaGps) Text("Más cerca del GPS", style = MaterialTheme.typography.labelSmall)
+                                        }
+                                    }
+                                }
+                                Text(
+                                    "El tiempo cuenta desde la portería o el sendero cercano. Comprueba el horario y el acceso peatonal.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = AtlasCampusColores.PergaminoSuave,
+                                )
+                            } else if (destino != null) {
+                                BotonCampus(texto = "Cómo llegar", onClick = { elegir(destino.id, true) }, modifier = Modifier.fillMaxWidth())
+                            }
+
+                            if (objetivo != null) {
+                                citas.filter { it.edificio == objetivo && it !in candidatas && it !in actuales }.forEach { sesion ->
+                                    Text(sesion.nombre + " · " + sesion.detalle(), style = MaterialTheme.typography.bodySmall)
+                                }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (edificios.any { it.codigo == objetivo }) {
+                                        BotonCampus(texto = "Ver ficha", tipo = TipoBoton.SECUNDARIO, onClick = { abrirFicha(objetivo) }, modifier = Modifier.weight(1f))
+                                    }
+                                    BotonCampus(texto = "Vista general", tipo = TipoBoton.TEXTO, onClick = { elegir(null) }, modifier = Modifier.weight(1f))
+                                }
+                            }
+                            controles()
+                        }
+                    }
+                }
+            }
+            Text(
+                "© OpenStreetMap contributors · ODbL 1.0",
+                style = MaterialTheme.typography.labelSmall,
+                color = AtlasCampusColores.Pergamino,
             )
-            if (!compacto) {
-                Text("Punto de partida", style = MaterialTheme.typography.titleMedium)
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        }
+    }
+
+    // Hoja de capas y ajustes del Atlas
+    if (mostrarCapas) {
+        ModalBottomSheet(
+            onDismissRequest = { mostrarCapas = false },
+            containerColor = AtlasCampusColores.Bosque,
+            contentColor = AtlasCampusColores.Pergamino,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .padding(bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text("Capas y preferencias del Atlas", style = MaterialTheme.typography.titleLarge, color = AtlasCampusColores.Pergamino)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Atlas ilustrado de Cali", Modifier.weight(1f))
+                    Switch(checked = ilustrado, onCheckedChange = {
+                        ilustrado = it
+                        ctx.guardarAtlas(it)
+                    })
+                }
+                ControlDetalle(detalle, mostrarDetalle, {
+                    mostrarDetalle = it
+                    preferencias.edit().putBoolean("detalle", it).apply()
+                }) { detalle = it }
+                Text("Preferencia de ruta", style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = preferir, onClick = { preferir = true }, label = { Text("Priorizar senderos") })
                     FilterChip(selected = !preferir, onClick = { preferir = false }, label = { Text("Menor distancia") })
                 }
-                BotonCampus(texto = "Mi ubicación", tipo = TipoBoton.TEXTO, onClick = {
-                    general = false
-                    reinicio++
-                    if (permisoCampus(ctx) == PermisoCampus.PRECISO) usarGps = true
-                    else {
-                        pendiente = destino.id
-                        permiso.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
-                    }
-                })
-                val proximaGps = punto?.let { p -> campus.puertas.minByOrNull { campus.puntos[it.nodo].distancia(p) } }
-                accesos.orEmpty().forEach { opcion ->
-                    val e = opcion.puerta
-                    val rPuerta = opcion.camino
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        TextButton(onClick = { desde(e) }, modifier = Modifier.weight(1f)) { Text(e.nombre) }
-                        Column(Modifier.weight(1f)) {
-                            Text("${campus.puertas.indexOf(e)+1} · ${rPuerta.metros} m · ${rPuerta.minutosAPie()} min")
-                            if (e == recomendada) Text("Recomendada", color = MaterialTheme.colorScheme.primary)
-                            if (e == entrada && cercano == null) Text("Seleccionada")
-                            if (e == proximaGps) Text("Más cerca del GPS en línea recta")
-                        }
-                    }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text("Seguimiento GPS previo a clase (30 min)", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    Switch(
+                        checked = seguimientoPrevio,
+                        onCheckedChange = { activoOptIn ->
+                            seguimientoPrevio = activoOptIn
+                            if (!activoOptIn && !navegar) usarGps = false
+                            if (activoOptIn && permisoCampus(ctx) != PermisoCampus.PRECISO) {
+                                pendiente = destino?.id
+                                permiso.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+                            }
+                            preferencias.edit().putBoolean(claveSeguimientoPrevio, activoOptIn).apply()
+                        },
+                    )
                 }
-                Text("El tiempo cuenta desde la portería o el sendero cercano. Comprueba el horario y el acceso peatonal.",
-                    style = MaterialTheme.typography.bodySmall)
+                controles()
             }
-        } else if (destino != null) {
-            BotonCampus(texto = "Cómo llegar", onClick = {
-                if (compacto) alAmpliarConRuta?.invoke(destino.id, true) ?: ampliar(destino.id)
-                else elegir(destino.id, true)
-            })
         }
-        if (compacto) BotonCampus(
-            texto = "Ampliar mapa",
-            tipo = TipoBoton.TEXTO,
-            onClick = { alAmpliarConRuta?.invoke(objetivo, enRuta) ?: ampliar(objetivo) },
-        )
-        else {
-            if (objetivo != null) {
-                citas.filter { it.edificio == objetivo && it !in candidatas && it !in actuales }.forEach { sesion ->
-                    Text(sesion.nombre + " · " + sesion.detalle())
-                }
-                if (edificios.any { it.codigo == objetivo }) {
-                    BotonCampus(texto = "Ver ficha", tipo = TipoBoton.TEXTO, onClick = { abrirFicha(objetivo) })
-                }
-                BotonCampus(texto = "Vista general", tipo = TipoBoton.TEXTO, onClick = { elegir(null) })
-            }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Atlas ilustrado de Cali", Modifier.weight(1f))
-                Switch(checked = ilustrado, onCheckedChange = {
-                    ilustrado = it
-                    ctx.guardarAtlas(it)
-                })
-            }
-            ControlDetalle(detalle, mostrarDetalle, {
-                mostrarDetalle = it
-                preferencias.edit().putBoolean("detalle", it).apply()
-            }) { detalle = it }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text("Seguimiento GPS previo a clase (30 min)", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                Switch(
-                    checked = seguimientoPrevio,
-                    onCheckedChange = { activoOptIn ->
-                        seguimientoPrevio = activoOptIn
-                        if (!activoOptIn && !navegar) usarGps = false
-                        if (activoOptIn && permisoCampus(ctx) != PermisoCampus.PRECISO) {
-                            pendiente = destino?.id
-                            permiso.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
-                        }
-                        preferencias.edit().putBoolean(claveSeguimientoPrevio, activoOptIn).apply()
-                    },
-                )
-            }
+    }
+}
+
+@Composable
+private fun BotonControlAtlas(
+    etiqueta: String,
+    onClick: () -> Unit,
+    activo: Boolean = false,
+    contenido: @Composable () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.size(44.dp),
+        shape = androidx.compose.foundation.shape.CircleShape,
+        color = if (activo) AtlasCampusColores.Pergamino else AtlasCampusColores.Bosque.copy(alpha = 0.92f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Ocre.copy(alpha = 0.65f)),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            contenido()
         }
     }
 }

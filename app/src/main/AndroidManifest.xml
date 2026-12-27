@@ -20,6 +20,8 @@
         android:fullBackupContent="@xml/excluir_respaldo"
         android:dataExtractionRules="@xml/excluir_extraccion"
         android:usesCleartextTraffic="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="CampusDigital"
         android:networkSecurityConfig="@xml/seguridad_red"
         android:supportsRtl="true"

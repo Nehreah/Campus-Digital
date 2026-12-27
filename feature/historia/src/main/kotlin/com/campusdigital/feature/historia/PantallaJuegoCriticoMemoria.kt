@@ -120,7 +120,7 @@ fun ContenidoJuegoCriticoMemoria(
         if (tarjeta != null) {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Sprite contextual estable: sin animación hasta validar visibilidad/lifecycle en Android.
+                    // Sprite contextual vivo: respeta ciclo de vida y ajustes de movimiento del sistema.
                     ZorritoPixel(
                         estado =
                             when {
@@ -130,39 +130,74 @@ fun ContenidoJuegoCriticoMemoria(
                                 pistas > 0 -> ZorritoPixelEstado.PISTA
                                 else -> ZorritoPixelEstado.ESPERA
                             },
-                        visible = true,
-                        movimientoReducido = true,
+                        visible = rememberPantallaVisible(),
+                        movimientoReducido = false,
                     )
-                    Column(Modifier.weight(1f)) {
-                        Text("Ficha ${indice + 1} de ${tarjetas.size}")
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Ficha ${indice + 1} de ${tarjetas.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        BarraProgresoSesion(actual = indice + if (r != null) 1 else 0, total = tarjetas.size)
                         Text(tarjeta.enunciado)
                     }
                 }
             }
             item {
-                repeat(pistas) { i -> sesion.pista(tarjeta.id, i)?.let { Text("Pista ${i + 1}: $it") } }
+                val haptica = androidx.compose.ui.platform.LocalHapticFeedback.current
+                repeat(pistas) { i ->
+                    sesion.pista(tarjeta.id, i)?.let { pistaTexto ->
+                        androidx.compose.material3.Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f),
+                        ) {
+                            Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("Pista ${i + 1}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                Text(pistaTexto, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                }
                 if (sesion.pista(tarjeta.id, pistas) != null && r == null) {
                     BotonCampus(
                         texto = "Ver otra pista",
-                        onClick = { pistas++ },
+                        onClick = {
+                            haptica.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            pistas++
+                        },
                         tipo = TipoBoton.TEXTO,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("juego_ii_pista"),
                     )
                 }
             }
             items(tarjeta.opciones.size, key = { tarjeta.opciones[it].id.valor }) { i ->
+                val haptica = androidx.compose.ui.platform.LocalHapticFeedback.current
                 val o = tarjeta.opciones[i]
-                BotonCampus(
+                val estadoOpcion = when {
+                    r == null -> EstadoOpcionJuego.NEUTRO
+                    modo == JuegoMemoriaII.ANATOMIA ->
+                        if (elegida == o.id) EstadoOpcionJuego.SELECCIONADA_CORRECTA else EstadoOpcionJuego.DESHABILITADA
+                    elegida == o.id && o.id in r.correctas -> EstadoOpcionJuego.SELECCIONADA_CORRECTA
+                    elegida == o.id && o.id !in r.correctas -> EstadoOpcionJuego.SELECCIONADA_REVISAR
+                    o.id in r.correctas -> EstadoOpcionJuego.CORRECTA_REVELADA
+                    else -> EstadoOpcionJuego.DESHABILITADA
+                }
+                OpcionInteractivaMemoria(
                     texto = o.texto,
+                    estado = estadoOpcion,
+                    habilitado = r == null,
                     onClick = {
                         elegida = o.id
-                        resultado = sesion.responder(tarjeta.id, o.id)
-                        contextoReto =
-                            juego.contextoTrasRespuesta(tarjeta.id, o.id)
+                        val res = sesion.responder(tarjeta.id, o.id)
+                        resultado = res
+                        contextoReto = juego.contextoTrasRespuesta(tarjeta.id, o.id)
+                        haptica.performHapticFeedback(
+                            if (res?.correcta == true || modo == JuegoMemoriaII.ANATOMIA) {
+                                androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
+                            } else {
+                                androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove
+                            },
+                        )
                     },
-                    tipo = TipoBoton.SECUNDARIO,
-                    habilitado = r == null,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("juego_ii_opcion_${o.id.valor}"),
+                    modifier = Modifier.testTag("juego_ii_opcion_${o.id.valor}"),
                 )
             }
             if (r != null) {

@@ -91,6 +91,7 @@ internal fun Plano(
     gps: Punto?, grande: Boolean, vistaCompleta: Boolean, modifier: Modifier,
     centrar: Boolean = false, orientar: Boolean = false, precision: Float? = null,
     ilustrado: Boolean = true, reinicio: Int = 0, detalle: File? = null,
+    zoomIn: Int = 0, zoomOut: Int = 0,
     alEntrada: ((Entrada) -> Unit)? = null, alTocar: (Edificio?) -> Unit
 ) {
     val atlas = recordarAtlas(ilustrado, grande)
@@ -145,6 +146,20 @@ internal fun Plano(
     }
     var zoom by remember(destino, grande, vistaCompleta, reinicio, seguimiento, ilustrado) { mutableFloatStateOf(1f) }
     var pan by remember(destino, grande, vistaCompleta, reinicio, seguimiento, ilustrado) { mutableStateOf(Offset.Zero) }
+    LaunchedEffect(zoomIn) {
+        if (zoomIn > 0) {
+            val z = (zoom * 1.35f).coerceIn(if (grande) .5f else 1f, 10f)
+            pan = pan * (z / zoom)
+            zoom = z
+        }
+    }
+    LaunchedEffect(zoomOut) {
+        if (zoomOut > 0) {
+            val z = (zoom / 1.35f).coerceIn(if (grande) .5f else 1f, 10f)
+            pan = pan * (z / zoom)
+            zoom = z
+        }
+    }
     val etiquetas = remember { mutableMapOf<Edificio, Offset>() }
     val centros = remember { mutableMapOf<Edificio, Offset>() }
     val formas = remember { mutableMapOf<Edificio, List<Offset>>() }
@@ -400,10 +415,10 @@ internal fun Plano(
         if (grande && (vistaCompleta || ruta == null)) campus.puertas.forEachIndexed { i, puerta ->
             val centro = pt(campus.puntos[puerta.nodo])
             entradas[puerta] = centro
-            if (atlas != null) drawCircle(Color(0xFF603518), 11.8.dp.toPx(), centro)
-            drawCircle(if (atlas != null) Color(0xFFFFDB88) else colores.rutaCasco, 11.dp.toPx(), centro)
-            drawCircle(colores.ruta, 9.dp.toPx(), centro)
-            tinta.color = colores.rutaCasco.toArgb()
+            drawCircle(Color(0xFF202719), 14.dp.toPx(), centro)
+            drawCircle(Color(0xFFB99A58), 12.6.dp.toPx(), centro)
+            drawCircle(Color(0xFFEAD5A5), 10.6.dp.toPx(), centro)
+            tinta.color = Color(0xFF202719).toArgb()
             drawContext.canvas.nativeCanvas.drawText((i+1).toString(), centro.x, centro.y + 4.dp.toPx(), tinta)
         }
         tinta.textSize = 12.dp.toPx()

@@ -16,21 +16,21 @@
     48
   ],
   "palette": {
-    "outline": "#343239",
-    "grey": "#98918D",
-    "back": "#777479",
-    "shadow": "#625E63",
-    "light": "#B6ADA6",
-    "cream": "#F5EFE5",
-    "creamShadow": "#D9CDC0",
-    "dark": "#454149",
-    "ear": "#A68E82",
-    "green": "#1F644C",
-    "greenLight": "#49815D",
-    "greenDark": "#174B3B",
-    "ink": "#302D34",
-    "amber": "#D6AC72",
-    "glass": "#A9C8C0",
+    "outline": "#2E221D",
+    "fur": "#D47A46",
+    "furLight": "#E99F6D",
+    "furDark": "#B05B2E",
+    "cream": "#FFF8EE",
+    "creamShadow": "#EFE0CC",
+    "dark": "#42322C",
+    "ear": "#E89E8A",
+    "blush": "#F2A490",
+    "green": "#1F6E52",
+    "greenLight": "#329470",
+    "greenDark": "#144D39",
+    "ink": "#2A1E1A",
+    "amber": "#E5B454",
+    "glass": "#D9F0E6",
     "shine": "#FFFFFF"
   },
   "clips": {
@@ -46,24 +46,24 @@
       "frames": [
         {
           "path": "content/memoria/fox/pixel/frames/idle_00.png",
-          "sha256": "6d5f6ad1139c2261865d63d01e2e3ace288d088a8b620eb299061193a47c0879"
+          "sha256": "3f691aa58278d1a0633c09ce964cafabb214aea074a768156a52af404d8bc63b"
         },
         {
           "path": "content/memoria/fox/pixel/frames/idle_01.png",
-          "sha256": "7e0ac07106769175dae362b46edd7d5611f328c5f4eba3d8bb720f5ec483f4e3"
+          "sha256": "c68a889296b71e370a8984e5bc3f44601a4b7577bbd20a4fb2a56f029743c511"
         },
         {
           "path": "content/memoria/fox/pixel/frames/idle_02.png",
-          "sha256": "227ef6f6fe0405185357fdceac0f539a190660a148803f3710d39735bd132a4a"
+          "sha256": "d191a3f8791120e9850ae1662b56eebb62f4a8e901c5b48efa7bba9b4c485607"
         },
         {
           "path": "content/memoria/fox/pixel/frames/idle_03.png",
-          "sha256": "6f8ac1db3650822a5feeb6184ba863a9509bfc54d82e06e43d25e25c23a93a74"
+          "sha256": "7407b0ff9584f7fb3bddabd750c01df49ae954f19706093c195908ff1dfd1eb0"
         }
       ],
       "sheet": {
         "path": "feature/historia/src/main/res/drawable-nodpi/memoria_fox_pixel_idle.png",
-        "sha256": "7a119ce403e2b57fc6284bc438882763a7eebb631519237569bf250631085952"
+        "sha256": "50c7694e0313230156425e93fcd437649359f412da587904f79c4ac06c46fa6a"
       }
     },
     "search": {
@@ -80,32 +80,32 @@
       "frames": [
         {
           "path": "content/memoria/fox/pixel/frames/search_00.png",
-          "sha256": "b17d3697ea8a933cb4d1a7b4f04fb3d5e8c7e6fc48d20b8281e5b4d22a99c2e1"
+          "sha256": "44be222f2786bf91db8ed0e752e5c64af17bc75104f8142d91db40f0fe9cbdfa"
         },
         {
           "path": "content/memoria/fox/pixel/frames/search_01.png",
-          "sha256": "e177968a9baa92a0bcc7ae44b05584ad6eaba3e771ccb4be10a2d3befc17827f"
+          "sha256": "4c579161a94b2b9406ba44e090d907189392ab03cc94c13dd085e2d0df0cf1f2"
         },
         {
           "path": "content/memoria/fox/pixel/frames/search_02.png",
-          "sha256": "c73e8b653b4c13f257bef643071fc648b7368fe33e09dd4862ab96d7801720e7"
+          "sha256": "3f5ffee81a56f9c93c9b6bc48c076665a94d5e1bb0699a5afe411c7e37ca95d2"
         },
         {
           "path": "content/memoria/fox/pixel/frames/search_03.png",
-          "sha256": "7e1853ffdb3babf33cc2cab250e2f9d5292bcfba3b5d4fa03792703a34b11b48"
+          "sha256": "a767dee0a06181e8d0be5c23afe6a14bb06206c5c615f7f831c82adaed8cf536"
         },
         {
           "path": "content/memoria/fox/pixel/frames/search_04.png",
-          "sha256": "d91de11b4663fca46be69ffda31f7ea90c3833f329f1419106d3e3a14328e767"
+          "sha256": "ce73638e5a1697550de99bc1545e177fd7012607aa1022906ad78faeef541d86"
         },
         {
           "path": "content/memoria/fox/pixel/frames/search_05.png",
-          "sha256": "d4152684876c9405b2d9f4214de3af8a8f8186dee7ed9710306c6a5c4e459bcf"
+          "sha256": "2fb3cc474effe1927538774f175ed730b806355894e0584736c314a33a73c516"
         }
       ],
       "sheet": {
         "path": "feature/historia/src/main/res/drawable-nodpi/memoria_fox_pixel_search.png",
-        "sha256": "594366cc30ee16a42837baaa120451bb480a3156a610247c6dc85b53976f72f3"
+        "sha256": "e122d4677f170af98bd0b4ea4670daf57ab7c6351c1f81ef6911d9e0a57f41d3"
       }
     },
     "found": {
@@ -122,32 +122,32 @@
       "frames": [
         {
           "path": "content/memoria/fox/pixel/frames/found_00.png",
-          "sha256": "6d5f6ad1139c2261865d63d01e2e3ace288d088a8b620eb299061193a47c0879"
+          "sha256": "3f691aa58278d1a0633c09ce964cafabb214aea074a768156a52af404d8bc63b"
         },
         {
           "path": "content/memoria/fox/pixel/frames/found_01.png",
-          "sha256": "6ae1369c814957834aad78fa257e487211232009a13962fd6d23f8dcee739841"
+          "sha256": "3cf0b71f4e434a2618f4a5258cb4e10a3acf14a67052a74c3c79e19e52af470a"
         },
         {
           "path": "content/memoria/fox/pixel/frames/found_02.png",
-          "sha256": "063d73e5ade2958a0a813d910da8f0e2249d8991988528872a9c6a67fe460317"
+          "sha256": "617baa3e61a8bd44fa723b8bf77b18ef0743258b5a6690ffe437dbd8fb5192b4"
         },
         {
           "path": "content/memoria/fox/pixel/frames/found_03.png",
-          "sha256": "343890ced14945d41ff56fb1f011ed761c4a66cb912ba62caacb592801495fc3"
+          "sha256": "7f180c0374931d897dc5d1659f8ef355ba7a5d8b9f6dfec77ff3e9075163e5f6"
         },
         {
           "path": "content/memoria/fox/pixel/frames/found_04.png",
-          "sha256": "3761e8c1f358a95427fa5b110915d4bfd0022991a52603a6aaea17d0e8a10e85"
+          "sha256": "8e8e920df14a0addf98c2b3221756712cc15612bb2d9707a02c818f2aaecaf1f"
         },
         {
           "path": "content/memoria/fox/pixel/frames/found_05.png",
-          "sha256": "878217dab73ab4b77c991be6a614899a36089be1e6640249e9aed1e3e2b70d10"
+          "sha256": "0c058bbe8bf6d6c861b6066e293bfb559b757499d159f0e37eb96623dbfdf05c"
         }
       ],
       "sheet": {
         "path": "feature/historia/src/main/res/drawable-nodpi/memoria_fox_pixel_found.png",
-        "sha256": "0c87bfc4e2381aa805d5ce627f51e5aea8a6d9ce4a3c31fbeb7ddb04771011cc"
+        "sha256": "e406b236bb453304676ed1fe680db84fc210cab323378b9d97ad38a4a32101f4"
       }
     },
     "reflect": {
@@ -162,24 +162,24 @@
       "frames": [
         {
           "path": "content/memoria/fox/pixel/frames/reflect_00.png",
-          "sha256": "84df14add8be20711c6a0e8b999220b4eead1b4e07af75835fff84def24b8e99"
+          "sha256": "8db7823e0a914fad781d60a42756a3806e147f4680cbf402676209b018356070"
         },
         {
           "path": "content/memoria/fox/pixel/frames/reflect_01.png",
-          "sha256": "9fd90813cda898aafec128d8c341212adeee716e32678ebecb5f59ca902b3792"
+          "sha256": "437fe92372cd4a8abe6eb68b93f20dadc32ab3523d76c379b9ba82588a9c72ec"
         },
         {
           "path": "content/memoria/fox/pixel/frames/reflect_02.png",
-          "sha256": "21e54a57a992980f9f9e6f3ca4ee47532235d332e7da816a0bf33e7fbe970d05"
+          "sha256": "88a38b8ece7aafb8095a8710edc29c3ffa2267a84f771a846c9ac847ba692bd0"
         },
         {
           "path": "content/memoria/fox/pixel/frames/reflect_03.png",
-          "sha256": "0d3b7ffeeaffa7b4254eaf3e2f60ff450c9cb7a1e704990a088842a4b24b7576"
+          "sha256": "cb68b50d96572e5eb4e9c7286c23f1764062a249a653aaf1f1ac4e3bf5924ed5"
         }
       ],
       "sheet": {
         "path": "feature/historia/src/main/res/drawable-nodpi/memoria_fox_pixel_reflect.png",
-        "sha256": "ea7108c131295e0a4d8c76c9b9013e2bdfd41609f700ebae5620d342f9a57783"
+        "sha256": "815441c1470c278812623c74a06c2ea4733f4a6c261b0f57e0d1fbd7d90368df"
       }
     }
   }

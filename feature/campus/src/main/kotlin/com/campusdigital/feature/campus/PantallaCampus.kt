@@ -93,26 +93,25 @@ fun PantallaCampus(
         }
     }
     val detalle = (estado as? EstadoCatalogoCampus.Listo)?.edificios?.singleOrNull { it.codigo == codigoDetalle }
-    Column(modifier = modifier.fillMaxSize()) {
+    TemaAtlasCampus {
         if (detalle != null) {
-            PantallaDetalleEdificio(detalle, cargarFotos, alCerrarDetalle) {
-                destinoRuta = detalle.codigo; verMapa = true; puntos = false; alCerrarDetalle()
+            androidx.compose.material3.Surface(modifier = modifier.fillMaxSize(), color = AtlasCampusColores.Bosque) {
+                Column(Modifier.fillMaxSize().padding(top = 8.dp)) {
+                    PantallaDetalleEdificio(detalle, cargarFotos, alCerrarDetalle) {
+                        destinoRuta = detalle.codigo; verMapa = true; puntos = false; alCerrarDetalle()
+                    }
+                }
             }
-            return@Column
+            return@TemaAtlasCampus
         }
-        EncabezadoSeccion(
-            titulo = "Campus",
-            subtitulo = "Sede Meléndez · Explora sus espacios",
-            icono = IconosCampus.Map,
-        )
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val coloresChip = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        val selectorModo: @Composable () -> Unit = {
+            SelectorModoAtlas(
+                verMapa = verMapa,
+                puntos = puntos,
+                alElegirListado = { verMapa = false },
+                alElegirMapa = { verMapa = true; puntos = false },
+                alElegirPuntos = { verMapa = true; puntos = true },
             )
-            FilterChip(selected = !verMapa, onClick = { verMapa = false }, label = { Text("Listado") }, colors = coloresChip)
-            FilterChip(selected = verMapa && !puntos, onClick = { verMapa = true; puntos = false }, label = { Text("Mapa") }, colors = coloresChip)
-            FilterChip(selected = verMapa && puntos, onClick = { verMapa = true; puntos = true }, label = { Text("Puntos") }, colors = coloresChip)
         }
         if (verMapa && !puntos) {
             estadosPantalla.SaveableStateProvider("mapa-melendez") {
@@ -122,26 +121,85 @@ fun PantallaCampus(
                     solicitado = destinoRuta,
                     consumir = { destinoRuta = null; iniciarRuta = false },
                     abrirFicha = alAbrirDetalle,
-                    modifier = Modifier.weight(1f),
+                    modifier = modifier.fillMaxSize(),
                     clavePerfil = clavePerfil,
                     errorAgenda = errorAgenda,
                     iniciarNavegacion = iniciarRuta,
+                    selectorModo = selectorModo,
                 )
             }
-            return@Column
+            return@TemaAtlasCampus
         }
-        if (verMapa) {
-            PantallaMapaCampus(Modifier.weight(1f), (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(), alAbrirDetalle, destinoRuta) { destinoRuta = null }
-            return@Column
-        }
-        when (val actual = estado) {
-            EstadoCatalogoCampus.Cargando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(Modifier.semantics { contentDescription = "Cargando catálogo del campus" })
+        androidx.compose.material3.Surface(modifier = modifier.fillMaxSize(), color = AtlasCampusColores.Bosque) {
+            Column(modifier = Modifier.fillMaxSize().padding(top = 8.dp)) {
+                EncabezadoSeccion(
+                    titulo = "Campus",
+                    subtitulo = "Sede Meléndez · Explora sus espacios",
+                    icono = IconosCampus.Map,
+                )
+                Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    selectorModo()
+                }
+                if (verMapa) {
+                    PantallaMapaCampus(Modifier.weight(1f), (estado as? EstadoCatalogoCampus.Listo)?.edificios.orEmpty(), alAbrirDetalle, destinoRuta) { destinoRuta = null }
+                    return@Column
+                }
+                when (val actual = estado) {
+                    EstadoCatalogoCampus.Cargando -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(Modifier.semantics { contentDescription = "Cargando catálogo del campus" })
+                    }
+                    EstadoCatalogoCampus.NoDisponible -> EstadoSinCatalogo(edificioSeleccionado, false) { intento++ }
+                    EstadoCatalogoCampus.Error -> EstadoSinCatalogo(edificioSeleccionado, true) { intento++ }
+                    is EstadoCatalogoCampus.Listo -> estadosPantalla.SaveableStateProvider("lista-campus") {
+                        ListaCampus(actual.edificios, edificioSeleccionado, alLimpiarSeleccion, alAbrirDetalle, buscarCatalogo)
+                    }
+                }
             }
-            EstadoCatalogoCampus.NoDisponible -> EstadoSinCatalogo(edificioSeleccionado, false) { intento++ }
-            EstadoCatalogoCampus.Error -> EstadoSinCatalogo(edificioSeleccionado, true) { intento++ }
-            is EstadoCatalogoCampus.Listo -> estadosPantalla.SaveableStateProvider("lista-campus") {
-                ListaCampus(actual.edificios, edificioSeleccionado, alLimpiarSeleccion, alAbrirDetalle, buscarCatalogo)
+        }
+    }
+}
+
+@Composable
+internal fun SelectorModoAtlas(
+    verMapa: Boolean,
+    puntos: Boolean,
+    alElegirListado: () -> Unit,
+    alElegirMapa: () -> Unit,
+    alElegirPuntos: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    androidx.compose.material3.Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+        color = AtlasCampusColores.Bosque.copy(alpha = 0.92f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, AtlasCampusColores.Oliva.copy(alpha = 0.45f)),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            listOf(
+                Triple("Listado", !verMapa, alElegirListado),
+                Triple("Mapa", verMapa && !puntos, alElegirMapa),
+                Triple("Puntos", verMapa && puntos, alElegirPuntos),
+            ).forEach { (etiqueta, activo, accion) ->
+                androidx.compose.material3.Surface(
+                    onClick = accion,
+                    modifier = Modifier.weight(1f),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(999.dp),
+                    color = if (activo) AtlasCampusColores.Pergamino else androidx.compose.ui.graphics.Color.Transparent,
+                ) {
+                    Box(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            etiqueta,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (activo) AtlasCampusColores.Bosque else AtlasCampusColores.Pergamino,
+                        )
+                    }
+                }
             }
         }
     }
